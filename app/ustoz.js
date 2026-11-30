@@ -10,7 +10,7 @@ const UZ_OY = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgu
 const UDEF = { morn: "06:40", main: "20:00", eve: "22:15", wk: "08:30", sleep: "23:00", work: [1, 2, 3, 4, 5] };
 const MAIN_OF = { 0: "speaking", 1: "reading", 2: "writing2", 3: "listening", 4: "speaking", 5: "writing1", 6: "mixed" };
 const KIND = {
-  words: { t: "Ertalabki so'zlar", ic: "📘", d: "Takrorlash va yangi IELTS so'zlari", why: "Yangi so'z ertalab yaxshi kiradi. Ishga chiqishdan oldin 30 daqiqa." },
+  words: { t: "Ertalabki so'zlar", ic: "📘", d: "Takrorlash va yangi IELTS so'zlari", why: "Eng yaxshisi ertalab, ishga chiqishdan oldin. Ulgurmasang, tushlikda yoki kechki darsdan oldin qil." },
   listen: { t: "Yo'lda tinglash", ic: "🎧", d: "Yo'lda 60 daqiqa inglizcha podkast yoki video", why: "Quloq har kuni ishlasa, Listening o'zi o'sadi. Yodla o'zi sanaydi." },
   lunch: { t: "Tushlikda 15 daqiqa", ic: "🍽", d: "Qisqa takrorlash (ixtiyoriy)", why: "Imkon bo'lsa. Majburiy emas, lekin ball qo'shadi." },
   reading: { t: "Reading", ic: "📖", d: "IELTS matnlari vaqt bilan, keyin xatolar tahlili", why: "Imtihondagidek: vaqt ketyapti, har xatoning sababini topamiz." },
@@ -57,7 +57,7 @@ function uBlocks(t) {
   const sl = hm(c.sleep) || 23 * 60, yl = yOnAt(d0);
   if (c.work.includes(dow)) {
     const m = hm(c.morn), mn = hm(c.main);
-    add("ert", "words", m, 30, m + 60, { core: true, light: true });
+    add("ert", "words", m, 30, Math.max(m + 60, mn), { core: true, light: true });
     add("yol", "listen", m + 60, 0, sl - 15, { passive: true });
     add("tush", "lunch", 13 * 60, 15, 14 * 60, { opt: true });
     add("asosiy", yl ? "yol" : MAIN_OF[dow], mn, 90, sl - 15, { core: true, main: true });
