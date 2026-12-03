@@ -1,7 +1,7 @@
 {
  "chat_id": 8859413416,
  "update_id": 74030518,
- "oxirgi_sana": "2026-12-03 12:00",
+ "oxirgi_sana": "2026-12-03 16:00",
  "holat": {
   "BTC": 0,
   "ETH": 0,
@@ -10,30 +10,30 @@
   "XRP": 0
  },
  "narx": {
-  "BTC": 54682.14,
-  "ETH": 1611.11,
-  "SOL": 68.14,
-  "BNB": 525.5,
-  "XRP": 0.8901,
+  "BTC": 51356.43,
+  "ETH": 1570.12,
+  "SOL": 66.49,
+  "BNB": 503.98,
+  "XRP": 0.8452,
   "DOGE": 0.08007,
   "ADA": 0.2228,
   "AVAX": 9.897,
   "LINK": 12.074,
   "LTC": 59.36,
-  "PAXG": 3735.21
+  "PAXG": 3741.88
  },
  "rejim": "4h-5-avto3",
  "miya": {
-  "BTC": 0.19276771298531015,
-  "ETH": 0.10017787898253035,
-  "SOL": 0.2409050181038991,
-  "BNB": 0.11649176084323397,
-  "XRP": 0.26855670213640015,
-  "DOGE": 0.3562561570584543,
-  "ADA": 0.029905086476915435,
-  "AVAX": -0.22079193751381768,
-  "LINK": 0.3003644513836307,
-  "LTC": 0.2923370914597705
+  "BTC": 0.2545193265405555,
+  "ETH": 0.10124268716978134,
+  "SOL": 0.24919138373594718,
+  "BNB": 0.1708856506405399,
+  "XRP": 0.3015789895620094,
+  "DOGE": 0.4052799415099377,
+  "ADA": 0.055377455081218704,
+  "AVAX": -0.23981364697195362,
+  "LINK": 0.3274023646039497,
+  "LTC": 0.2793082226716279
  },
  "sinov_boshi": "2026-10-17 20:00",
  "oxirgi_hisobot": 1795924877.3347394,
@@ -1579,18 +1579,7 @@
    "komissiya": 0.3955639482315183
   },
   "ikki_tub": {
-   "portfel": {
-    "BNB": {
-     "miqdor": 0.7108709946862393,
-     "kirish_narx": 562.69,
-     "kirish_sana": "2026-12-01 16:00"
-    },
-    "XRP": {
-     "miqdor": 417.4929548063877,
-     "kirish_narx": 0.9581,
-     "kirish_sana": "2026-12-01 16:00"
-    }
-   },
+   "portfel": {},
    "jurnal": [
     {
      "belgi": "XRP",
@@ -1627,24 +1616,31 @@
      "chiqish_narx": 693.67,
      "foyda": -14.815114098806955,
      "sabab": "ikki tubdan keyin 2 kun o'tdi"
+    },
+    {
+     "belgi": "BNB",
+     "kirish_sana": "2026-12-01 16:00",
+     "kirish_narx": 562.69,
+     "chiqish_sana": "2026-12-03 16:00",
+     "chiqish_narx": 503.98,
+     "foyda": -41.91436847998012,
+     "sabab": "ikki tubdan keyin 2 kun o'tdi"
+    },
+    {
+     "belgi": "XRP",
+     "kirish_sana": "2026-12-01 16:00",
+     "kirish_narx": 0.9581,
+     "chiqish_sana": "2026-12-03 16:00",
+     "chiqish_narx": 0.8452,
+     "foyda": -47.311387120342346,
+     "sabab": "ikki tubdan keyin 2 kun o'tdi"
     }
    ],
-   "naqd": 525.052096919527,
-   "komissiya": 1.9635078023609438
+   "naqd": 835.8263413192045,
+   "komissiya": 2.3190727070131087
   },
   "qoida_tub": {
-   "portfel": {
-    "BNB": {
-     "miqdor": 0.7108709946862393,
-     "kirish_narx": 562.69,
-     "kirish_sana": "2026-12-01 16:00"
-    },
-    "XRP": {
-     "miqdor": 417.4929548063877,
-     "kirish_narx": 0.9581,
-     "kirish_sana": "2026-12-01 16:00"
-    }
-   },
+   "portfel": {},
    "jurnal": [
     {
      "belgi": "BTC",
@@ -1753,10 +1749,28 @@
      "chiqish_narx": 693.67,
      "foyda": -14.815114098806955,
      "sabab": "ikki tubdan keyin 2 kun o'tdi"
+    },
+    {
+     "belgi": "BNB",
+     "kirish_sana": "2026-12-01 16:00",
+     "kirish_narx": 562.69,
+     "chiqish_sana": "2026-12-03 16:00",
+     "chiqish_narx": 503.98,
+     "foyda": -41.91436847998012,
+     "sabab": "ikki tubdan keyin 2 kun o'tdi"
+    },
+    {
+     "belgi": "XRP",
+     "kirish_sana": "2026-12-01 16:00",
+     "kirish_narx": 0.9581,
+     "chiqish_sana": "2026-12-03 16:00",
+     "chiqish_narx": 0.8452,
+     "foyda": -47.311387120342346,
+     "sabab": "ikki tubdan keyin 2 kun o'tdi"
     }
    ],
-   "naqd": 485.63820949080315,
-   "komissiya": 5.145391800645726
+   "naqd": 796.4124538904806,
+   "komissiya": 5.500956705297891
   },
   "hakam": {
    "portfel": {},
@@ -3296,46 +3310,46 @@
  },
  "ai_vaqt": "2026-12-03 16:25",
  "yangilik": {
-  "vaqt": "2026-12-03 15:33",
+  "vaqt": "2026-12-03 19:24",
   "soni": 50,
   "model": "qwen2.5:7b",
   "bozor": {
-   "baho": -0.39,
-   "izoh": "Umumiy bozor: 50 ta yangilik (4 yaxshi, 30 yomon). Kayfiyat salbiy."
+   "baho": -0.19,
+   "izoh": "Umumiy bozor: 50 ta yangilik (5 yaxshi, 19 yomon). Kayfiyat salbiy."
   },
   "tangalar": {
    "BTC": {
-    "baho": -0.42,
-    "izoh": "Bitcoin haqida 32 ta yangilik (3 yaxshi, 21 yomon). Kayfiyat salbiy."
+    "baho": -0.22,
+    "izoh": "Bitcoin haqida 27 ta yangilik (5 yaxshi, 14 yomon). Kayfiyat salbiy."
    },
    "ETH": {
-    "baho": -0.45,
+    "baho": -0.34,
     "izoh": "Ethereum haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    },
    "SOL": {
-    "baho": -0.45,
+    "baho": -0.34,
     "izoh": "Solana haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    },
    "BNB": {
-    "baho": 0.05,
-    "izoh": "BNB haqida 1 ta yangilik (1 yaxshi, 0 yomon). Kayfiyat ijobiy."
+    "baho": -0.19,
+    "izoh": "Alohida yangilik yo'q, umumiy bozorga qaraldi."
    },
    "XRP": {
-    "baho": -0.39,
+    "baho": -0.19,
     "izoh": "Alohida yangilik yo'q, umumiy bozorga qaraldi."
    }
   }
  },
  "short_miya": {
-  "BTC": 0.13483255531754315,
-  "ETH": 0.22373150203441045,
-  "SOL": 0.119756490679944,
-  "BNB": 0.17027701474242868,
-  "XRP": 0.12726999450748178,
-  "DOGE": 0.11223319165082658,
-  "ADA": 0.15626099620301384,
-  "AVAX": 0.3808385038886184,
-  "LINK": 0.09608150931508172,
-  "LTC": 0.07643274391231293
+  "BTC": 0.11353180864016243,
+  "ETH": 0.18558877827333772,
+  "SOL": 0.09122374022197043,
+  "BNB": 0.13625100072355997,
+  "XRP": 0.10800446520672713,
+  "DOGE": 0.09110295672518201,
+  "ADA": 0.13173780775571442,
+  "AVAX": 0.3256803873973942,
+  "LINK": 0.08563678577120126,
+  "LTC": 0.06922284873642012
  }
 }
