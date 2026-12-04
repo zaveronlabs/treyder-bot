@@ -352,7 +352,7 @@ function uEvents() {
         if (at < b.dead - 5 * 60000) ev.push({ at, k: b.key, t: `${K.ic} ${K.t} kutyapti`, m: NAGS[b.main ? j : j + 1], o: b.main ? 1 : 0 });
       });
     }
-    ev.push({ at: startOfDay(mid) + (hm(c.sleep) - 15) * 60000, k: "", t: "🌙 15 daqiqadan keyin uxlash", m: "Telefonni qo'y. Yaxshi uyqu = ertaga yaxshi xotira." });
+    if (new Date(mid).getDay() !== uDam(c)) ev.push({ at: startOfDay(mid) + (hm(c.sleep) - 15) * 60000, k: "", t: "🌙 15 daqiqadan keyin uxlash", m: "Telefonni qo'y. Yaxshi uyqu = ertaga yaxshi xotira." });
   }
   if (S.ust.debt.length) {
     const c = ucfg(), d = S.ust.debt[0], dow = new Date().getDay();
@@ -857,7 +857,8 @@ function qWins() {
     let sl = hm(c.sleep) || 23 * 60;
     if (sl < 12 * 60) sl += 24 * 60;
     const a = d0 + sl * 60000, b = addDays(mid, 1) + qWake(addDays(mid, 1) + 12 * 3600000) * 60000;
-    if (b > now && b > a) uyqu.push({ a, b });
+    // dam olish kuni kechasi uyqu qulfi ham yo'q
+    if (b > now && b > a && dow !== uDam(c)) uyqu.push({ a, b });
     for (const x of uBlocks(mid)) {
       if (!x.core || x.passive || x.id === "ert" || rec.fin[x.id] || rec.exc[x.id] || x.dead <= now) continue;
       // ish kunlari asosiy dars uyga kelgan zahoti (17:00 dan keyin uy Wi-Fi'ga ulanganda yoki uyga yetib kelganda) boshlanadi
