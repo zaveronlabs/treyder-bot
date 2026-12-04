@@ -7,7 +7,9 @@
 const UZ_HAFTA = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
 const UZ_QISQA = ["Ya", "Du", "Se", "Ch", "Pa", "Ju", "Sh"];
 const UZ_OY = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
-const UDEF = { morn: "06:40", main: "20:00", eve: "22:15", wk: "08:30", sleep: "23:00", work: [1, 2, 3, 4, 5] };
+const UDEF = { morn: "06:40", main: "20:00", eve: "22:15", wk: "08:30", sleep: "23:00", work: [1, 2, 3, 4, 5], dam: 6 };
+// dam olish kuni: hech qanday dars yo'q (-1 = yo'q). Eski sozlamalarda yo'q bo'lsa shanba.
+const uDam = (c) => (c && typeof c.dam === "number" ? c.dam : 6);
 const MAIN_OF = { 0: "speaking", 1: "reading", 2: "writing2", 3: "listening", 4: "speaking", 5: "writing1", 6: "mixed" };
 const KIND = {
   words: { t: "Ertalabki so'zlar", ic: "📘", d: "Takrorlash va yangi IELTS so'zlari", why: "Eng yaxshisi ertalab, ishga chiqishdan oldin. Ulgurmasang, tushlikda yoki kechki darsdan oldin qil." },
@@ -54,7 +56,10 @@ function ucfg(t = Date.now()) {
 function uBlocks(t) {
   const c = ucfg(t), d0 = startOfDay(t), dow = new Date(t).getDay(), dk = todayStr(t), out = [];
   const add = (id, kind, s, len, dead, o) => out.push(Object.assign({ id, kind, dk, key: dk + "|" + id, start: d0 + s * 60000, end: d0 + (s + len) * 60000, dead: d0 + dead * 60000, len }, o || {}));
-  const sl = hm(c.sleep) || 23 * 60, yl = yOnAt(d0);
+  const sl = hm(c.sleep) || 23 * 60, yl = yOnAt(d0), dam = uDam(c);
+  if (dow === dam) return out;
+  // hafta yakuni odatda yakshanba; yakshanba dam olish bo'lsa, shanbaga o'tadi
+  const haftaKuni = dam === 0 ? 6 : 0;
   if (c.work.includes(dow)) {
     const m = hm(c.morn), mn = hm(c.main);
     add("ert", "words", m, 30, Math.max(m + 60, mn), { core: true, light: true });
@@ -66,10 +71,12 @@ function uBlocks(t) {
     const w = hm(c.wk);
     if (yl) {
       add("asosiy", "yol", w, 90, sl - 30, { core: true, main: true });
-      if (dow === 0) add("hafta", "week", w + 100, 45, sl - 15, { core: true });
-    } else if (dow === 6) {
+      if (dow === haftaKuni) add("hafta", "week", w + 100, 45, sl - 15, { core: true });
+    } else if (dow === 6 || (dam === 6 && dow === 0)) {
+      const ts = Math.max(15 * 60, w + 240);
       add("mock", "mock", w, 180, Math.min(w + 7 * 60, sl - 30), { core: true, main: true });
-      add("tahlil", "analysis", Math.max(15 * 60, w + 240), 60, sl - 15, { core: true, main: true });
+      add("tahlil", "analysis", ts, 60, sl - 15, { core: true, main: true });
+      if (dow === haftaKuni) add("hafta", "week", ts + 70, 45, sl - 15, { core: true });
     } else {
       add("gapir", "speakday", w, 90, Math.min(w + 6 * 60, sl - 30), { core: true, main: true });
       add("hafta", "week", w + 100, 45, sl - 15, { core: true });
@@ -288,6 +295,7 @@ function uActive(now = Date.now()) {
 }
 function uStudyTime(now = Date.now()) {
   const c = ucfg(now), m = (now - startOfDay(now)) / 60000, dow = new Date(now).getDay(), sl = hm(c.sleep);
+  if (dow === uDam(c)) return false;
   if (c.work.includes(dow)) return (m >= hm(c.morn) && m < hm(c.morn) + 60) || (m >= hm(c.main) - 45 && m < sl);
   return m >= hm(c.wk) && m < sl;
 }
@@ -348,7 +356,7 @@ function uEvents() {
   }
   if (S.ust.debt.length) {
     const c = ucfg(), d = S.ust.debt[0], dow = new Date().getDay();
-    const at = startOfDay() + (c.work.includes(dow) ? hm(c.main) - 40 : hm(c.wk) + 5) * 60000;
+    const at = dow === uDam(c) ? 0 : startOfDay() + (c.work.includes(dow) ? hm(c.main) - 40 : hm(c.wk) + 5) * 60000;
     if (at > now) ev.push({ at, k: "qarz", t: `⚠️ Qarzing bor: ${KIND[d.kind].t}`, m: "Bugun qarzni yop. Ikki kundan oshgan qarz kuyadi va intizomga ta'sir qiladi." });
   }
   return ev.filter((e) => e.at > now - 60000).sort((a, b) => a.at - b.at).slice(0, 400);
@@ -450,6 +458,8 @@ function ustozHome() {
   } else if (next) {
     big = `<div class="ubig"><span class="tag pink">Keyingi · ${hhmm(next.start)}</span><h2>${KIND[next.kind].ic} ${esc(uTitle(next))}</h2>
       <p data-cd="${next.start}">${dur(next.start - now)}dan keyin boshlanadi</p><span class="muted">Hozir erkin vaqt: istagan bo'limda mashq qilsang bo'ladi.</span></div>`;
+  } else if (!blocks.length) {
+    big = `<div class="ubig ok"><span class="tag pink">Dam olish kuni</span><h2>🌴 Bugun dars yo'q</h2><p>Yaxshi dam ol, kuch yig'. ${tb ? `Ertaga ${hhmm(tb.start)}: ${esc(tb.kind === "yol" && yCur() ? yName(yCur()) : KIND[tb.kind].t)}.` : ""} Vaqtida uxla.</p></div>`;
   } else {
     big = `<div class="ubig ok"><span class="tag pink">Bugun</span><h2>Bugungi reja bajarildi</h2><p>${tb ? `Ertaga ${hhmm(tb.start)}: ${esc(tb.kind === "yol" && yCur() ? yName(yCur()) : KIND[tb.kind].t)}.` : ""} Vaqtida uxla.</p></div>`;
   }
@@ -591,14 +601,17 @@ function uTimeFields(c) {
   const f = (id, label, v) => `<label class="ufield"><span>${label}</span><input type="time" id="${id}" value="${v}"></label>`;
   return `${f("u_morn", "Ertalabki so'zlar (ish kuni)", c.morn)}${f("u_main", "Kechki asosiy dars", c.main)}${f("u_eve", "Kun yakuni", c.eve)}${f("u_wk", "Dam olish kuni boshlanishi", c.wk)}${f("u_sleep", "Uxlash", c.sleep)}
     <span class="muted small">Ish kunlari (bosib belgilang):</span>
-    <div class="wdays">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button class="opt ${c.work.includes(d) ? "sel" : ""}" data-wd="${d}" type="button">${UZ_QISQA[d]}</button>`).join("")}</div>`;
+    <div class="wdays">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<button class="opt ${c.work.includes(d) ? "sel" : ""}" data-wd="${d}" type="button">${UZ_QISQA[d]}</button>`).join("")}</div>
+    <span class="muted small">Dam olish kuni (dars yo'q):</span>
+    <div class="wdays">${[1, 2, 3, 4, 5, 6, 0, -1].map((d) => `<button class="opt ${uDam(c) === d ? "sel" : ""}" data-dam="${d}" type="button">${d < 0 ? "Yo'q" : UZ_QISQA[d]}</button>`).join("")}</div>`;
 }
 function uReadTimes(base) {
   const c = Object.assign({}, base, { work: base.work.slice() });
   ["morn", "main", "eve", "wk", "sleep"].forEach((k) => { const v = $("u_" + k) && $("u_" + k).value; if (/^\d{1,2}:\d{2}$/.test(v || "")) c[k] = v; });
   return c;
 }
-function uBindDays(c) { on("[data-wd]", (e) => { const d = +e.currentTarget.dataset.wd, i = c.work.indexOf(d); if (i >= 0) c.work.splice(i, 1); else c.work.push(d); e.currentTarget.classList.toggle("sel", i < 0); }); }
+function uBindDays(c) { on("[data-wd]", (e) => { const d = +e.currentTarget.dataset.wd, i = c.work.indexOf(d); if (i >= 0) c.work.splice(i, 1); else c.work.push(d); e.currentTarget.classList.toggle("sel", i < 0); });
+  on("[data-dam]", (e) => { c.dam = +e.currentTarget.dataset.dam; document.querySelectorAll("[data-dam]").forEach((x) => x.classList.toggle("sel", x === e.currentTarget)); }); }
 function ustozIntro(first) {
   const c = Object.assign({}, UDEF, { work: UDEF.work.slice() });
   let tgt = 6.5, ex = "2027-06";
