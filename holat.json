@@ -1,7 +1,7 @@
 {
  "chat_id": 8859413416,
  "update_id": 74030518,
- "oxirgi_sana": "2026-12-06 08:00",
+ "oxirgi_sana": "2026-12-06 12:00",
  "holat": {
   "BTC": 0,
   "ETH": 0,
@@ -10,30 +10,30 @@
   "XRP": 0
  },
  "narx": {
-  "BTC": 44983.76,
-  "ETH": 1405.31,
-  "SOL": 60.0,
-  "BNB": 443.08,
-  "XRP": 0.7473,
+  "BTC": 46416.87,
+  "ETH": 1436.38,
+  "SOL": 61.73,
+  "BNB": 456.77,
+  "XRP": 0.7782,
   "DOGE": 0.08007,
   "ADA": 0.2228,
   "AVAX": 9.897,
   "LINK": 12.074,
   "LTC": 59.36,
-  "PAXG": 3758.09
+  "PAXG": 3762.08
  },
  "rejim": "4h-5-avto3",
  "miya": {
-  "BTC": 0.180322007381681,
-  "ETH": -0.007260050634209397,
-  "SOL": -0.22568849958932097,
-  "BNB": 0.03178627821152957,
-  "XRP": -0.21733931701343812,
-  "DOGE": 0.06197780639414426,
-  "ADA": -0.606975562732871,
-  "AVAX": -0.5732636520302553,
-  "LINK": -0.035216889483250004,
-  "LTC": 0.051554094226348345
+  "BTC": 0.11742380075120934,
+  "ETH": -0.07356674352753378,
+  "SOL": -0.302860298520229,
+  "BNB": -0.041458393392392774,
+  "XRP": -0.37842418356721375,
+  "DOGE": -0.06889331501384638,
+  "ADA": -0.7140793125549177,
+  "AVAX": -0.6382836985466938,
+  "LINK": -0.10782540733075967,
+  "LTC": 0.08967734921909229
  },
  "sinov_boshi": "2026-10-17 20:00",
  "oxirgi_hisobot": 1796544050.1925466,
@@ -212,11 +212,6 @@
      "miqdor": 0.007120789054635143,
      "kirish_narx": 56173.55,
      "kirish_sana": "2026-12-03 04:00"
-    },
-    "BNB": {
-     "miqdor": 0.9113278046113187,
-     "kirish_narx": 438.92,
-     "kirish_sana": "2026-12-06 00:00"
     }
    },
    "jurnal": [
@@ -687,10 +682,19 @@
      "chiqish_narx": 1405.31,
      "foyda": 22.508187820541735,
      "sabab": "miya salbiy (-0.01)"
+    },
+    {
+     "belgi": "BNB",
+     "kirish_sana": "2026-12-06 00:00",
+     "kirish_narx": 438.92,
+     "chiqish_sana": "2026-12-06 12:00",
+     "chiqish_narx": 456.77,
+     "foyda": 16.059067711655853,
+     "sabab": "miya salbiy (-0.04)"
     }
    ],
-   "naqd": 228.33175493468448,
-   "komissiya": 21.02467821657561
+   "naqd": 444.3908226463403,
+   "komissiya": 21.232811817231763
   },
   "ai": {
    "portfel": {},
@@ -3413,46 +3417,46 @@
  },
  "ai_vaqt": "2026-12-06 12:17",
  "yangilik": {
-  "vaqt": "2026-12-06 11:22",
-  "soni": 31,
+  "vaqt": "2026-12-06 15:22",
+  "soni": 34,
   "model": "qwen2.5:7b",
   "bozor": {
-   "baho": -0.11,
-   "izoh": "Umumiy bozor: 31 ta yangilik (5 yaxshi, 11 yomon). Kayfiyat salbiy."
+   "baho": -0.07,
+   "izoh": "Umumiy bozor: 34 ta yangilik (7 yaxshi, 12 yomon). Kayfiyat betaraf."
   },
   "tangalar": {
    "BTC": {
-    "baho": -0.13,
-    "izoh": "Bitcoin haqida 16 ta yangilik (2 yaxshi, 6 yomon). Kayfiyat salbiy."
+    "baho": -0.02,
+    "izoh": "Bitcoin haqida 14 ta yangilik (4 yaxshi, 4 yomon). Kayfiyat betaraf."
    },
    "ETH": {
-    "baho": -0.06,
-    "izoh": "Ethereum haqida 1 ta yangilik (0 yaxshi, 0 yomon). Kayfiyat betaraf."
+    "baho": -0.16,
+    "izoh": "Ethereum haqida 2 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    },
    "SOL": {
-    "baho": -0.11,
+    "baho": -0.07,
     "izoh": "Alohida yangilik yo'q, umumiy bozorga qaraldi."
    },
    "BNB": {
-    "baho": 0.32,
-    "izoh": "BNB haqida 2 ta yangilik (2 yaxshi, 0 yomon). Kayfiyat ijobiy."
+    "baho": 0.09,
+    "izoh": "BNB haqida 2 ta yangilik (1 yaxshi, 0 yomon). Kayfiyat ijobiy."
    },
    "XRP": {
-    "baho": -0.18,
-    "izoh": "XRP haqida 2 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
+    "baho": -0.29,
+    "izoh": "XRP haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    }
   }
  },
  "short_miya": {
-  "BTC": 0.13511056008865918,
-  "ETH": 0.17339694949952744,
-  "SOL": 0.11974558931972955,
-  "BNB": 0.10708243576951298,
-  "XRP": 0.1552818131257269,
-  "DOGE": 0.1455638372037285,
-  "ADA": 0.1876267654507526,
-  "AVAX": 0.2830437008578671,
-  "LINK": 0.3486234809947342,
-  "LTC": 0.1268832519572773
+  "BTC": 0.11574354460481286,
+  "ETH": 0.19005951239558974,
+  "SOL": 0.14297069688738506,
+  "BNB": 0.11269606228964898,
+  "XRP": 0.16602625702907278,
+  "DOGE": 0.122660212654997,
+  "ADA": 0.1950749378110841,
+  "AVAX": 0.31598612659671194,
+  "LINK": 0.2944452811947211,
+  "LTC": 0.10358079513150323
  }
 }
