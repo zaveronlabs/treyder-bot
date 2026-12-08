@@ -3464,24 +3464,36 @@
  },
  "ai_sham": "2026-10-18 00:00",
  "ai": {
-  "sham": "2026-12-08 04:00",
-  "vaqt": "2026-12-08 08:12",
+  "sham": "2026-12-08 08:00",
+  "vaqt": "2026-12-08 12:23",
   "model": "qwen2.5:14b",
   "tangalar": {
    "BTC": {
-    "tahlil": "BTC is currently in a bearish trend with EMA 50, 150, and 600 all below the current price, indicating a downtrend. The structure shows a lower low and lower high pattern, suggesting continued selling pressure. Price is near resistance at 48766.96, and the RSI is neutral at 46.3, lacking overbought or oversold extremes. Volume is below average, and the ML forecast is negative (-0.648), indicating a higher probability of a price drop. Overall, the setup is not favorable for a long position.",
+    "tahlil": "BTC is currently in a downtrend with the EMA 50, 150, and 600 all below the current price, indicating a bearish market structure. The recent price action shows lower highs and lower lows, confirming the downtrend. The price is near the resistance level at 48766.96, and the RSI is neutral at 47.8, suggesting limited near-term upside potential. The ML forecast is negative (-0.845), and the news score is slightly negative (-0.06), adding to the bearish sentiment.",
     "qaror": "kutish",
-    "ishonch": 90,
+    "ishonch": 75,
     "sabablar": [
      "trend_past",
      "struktura_salbiy",
      "hajm_kam",
      "kunlik_salbiy"
     ],
-    "narx": 47614.38
+    "narx": 47874.96
    },
    "ETH": {
-    "tahlil": "ETH/USDT is currently in a bearish trend with the price below the EMA 50, 150, and 600, indicating a downtrend. The structure shows lower highs and lower lows, confirming the bearish trend. The price is near support at 1243.2, but the RSI is neutral at 45.2, suggesting limited downside momentum. The daily timeframe aligns with the 4-hour timeframe, showing a bearish trend with the price below the daily EMA 50 and 200. The ML forecast and news score are negative, adding to the bearish sentiment.",
+    "tahlil": "ETH/USDT is currently in a bearish trend with the price below the EMA 50, 150, and 600, indicating a downtrend. The structure shows lower highs and lower lows, confirming the bearish trend. The price is near support at 1243.2, but the RSI is neutral at 48.1, suggesting limited downside momentum. The ML forecast is negative (-0.725) and the news score is slightly negative (-0.15), adding to the bearish sentiment. Overall, the risk-reward ratio is not favorable for a long position.",
+    "qaror": "kutish",
+    "ishonch": 70,
+    "sabablar": [
+     "trend_past",
+     "struktura_salbiy",
+     "qarshilik_yaqin",
+     "hajm_kam"
+    ],
+    "narx": 1458.57
+   },
+   "SOL": {
+    "tahlil": "SOL/USDT is currently in a bearish trend with the price below the EMA 50, 150, and 600, indicating a downtrend. The structure is bearish with lower highs and lower lows, and the price is near support at 52.0 USDT. The RSI is neutral at 45.3, and volume is below average, suggesting a lack of buying pressure. The ML forecast is negative, and the news score is slightly negative, adding to the bearish sentiment.",
     "qaror": "kutish",
     "ishonch": 70,
     "sabablar": [
@@ -3490,47 +3502,35 @@
      "hajm_kam",
      "kunlik_salbiy"
     ],
-    "narx": 1442.07
-   },
-   "SOL": {
-    "tahlil": "SOL/USDT is currently in a bearish trend with lower highs and lower lows, indicating a downtrend. The price is near support at 52.0, but the RSI is neutral at 41.6, suggesting potential for a bounce but not a strong reversal signal. Volume is below average, indicating lack of conviction in the current price action. The ML forecast is negative (-0.67), and the market context from BTC is also bearish.",
-    "qaror": "kutish",
-    "ishonch": 30,
-    "sabablar": [
-     "trend_past",
-     "struktura_salbiy",
-     "kunlik_salbiy",
-     "miya_qarshi"
-    ],
-    "narx": 59.49
+    "narx": 60.37
    },
    "BNB": {
-    "tahlil": "BNB/USDT is currently in a bearish trend with the price below the EMA 50, 150, and 600, indicating a downtrend. The structure shows lower highs and lower lows, confirming the bearish trend. The price is near support at 398.65, but the RSI is neutral at 39.5, suggesting potential for a bounce but not a strong reversal signal. Volume is below average, indicating a lack of conviction in the current price action.",
+    "tahlil": "BNB/USDT is currently in a bearish trend with the price below the EMA 50, 150, and 600, indicating a downtrend. The structure shows lower highs and lower lows, confirming the bearish trend. The price is near support at 398.65, but the RSI is neutral at 40.1, suggesting potential for a bounce but not a strong reversal signal. Volume is below average, indicating a lack of conviction in the current price action. The ML forecast is negative, and the market news score is negative, adding to the bearish sentiment.",
     "qaror": "kutish",
-    "ishonch": 40,
+    "ishonch": 30,
     "sabablar": [
      "trend_past",
      "struktura_salbiy",
      "hajm_kam",
      "kunlik_salbiy"
     ],
-    "narx": 449.3
+    "narx": 450.0
    },
    "XRP": {
-    "tahlil": "XRP/USDT is currently in a bearish trend with the price below the EMA 50, 150, and 600, indicating a strong downtrend. The structure shows lower highs and lower lows, confirming the bearish trend. The price is near support at 0.6461, but the RSI is neutral at 47.9, suggesting limited near-term momentum. The daily context also shows a bearish trend with the price below the daily EMA 50 and 200. The ML forecast is negative, and the market news score is neutral.",
+    "tahlil": "XRP/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near the recent support level at 0.8162, but the RSI is neutral at 51.5, suggesting limited near-term momentum. The daily timeframe also shows a bearish trend with the price below the EMA50 and EMA150, and the ML forecast is negative (-1.328). The market context for BTC is also bearish, adding to the overall negative sentiment.",
     "qaror": "kutish",
     "ishonch": 75,
     "sabablar": [
      "trend_past",
      "struktura_salbiy",
-     "kunlik_salbiy",
-     "miya_qarshi"
+     "hajm_kam",
+     "kunlik_salbiy"
     ],
-    "narx": 0.791
+    "narx": 0.8003
    }
   }
  },
- "ai_vaqt": "2026-12-08 08:12",
+ "ai_vaqt": "2026-12-08 12:23",
  "yangilik": {
   "vaqt": "2026-12-08 11:25",
   "soni": 50,
