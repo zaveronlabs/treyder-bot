@@ -73,7 +73,8 @@ public class Qulf extends AccessibilityService {
     private View oyna;
     private boolean qoshilgan = false;
     private TextView tSarlavha, tMatn, tKut;
-    private Button bDars, bQong, bFavq, bOch;
+    private Button bDars, bQong, bFavq, bOch, bBank;
+    private LinearLayout bankRoyxat;
     private String joriyK = "";
     private long favqKut = 0;
     private long imtiyoz = 0;
@@ -659,6 +660,13 @@ public class Qulf extends AccessibilityService {
         l.addView(tMatn);
         l.addView(bDars);
         l.addView(bQong);
+        bBank = tugma("🏦 Bank ilovalari", 0x33FFFFFF, Color.WHITE);
+        l.addView(bBank);
+        bankRoyxat = new LinearLayout(this);
+        bankRoyxat.setOrientation(LinearLayout.VERTICAL);
+        bankRoyxat.setVisibility(View.GONE);
+        l.addView(bankRoyxat);
+        bBank.setOnClickListener(v -> bankOch());
         l.addView(bFavq);
         bOch = tugma("🔓 Ochish (sinov kunlari)", 0x00000000, 0xFFFDE68A);
         bOch.setTextSize(14);
@@ -684,6 +692,56 @@ public class Qulf extends AccessibilityService {
             tekshir();
         });
         oyna = l;
+    }
+
+    // qulf oynasida o'rnatilgan bank ilovalari ro'yxati; bittasini bossang, o'sha ochiladi
+    private void bankOch() {
+        if (bankRoyxat.getVisibility() == View.VISIBLE) { bankRoyxat.setVisibility(View.GONE); return; }
+        bankRoyxat.removeAllViews();
+        PackageManager pm = getPackageManager();
+        List<ResolveInfo> lst = new ArrayList<>();
+        try { lst = pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0); } catch (Exception e) { }
+        java.util.TreeMap<String, String> top = new java.util.TreeMap<>();
+        for (ResolveInfo r : lst) {
+            String pk = r.activityInfo.packageName;
+            if (!bank(pk)) continue;
+            String nom = pk;
+            try { nom = String.valueOf(r.loadLabel(pm)); } catch (Exception e) { }
+            top.put(nom, pk);
+        }
+        if (top.isEmpty()) {
+            TextView t = new TextView(this);
+            t.setText("Bank ilovasi topilmadi");
+            t.setTextColor(0xFFCCFBF1);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(0, dp(10), 0, 0);
+            bankRoyxat.addView(t);
+        }
+        LinearLayout qator = null;
+        for (java.util.Map.Entry<String, String> e : top.entrySet()) {
+            if (qator == null || qator.getChildCount() == 2) {
+                qator = new LinearLayout(this);
+                qator.setOrientation(LinearLayout.HORIZONTAL);
+                bankRoyxat.addView(qator);
+            }
+            Button b = tugma(e.getKey(), 0xFFECFEFF, 0xFF053B36);
+            b.setTextSize(14);
+            b.setPadding(dp(8), dp(10), dp(8), dp(10));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            lp.topMargin = dp(8);
+            lp.leftMargin = qator.getChildCount() == 0 ? 0 : dp(8);
+            b.setLayoutParams(lp);
+            final String pk = e.getValue();
+            b.setOnClickListener(v -> {
+                Intent i = getPackageManager().getLaunchIntentForPackage(pk);
+                if (i == null) return;
+                bankRoyxat.setVisibility(View.GONE);
+                imtiyoz = System.currentTimeMillis() + 20000;
+                ochIlova(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            });
+            qator.addView(b);
+        }
+        bankRoyxat.setVisibility(View.VISIBLE);
     }
 
     // ilovani ochish; telefon (masalan Xiaomi) fondan ochishga yo'l qo'ymasa, bosh ekran 20 soniya ochiq turadi
