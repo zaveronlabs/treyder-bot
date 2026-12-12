@@ -39,6 +39,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -47,7 +48,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.net.Inet4Address;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 
 // Telefon qulfi. Uyda (uy Wi-Fi'ida) dars vaqti kelsa, bugungi dars tugaguncha telefonda faqat Yodla,
@@ -64,6 +67,8 @@ public class Qulf extends AccessibilityService {
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private final Runnable tikR = this::tik;
+    private final Runnable tekR = this::tekshir;
+    private boolean faol = false;   // hozir qulf vaqti (dars yoki uyqu)
     private String oldPaket = "";
     private View oyna;
     private boolean qoshilgan = false;
@@ -120,7 +125,14 @@ public class Qulf extends AccessibilityService {
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
-        if (e == null || e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || e.getPackageName() == null) return;
+        if (e == null) return;
+        if (e.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+            // ekrandagi oynalar o'zgardi (oxirgi ilovalar ro'yxati, ilova almashtirish, bo'lingan ekran)
+            h.removeCallbacks(tekR);
+            h.postDelayed(tekR, 120);
+            return;
+        }
+        if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || e.getPackageName() == null) return;
         String pk = e.getPackageName().toString();
         CharSequence cl = e.getClassName();
         if (cl != null && faoliyat(e, pk, cl.toString())) {
@@ -141,7 +153,8 @@ public class Qulf extends AccessibilityService {
     private void tik() {
         h.removeCallbacks(tikR);
         tekshir();
-        h.postDelayed(tikR, qoshilgan && favqKut > 0 ? 1000 : 20000);
+        // qulf vaqtida tez-tez tekshiriladi: hodisa kelmay qolsa ham boshqa ilova uzoq ochiq turmaydi
+        h.postDelayed(tikR, qoshilgan && favqKut > 0 ? 1000 : faol ? 1500 : 20000);
     }
 
     // oyna haqiqiy ilova sahifasimi (klaviatura, dialog, menyu yoki o'zimizning qulf oynamiz emas)
@@ -177,10 +190,50 @@ public class Qulf extends AccessibilityService {
         if (oldPaket.isEmpty()) {
             try { AccessibilityNodeInfo n = getRootInActiveWindow(); if (n != null && n.getPackageName() != null) oldPaket = n.getPackageName().toString(); } catch (Exception e) { }
         }
-        boolean kerak = !x.rejim.isEmpty() && !ruxsatli(oldPaket, x.rejim, now) && !qongiroqda() && !kilitli() && yoniq();
+        boolean avval = faol;
+        faol = !x.rejim.isEmpty();
+        if (faol && !avval) { h.removeCallbacks(tikR); h.postDelayed(tikR, 1500); }
+        boolean kerak = false;
+        if (faol && !qongiroqda() && !kilitli() && yoniq()) {
+            // ekranda haqiqatan qaysi ilovalar turganini tekshiramiz (oxirgi hodisaga ishonib qolmaymiz)
+            List<String> ow = oynalar();
+            if (ow != null && !ow.isEmpty()) {
+                String yomon = null;
+                for (String pk : ow) if (!ruxsatliOyna(pk, x.rejim, now)) { yomon = pk; break; }
+                oldPaket = yomon != null ? yomon : ow.get(0);
+                kerak = yomon != null;
+            } else kerak = !ruxsatli(oldPaket, x.rejim, now);
+            // "Darsga o'tish" yoki "Qo'ng'iroq" bosilib, kerakli ilova ochilgach bosh ekranga ruxsat tugaydi
+            if (imtiyoz > now && (oldPaket.equals(getPackageName()) || telefon(oldPaket))) imtiyoz = 0;
+        }
         if (kerak) korsat(x, now);
         else yashir();
         if (qoshilgan && favqKut > 0) { h.removeCallbacks(tikR); h.postDelayed(tikR, 1000); }
+    }
+
+    // ekrandagi oddiy ilova oynalarining paketlari (eng ustidagisi birinchi); o'qib bo'lmasa null
+    private List<String> oynalar() {
+        try {
+            List<AccessibilityWindowInfo> ws = getWindows();
+            if (ws == null) return null;
+            List<AccessibilityWindowInfo> ilova = new ArrayList<>();
+            for (AccessibilityWindowInfo w : ws) if (w != null && w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) ilova.add(w);
+            ilova.sort((a, b) -> Integer.compare(b.getLayer(), a.getLayer()));
+            List<String> r = new ArrayList<>();
+            for (AccessibilityWindowInfo w : ilova) {
+                AccessibilityNodeInfo n = w.getRoot();
+                if (n == null || n.getPackageName() == null) continue;
+                String pk = n.getPackageName().toString();
+                if (!r.contains(pk)) r.add(pk);
+            }
+            return r;
+        } catch (Exception e) { return null; }
+    }
+
+    // oyna bo'yicha: tizim panelining (systemui) ilova oynasi - bu oxirgi ilovalar ro'yxati, unga ruxsat yo'q
+    private boolean ruxsatliOyna(String pk, String rejim, long now) {
+        if ("com.android.systemui".equals(pk) || pk.startsWith("miui.systemui")) return false;
+        return ruxsatli(pk, rejim, now);
     }
 
     private boolean ruxsatli(String pk, String rejim, long now) {
@@ -212,7 +265,9 @@ public class Qulf extends AccessibilityService {
     private boolean qongiroqda() {
         try {
             int m = ((AudioManager) getSystemService(AUDIO_SERVICE)).getMode();
-            return m == AudioManager.MODE_RINGTONE || m == AudioManager.MODE_IN_CALL || m == AudioManager.MODE_IN_COMMUNICATION;
+            // jiringlayotganda qulf yashirinadi (javob berish uchun); oddiy suhbat paytida esa faqat qo'ng'iroq oynasi ochiq,
+            // boshqa ilovaga o'tib bo'lmaydi
+            return m == AudioManager.MODE_RINGTONE || m == AudioManager.MODE_IN_COMMUNICATION;
         } catch (Exception e) { return false; }
     }
 
