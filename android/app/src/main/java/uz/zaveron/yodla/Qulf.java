@@ -73,12 +73,41 @@ public class Qulf extends AccessibilityService {
     private View oyna;
     private boolean qoshilgan = false;
     private TextView tSarlavha, tMatn, tKut;
-    private Button bDars, bQong, bFavq, bOch, bBank;
+    private Button bDars, bQong, bFavq, bOch, bBank, bUy;
+    private TextView tShior;
+    private int[] pal;   // joriy qulf dizayni
+
+    // qulf dizaynlari: har chiqishda navbatdagisi. {fon1, fon2, sarlavha, matn, urg'u, asosiyFon, asosiyYozuv, ikkinchiFon, ikkinchiYozuv}
+    static final int[][] PALITRA = {
+        {0xFFFFD60A, 0xFFFFC300, 0xFF111111, 0xFF2B2B2B, 0xFF111111, 0xFF111111, 0xFFFFD60A, 0x26000000, 0xFF111111},
+        {0xFF0B0B12, 0xFF1E1B4B, 0xFFFFFFFF, 0xFFC7D2FE, 0xFFFDE68A, 0xFFA78BFA, 0xFF0B0B12, 0x26FFFFFF, 0xFFFFFFFF},
+        {0xFFECFDF5, 0xFFA7F3D0, 0xFF064E3B, 0xFF065F46, 0xFF047857, 0xFF10B981, 0xFFFFFFFF, 0x1F064E3B, 0xFF064E3B},
+        {0xFFFF512F, 0xFFDD2476, 0xFFFFFFFF, 0xFFFFE4E6, 0xFFFFF1A8, 0xFFFFFFFF, 0xFFC2185B, 0x33FFFFFF, 0xFFFFFFFF},
+        {0xFF2563EB, 0xFF06B6D4, 0xFFFFFFFF, 0xFFE0F2FE, 0xFFFDE68A, 0xFFFFFFFF, 0xFF1D4ED8, 0x33FFFFFF, 0xFFFFFFFF},
+        {0xFFF72585, 0xFF3A0CA3, 0xFFFFFFFF, 0xFFFCE7F3, 0xFF4CC9F0, 0xFF4CC9F0, 0xFF111111, 0x33FFFFFF, 0xFFFFFFFF},
+        {0xFFFFF7ED, 0xFFFED7AA, 0xFF7C2D12, 0xFF9A3412, 0xFFC2410C, 0xFFEA580C, 0xFFFFFFFF, 0x1F7C2D12, 0xFF7C2D12},
+        {0xFF053B36, 0xFF0F766E, 0xFFFFFFFF, 0xFFCCFBF1, 0xFFFDE68A, 0xFF99F6E4, 0xFF053B36, 0x33FFFFFF, 0xFFFFFFFF},
+        {0xFF111827, 0xFF374151, 0xFFFFFFFF, 0xFFD1D5DB, 0xFFA3E635, 0xFFA3E635, 0xFF111827, 0x26FFFFFF, 0xFFFFFFFF},
+        {0xFFFDF2F8, 0xFFE9D5FF, 0xFF4C1D95, 0xFF5B21B6, 0xFFBE185D, 0xFF7C3AED, 0xFFFFFFFF, 0x1F4C1D95, 0xFF4C1D95},
+    };
+    static final String[] SHIOR = {
+        "Har kungi bitta dars = Koreyaga bitta qadam 🇰🇷",
+        "Telefon kutib turadi. Orzu kutib turmaydi.",
+        "Ertangi Gojo bugungi Gojoga rahmat aytadi 💪",
+        "20 daqiqa dars lentadagi 2 soatdan qimmat.",
+        "IELTS o'zi kelmaydi, uni har kuni qurasan.",
+        "Kichik qadam ham qadam. Bugun ham bitta qo'y.",
+        "Qiyin bo'lsa, demak o'syapsan.",
+        "Seul ko'chalari seni kutyapti 🌸",
+        "Intizom — o'zingga bergan va'dani bajarish.",
+        "Boshlash eng qiyini. Qolgani o'zi ketadi.",
+    };
     private LinearLayout bankRoyxat;
     private String joriyK = "";
     private long favqKut = 0;
     private long imtiyoz = 0;
     private String uyPaket = "";
+    private boolean recentsOchiq = false;   // bosh ekran ichidagi "oxirgi ilovalar" ro'yxati ochiqmi
     private AudioFocusRequest fokus;
     private ConnectivityManager.NetworkCallback tarmoqCb;
     private BroadcastReceiver ekranR;
@@ -136,6 +165,7 @@ public class Qulf extends AccessibilityService {
         if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || e.getPackageName() == null) return;
         String pk = e.getPackageName().toString();
         CharSequence cl = e.getClassName();
+        if (pk.equals(uyPaket)) recentsOchiq = cl != null && cl.toString().toLowerCase(Locale.ROOT).contains("recent");
         if (cl != null && faoliyat(e, pk, cl.toString())) {
             oldPaket = pk;
             tekshir();
@@ -225,6 +255,7 @@ public class Qulf extends AccessibilityService {
                 AccessibilityNodeInfo n = w.getRoot();
                 if (n == null || n.getPackageName() == null) continue;
                 String pk = n.getPackageName().toString();
+                if (pk.equals(uyPaket) && w.getTitle() != null && w.getTitle().toString().toLowerCase(Locale.ROOT).contains("recent")) recentsOchiq = true;
                 if (!r.contains(pk)) r.add(pk);
             }
             return r;
@@ -241,11 +272,12 @@ public class Qulf extends AccessibilityService {
         if (pk == null || pk.isEmpty()) return false;
         boolean dars = !"uyqu".equals(rejim);
         if (dars && (pk.equals(getPackageName()) || pk.equals("com.anthropic.claude"))) return true;
-        if (now < imtiyoz && pk.equals(uyPaket)) return true;
-        if (telefon(pk) || klaviatura(pk) || bank(pk)) return true;
+        // bosh ekran doim ochiq (faqat ilovaga kirganda qulf chiqadi); oxirgi ilovalar ro'yxati esa yopiq
+        if (pk.equals(uyPaket)) return !recentsOchiq || now < imtiyoz;
+        if (telefon(pk) || klaviatura(pk) || bank(pk) || sms(pk)) return true;
         String p = pk.toLowerCase(Locale.ROOT);
         return pk.equals("android") || pk.equals("com.android.systemui") || p.contains("permissioncontroller")
-                || p.contains("deskclock") || p.endsWith(".clock") || p.contains("alarm");
+                || p.contains("deskclock") || p.endsWith(".clock") || p.contains("alarm") || p.contains("calculator");
     }
 
     // bank va to'lov ilovalari (pul o'tkazish uchun) qulf paytida ham ochiq; ilova nomi bo'yicha aniqlanadi
@@ -266,6 +298,16 @@ public class Qulf extends AccessibilityService {
         } catch (Exception e) { }
         bankKesh.put(pk, ha);
         return ha;
+    }
+
+    // SMS: bank tasdiqlash kodlari uchun
+    private boolean sms(String pk) {
+        switch (pk) {
+            case "com.google.android.apps.messaging": case "com.android.mms": case "com.samsung.android.messaging":
+            case "com.android.messaging":
+                return true;
+        }
+        try { return pk.equals(android.provider.Telephony.Sms.getDefaultSmsPackage(this)); } catch (Exception e) { return false; }
     }
 
     private boolean telefon(String pk) {
@@ -656,10 +698,19 @@ public class Qulf extends AccessibilityService {
         bQong = tugma("📞 Qo'ng'iroq qilish", 0x33FFFFFF, Color.WHITE);
         bFavq = tugma("Favqulodda ochish", 0x00000000, 0xFF99F6E4);
         bFavq.setTextSize(14);
+        tShior = new TextView(this);
+        tShior.setTextSize(15);
+        tShior.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD_ITALIC));
+        tShior.setGravity(Gravity.CENTER);
+        tShior.setPadding(0, 0, 0, dp(18));
         l.addView(tSarlavha);
         l.addView(tMatn);
+        l.addView(tShior);
         l.addView(bDars);
         l.addView(bQong);
+        bUy = tugma("🏠 Bosh ekran", 0x33FFFFFF, Color.WHITE);
+        l.addView(bUy);
+        bUy.setOnClickListener(v -> { recentsOchiq = false; performGlobalAction(GLOBAL_ACTION_HOME); h.postDelayed(this::tekshir, 600); });
         bBank = tugma("🏦 Bank ilovalari", 0x33FFFFFF, Color.WHITE);
         l.addView(bBank);
         bankRoyxat = new LinearLayout(this);
@@ -694,6 +745,34 @@ public class Qulf extends AccessibilityService {
         oyna = l;
     }
 
+    private void rang(Button b, int fon, int yoz) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(fon);
+        g.setCornerRadius(dp(18));
+        b.setBackground(g);
+        b.setTextColor(yoz);
+    }
+
+    // qulf oynasini n-dizaynda bo'yash va yangi shior tanlash
+    private void boya(int n) {
+        if (oyna == null) return;
+        pal = PALITRA[n];
+        GradientDrawable fon = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{pal[0], pal[1]});
+        oyna.setBackground(fon);
+        tSarlavha.setTextColor(pal[2]);
+        tMatn.setTextColor(pal[3]);
+        tShior.setTextColor(pal[4]);
+        tKut.setTextColor(pal[4]);
+        tShior.setText(SHIOR[(int) ((System.currentTimeMillis() / 1000) % SHIOR.length)]);
+        rang(bDars, pal[5], pal[6]);
+        rang(bQong, pal[7], pal[8]);
+        rang(bUy, pal[7], pal[8]);
+        rang(bBank, pal[7], pal[8]);
+        rang(bFavq, 0x00000000, pal[4]);
+        rang(bOch, 0x00000000, pal[4]);
+        bankRoyxat.setVisibility(View.GONE);
+    }
+
     // qulf oynasida o'rnatilgan bank ilovalari ro'yxati; bittasini bossang, o'sha ochiladi
     private void bankOch() {
         if (bankRoyxat.getVisibility() == View.VISIBLE) { bankRoyxat.setVisibility(View.GONE); return; }
@@ -724,7 +803,7 @@ public class Qulf extends AccessibilityService {
                 qator.setOrientation(LinearLayout.HORIZONTAL);
                 bankRoyxat.addView(qator);
             }
-            Button b = tugma(e.getKey(), 0xFFECFEFF, 0xFF053B36);
+            Button b = tugma(e.getKey(), pal != null ? pal[7] : 0xFFECFEFF, pal != null ? pal[8] : 0xFF053B36);
             b.setTextSize(14);
             b.setPadding(dp(8), dp(10), dp(8), dp(10));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -758,13 +837,13 @@ public class Qulf extends AccessibilityService {
         if (x.gacha > 0) { Calendar k = Calendar.getInstance(); k.setTimeInMillis(x.gacha); vaqt = String.format(Locale.ROOT, "%02d:%02d", k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE)); }
         if (uyqu) {
             tSarlavha.setText("🌙 Uxlash vaqti");
-            tMatn.setText("Telefon ertalab " + vaqt + " da ochiladi.\nHozir faqat qo'ng'iroq, budilnik va bank ilovalari ishlaydi.\nYaxshi uyqu = ertaga yaxshi xotira.");
+            tMatn.setText("Telefon ertalab " + vaqt + " da ochiladi.\nBosh ekran ochiq, lekin faqat qo'ng'iroq, budilnik, SMS va bank ilovalari ishlaydi.\nYaxshi uyqu = ertaga yaxshi xotira.");
         } else if ("sinov".equals(x.rejim)) {
             tSarlavha.setText("🔒 Sinov: telefon qulf");
             tMatn.setText("Qulf shunday ko'rinadi. Yodla va qo'ng'iroq ochiq, qolgani yopiq.\n1 daqiqadan keyin o'zi ochiladi.");
         } else {
             tSarlavha.setText("📚 Avval dars");
-            tMatn.setText("Uydasan, demak dars vaqti" + (x.t.isEmpty() ? "" : ":\n" + x.t) + ".\nShu darsni tugatsang, telefon o'zi ochiladi.\nHozir faqat Yodla, qo'ng'iroq va bank ilovalari ishlaydi.");
+            tMatn.setText("Uydasan, demak dars vaqti" + (x.t.isEmpty() ? "" : ":\n" + x.t) + ".\nShu darsni tugatsang, telefon o'zi ochiladi.\nBosh ekran ochiq, lekin faqat Yodla, qo'ng'iroq, SMS va bank ilovalari ishlaydi.");
         }
         bDars.setVisibility(uyqu ? View.GONE : View.VISIBLE);
         int qoldi = favqQoldi(this);
@@ -781,6 +860,10 @@ public class Qulf extends AccessibilityService {
         joriyK = x.k;
         bOch.setVisibility(x.sinovKun && !"sinov".equals(x.rejim) ? View.VISIBLE : View.GONE);
         if (!qoshilgan) {
+            SharedPreferences pp = prefs(this);
+            int n = (pp.getInt("qulfDiz", -1) + 1) % PALITRA.length;
+            pp.edit().putInt("qulfDiz", n).apply();
+            boya(n);
             WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
                     WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
                     WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
