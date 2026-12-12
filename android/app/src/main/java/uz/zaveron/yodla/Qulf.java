@@ -241,10 +241,30 @@ public class Qulf extends AccessibilityService {
         boolean dars = !"uyqu".equals(rejim);
         if (dars && (pk.equals(getPackageName()) || pk.equals("com.anthropic.claude"))) return true;
         if (now < imtiyoz && pk.equals(uyPaket)) return true;
-        if (telefon(pk) || klaviatura(pk)) return true;
+        if (telefon(pk) || klaviatura(pk) || bank(pk)) return true;
         String p = pk.toLowerCase(Locale.ROOT);
         return pk.equals("android") || pk.equals("com.android.systemui") || p.contains("permissioncontroller")
                 || p.contains("deskclock") || p.endsWith(".clock") || p.contains("alarm");
+    }
+
+    // bank va to'lov ilovalari (pul o'tkazish uchun) qulf paytida ham ochiq; ilova nomi bo'yicha aniqlanadi
+    static final String[] BANK_NOM = {"ipak yuli mobile", "ipak yuli", "zoomrad", "kapitalbank", "uzum bank", "anorbank",
+            "tbc uz", "tbc bank", "click", "click superapp", "payme", "paynet"};
+    static final String[] BANK_PAKET = {"uz.dida.payme", "air.com.ssdsoftwaresolutions.clickuz"};
+    private final java.util.HashMap<String, Boolean> bankKesh = new java.util.HashMap<>();
+
+    private boolean bank(String pk) {
+        Boolean b = bankKesh.get(pk);
+        if (b != null) return b;
+        boolean ha = false;
+        for (String x : BANK_PAKET) if (x.equals(pk)) ha = true;
+        if (!ha) try {
+            PackageManager pm = getPackageManager();
+            String nom = pm.getApplicationLabel(pm.getApplicationInfo(pk, 0)).toString().trim().toLowerCase(Locale.ROOT);
+            for (String x : BANK_NOM) if (x.equals(nom)) { ha = true; break; }
+        } catch (Exception e) { }
+        bankKesh.put(pk, ha);
+        return ha;
     }
 
     private boolean telefon(String pk) {
@@ -680,13 +700,13 @@ public class Qulf extends AccessibilityService {
         if (x.gacha > 0) { Calendar k = Calendar.getInstance(); k.setTimeInMillis(x.gacha); vaqt = String.format(Locale.ROOT, "%02d:%02d", k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE)); }
         if (uyqu) {
             tSarlavha.setText("🌙 Uxlash vaqti");
-            tMatn.setText("Telefon ertalab " + vaqt + " da ochiladi.\nHozir faqat qo'ng'iroq va budilnik ishlaydi.\nYaxshi uyqu = ertaga yaxshi xotira.");
+            tMatn.setText("Telefon ertalab " + vaqt + " da ochiladi.\nHozir faqat qo'ng'iroq, budilnik va bank ilovalari ishlaydi.\nYaxshi uyqu = ertaga yaxshi xotira.");
         } else if ("sinov".equals(x.rejim)) {
             tSarlavha.setText("🔒 Sinov: telefon qulf");
             tMatn.setText("Qulf shunday ko'rinadi. Yodla va qo'ng'iroq ochiq, qolgani yopiq.\n1 daqiqadan keyin o'zi ochiladi.");
         } else {
             tSarlavha.setText("📚 Avval dars");
-            tMatn.setText("Uydasan, demak dars vaqti" + (x.t.isEmpty() ? "" : ":\n" + x.t) + ".\nShu darsni tugatsang, telefon o'zi ochiladi.\nHozir faqat Yodla va qo'ng'iroq ishlaydi.");
+            tMatn.setText("Uydasan, demak dars vaqti" + (x.t.isEmpty() ? "" : ":\n" + x.t) + ".\nShu darsni tugatsang, telefon o'zi ochiladi.\nHozir faqat Yodla, qo'ng'iroq va bank ilovalari ishlaydi.");
         }
         bDars.setVisibility(uyqu ? View.GONE : View.VISIBLE);
         int qoldi = favqQoldi(this);
