@@ -75,7 +75,9 @@ public class MainActivity extends Activity {
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
         web = new WebView(this);
-        tungiRang(getPreferences(MODE_PRIVATE).getBoolean("tun", false));
+        android.content.SharedPreferences mp = getPreferences(MODE_PRIVATE);
+        if (mp.contains("rangT")) rangQoy(mp.getInt("rangT", 0), mp.getInt("rangP", 0), mp.getBoolean("tun", false));
+        else tungiRang(mp.getBoolean("tun", false));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -103,7 +105,11 @@ public class MainActivity extends Activity {
 
     // kunduzgi / tungi mavzu: holat va pastki panel ranglari, ikonkalar rangi
     private void tungiRang(boolean tun) {
-        int yuqori = tun ? 0xFF053B36 : 0xFFE4F6F3, past = tun ? 0xFF021614 : 0xFFF8FAFC;
+        rangQoy(tun ? 0xFF053B36 : 0xFFE4F6F3, tun ? 0xFF021614 : 0xFFF8FAFC, tun);
+    }
+
+    // dizayn ranglari: yuqori (holat paneli) va past (pastki panel); tun = ikonkalar oq
+    private void rangQoy(int yuqori, int past, boolean tun) {
         android.view.Window w = getWindow();
         w.setStatusBarColor(yuqori);
         w.setNavigationBarColor(past);
@@ -121,6 +127,15 @@ public class MainActivity extends Activity {
         public void mavzu(final boolean tun) {
             getPreferences(MODE_PRIVATE).edit().putBoolean("tun", tun).apply();
             runOnUiThread(() -> tungiRang(tun));
+        }
+
+        @JavascriptInterface
+        public void ranglar(final String yuqori, final String past, final boolean tun) {
+            try {
+                final int y = android.graphics.Color.parseColor(yuqori), p = android.graphics.Color.parseColor(past);
+                getPreferences(MODE_PRIVATE).edit().putInt("rangT", y).putInt("rangP", p).putBoolean("tun", tun).apply();
+                runOnUiThread(() -> rangQoy(y, p, tun));
+            } catch (Exception e) { }
         }
 
         @JavascriptInterface

@@ -1,0 +1,167 @@
+/* ===== Dizaynlar (S.skin): html[data-skin]. "klassik" = eski aqua frost, qolganlari shu fayl bilan ustidan yoziladi ===== */
+/* Har dizayn faqat o'zgaruvchilarni beradi; umumiy qoidalar pastda */
+
+html[data-skin="oynoqi"] {
+  --k-bg: #FFD60A; --k-ink: #111111; --k-soft: #46401F; --k-card: #FFFFFF; --k-card2: #FFF3B0; --k-edge: #111111; --k-bw: 2px;
+  --k-sh: 3px 3px 0 #111111; --k-a1: #FF3D8B; --k-a1ink: #FFFFFF; --k-a2: #2B7BFF; --k-a2ink: #FFFFFF;
+  --k-hero: #111111; --k-heroink: #FFFFFF; --k-herocard: #262626; --k-herostat: #FFD60A; --k-shh: 5px 5px 0 #FF3D8B;
+  --k-tab: #111111; --k-tabink: #BBBBBB; --k-tabon: #FFD60A; --k-tabonink: #111111; --k-ring: #FFD60A;
+  --k-font: "Rubik", "Manrope", system-ui, sans-serif; --k-r: 18px; --k-rb: 14px; --k-lime: #0F9F57; --k-red: #E5383B; --k-gold: #B7791F;
+}
+html[data-skin="tungi"] {
+  --k-bg: #121212; --k-ink: #F4F4F4; --k-soft: #A9A9A9; --k-card: #1E1E1E; --k-card2: #2A2A2A; --k-edge: #4A4A4A; --k-bw: 2px;
+  --k-sh: 3px 3px 0 #000000; --k-a1: #FFD60A; --k-a1ink: #111111; --k-a2: #FF3D8B; --k-a2ink: #FFFFFF;
+  --k-hero: #FFD60A; --k-heroink: #111111; --k-herocard: rgba(0, 0, 0, .1); --k-herostat: #111111; --k-shh: 5px 5px 0 #FF3D8B;
+  --k-tab: #1E1E1E; --k-tabink: #8A8A8A; --k-tabon: #FFD60A; --k-tabonink: #111111; --k-ring: #111111;
+  --k-font: "Rubik", "Manrope", system-ui, sans-serif; --k-r: 18px; --k-rb: 14px; --k-lime: #34D399; --k-red: #FB7185; --k-gold: #FFD60A;
+  color-scheme: dark;
+}
+html[data-skin="yalpiz"] {
+  --k-bg: #A7F3D0; --k-ink: #0B1F17; --k-soft: #2F5446; --k-card: #FFFFFF; --k-card2: #E3FBEF; --k-edge: #0B1F17; --k-bw: 2px;
+  --k-sh: 3px 3px 0 #0B1F17; --k-a1: #7C3AED; --k-a1ink: #FFFFFF; --k-a2: #FF7A1A; --k-a2ink: #111111;
+  --k-hero: #7C3AED; --k-heroink: #FFFFFF; --k-herocard: rgba(255, 255, 255, .15); --k-herostat: #FDE047; --k-shh: 5px 5px 0 #0B1F17;
+  --k-tab: #0B1F17; --k-tabink: #9FD9C0; --k-tabon: #A7F3D0; --k-tabonink: #0B1F17; --k-ring: #FDE047;
+  --k-font: "Rubik", "Manrope", system-ui, sans-serif; --k-r: 18px; --k-rb: 14px; --k-lime: #0F8A4B; --k-red: #D9363E; --k-gold: #B7791F;
+}
+html[data-skin="olov"] {
+  --k-bg: #FF8A1F; --k-ink: #1A0E05; --k-soft: #4E2C0E; --k-card: #FFF6EC; --k-card2: #FFE3C4; --k-edge: #1A0E05; --k-bw: 2px;
+  --k-sh: 3px 3px 0 #1A0E05; --k-a1: #1F4BFF; --k-a1ink: #FFFFFF; --k-a2: #111111; --k-a2ink: #FFFFFF;
+  --k-hero: #1F4BFF; --k-heroink: #FFFFFF; --k-herocard: rgba(255, 255, 255, .16); --k-herostat: #FFD60A; --k-shh: 5px 5px 0 #1A0E05;
+  --k-tab: #1A0E05; --k-tabink: #F3C9A2; --k-tabon: #FF8A1F; --k-tabonink: #1A0E05; --k-ring: #FFD60A;
+  --k-font: "Rubik", "Manrope", system-ui, sans-serif; --k-r: 18px; --k-rb: 14px; --k-lime: #0F8A4B; --k-red: #C81E1E; --k-gold: #8A5A00;
+}
+html[data-skin="osmon"] {
+  --k-bg: #63C7FF; --k-ink: #0A1A2A; --k-soft: #22445F; --k-card: #FFFFFF; --k-card2: #E3F4FF; --k-edge: #0A1A2A; --k-bw: 2px;
+  --k-sh: 3px 3px 0 #0A1A2A; --k-a1: #FF4646; --k-a1ink: #FFFFFF; --k-a2: #FFD60A; --k-a2ink: #0A1A2A;
+  --k-hero: #0A1A2A; --k-heroink: #FFFFFF; --k-herocard: #18324B; --k-herostat: #FFD60A; --k-shh: 5px 5px 0 #FF4646;
+  --k-tab: #0A1A2A; --k-tabink: #9CC4E0; --k-tabon: #FFD60A; --k-tabonink: #0A1A2A; --k-ring: #FFD60A;
+  --k-font: "Rubik", "Manrope", system-ui, sans-serif; --k-r: 18px; --k-rb: 14px; --k-lime: #0F8A4B; --k-red: #D62828; --k-gold: #A16207;
+}
+html[data-skin="rangli"] {
+  --k-bg: #FFFFFF; --k-ink: #16181D; --k-soft: #5C6370; --k-card: #FFFFFF; --k-card2: #F3F4F6; --k-edge: #E4E6EA; --k-bw: 1px;
+  --k-sh: 0 6px 18px -12px rgba(22, 24, 29, .3); --k-a1: #1FAE6B; --k-a1ink: #FFFFFF; --k-a2: #6C47FF; --k-a2ink: #FFFFFF;
+  --k-hero: #1FAE6B; --k-heroink: #FFFFFF; --k-herocard: rgba(255, 255, 255, .18); --k-herostat: #FFFFFF; --k-shh: 0 18px 32px -20px rgba(31, 174, 107, .8);
+  --k-tab: #FFFFFF; --k-tabink: #6B6F78; --k-tabon: #1FAE6B; --k-tabonink: #FFFFFF; --k-ring: #FFFFFF;
+  --k-font: "Manrope", system-ui, sans-serif; --k-r: 20px; --k-rb: 16px; --k-lime: #12965A; --k-red: #E03E3E; --k-gold: #D08700;
+}
+html[data-skin="iliq"] {
+  --k-bg: #F7EDE1; --k-ink: #4A2E20; --k-soft: #8A6A55; --k-card: #FFFAF4; --k-card2: #F6E7D8; --k-edge: #EAD8C4; --k-bw: 1px;
+  --k-sh: 0 8px 20px -14px rgba(74, 46, 32, .4); --k-a1: #C8754A; --k-a1ink: #FFFFFF; --k-a2: #8AA36F; --k-a2ink: #FFFFFF;
+  --k-hero: #FFFAF4; --k-heroink: #4A2E20; --k-herocard: #F6E7D8; --k-herostat: #4A2E20; --k-shh: 0 14px 30px -18px rgba(74, 46, 32, .45);
+  --k-tab: #FFFAF4; --k-tabink: #9A7B66; --k-tabon: #C8754A; --k-tabonink: #FFFFFF; --k-ring: #C8754A;
+  --k-font: "Nunito", "Manrope", system-ui, sans-serif; --k-r: 22px; --k-rb: 18px; --k-lime: #5E8B3E; --k-red: #C0473A; --k-gold: #B7791F;
+}
+
+/* ---------- umumiy: ilovaning o'z o'zgaruvchilari dizaynga moslanadi ---------- */
+html[data-skin]:not([data-skin="klassik"]) {
+  --bg: var(--k-bg); --ink: var(--k-ink); --soft: var(--k-soft); --dim: color-mix(in srgb, var(--k-soft) 70%, var(--k-bg));
+  --surface: var(--k-card); --surface-2: var(--k-card2); --line: color-mix(in srgb, var(--k-edge) 35%, transparent);
+  --cyan: var(--k-a1); --pink: var(--k-a1); --violet: var(--k-a2); --flow: var(--k-a1); --mint: var(--k-a2); --deep: var(--k-ink);
+  --lime: var(--k-lime); --red: var(--k-red); --gold: var(--k-gold); --on-neon: var(--k-a1ink);
+  --grad: var(--k-a1); --sheet: var(--k-card); --bar: var(--k-card); --glass: none; --hi: var(--k-sh);
+  --display: var(--k-font); --body: var(--k-font);
+}
+html[data-skin]:not([data-skin="klassik"]) body { background: var(--k-bg); font-weight: 450; }
+html[data-skin]:not([data-skin="klassik"]) .atmo { background: var(--k-bg); }
+html[data-skin]:not([data-skin="klassik"]) .atmo::before, html[data-skin]:not([data-skin="klassik"]) .atmo::after,
+html[data-skin]:not([data-skin="klassik"]) .atmo i, html[data-skin]:not([data-skin="klassik"]) .waves { display: none; }
+html[data-skin]:not([data-skin="klassik"]) h1, html[data-skin]:not([data-skin="klassik"]) h2, html[data-skin]:not([data-skin="klassik"]) h3 { font-family: var(--k-font); font-weight: 800; letter-spacing: -.01em; }
+html[data-skin]:not([data-skin="klassik"]) .brand { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--k-ink); filter: none; font: 900 28px/1 var(--k-font); letter-spacing: -.02em; }
+
+/* yuzalar: tekis rang, aniq chegara, qattiq soya */
+html[data-skin]:not([data-skin="klassik"]) :is(.panel, .item, .card, .opt, .mode, .resw, .badge, .bub, .tbl, .dstep, .mrow, .chip, .icon-btn, .x, .folder, .tli, .ustep, .qgrp, .qr, .iepass, .seg, .ubs, .heads, .ev, .uzcard, .ex, .prog, .say, .slow, .tilebtn, .wchip, .toast, .brain, .aicta, .c1card, .lvcard) {
+  background: var(--k-card); border: var(--k-bw) solid var(--k-edge); box-shadow: var(--k-sh); color: var(--k-ink);
+  backdrop-filter: none; -webkit-backdrop-filter: none; text-shadow: none;
+}
+html[data-skin]:not([data-skin="klassik"]) :is(.panel, .card, .folder) { border-radius: var(--k-r); }
+html[data-skin]:not([data-skin="klassik"]) .folder::after { display: none; }
+html[data-skin]:not([data-skin="klassik"]) :is(.stat, .item .num, .chead .num, .ustep .un, .tli .ts em, .wd i) { background: var(--k-card2); border: var(--k-bw) solid var(--k-edge); box-shadow: none; color: var(--k-ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-skin]:not([data-skin="klassik"]) :is(.item.next .num, .chap.open .num, .ustep.cur .un, .tli.now .ts em, .wd.ok i, .bandchip) { background: var(--k-a1); color: var(--k-a1ink); }
+html[data-skin]:not([data-skin="klassik"]) .item.done .num { color: var(--k-lime); }
+html[data-skin]:not([data-skin="klassik"]) :is(.item.next, .chap.open, .folder.next) { box-shadow: 4px 4px 0 var(--k-a1); }
+html[data-skin]:not([data-skin="klassik"]) .item .end .off, html[data-skin]:not([data-skin="klassik"]) .big-stars .off { color: color-mix(in srgb, var(--k-ink) 18%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .opt.sel { border-color: var(--k-a2); color: var(--k-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-a2) 40%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .opt.right { border-color: var(--k-lime); color: var(--k-lime); background: color-mix(in srgb, var(--k-lime) 12%, var(--k-card)); }
+html[data-skin]:not([data-skin="klassik"]) .opt.wrong { border-color: var(--k-red); color: var(--k-red); background: color-mix(in srgb, var(--k-red) 10%, var(--k-card)); }
+html[data-skin]:not([data-skin="klassik"]) .sec { font: 800 14px var(--k-font); letter-spacing: 0; text-transform: none; color: var(--k-ink); }
+html[data-skin]:not([data-skin="klassik"]) :is(.task-title, .folder .fcount) { font-family: var(--k-font); }
+html[data-skin]:not([data-skin="klassik"]) .meter { background: color-mix(in srgb, var(--k-ink) 13%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .meter i, html[data-skin]:not([data-skin="klassik"]) .prog i { background: var(--k-a1); box-shadow: none; }
+
+/* tugmalar */
+html[data-skin]:not([data-skin="klassik"]) .btn { border-radius: var(--k-rb); font: 800 16px var(--k-font); letter-spacing: 0; text-transform: none; }
+html[data-skin]:not([data-skin="klassik"]) .btn::before, html[data-skin]:not([data-skin="klassik"]) .btn::after { display: none; }
+html[data-skin]:not([data-skin="klassik"]) .btn.main, html[data-skin]:not([data-skin="klassik"]) .mic { background: var(--k-a1); color: var(--k-a1ink); border: var(--k-bw) solid var(--k-edge); box-shadow: var(--k-sh); }
+html[data-skin]:not([data-skin="klassik"]) .btn.main:disabled { background: var(--k-card2); color: var(--k-soft); box-shadow: none; }
+html[data-skin]:not([data-skin="klassik"]) .btn.ghost { background: var(--k-card); color: var(--k-ink); border: var(--k-bw) solid var(--k-edge); box-shadow: var(--k-sh); }
+html[data-skin]:not([data-skin="klassik"]) :is(.btn.danger, .sheet .btn) { background: var(--k-red); color: #FFFFFF; border: var(--k-bw) solid var(--k-edge); box-shadow: var(--k-sh); }
+html[data-skin]:not([data-skin="klassik"]) :is(.btn, .opt, .folder, .item, .say, .tilebtn, .wchip):active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* bosh karta */
+html[data-skin]:not([data-skin="klassik"]) .hero { background: var(--k-hero); color: var(--k-heroink); border: var(--k-bw) solid var(--k-edge); box-shadow: var(--k-shh); }
+html[data-skin]:not([data-skin="klassik"]) .hero::before, html[data-skin]:not([data-skin="klassik"]) .hero::after { display: none; }
+html[data-skin]:not([data-skin="klassik"]) .hero h2 { color: var(--k-heroink); }
+html[data-skin]:not([data-skin="klassik"]) :is(.hero p, .hero .muted, .hero .ring .lbl small, .panel.hero .stat span) { color: color-mix(in srgb, var(--k-heroink) 74%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .panel.hero .stat { background: var(--k-herocard); border: 0; box-shadow: none; }
+html[data-skin]:not([data-skin="klassik"]) .panel.hero .stat b { color: var(--k-herostat); font-weight: 900; }
+html[data-skin]:not([data-skin="klassik"]) .hero .meter { background: color-mix(in srgb, var(--k-heroink) 18%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .hero .meter i { background: var(--k-ring); }
+html[data-skin]:not([data-skin="klassik"]) .hero .btn.main { background: var(--k-a1); color: var(--k-a1ink); border-color: var(--k-edge); }
+html[data-skin]:not([data-skin="klassik"]) .hero .btn.ghost { background: var(--k-a2); color: var(--k-a2ink); border-color: var(--k-edge); }
+html[data-skin]:not([data-skin="klassik"]) :is(.hero .cando-box summary, .hero .cando li b) { color: var(--k-herostat); }
+html[data-skin]:not([data-skin="klassik"]) #rg stop { stop-color: var(--k-ring); }
+html[data-skin]:not([data-skin="klassik"]) .ring circle:first-of-type { stroke: color-mix(in srgb, var(--k-heroink) 18%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .ring circle { filter: none !important; }
+
+/* papkalar */
+html[data-skin]:not([data-skin="klassik"]) .folder .fic { background: var(--k-a2); color: var(--k-a2ink); border: var(--k-bw) solid var(--k-edge); box-shadow: none; }
+html[data-skin]:not([data-skin="klassik"]) .folder .flv { color: var(--k-ink); font-weight: 900; }
+html[data-skin]:not([data-skin="klassik"]) .folder .fcount { color: var(--k-soft); }
+html[data-skin]:not([data-skin="klassik"]) .folder.street { background: var(--k-hero); }
+html[data-skin]:not([data-skin="klassik"]) :is(.folder.street .flv, .folder.street .fname) { color: var(--k-heroink); }
+html[data-skin]:not([data-skin="klassik"]) .folder.street .fcount { color: color-mix(in srgb, var(--k-heroink) 75%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .folder.street .fic { background: var(--k-a1); color: var(--k-a1ink); }
+html[data-skin]:not([data-skin="klassik"]) .folder.street .meter { background: color-mix(in srgb, var(--k-heroink) 20%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .folder.street .meter i { background: var(--k-ring); }
+
+/* pastki menyu */
+html[data-skin]:not([data-skin="klassik"]) .tabs { background: linear-gradient(to top, var(--k-bg) 30%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .tabs nav { background: var(--k-tab); border: var(--k-bw) solid var(--k-edge); box-shadow: var(--k-sh); border-radius: var(--k-r); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-skin]:not([data-skin="klassik"]) .tab { color: var(--k-tabink); font: 700 11.5px var(--k-font); border-radius: var(--k-rb); }
+html[data-skin]:not([data-skin="klassik"]) .tab.on { background: var(--k-tabon); color: var(--k-tabonink); box-shadow: none; text-shadow: none; }
+
+/* qolganlari */
+html[data-skin]:not([data-skin="klassik"]) .chip.fire svg { color: var(--k-a1); filter: none; }
+html[data-skin]:not([data-skin="klassik"]) .chip.xp svg { color: var(--k-a2); filter: none; }
+html[data-skin]:not([data-skin="klassik"]) .chip { font: 800 14px var(--k-font); }
+html[data-skin]:not([data-skin="klassik"]) .bub.me { background: color-mix(in srgb, var(--k-a2) 22%, var(--k-card)); }
+html[data-skin]:not([data-skin="klassik"]) .toast { color: var(--k-ink); }
+html[data-skin]:not([data-skin="klassik"]) .sheet { background: var(--k-card); color: var(--k-ink); border-top: var(--k-bw) solid var(--k-edge); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-skin]:not([data-skin="klassik"]) .sheet .why { background: var(--k-card2); border-color: var(--k-edge); color: var(--k-soft); }
+html[data-skin]:not([data-skin="klassik"]) :is(.gapin, .wbox, .ufield input, .ufield select, .qq select, .aitype input, select, textarea) { background: var(--k-card); border: var(--k-bw) solid var(--k-edge); color: var(--k-ink); }
+html[data-skin]:not([data-skin="klassik"]) :is(.rpctl, .iebar) { background: linear-gradient(to top, var(--k-bg) 75%, transparent); }
+html[data-skin]:not([data-skin="klassik"]) .answer .wchip { color: var(--k-a1); }
+
+/* "Har bo'lim o'z rangida": papkalar va ro'yxat raqamlari navbatma-navbat rangli */
+html[data-skin="rangli"] .folder:nth-child(6n+1) { background: #FFE3E3; } html[data-skin="rangli"] .folder:nth-child(6n+1) .fic { background: #E53E3E; }
+html[data-skin="rangli"] .folder:nth-child(6n+2) { background: #E3F6EC; } html[data-skin="rangli"] .folder:nth-child(6n+2) .fic { background: #1FAE6B; }
+html[data-skin="rangli"] .folder:nth-child(6n+3) { background: #E2EFFF; } html[data-skin="rangli"] .folder:nth-child(6n+3) .fic { background: #2F6FE4; }
+html[data-skin="rangli"] .folder:nth-child(6n+4) { background: #EFEAFF; } html[data-skin="rangli"] .folder:nth-child(6n+4) .fic { background: #6C47FF; }
+html[data-skin="rangli"] .folder:nth-child(6n+5) { background: #FFF0DC; } html[data-skin="rangli"] .folder:nth-child(6n+5) .fic { background: #F08C00; }
+html[data-skin="rangli"] .folder:nth-child(6n) { background: #E0F7F9; } html[data-skin="rangli"] .folder:nth-child(6n) .fic { background: #11A3B5; }
+html[data-skin="rangli"] .folder .fic { color: #FFFFFF; border-color: transparent; }
+html[data-skin="rangli"] .folder.street .fic { background: rgba(255, 255, 255, .25); }
+html[data-skin="rangli"] .item:nth-child(5n+2) .num { background: #E2EFFF; } html[data-skin="rangli"] .item:nth-child(5n+3) .num { background: #EFEAFF; }
+html[data-skin="rangli"] .item:nth-child(5n+4) .num { background: #FFF0DC; } html[data-skin="rangli"] .item:nth-child(5n) .num { background: #FFE3E3; }
+html[data-skin="rangli"] .item:nth-child(5n+1) .num { background: #E3F6EC; }
+html[data-skin="rangli"] .item.next .num { background: var(--k-a1); }
+
+/* sozlamalardagi dizayn tanlash kartochkalari */
+.skins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.skin { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 16px; text-align: left; border: 2px solid transparent; background: var(--surface-2); }
+.skin.sel { border-color: var(--cyan); }
+.skin .sw { height: 54px; border-radius: 11px; position: relative; overflow: hidden; display: flex; align-items: flex-end; gap: 5px; padding: 7px; }
+.skin .sw i { width: 18px; height: 18px; border-radius: 6px; display: block; }
+.skin .sw b { position: absolute; right: 7px; top: 7px; width: 34px; height: 22px; border-radius: 7px; }
+.skin span { font: 800 13.5px var(--display); color: var(--ink); }
+html[data-skin="tungi"] .hero .btn.main { background: #111111; color: #FFD60A; }
