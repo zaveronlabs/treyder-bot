@@ -1,7 +1,7 @@
 {
  "chat_id": 8859413416,
  "update_id": 74030519,
- "oxirgi_sana": "2026-12-11 16:00",
+ "oxirgi_sana": "2026-12-11 20:00",
  "holat": {
   "BTC": 0,
   "ETH": 0,
@@ -10,30 +10,30 @@
   "XRP": 0
  },
  "narx": {
-  "BTC": 46649.71,
-  "ETH": 1442.19,
-  "SOL": 56.17,
-  "BNB": 443.4,
-  "XRP": 0.7673,
+  "BTC": 46962.88,
+  "ETH": 1449.66,
+  "SOL": 57.33,
+  "BNB": 445.79,
+  "XRP": 0.7747,
   "DOGE": 0.08007,
   "ADA": 0.2228,
   "AVAX": 9.897,
   "LINK": 12.074,
   "LTC": 59.36,
-  "PAXG": 3700.45
+  "PAXG": 3703.78
  },
  "rejim": "4h-5-avto3",
  "miya": {
-  "BTC": 0.47124550861674486,
-  "ETH": 0.37623403029204394,
-  "SOL": 0.9414399719583338,
-  "BNB": 0.5699499004473956,
-  "XRP": 1.2898895478314338,
-  "DOGE": 0.7256846175440979,
-  "ADA": 1.059576499030492,
-  "AVAX": 0.4758976954136226,
-  "LINK": 0.6132967013856594,
-  "LTC": -0.25597771852361934
+  "BTC": 0.5021077638642032,
+  "ETH": 0.3518101474869433,
+  "SOL": 0.962187444785736,
+  "BNB": 0.5295401740167873,
+  "XRP": 1.3737354581213668,
+  "DOGE": 0.6927111626360726,
+  "ADA": 1.0184926760745414,
+  "AVAX": 0.45110939089288365,
+  "LINK": 0.5786376022061392,
+  "LTC": -0.3978446900254759
  },
  "sinov_boshi": "2026-10-17 20:00",
  "oxirgi_hisobot": 1796544050.1925466,
@@ -3670,46 +3670,46 @@
  },
  "ai_vaqt": "2026-12-11 20:14",
  "yangilik": {
-  "vaqt": "2026-12-11 19:23",
+  "vaqt": "2026-12-11 23:25",
   "soni": 50,
   "model": "qwen2.5:7b",
   "bozor": {
-   "baho": -0.2,
-   "izoh": "Umumiy bozor: 50 ta yangilik (2 yaxshi, 22 yomon). Kayfiyat salbiy."
+   "baho": -0.35,
+   "izoh": "Umumiy bozor: 50 ta yangilik (3 yaxshi, 25 yomon). Kayfiyat salbiy."
   },
   "tangalar": {
    "BTC": {
-    "baho": -0.23,
-    "izoh": "Bitcoin haqida 32 ta yangilik (2 yaxshi, 18 yomon). Kayfiyat salbiy."
+    "baho": -0.39,
+    "izoh": "Bitcoin haqida 33 ta yangilik (3 yaxshi, 19 yomon). Kayfiyat salbiy."
    },
    "ETH": {
-    "baho": -0.1,
+    "baho": -0.17,
     "izoh": "Ethereum haqida 2 ta yangilik (0 yaxshi, 0 yomon). Kayfiyat betaraf."
    },
    "SOL": {
-    "baho": -0.2,
+    "baho": -0.35,
     "izoh": "Alohida yangilik yo'q, umumiy bozorga qaraldi."
    },
    "BNB": {
-    "baho": -0.23,
-    "izoh": "BNB haqida 2 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
+    "baho": -0.17,
+    "izoh": "BNB haqida 1 ta yangilik (0 yaxshi, 0 yomon). Kayfiyat betaraf."
    },
    "XRP": {
-    "baho": -0.35,
-    "izoh": "XRP haqida 2 ta yangilik (0 yaxshi, 2 yomon). Kayfiyat salbiy."
+    "baho": -0.42,
+    "izoh": "XRP haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    }
   }
  },
  "short_miya": {
-  "BTC": 0.024271938361168924,
-  "ETH": 0.022272950647043214,
-  "SOL": 0.03211542510411805,
-  "BNB": 0.03672772946251414,
-  "XRP": 0.019469030208353066,
-  "DOGE": 0.02270302297020894,
-  "ADA": 0.019110181260000424,
-  "AVAX": 0.03500715552074085,
-  "LINK": 0.03390879363439063,
-  "LTC": 0.2683902274291911
+  "BTC": 0.02172506653678603,
+  "ETH": 0.021157101996713494,
+  "SOL": 0.02476892823914625,
+  "BNB": 0.027247268463196264,
+  "XRP": 0.01893929976348191,
+  "DOGE": 0.020183846124891696,
+  "ADA": 0.01778316596352983,
+  "AVAX": 0.025311090202330005,
+  "LINK": 0.02682300271218112,
+  "LTC": 0.26006506179145056
  }
 }
