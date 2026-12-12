@@ -205,7 +205,7 @@ public class Qulf extends AccessibilityService {
                 kerak = yomon != null;
             } else kerak = !ruxsatli(oldPaket, x.rejim, now);
             // "Darsga o'tish" yoki "Qo'ng'iroq" bosilib, kerakli ilova ochilgach bosh ekranga ruxsat tugaydi
-            if (imtiyoz > now && (oldPaket.equals(getPackageName()) || telefon(oldPaket))) imtiyoz = 0;
+            if (imtiyoz > now && (oldPaket.equals(getPackageName()) || telefon(oldPaket) || bank(oldPaket))) imtiyoz = 0;
         }
         if (kerak) korsat(x, now);
         else yashir();
