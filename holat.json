@@ -1,7 +1,7 @@
 {
  "chat_id": 8859413416,
  "update_id": 74030519,
- "oxirgi_sana": "2026-12-13 12:00",
+ "oxirgi_sana": "2026-12-13 16:00",
  "holat": {
   "BTC": 0,
   "ETH": 0,
@@ -10,30 +10,30 @@
   "XRP": 0
  },
  "narx": {
-  "BTC": 47861.15,
-  "ETH": 1481.47,
-  "SOL": 57.69,
-  "BNB": 451.36,
-  "XRP": 0.7835,
+  "BTC": 47974.74,
+  "ETH": 1477.28,
+  "SOL": 57.88,
+  "BNB": 450.16,
+  "XRP": 0.7896,
   "DOGE": 0.08007,
   "ADA": 0.2228,
   "AVAX": 9.897,
   "LINK": 12.074,
   "LTC": 59.36,
-  "PAXG": 3707.81
+  "PAXG": 3708.32
  },
  "rejim": "4h-5-avto3",
  "miya": {
-  "BTC": 0.1522924328464726,
-  "ETH": 0.021948231727947128,
-  "SOL": 0.23594097268030959,
-  "BNB": 0.24658911470869305,
-  "XRP": 0.5592811279665824,
-  "DOGE": 0.20022277270716812,
-  "ADA": 0.2987474029405266,
-  "AVAX": 0.17759332606067257,
-  "LINK": 0.10023502613058329,
-  "LTC": -0.537420805825715
+  "BTC": 0.1649747269356812,
+  "ETH": -0.024153005958163002,
+  "SOL": 0.20897768858052995,
+  "BNB": 0.22585847477526075,
+  "XRP": 0.5408040116602421,
+  "DOGE": 0.0956457349958894,
+  "ADA": 0.2720060721805451,
+  "AVAX": 0.2166168120703289,
+  "LINK": 0.06460756906150453,
+  "LTC": -0.4991484262347353
  },
  "sinov_boshi": "2026-10-17 20:00",
  "oxirgi_hisobot": 1797148867.9512522,
@@ -227,11 +227,6 @@
      "miqdor": 0.9074410163339383,
      "kirish_narx": 440.8,
      "kirish_sana": "2026-12-11 00:00"
-    },
-    "ETH": {
-     "miqdor": 0.270002092516217,
-     "kirish_narx": 1481.47,
-     "kirish_sana": "2026-12-13 12:00"
     }
    },
    "jurnal": [
@@ -729,10 +724,19 @@
      "chiqish_narx": 1464.0,
      "foyda": 3.9136285530919634,
      "sabab": "miya salbiy (+0.02)"
+    },
+    {
+     "belgi": "ETH",
+     "kirish_sana": "2026-12-13 12:00",
+     "kirish_narx": 1481.47,
+     "chiqish_sana": "2026-12-13 16:00",
+     "chiqish_narx": 1477.28,
+     "foyda": -1.3307431132591423,
+     "sabab": "miya salbiy (-0.02)"
     }
    ],
-   "naqd": -420.5947760347375,
-   "komissiya": 22.801103163564385
+   "naqd": -221.92551914799662,
+   "komissiya": 23.000537509180564
   },
   "ai": {
    "portfel": {},
@@ -3690,46 +3694,46 @@
  },
  "ai_vaqt": "2026-12-13 16:17",
  "yangilik": {
-  "vaqt": "2026-12-13 15:22",
-  "soni": 28,
+  "vaqt": "2026-12-13 19:23",
+  "soni": 27,
   "model": "qwen2.5:7b",
   "bozor": {
-   "baho": -0.12,
-   "izoh": "Umumiy bozor: 28 ta yangilik (4 yaxshi, 11 yomon). Kayfiyat salbiy."
+   "baho": -0.04,
+   "izoh": "Umumiy bozor: 27 ta yangilik (4 yaxshi, 6 yomon). Kayfiyat betaraf."
   },
   "tangalar": {
    "BTC": {
-    "baho": -0.08,
-    "izoh": "Bitcoin haqida 14 ta yangilik (3 yaxshi, 4 yomon). Kayfiyat betaraf."
+    "baho": 0.03,
+    "izoh": "Bitcoin haqida 16 ta yangilik (4 yaxshi, 2 yomon). Kayfiyat betaraf."
    },
    "ETH": {
-    "baho": -0.23,
+    "baho": -0.19,
     "izoh": "Ethereum haqida 3 ta yangilik (0 yaxshi, 2 yomon). Kayfiyat salbiy."
    },
    "SOL": {
-    "baho": -0.4,
-    "izoh": "Solana haqida 3 ta yangilik (0 yaxshi, 3 yomon). Kayfiyat salbiy."
+    "baho": -0.02,
+    "izoh": "Solana haqida 2 ta yangilik (0 yaxshi, 0 yomon). Kayfiyat betaraf."
    },
    "BNB": {
-    "baho": -0.12,
-    "izoh": "Alohida yangilik yo'q, umumiy bozorga qaraldi."
+    "baho": -0.27,
+    "izoh": "BNB haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    },
    "XRP": {
-    "baho": -0.31,
+    "baho": -0.27,
     "izoh": "XRP haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    }
   }
  },
  "short_miya": {
-  "BTC": 0.044433031237176526,
-  "ETH": 0.031030542658096294,
-  "SOL": 0.043821411894127554,
-  "BNB": 0.03207387092395023,
-  "XRP": 0.025721372617340782,
-  "DOGE": 0.025907890020175038,
-  "ADA": 0.03073031615878096,
-  "AVAX": 0.1137995532357655,
-  "LINK": 0.04198341489049946,
-  "LTC": 0.35151022019685046
+  "BTC": 0.04580364645516253,
+  "ETH": 0.029431473797426246,
+  "SOL": 0.042922416071969054,
+  "BNB": 0.02796562762550022,
+  "XRP": 0.025242762326576733,
+  "DOGE": 0.02630108286941362,
+  "ADA": 0.03327916551730991,
+  "AVAX": 0.12723100719664418,
+  "LINK": 0.04659107415207939,
+  "LTC": 0.40361815741990076
  }
 }
