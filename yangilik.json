@@ -1,31 +1,31 @@
 {
- "vaqt": "2026-12-14 07:22",
- "soni": 28,
+ "vaqt": "2026-12-14 11:23",
+ "soni": 37,
  "model": "qwen2.5:7b",
  "bozor": {
-  "baho": -0.05,
-  "izoh": "Umumiy bozor: 28 ta yangilik (3 yaxshi, 6 yomon). Kayfiyat betaraf."
+  "baho": -0.08,
+  "izoh": "Umumiy bozor: 37 ta yangilik (8 yaxshi, 13 yomon). Kayfiyat betaraf."
  },
  "tangalar": {
   "BTC": {
-   "baho": -0.04,
-   "izoh": "Bitcoin haqida 21 ta yangilik (3 yaxshi, 4 yomon). Kayfiyat betaraf."
+   "baho": -0.02,
+   "izoh": "Bitcoin haqida 24 ta yangilik (8 yaxshi, 6 yomon). Kayfiyat betaraf."
   },
   "ETH": {
-   "baho": -0.03,
+   "baho": -0.04,
    "izoh": "Ethereum haqida 3 ta yangilik (0 yaxshi, 0 yomon). Kayfiyat betaraf."
   },
   "SOL": {
-   "baho": -0.28,
-   "izoh": "Solana haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
+   "baho": -0.04,
+   "izoh": "Solana haqida 1 ta yangilik (0 yaxshi, 0 yomon). Kayfiyat betaraf."
   },
   "BNB": {
-   "baho": -0.28,
+   "baho": -0.29,
    "izoh": "BNB haqida 1 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
   },
   "XRP": {
-   "baho": -0.03,
-   "izoh": "XRP haqida 2 ta yangilik (0 yaxshi, 0 yomon). Kayfiyat betaraf."
+   "baho": -0.17,
+   "izoh": "XRP haqida 2 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
   }
  }
 }
