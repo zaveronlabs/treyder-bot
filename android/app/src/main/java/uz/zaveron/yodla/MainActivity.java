@@ -139,10 +139,13 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void tingla(final String til) { runOnUiThread(() -> eshit(til)); }
+        public void tingla(final String til) { runOnUiThread(() -> { jim = false; eshit(til); }); }
+        // ovozli javob rejimi: tinglash boshlanishi va tugashidagi "dit" tovushi eshitilmaydi
+        @JavascriptInterface
+        public void tinglaJim(final String til) { runOnUiThread(() -> { jim = true; eshit(til); }); }
 
         @JavascriptInterface
-        public void toxtat() { runOnUiThread(() -> { eshityapti = false; if (sr != null) sr.cancel(); }); }
+        public void toxtat() { runOnUiThread(() -> { eshityapti = false; if (sr != null) sr.cancel(); ovozYop(false); }); }
 
         // --- AI suhbatdosh ---
         @JavascriptInterface
@@ -509,6 +512,20 @@ public class MainActivity extends Activity {
 
     private void xato(String kod) { js("window.yodlaXato&&window.yodlaXato(" + JSONObject.quote(kod) + ")"); }
 
+    private boolean jim = false, ovozYopiq = false;
+    private static final int[] JIM_OQIM = {AudioManager.STREAM_MUSIC, AudioManager.STREAM_NOTIFICATION, AudioManager.STREAM_SYSTEM};
+
+    private void ovozYop(boolean yop) {
+        if (yop == ovozYopiq) return;
+        ovozYopiq = yop;
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            for (int o : JIM_OQIM) try { am.adjustStreamVolume(o, yop ? AudioManager.ADJUST_MUTE : AudioManager.ADJUST_UNMUTE, 0); } catch (Exception e) { }
+        } catch (Exception e) { }
+    }
+
+    private void ovozOch() { new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> ovozYop(false), 350); }
+
     private void eshit(String til) {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             kutilganTil = til;
@@ -521,10 +538,11 @@ public class MainActivity extends Activity {
             sr.setRecognitionListener(new RecognitionListener() {
                 @Override public void onResults(Bundle b) {
                     eshityapti = false;
+                    ovozOch();
                     ArrayList<String> r = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     js("window.yodlaEshitdi&&window.yodlaEshitdi(" + new JSONArray(r == null ? new ArrayList<String>() : r) + ")");
                 }
-                @Override public void onError(int e) { eshityapti = false; xato(String.valueOf(e)); }
+                @Override public void onError(int e) { eshityapti = false; ovozOch(); xato(String.valueOf(e)); }
                 @Override public void onReadyForSpeech(Bundle b) { }
                 @Override public void onBeginningOfSpeech() { }
                 @Override public void onRmsChanged(float v) { }
@@ -541,8 +559,10 @@ public class MainActivity extends Activity {
         i.putExtra("android.speech.extra.EXTRA_ADDITIONAL_LANGUAGES", new String[]{til});
         i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
         i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L);
         sr.cancel();
         eshityapti = true;
+        if (jim) ovozYop(true);
         sr.startListening(i);
     }
 
@@ -574,6 +594,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        ovozYop(false);
         Ustoz.oldinda = false;
         if (sr != null && eshityapti) { eshityapti = false; sr.cancel(); xato("aborted"); }
     }
