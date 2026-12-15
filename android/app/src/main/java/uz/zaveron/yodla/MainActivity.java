@@ -141,6 +141,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void tingla(final String til) { runOnUiThread(() -> { jim = false; eshit(til); }); }
         // ovozli javob rejimi: tinglash boshlanishi va tugashidagi "dit" tovushi eshitilmaydi
+        // qo'ng'iroq paytida ekran o'chib qolmasin
+        @JavascriptInterface
+        public void ekranYoniq(final boolean yoq) { runOnUiThread(() -> { if (yoq) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }); }
         @JavascriptInterface
         public void tinglaJim(final String til) { runOnUiThread(() -> { jim = true; eshit(til); }); }
 

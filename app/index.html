@@ -203,6 +203,17 @@ p { margin: 0; }
 .aipage .grow { display: none; }
 .aipage .rpctl { position: static; margin-inline: 0; padding: 6px 0 calc(10px + env(safe-area-inset-bottom, 0px)); background: none; }
 .bub.tap { cursor: pointer; }
+.callv { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 10px; }
+.cav { width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; font: 800 46px var(--display); background: var(--cyan); color: #fff; transition: box-shadow .3s; }
+.cav.gap { animation: cpul 1s ease-in-out infinite; }
+.cav.esh { box-shadow: 0 0 0 10px rgba(20, 184, 166, .28), 0 0 0 22px rgba(20, 184, 166, .12); }
+@keyframes cpul { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.callbtns { display: flex; justify-content: space-around; align-items: center; padding: 4px 0; }
+.cbtn { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-size: 26px; display: grid; place-items: center; cursor: pointer; }
+.cbtn.red { width: 74px; height: 74px; background: #e5484d; color: #fff; border: 0; transform: rotate(135deg); }
+.cbtn.off { opacity: .45; }
+.cbtn.on { box-shadow: 0 0 0 4px rgba(20, 184, 166, .4); }
+.cbtn:disabled { opacity: .4; }
 .dplan { display: flex; flex-direction: column; gap: 8px; }
 .dphead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .dstep { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); color: inherit; font: inherit; }
@@ -1024,6 +1035,7 @@ const M_ORDER = I('<rect x="3" y="4" width="8" height="6" rx="1.5"/><rect x="13"
 const M_LISTEN = I('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>');
 const M_SPEED = I('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 2M9.5 2.5h5"/>');
 const MIC = I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
+const M_PHONE = I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>');
 const M_CHAT = I('<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>');
 const M_ME = I('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>');
 const M_SHADOW = I('<path d="M3 12h3l3-7 4 14 3-7h5"/>');
@@ -2446,7 +2458,7 @@ const AI_TOPICS = [
 const AI_MODELS = { e2b: { n: "Tez miya", mb: 2583, d: "Yengil, tez javob beradi" }, e4b: { n: "Aqlli miya", mb: 3654, d: "Ancha aqlliroq: tuzatish, tarjima va suhbat yaxshiroq" } };
 const aiMB = (st) => AI_MODELS[(st && st.model) || "e2b"].mb;
 let AI = null; // joriy suhbat holati
-function aiSystem(tp) {
+function aiSystem(tp, call) {
   const lv = workLv();
   return `You are Andrew, a friendly American English speaking partner from California. You are talking with Gojo, a young man from Uzbekistan who is learning English (CEFR level ${lv}, goal C1).
 The topic of this conversation: ${tp.p}. Stay on this topic the whole time and never switch to another topic on your own.
@@ -2454,11 +2466,13 @@ Rules:
 - Speak natural, casual American English that fits level ${lv}. Keep every reply short: 1 to 3 sentences, then ask one follow-up question about the topic to keep him talking.
 - If his last message has a grammar or word mistake, start with his corrected sentence inside square brackets, like this: [Fix: I went to the gym yesterday.] Put only his corrected sentence inside the brackets, nothing else. If his message was fine, skip this.
 - Then write your reply to him.
-- No emojis, no lists, no markdown, no translations.`;
+- No emojis, no lists, no markdown, no translations.${call ? "\n- This is a voice phone call: keep every reply to 1 or 2 short spoken sentences." : ""}`;
 }
 const aiAvail = () => !!(NATIVE && NATIVE.aiHolat);
 function aiState() { try { return JSON.parse(NATIVE.aiHolat()); } catch { return { bor: false }; } }
-function aiHome() {
+function aiHome(call) {
+  if (call === true) S.aiCallSel = true; else if (call !== undefined) S.aiCallSel = false;
+  call = !!S.aiCallSel;
   if (!aiAvail()) {
     html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>AI suhbatdosh</h2></div>
       <div class="card"><b>Bu faqat telefondagi ilovada ishlaydi</b><span class="muted">Andrew'ning miyasi telefonning o'zida ishlaydi. Yodla ilovasini yangilab, o'sha yerdan och.</span></div>`);
@@ -2467,12 +2481,12 @@ function aiHome() {
   const st = aiState();
   if (!st.bor) return aiDownload(st);
   const cur = st.model || "e2b";
-  html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>AI suhbatdosh</h2></div>
+  html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>${call ? "Andrew'ga qo'ng'iroq" : "AI suhbatdosh"}</h2></div>
     <div class="row2 aimodel">${Object.entries(AI_MODELS).map(([k, m]) => `<button class="btn ${k === cur ? "main" : "ghost"}" data-mdl="${k}" type="button">${k === "e4b" ? "🧠 " : "⚡ "}${m.n}${st[k] || k === cur ? "" : ` · ${(m.mb / 1024).toFixed(1)} GB`}</button>`).join("")}</div>
-    <p class="muted">Andrew seni tushunadi, javob beradi va xatolaringni tuzatadi. Andrew'ning gapiga bir marta bossang, o'zbekcha tarjimasi chiqadi. Internetsiz ishlaydi. Mavzuni tanla:</p>
+    <p class="muted">${call ? "Xuddi telefonda gaplashgandek: hech narsa bosmaysan, Andrew gapiradi, keyin seni o'zi tinglaydi. Tushunmasang \"slower\" yoki \"again\" de. Mavzuni tanla:" : "Andrew seni tushunadi, javob beradi va xatolaringni tuzatadi. Andrew'ning gapiga bir marta bossang, o'zbekcha tarjimasi chiqadi. Internetsiz ishlaydi. Mavzuni tanla:"}</p>
     <div class="list">${AI_TOPICS.map((tp, i) => `<button class="item" data-ai="${i}" type="button"><span class="num">${M_CHAT}</span><span class="body"><span class="title">${esc(tp.t)}</span><span class="sub">${esc(tp.d)}</span></span></button>`).join("")}</div>`);
   $("quit").onclick = practiceTab;
-  on("[data-ai]", (e) => aiChat(AI_TOPICS[+e.currentTarget.dataset.ai]));
+  on("[data-ai]", (e) => aiChat(AI_TOPICS[+e.currentTarget.dataset.ai], call));
   on("[data-mdl]", (e) => { const k = e.currentTarget.dataset.mdl; if (k === cur) return; try { NATIVE.aiTanla(k); } catch {} aiHome(); });
 }
 function aiDownload(st) {
@@ -2510,10 +2524,22 @@ function looksEn(uz, en) {
   const enCommon = a.filter((w) => /^(the|you|your|what|is|are|i|i'm|a|to|and|of|do|about|my|it|that|this|really|right|now)$/.test(w)).length / a.length;
   return same > 0.5 || enCommon > 0.25;
 }
-function aiChat(tp) {
+function aiChat(tp, call) {
   stopHear();
-  AI = { tp, turns: 0, buf: "", bub: null, busy: true, auto: S.aiAuto !== false, ending: false };
-  html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Chiqish">×</button><h2>${esc(tp.t)}</h2></div>
+  AI = { tp, turns: 0, buf: "", bub: null, busy: true, auto: S.aiAuto !== false, ending: false, call: !!call, muted: false };
+  if (call) html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Chiqish">×</button><h2>${esc(tp.t)}</h2></div>
+    <div class="callv"><div class="cav" id="cav">A</div><b>Andrew</b><span class="muted" id="ctime">Ulanmoqda...</span></div>
+    <div class="chat" id="chat"></div>
+    <div class="rpctl">
+      <p class="center heard" id="msg">Andrew'ning miyasi yuklanmoqda...</p>
+      <div class="callbtns">
+        <button class="cbtn" id="slow" type="button" disabled aria-label="Sekinroq">🐢</button>
+        <button class="cbtn red" id="hang" type="button" aria-label="Tugatish">📞</button>
+        <button class="cbtn" id="mic" type="button" disabled aria-label="Mikrofon">🎤</button>
+      </div>
+      <div hidden><button id="end" type="button"></button><input id="aiin"><button id="aisend" type="button"></button></div>
+    </div>`);
+  else html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Chiqish">×</button><h2>${esc(tp.t)}</h2></div>
     <div class="chat" id="chat"></div>
     <div class="grow"></div>
     <div class="rpctl">
@@ -2527,7 +2553,17 @@ function aiChat(tp) {
   // faqat chat qutisi aylanadi; o'qish uchun yuqoriga chiqsang, yangi gap seni pastga tortib ketmaydi
   const stick = (force) => { if (force || chat.scrollHeight - chat.scrollTop - chat.clientHeight < 140) chat.scrollTop = chat.scrollHeight; };
   const alive = () => AI && document.body.contains(chat);
-  $("quit").onclick = () => { try { NATIVE.gapirToxtat(); } catch {} if (AI) uev("ai", { turns: AI.turns }); AI = null; if (S.lstep && S.lstep.id === "ai") { creditStep(); planTab(); } else aiHome(); };
+  const cav = $("cav"), ctime = $("ctime");
+  const ekran = (b) => { try { NATIVE.ekranYoniq(b); } catch {} };
+  if (call) {
+    ekran(true);
+    const tick = setInterval(() => {
+      if (!alive()) { clearInterval(tick); ekran(false); return; }
+      if (AI.t0 && !AI.ended) { const s = Math.floor((Date.now() - AI.t0) / 1000); ctime.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+    }, 1000);
+  }
+  const holatC = (k) => { if (cav) cav.className = "cav" + (k ? " " + k : ""); };
+  $("quit").onclick = () => { stopHear(); ekran(false); try { NATIVE.gapirToxtat(); } catch {} if (AI) uev("ai", { turns: AI.turns }); AI = null; if (S.lstep && S.lstep.id === "ai") { creditStep(); planTab(); } else aiHome(); };
   const setBusy = (b) => { AI.busy = b; ["mic", "slow", "end", "aisend"].forEach((id) => { $(id).disabled = b || (id === "mic" && !canHear) || (id === "end" && !AI.turns); }); };
   function add(cls, who, text) {
     const el = document.createElement("div");
@@ -2580,40 +2616,68 @@ function aiChat(tp) {
     setBusy(true); msg.textContent = "Andrew o'ylayapti...";
     NATIVE.aiYoz(text);
   }
+  // qo'ng'iroqda: "dit" tovushisiz, jim qolsang ham o'chmasdan qayta tinglaydi
+  const callHear = (cb) => {
+    if (NATIVE && NATIVE.tinglaJim) { hearCb = cb; try { NATIVE.tinglaJim("en-US"); return; } catch { hearCb = null; } }
+    hear(cb);
+  };
+  const uzoq = (rms) => { try { const d = JSON.parse(localStorage.getItem("ovozDaraja") || "[]"); if (typeof rms !== "number" || d.length < 4) return false; const b = d.slice().sort((x, y) => x - y); return rms < b[Math.floor(b.length / 2)] - 3; } catch { return false; } };
+  function sekin() { if (!AI.last) return; setBusy(true); holatC("gap"); msg.textContent = "Andrew sekinroq qaytaryapti..."; aiSay2(AI.last, 0.65, () => { if (!alive()) return; setBusy(false); holatC(""); if (AI.call) later(listen, 300); }); }
+  function aiSay2(text, rate, cb) { AI.spoke = cb; try { NATIVE.gapir(text, rate); } catch { window.yodlaGapirdi(); return; } const mine = AI.spoke; later(() => { if (AI && AI.spoke === mine && mine) window.yodlaGapirdi(); }, 3000 + text.split(/\s+/).length * 750); }
   function listen() {
-    if (!alive() || AI.busy || !canHear) return;
-    $("mic").classList.add("on"); msg.textContent = "Gapir, eshityapman...";
-    hear((err, alts) => {
+    if (!alive() || AI.busy || !canHear || AI.ended) return;
+    if (AI.call && (AI.muted || document.hidden)) return;
+    $("mic").classList.add("on"); msg.textContent = AI.call ? "Eshityapman, gapiraver..." : "Gapir, eshityapman..."; holatC("esh");
+    (AI.call ? callHear : hear)((err, alts) => {
       if (!alive()) return;
-      $("mic").classList.remove("on");
-      if (err) { msg.textContent = hearError(err); return; }
+      $("mic").classList.remove("on"); holatC("");
+      if (err) {
+        if (AI.call && !/^(9|ruxsat|not-allowed|service-not-allowed|mavjud-emas)$/.test(err)) { msg.textContent = "Eshityapman, gapiraver..."; return later(listen, 400); }
+        msg.textContent = hearError(err); return;
+      }
       const t = (alts[0] || "").trim();
+      if (AI.call && (!t || uzoq(hearRms))) return later(listen, 300);
       if (!t) { msg.textContent = "Eshitilmadi, yana bos."; return; }
+      if (AI.call && normWords(t).length <= 4 && /^(slower|slowly|slow down|again|repeat|say (it|that) again|sorry|what|pardon|come again)\b/i.test(t)) return sekin();
       send(t.charAt(0).toUpperCase() + t.slice(1));
     });
   }
   AI.on = (m) => {
     if (!alive()) return;
     if (m.t === "yuklanmoqda") msg.textContent = "Andrew'ning miyasi yuklanmoqda (birinchi marta biroz vaqt oladi)...";
-    else if (m.t === "tayyor") AI.dev = m.s, send(`(Start the conversation now. In 1 or 2 short sentences, ${tp.s ? tp.s() : "greet me and ask your first question"}.)`, true);
+    else if (m.t === "tayyor") AI.dev = m.s, msg.textContent = AI.call ? "Andrew ulanmoqda..." : msg.textContent, send(`(Start the conversation now. In 1 or 2 short sentences, ${tp.s ? tp.s() : "greet me and ask your first question"}.)`, true);
     else if (m.t === "tarjima") { const el = AI.tr && AI.tr[m.id]; if (el) { el.textContent = m.s && !looksEn(m.s, el.dataset.en) ? m.s : "Tarjima chiqmadi, yana bos"; el.dataset.st = m.s && !looksEn(m.s, el.dataset.en) ? "ok" : ""; } }
     else if (m.t === "bolak") { AI.buf += m.s; render(false); }
     else if (m.t === "tugadi") {
       render(true); AI.bub.classList.remove("now");
-      if (AI.ending) { AI.bub.classList.add("sum"); setBusy(false); $("mic").disabled = true; msg.textContent = "Suhbat tugadi. Zo'r ish!"; addXP(15); bumpStreak(); save(); dayMark("lesson"); uev("ai", { turns: AI.turns }); return; }
+      if (AI.ending) { AI.bub.classList.add("sum"); setBusy(false); $("mic").disabled = true; AI.ended = true; ekran(false); if (ctime) ctime.textContent = "Qo'ng'iroq tugadi"; msg.textContent = "Suhbat tugadi. Zo'r ish!"; addXP(15); bumpStreak(); save(); dayMark("lesson"); uev("ai", { turns: AI.turns }); return; }
       msg.textContent = "Andrew gapiryapti...";
-      aiSay(AI.last, () => { if (!alive()) return; setBusy(false); msg.textContent = "Mikrofonni bosib javob ber"; if (AI.auto) later(listen, 300); });
+      if (AI.call && !AI.t0) AI.t0 = Date.now();
+      holatC("gap");
+      aiSay(AI.last, () => { if (!alive()) return; setBusy(false); holatC(""); msg.textContent = AI.call ? "" : "Mikrofonni bosib javob ber"; if (AI.auto || AI.call) later(listen, 300); });
     } else if (m.t === "xato") { setBusy(false); msg.textContent = "Miya xato berdi: " + m.s; }
   };
+  if (call) {
+    // mikrofon tugmasi: ovozni o'chirib qo'yish (mute) / qayta yoqish
+    $("mic").onclick = () => {
+      AI.muted = !AI.muted; $("mic").classList.toggle("off", AI.muted);
+      if (AI.muted) { stopHear(); $("mic").classList.remove("on"); holatC(""); msg.textContent = "Mikrofon o'chiq. Qayta yoqish uchun 🎤 ni bos."; }
+      else listen();
+    };
+    $("slow").onclick = () => { if (!AI.busy) { stopHear(); sekin(); } };
+    $("hang").onclick = () => { if (AI.ended || !AI.turns) return $("quit").click(); if (!AI.ending) { stopHear(); holatC(""); $("end").click(); msg.textContent = "Andrew fikrini yozyapti..."; } };
+    document.addEventListener("visibilitychange", function vc() { if (!alive()) return document.removeEventListener("visibilitychange", vc); if (!document.hidden && !AI.busy) later(listen, 500); });
+  } else {
   $("mic").onclick = () => { if ($("mic").classList.contains("on")) { stopHear(); $("mic").classList.remove("on"); msg.textContent = ""; } else listen(); };
   $("slow").onclick = () => { if (AI.last) { setBusy(true); AI.spoke = null; try { NATIVE.gapir(AI.last, 0.65); } catch {} later(() => setBusy(false), 1200); } };
+  }
   $("aisend").onclick = () => { const v = $("aiin").value.trim(); if (v && !AI.busy) { $("aiin").value = ""; stopHear(); send(v); } };
   $("aiin").onkeydown = (e) => { if (e.key === "Enter") $("aisend").click(); };
   $("end").onclick = () => {
     stopHear(); AI.ending = true;
     send("(The conversation is over. In under 80 words, give me feedback on my English in this chat: 2 things I did well, then my 2 most important mistakes with the corrected versions. Do not use the Fix: line.)", true);
   };
-  try { NATIVE.aiBoshla(aiSystem(tp)); } catch (e) { msg.textContent = "Miya ishga tushmadi."; }
+  try { NATIVE.aiBoshla(aiSystem(tp, call)); } catch (e) { msg.textContent = "Miya ishga tushmadi."; }
 }
 
 // ---------- natijalar ----------
@@ -3026,6 +3090,7 @@ function practiceTab() {
     </section>
     ${brainCard()}
     <button class="card aicta" id="m10" type="button"><span class="ic">${M_IELTS}</span><span><b>IELTS zali</b><span class="muted">Reading, Listening, Writing, Speaking: imtihondagidek, vaqt bilan va ball bilan</span></span></button>
+    <button class="card aicta" id="m11" type="button"><span class="ic">${M_PHONE}</span><span><b>Andrew'ga qo'ng'iroq</b><span class="muted">Hech narsa bosmasdan, telefonda gaplashgandek erkin suhbat</span></span></button>
     <button class="card aicta" id="m9" type="button"><span class="ic">${M_BRAIN}</span><span><b>AI suhbatdosh</b><span class="muted">Andrew bilan erkin gaplash: u tushunadi, javob beradi va xatolaringni tuzatadi</span></span></button>
     <div class="modes">
       <button class="mode v" id="m5" type="button"><span class="ic">${MIC}</span><b>Gapirish</b><span>Gaplarni ovoz chiqarib ayting, ilova tekshiradi</span></button>
@@ -3041,7 +3106,7 @@ function practiceTab() {
   bindTop();
   if (ok) { $("m1").onclick = practiceOrder; $("m2").onclick = practiceListen; $("m3").onclick = speedQuiz; }
   $("m4").onclick = vocab;
-  bindBrain(); $("m9").onclick = aiHome;
+  bindBrain(); $("m9").onclick = () => aiHome(false); $("m11").onclick = () => aiHome(true);
   $("m10").onclick = () => { if (typeof ustozLock === "function" && ustozLock("hub")) return; IEFROM = "practice"; ieHub(); };
   $("m5").onclick = practiceSpeak; $("m6").onclick = dialogsList; $("m7").onclick = aboutMe; $("m8").onclick = storiesList;
 }
