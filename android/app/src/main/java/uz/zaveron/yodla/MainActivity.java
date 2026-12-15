@@ -513,6 +513,8 @@ public class MainActivity extends Activity {
     private void xato(String kod) { js("window.yodlaXato&&window.yodlaXato(" + JSONObject.quote(kod) + ")"); }
 
     private boolean jim = false, ovozYopiq = false;
+    // tinglash davomidagi eng baland ovoz darajasi (dB): uzoqdagi ovozlarni ajratish uchun
+    private float engBaland = -100f;
     private static final int[] JIM_OQIM = {AudioManager.STREAM_MUSIC, AudioManager.STREAM_NOTIFICATION, AudioManager.STREAM_SYSTEM};
 
     private void ovozYop(boolean yop) {
@@ -540,12 +542,12 @@ public class MainActivity extends Activity {
                     eshityapti = false;
                     ovozOch();
                     ArrayList<String> r = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                    js("window.yodlaEshitdi&&window.yodlaEshitdi(" + new JSONArray(r == null ? new ArrayList<String>() : r) + ")");
+                    js("window.yodlaEshitdi&&window.yodlaEshitdi(" + new JSONArray(r == null ? new ArrayList<String>() : r) + "," + (engBaland > -50f ? String.valueOf(engBaland) : "null") + ")");
                 }
                 @Override public void onError(int e) { eshityapti = false; ovozOch(); xato(String.valueOf(e)); }
                 @Override public void onReadyForSpeech(Bundle b) { }
                 @Override public void onBeginningOfSpeech() { }
-                @Override public void onRmsChanged(float v) { }
+                @Override public void onRmsChanged(float v) { if (v > engBaland) engBaland = v; }
                 @Override public void onBufferReceived(byte[] b) { }
                 @Override public void onEndOfSpeech() { }
                 @Override public void onPartialResults(Bundle b) { }
@@ -562,6 +564,7 @@ public class MainActivity extends Activity {
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L);
         sr.cancel();
         eshityapti = true;
+        engBaland = -100f;
         if (jim) ovozYop(true);
         sr.startListening(i);
     }

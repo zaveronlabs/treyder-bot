@@ -915,7 +915,8 @@ const NATIVE = window.YodlaNative || null;
 const SRC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 const canHear = !!(NATIVE || SRC);
 let hearCb = null, srObj = null;
-window.yodlaEshitdi = (list) => { const c = hearCb; hearCb = null; if (c) c(null, list || []); };
+let hearRms = null;
+window.yodlaEshitdi = (list, rms) => { hearRms = typeof rms === "number" ? rms : null; const c = hearCb; hearCb = null; if (c) c(null, list || []); };
 window.yodlaXato = (code) => { const c = hearCb; hearCb = null; if (c) c(String(code || "xato"), []); };
 function hear(cb) {
   try { if (curAudio) curAudio.pause(); } catch {}

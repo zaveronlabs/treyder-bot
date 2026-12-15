@@ -41,7 +41,10 @@
   // ekran turi
   function holat() {
     if (sheetBtn()) return "davom";
-    if (!$app.querySelector(".task-title") || $app.querySelector("#mic, .match")) return davomBtn() ? "davom" : null;
+    if (!$app.querySelector(".task-title") || $app.querySelector(".match")) return davomBtn() ? "davom" : null;
+    const mic = $("mic");
+    if (mic) return davomBtn() ? "davom" : vis(mic) ? "mic" : null;
+    if (all(".spot .wchip").length && !$app.querySelector(".spot .wchip.hit") && $("chk")) return "spot";
     const opts = all(".opts .opt");
     if (opts.length && !$app.querySelector(".opts .opt.right, .opts .opt.wrong")) return "variant";
     if (all("#bank .wchip").length && $("chk") && $("chk").offsetParent !== null) return "gap";
@@ -71,7 +74,7 @@
       for (const a of alts) s = Math.max(s, ichida(a, w) ? 1 + w.length * 0.02 : sim(a, w));
       if (s > bs) { second = bs; bs = s; best = k; } else if (s > second) second = s;
     });
-    if (best >= 0 && (bs >= 1 || (bs >= 0.6 && bs - second >= 0.08))) { opts[best].click(); return true; }
+    if (best >= 0 && (bs >= 1 || (bs >= 0.68 && bs - second >= 0.1))) { opts[best].click(); return true; }
     // "birinchi / ikkinchi" o'rniga: one, two, three yoki A, B, C
     for (const a of alts) {
       if (a.length > 2) continue;
@@ -102,6 +105,53 @@
     else xabar("Bir nechta so'zni topa olmadim. Qolganini qo'lda qo'sh yoki qaytadan ayt.");
     return true;
   }
+
+  // "Payqa va belgila": aytilgan so'zlarni gapdan topib belgilaydi
+  function spot(alts) {
+    const chips = all(".spot .wchip");
+    const cw = chips.map((el) => nw(el.textContent).join(" "));
+    for (const a of alts) {
+      const pick = new Set();
+      a.forEach((w) => cw.forEach((c, k) => { if (c && (c === w || (c.length >= 4 && lev(c, w) <= 1))) pick.add(k); }));
+      if (!pick.size || pick.size >= chips.length) continue;   // butun gapni aytsa, qaysi biri ekani noma'lum
+      chips.forEach((el, k) => { if (el.classList.contains("sel") !== pick.has(k)) el.click(); });
+      setTimeout(() => { const c = $("chk"); if (vis(c)) c.click(); }, 450);
+      return true;
+    }
+    return false;
+  }
+
+  // gapirish mashqlari: o'zining mikrofon tugmasini o'zi bosadi (har ekranda ko'pi bilan 3 marta)
+  const micKorildi = new WeakMap(), micBosildi = new WeakMap();
+  function micBos() {
+    const m = $("mic");
+    if (!vis(m)) return;
+    if (m.classList.contains("on")) return navbat(1500);
+    if (!micKorildi.has(m)) micKorildi.set(m, Date.now());
+    if (Date.now() - micKorildi.get(m) < 1300) return navbat(500);   // Andrew gapira boshlashini kutamiz
+    const n = micBosildi.get(m) || 0;
+    if (n >= 3) return;
+    micBosildi.set(m, n + 1);
+    m.click();
+    navbat(2500);
+  }
+
+  // faqat sening ovozing: yaqindan, sen odatda gapiradigan balandlikdagi ovozni qabul qiladi.
+  // Uzoqdagi televizor, boshqa xonadagi odamlar past eshitiladi va e'tiborsiz qoladi.
+  let daraja = [];
+  try { daraja = JSON.parse(localStorage.getItem("ovozDaraja") || "[]"); } catch {}
+  const median = (a) => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+  function ovozMeniki(rms) {
+    if (typeof rms !== "number" || daraja.length < 4) return true;
+    return rms >= median(daraja) - 3;
+  }
+  function ovozOrgan(rms) {
+    if (typeof rms !== "number") return;
+    daraja.push(Math.round(rms * 10) / 10);
+    if (daraja.length > 15) daraja.shift();
+    try { localStorage.setItem("ovozDaraja", JSON.stringify(daraja)); } catch {}
+  }
+  let uzoqT = 0;
 
   function harf(alts, raw) {
     const tiles = all(".tilebtn:not(.used)");
@@ -152,11 +202,12 @@
     if (!alts.length) return false;
     const h = holat();
     if (h !== "variant" && h !== "harf" && alts.some((a) => DAVOM.test(a.join(" ")))) {
-      const b = sheetBtn() || davomBtn() || (h === "gap" || h === "yoz" ? $("chk") : null);
+      const b = sheetBtn() || davomBtn() || (h === "gap" || h === "yoz" || h === "spot" ? $("chk") : null);
       if (b && vis(b)) { b.click(); return true; }
     }
     if (h === "variant") return variant(alts);
     if (h === "gap") return gap(alts);
+    if (h === "spot") return spot(alts);
     if (h === "harf") return harf(alts, raw);
     if (h === "yoz") return yoz(alts, raw);
     return false;
@@ -184,8 +235,10 @@
   function tsikl() {
     if (busy && hearCb !== meniki) { busy = false; btn.classList.remove("eshit"); }   // ekran almashib, tinglash bekor qilingan
     if (!on || busy || document.hidden) return;
-    if (!holat()) return;
+    const h0 = holat();
+    if (!h0) return;
     if (gapiryapti()) return navbat(400);
+    if (h0 === "mic") return micBos();
     try {
       if (!localStorage.getItem("ovozJavobIzoh") && holat() !== "davom") {
         localStorage.setItem("ovozJavobIzoh", "1");
@@ -202,7 +255,12 @@
         return navbat(++jim >= 3 ? 1500 : 400);
       }
       jim = 0;
-      if (bajar(list)) return navbat(1400);
+      const rms = hearRms;
+      if (!ovozMeniki(rms)) {
+        if (Date.now() - uzoqT > 20000) { uzoqT = Date.now(); xabar("Uzoqdan kelgan ovozni e'tiborsiz qoldirdim. Telefonga yaqinroq gapir."); }
+        return navbat(400);
+      }
+      if (bajar(list)) { ovozOrgan(rms); return navbat(1400); }
       xabar(`Eshitdim: "${list[0] || ""}". Mos javob topilmadi, yana ayt.`);
       navbat(1200);
     });
