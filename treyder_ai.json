@@ -1,10 +1,10 @@
 {
- "sham": "2026-12-17 08:00",
- "vaqt": "2026-12-17 12:15",
+ "sham": "2026-12-17 12:00",
+ "vaqt": "2026-12-17 16:23",
  "model": "qwen2.5:14b",
  "tangalar": {
   "BTC": {
-   "tahlil": "BTC is currently in a bearish trend with EMAs indicating a strong downtrend. The price is near the nearest support level but still below the nearest resistance. RSI is neutral, and volume is slightly above average, suggesting some buying pressure but not enough to break the trend. The daily structure also shows a bearish pattern, and the ML forecast and news score are negative, indicating a higher risk of further decline.",
+   "tahlil": "BTC is currently in a bearish trend with EMA 50, 150, and 600 all showing negative divergence. The price is near resistance at 45649.23 and has been forming lower highs and lower lows, indicating a weak momentum. RSI is neutral at 49.8, and volume is slightly above average, suggesting limited buying pressure. The daily structure also shows a bearish trend with the price below EMA 50 and 200. The ML forecast and news score are negative, adding to the bearish sentiment.",
    "qaror": "kutish",
    "ishonch": 75,
    "sabablar": [
@@ -13,32 +13,10 @@
     "qarshilik_yaqin",
     "kunlik_salbiy"
    ],
-   "narx": 45763.13
+   "narx": 45536.4
   },
   "ETH": {
-   "tahlil": "ETH/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near support at 1411.77, but the RSI is neutral at 54.6, suggesting limited near-term momentum. The daily timeframe also shows a bearish trend with the price below the EMA50 and EMA150, reinforcing the bearish bias. The ML forecast is slightly positive, but the market news score is negative, adding to the bearish sentiment.",
-   "qaror": "kutish",
-   "ishonch": 70,
-   "sabablar": [
-    "trend_past",
-    "struktura_salbiy",
-    "kunlik_salbiy"
-   ],
-   "narx": 1434.62
-  },
-  "SOL": {
-   "tahlil": "SOL/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near support at 56.84 but is also close to resistance at 58.58, limiting potential for a strong move in either direction. RSI is neutral at 54.9, and volume is below average, suggesting a lack of conviction. The daily context also shows a downtrend, with the price below the EMA50 and EMA150, reinforcing the bearish bias.",
-   "qaror": "kutish",
-   "ishonch": 30,
-   "sabablar": [
-    "trend_past",
-    "struktura_salbiy",
-    "kunlik_salbiy"
-   ],
-   "narx": 57.06
-  },
-  "BNB": {
-   "tahlil": "BNB/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near the recent support level at 433.1, but the RSI is neutral at 50.2, suggesting limited near-term momentum. The daily timeframe also shows a bearish trend with the price below the EMA 50, 150, and 600, reinforcing the bearish bias. The ML forecast is slightly positive, but the market news score is negative, adding to the bearish sentiment.",
+   "tahlil": "ETH/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near the resistance level at 1480.0, and the RSI is at 59.5, suggesting the market is approaching overbought territory despite the downtrend. The ML forecast is slightly positive, but the news score is negative, adding to the bearish sentiment. The daily timeframe also shows a downtrend, reinforcing the current bearish setup.",
    "qaror": "kutish",
    "ishonch": 70,
    "sabablar": [
@@ -47,18 +25,42 @@
     "qarshilik_yaqin",
     "kunlik_salbiy"
    ],
-   "narx": 436.8
+   "narx": 1466.84
   },
-  "XRP": {
-   "tahlil": "XRP/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near the nearest support level at 0.7604, but the RSI is at 55.6, suggesting some overbought conditions in the short term. The ML forecast is slightly positive, but the market news score is negative, adding to the bearish sentiment. The daily timeframe also shows a bearish trend with the price below the EMA 50, 150, and 600, reinforcing the overall downtrend.",
+  "SOL": {
+   "tahlil": "SOL/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near support at 56.84, but the RSI is neutral at 55.4, suggesting potential for a bounce but not a strong reversal signal. The daily context also shows a downtrend, with the price below the EMA50 and EMA150, reinforcing the bearish bias. The ML forecast is slightly positive, but the market news score is negative, adding to the bearish sentiment.",
    "qaror": "kutish",
-   "ishonch": 30,
+   "ishonch": 70,
    "sabablar": [
     "trend_past",
     "struktura_salbiy",
     "kunlik_salbiy"
    ],
-   "narx": 0.7678
+   "narx": 57.15
+  },
+  "BNB": {
+   "tahlil": "BNB/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near support at 436.75, but the RSI is neutral at 53.2, suggesting potential for a bounce but not strong enough to confirm a reversal. The daily structure also shows a downtrend, and the ML forecast is slightly positive, but the news score is negative, adding to the bearish sentiment.",
+   "qaror": "kutish",
+   "ishonch": 40,
+   "sabablar": [
+    "trend_past",
+    "struktura_salbiy",
+    "kunlik_salbiy",
+    "yangilik_salbiy"
+   ],
+   "narx": 440.3
+  },
+  "XRP": {
+   "tahlil": "XRP/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near the nearest support level at 0.7604, but the RSI is at 56.1, suggesting some overbought conditions in the short term. The ML forecast and news score are negative, adding to the bearish sentiment. The daily timeframe also shows a downtrend, aligning with the 4-hour timeframe.",
+   "qaror": "kutish",
+   "ishonch": 75,
+   "sabablar": [
+    "trend_past",
+    "struktura_salbiy",
+    "qarshilik_yaqin",
+    "kunlik_salbiy"
+   ],
+   "narx": 0.7688
   }
  }
 }
