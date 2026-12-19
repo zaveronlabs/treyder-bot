@@ -108,6 +108,10 @@ public class Qulf extends AccessibilityService {
     private long imtiyoz = 0;
     private String uyPaket = "";
     private boolean recentsOchiq = false;   // bosh ekran ichidagi "oxirgi ilovalar" ro'yxati ochiqmi
+    private boolean recHodisa = false;      // oxirgi bosh ekran hodisasining sinf nomida "recent" bor edi
+    private long uyBosildi = 0;             // oxirgi marta qulf o'zi "Home" bosgan vaqt
+    private int recKetma = 0;               // ketma-ket necha marta Home bosdik, ro'yxat baribir "ko'rinyapti"
+    private boolean recSkanYoq = false;     // bosh ekranning o'zi ro'yxatga o'xshab ko'rinsa (noto'g'ri topish), elementlar bo'yicha qidiruv o'chadi
     private AudioFocusRequest fokus;
     private ConnectivityManager.NetworkCallback tarmoqCb;
     private BroadcastReceiver ekranR;
@@ -159,13 +163,16 @@ public class Qulf extends AccessibilityService {
         if (e.getEventType() == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
             // ekrandagi oynalar o'zgardi (oxirgi ilovalar ro'yxati, ilova almashtirish, bo'lingan ekran)
             h.removeCallbacks(tekR);
-            h.postDelayed(tekR, 120);
+            h.postDelayed(tekR, 40);
             return;
         }
         if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || e.getPackageName() == null) return;
         String pk = e.getPackageName().toString();
         CharSequence cl = e.getClassName();
-        if (pk.equals(uyPaket)) recentsOchiq = cl != null && cl.toString().toLowerCase(Locale.ROOT).contains("recent");
+        if (pk.equals(uyPaket)) {
+            recHodisa = cl != null && cl.toString().toLowerCase(Locale.ROOT).contains("recent");
+            if (recHodisa) { recentsOchiq = true; h.removeCallbacks(tekR); h.post(tekR); }
+        }
         if (cl != null && faoliyat(e, pk, cl.toString())) {
             oldPaket = pk;
             tekshir();
@@ -237,8 +244,18 @@ public class Qulf extends AccessibilityService {
             // "Darsga o'tish" yoki "Qo'ng'iroq" bosilib, kerakli ilova ochilgach bosh ekranga ruxsat tugaydi
             if (imtiyoz > now && (oldPaket.equals(getPackageName()) || telefon(oldPaket) || bank(oldPaket))) imtiyoz = 0;
         }
-        if (kerak) korsat(x, now);
+        if (kerak) {
+            korsat(x, now);
+            // oxirgi ilovalar ro'yxati qulf paytida yopiq: ilovani u yerdan surib o'chirib (qulfni o'ldirib) bo'lmasin
+            if (recentsOchiq && now - uyBosildi > 700) {
+                uyBosildi = now;
+                if (++recKetma >= 4) recSkanYoq = true;
+                performGlobalAction(GLOBAL_ACTION_HOME);
+                h.postDelayed(tekR, 700);
+            }
+        }
         else yashir();
+        if (!recentsOchiq) recKetma = 0;
         if (qoshilgan && favqKut > 0) { h.removeCallbacks(tikR); h.postDelayed(tikR, 1000); }
     }
 
@@ -251,15 +268,57 @@ public class Qulf extends AccessibilityService {
             for (AccessibilityWindowInfo w : ws) if (w != null && w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) ilova.add(w);
             ilova.sort((a, b) -> Integer.compare(b.getLayer(), a.getLayer()));
             List<String> r = new ArrayList<>();
+            boolean uyBor = false, rec = false;
             for (AccessibilityWindowInfo w : ilova) {
                 AccessibilityNodeInfo n = w.getRoot();
                 if (n == null || n.getPackageName() == null) continue;
                 String pk = n.getPackageName().toString();
-                if (pk.equals(uyPaket) && w.getTitle() != null && w.getTitle().toString().toLowerCase(Locale.ROOT).contains("recent")) recentsOchiq = true;
+                if (pk.equals(uyPaket)) {
+                    uyBor = true;
+                    if ((w.getTitle() != null && w.getTitle().toString().toLowerCase(Locale.ROOT).contains("recent")) || (!recSkanYoq && recentsKorinadi(n))) rec = true;
+                }
                 if (!r.contains(pk)) r.add(pk);
             }
+            recentsOchiq = uyBor && (rec || recHodisa);
             return r;
         } catch (Exception e) { return null; }
+    }
+
+    // bosh ekran ichida oxirgi ilovalar ro'yxati ko'rinyaptimi (Xiaomi/HyperOS, Pixel, Samsung va boshqalar):
+    // ko'rinib turgan elementlarning id si yoki "Hammasini tozalash" tugmasi, Xiaomi'ning "3 GB | 12 GB" xotira yozuvi
+    static final String[] REC_ID = {"recents", "recent_", "clear_all", "clearall", "clearanimview", "clear_button", "overview_panel",
+            "overview_actions", "memoryinfo", "memory_info", "txtmemory", "task_view", "taskview", "task_thumbnail", "snapshot"};
+    static final String[] REC_SOZ = {"clear all", "close all", "clear all apps", "hammasini tozalash", "barchasini tozalash", "tozalash",
+            "hammasini yopish", "очистить", "очистить все", "очистить всё", "закрыть все", "recent apps", "no recent items", "недавние"};
+
+    private boolean recentsKorinadi(AccessibilityNodeInfo root) {
+        java.util.ArrayDeque<AccessibilityNodeInfo> q = new java.util.ArrayDeque<>();
+        q.add(root);
+        int sana = 0;
+        while (!q.isEmpty() && sana < 600) {
+            AccessibilityNodeInfo n = q.poll();
+            sana++;
+            if (n == null || !n.isVisibleToUser()) continue;
+            String id = n.getViewIdResourceName();
+            if (id != null) {
+                String a = id.toLowerCase(Locale.ROOT);
+                int t = a.indexOf(":id/");
+                if (t >= 0) a = a.substring(t + 4);
+                for (String x : REC_ID) if (a.contains(x)) return true;
+            }
+            for (CharSequence cs : new CharSequence[]{n.getText(), n.getContentDescription()}) {
+                if (cs == null) continue;
+                String m = cs.toString().trim().toLowerCase(Locale.ROOT);
+                if (m.isEmpty() || m.length() > 40) continue;
+                for (String x : REC_SOZ) if (m.equals(x)) return true;
+                if (m.contains("|") && (m.contains("gb") || m.contains("гб"))) return true;
+            }
+            for (int i = 0; i < n.getChildCount(); i++) {
+                AccessibilityNodeInfo c = n.getChild(i);
+                if (c != null) q.add(c);
+            }
+        }
+        return false;
     }
 
     // oyna bo'yicha: tizim panelining (systemui) ilova oynasi - bu oxirgi ilovalar ro'yxati, unga ruxsat yo'q
@@ -273,7 +332,7 @@ public class Qulf extends AccessibilityService {
         boolean dars = !"uyqu".equals(rejim);
         if (dars && (pk.equals(getPackageName()) || pk.equals("com.anthropic.claude"))) return true;
         // bosh ekran doim ochiq (faqat ilovaga kirganda qulf chiqadi); oxirgi ilovalar ro'yxati esa yopiq
-        if (pk.equals(uyPaket)) return !recentsOchiq || now < imtiyoz;
+        if (pk.equals(uyPaket)) return !recentsOchiq;
         if (telefon(pk) || klaviatura(pk) || bank(pk) || sms(pk)) return true;
         String p = pk.toLowerCase(Locale.ROOT);
         return pk.equals("android") || pk.equals("com.android.systemui") || p.contains("permissioncontroller")
@@ -608,6 +667,29 @@ public class Qulf extends AccessibilityService {
     }
 
     // ---------- holat ilovaga ----------
+    // qulf yoqilgan (jadvalda on) bo'lsa-yu, xizmat o'chib qolgan bo'lsa (masalan Xiaomi ilovani oxirgi ilovalardan
+    // surib o'chirganda uni majburan to'xtatadi va maxsus imkoniyatni o'chiradi), WRITE_SECURE_SETTINGS ruxsati bo'lsa qayta yoqamiz.
+    // Bu ruxsat faqat kompyuterdan bir marta beriladi: adb shell pm grant uz.zaveron.yodla android.permission.WRITE_SECURE_SETTINGS
+    static void qaytaYoq(Context c) {
+        try {
+            if (men != null) return;
+            if (c.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") != PackageManager.PERMISSION_GRANTED) return;
+            JSONObject j = new JSONObject(Ustoz.prefs(c).getString("j", "{}"));
+            JSONObject q = j.optJSONObject("qulf");
+            if (q == null || !q.optBoolean("on", false)) return;
+            if (yoqilgan(c)) return;
+            String s = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            String cn = new ComponentName(c, Qulf.class).flattenToString();
+            s = (s == null || s.isEmpty()) ? cn : s + ":" + cn;
+            Settings.Secure.putString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, s);
+            Settings.Secure.putInt(c.getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 1);
+        } catch (Exception e) { }
+    }
+
+    static boolean ozYoqaOladi(Context c) {
+        return c.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") == PackageManager.PERMISSION_GRANTED;
+    }
+
     static boolean yoqilgan(Context c) {
         if (men != null) return true;
         try {
@@ -626,6 +708,7 @@ public class Qulf extends AccessibilityService {
             SharedPreferences p = prefs(c);
             Holat x = hisobla(c, false);
             o.put("xizmat", yoqilgan(c));
+            o.put("ozYoqar", ozYoqaOladi(c));
             o.put("joy", c.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED);
             o.put("fon", Build.VERSION.SDK_INT < 29 || c.checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED);
             o.put("uyBor", !p.getString("ssid", "").isEmpty() || !p.getString("iz", "").isEmpty());
@@ -710,7 +793,7 @@ public class Qulf extends AccessibilityService {
         l.addView(bQong);
         bUy = tugma("🏠 Bosh ekran", 0x33FFFFFF, Color.WHITE);
         l.addView(bUy);
-        bUy.setOnClickListener(v -> { recentsOchiq = false; performGlobalAction(GLOBAL_ACTION_HOME); h.postDelayed(this::tekshir, 600); });
+        bUy.setOnClickListener(v -> { recentsOchiq = false; recHodisa = false; performGlobalAction(GLOBAL_ACTION_HOME); h.postDelayed(this::tekshir, 600); });
         bBank = tugma("🏦 Bank ilovalari", 0x33FFFFFF, Color.WHITE);
         l.addView(bBank);
         bankRoyxat = new LinearLayout(this);

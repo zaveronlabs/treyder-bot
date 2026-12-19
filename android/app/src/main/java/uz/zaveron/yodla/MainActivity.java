@@ -101,6 +101,15 @@ public class MainActivity extends Activity {
         setContentView(web);
         if (saved == null || web.restoreState(saved) == null) web.loadUrl("https://" + HOST + "/assets/index.html");
         if (getIntent() != null && getIntent().getBooleanExtra("qulfSinov", false)) Qulf.sinov(this);
+        Qulf.qaytaYoq(this);
+    }
+
+    // qulf paytida Yodla oxirgi ilovalar ro'yxatida ko'rinmaydi: uni u yerdan surib o'chirib, qulfni o'ldirib bo'lmaydi
+    private void recentsdanYashir() {
+        try {
+            boolean b = !Qulf.hisobla(this, false).rejim.isEmpty();
+            for (android.app.ActivityManager.AppTask t : ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).getAppTasks()) t.setExcludeFromRecents(b);
+        } catch (Exception e) { }
     }
 
     // kunduzgi / tungi mavzu: holat va pastki panel ranglari, ikonkalar rangi
@@ -594,12 +603,15 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         Ustoz.oldinda = true;
+        Qulf.qaytaYoq(this);
+        recentsdanYashir();
         if (web != null) js("window.yodlaQaytdi&&window.yodlaQaytdi()");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        recentsdanYashir();
         ovozYop(false);
         Ustoz.oldinda = false;
         if (sr != null && eshityapti) { eshityapti = false; sr.cancel(); xato("aborted"); }

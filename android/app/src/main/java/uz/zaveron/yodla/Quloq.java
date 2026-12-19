@@ -56,6 +56,7 @@ public class Quloq extends NotificationListenerService {
     @Override
     public void onListenerConnected() {
         ulangan = true;
+        Qulf.qaytaYoq(this);
         msm = (MediaSessionManager) getSystemService(MEDIA_SESSION_SERVICE);
         lid = LanguageIdentification.getClient(new LanguageIdentificationOptions.Builder().setConfidenceThreshold(0.3f).build());
         try { msm.addOnActiveSessionsChangedListener(ozgardi, new ComponentName(this, Quloq.class), h); } catch (Exception e) { }

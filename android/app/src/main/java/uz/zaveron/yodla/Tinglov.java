@@ -73,6 +73,7 @@ public class Tinglov extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        Qulf.qaytaYoq(this);
         int d = (int) (sp.getLong("sek", 0) / 60);
         if (Build.VERSION.SDK_INT >= 34) startForeground(ID, xabar(d), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
         else startForeground(ID, xabar(d));

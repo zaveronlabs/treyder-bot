@@ -34,6 +34,7 @@ public class Ustoz extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context c, Intent i) {
+        Qulf.qaytaYoq(c);
         String a = i.getAction();
         if (SINOV.equals(a)) {
             korsat(c, "🔔 Ustoz eslatmasi ishlayapti", "Dars vaqtida shunday eslatma keladi. Bossang, darsga o'tasan.", "");
@@ -48,7 +49,7 @@ public class Ustoz extends BroadcastReceiver {
 
     // telefon qayta yonganda, vaqt yoki ilova yangilanganda signal qayta qo'yiladi
     public static class Boot extends BroadcastReceiver {
-        @Override public void onReceive(Context c, Intent i) { rejala(c); }
+        @Override public void onReceive(Context c, Intent i) { Qulf.qaytaYoq(c); rejala(c); }
     }
 
     // ---- ilovadan ----
