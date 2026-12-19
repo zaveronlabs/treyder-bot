@@ -43,7 +43,8 @@ function yPlan(b) {
   if (!U) return [];
   const out = [], st = (k, a) => out.push({ id: "s" + out.length, k, a: Object.assign({ u: U.id }, a || {}) });
   const gi = GTOPICS().indexOf(U);
-  if (U.g) { st("gdars", { g: U.g }); st("gmashq", { g: U.g }); st("gyoz", { g: U.g }); if (gi > 0) st("gtak"); }
+  // Gojo (2026-12-19): darslar uzun, quruq va bir xil edi -> qisqa qoida + o'yin (jonlar, combo, rekord) + 3 ta o'z gaping
+  if (U.g) { st("gqoida", { g: U.g }); st("goyin", { g: U.g }); st("gyoz", { g: U.g }); }
   else if (U.grev) { st("grevq"); st("gweak"); st("gyoz"); }
   else if (U.rev) { st("yrevq"); st("yweak"); if (U.extra) st(U.extra.k, U.extra.a); }
   else {

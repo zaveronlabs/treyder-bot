@@ -106,6 +106,8 @@ if (typeof USTEP !== "undefined") Object.assign(USTEP, {
     go: (a) => { const i = gLi(a.g); if (i >= 0) lessonTheory(i); else ustozBack(); } },
   gmashq: { t: "Qo'shimcha mashq: yangi misollar", d: (a) => `${gPool(a.g, "extra").length + 2} ta yangi savol. Xato qilsang, keyinroq qayta so'raladi`, min: 10, ev: "gmashq", go: (a) => gMashq(yU(a.u), () => { addXP(10); bumpStreak(); ustozEvent("gmashq", {}); yBack(); }) },
   gyoz: { t: (a) => (yA(a).grev ? "Hafta yozuvi: 6 ta gap" : "O'zing gap tuz"), d: (a) => (yA(a).grev ? "Bu haftaning mavzularidan foydalanib 6 ta gap" : (GYOZ[a.g] || {}).p || "Bugungi mavzu bilan o'z gaplaringni yoz"), min: 10, ev: "gyoz", go: (a) => gYoz(yU(a.u)) },
+  gqoida: { t: "Qisqa qoida", d: "Eng kerakli qismi, 2-3 daqiqa. Batafsilini xohlasang ochasan", min: 3, ev: "gqoida", go: (a) => gQisqa(yU(a.u)) },
+  goyin: { t: "🎮 O'yin", d: "12 ta har xil savol, 3 ta jon. Ketma-ket to'g'ri javob va tezlik uchun bonus. Rekordingni yangila!", min: 10, ev: "goyin", ok: (d) => !!d.pass, go: (a) => gOyin(yU(a.u)) },
   gtak: { t: "Takrorlash: oldingi mavzular", d: "O'tgan kunlardan 8 ta savol, unutib qo'ymaslik uchun", min: 8, ev: "gtak", go: (a) => gTak(yU(a.u)) },
   grevq: { t: "Hafta testi", d: (a) => `Shu haftaning ${(yA(a).of || []).length} ta mavzusidan aralash savollar`, min: 15, ev: "grevq", ok: (d) => d.pass, go: (a) => gRevQ(yU(a.u)) },
   gweak: { t: (a) => { const W = gWeak(yU(a.u)); return W ? `Qayta: ${W.t}` : "Qayta o'rganish"; }, d: "Bu hafta eng qiyin bo'lgan mavzu: qoidani qayta o'qib, yangi mashq qilamiz", min: 12, ev: "gweak",
@@ -169,7 +171,7 @@ const gSplit = (s) => String(s || "").split(/\n+|(?<=[.!?])\s+/).map((x) => x.tr
 const gWords = (s) => s.split(/\s+/).filter((w) => /[a-z]/i.test(w)).length;
 function gYoz(U) {
   const y = yState(), rev = !!U.grev, G = rev ? null : GYOZ[U.g] || { p: "Bugungi mavzu bilan 5 ta gap yoz.", re: "", ex: [] };
-  const n = rev ? 6 : G.n || 5, minW = rev ? 4 : 3, re = G && G.re ? new RegExp(G.re, "i") : null;
+  const n = rev ? 6 : 3, minW = rev ? 4 : 3, re = G && G.re ? new RegExp(G.re, "i") : null;
   const topics = rev ? U.of.map(yU).filter(Boolean) : [];
   const ex = rev ? topics.map((T) => (GYOZ[T.g] || { ex: [] }).ex[0]).filter(Boolean) : G.ex;
   y.yoz = y.yoz || {};
@@ -231,4 +233,105 @@ function gView(U) {
   $("quit").onclick = yRoad;
   $("v1").onclick = () => (li >= 0 ? deepRule(li, back) : back());
   $("v2").onclick = () => { const q = shuffle(gPool(U.g)).slice(0, 12).map((t) => gTask(t, U)); runQueue(q, { back, pool: gUzPool(gPool(U.g)), onDone: back }); };
+}
+
+// ---------- qisqa qoida: faqat jadval qatorlari va eng ko'p xato ----------
+function gQisqa(U) {
+  const li = gLi(U.g), L = LESSONS[li], D = L ? deepOf(L) : null;
+  const fin = () => { ustozEvent("gqoida", {}); yBack(); };
+  if (!L || !D) return fin();
+  const rp = D.parts.filter((p) => p.rows && p.rows.length).slice(0, 2), bad = (D.parts.find((p) => p.bad && p.bad.length) || {}).bad || [];
+  const row = (r) => `<div class="tr"><b>${hl(r[0])}</b><span>${esc(r[1])}</span>${/\+|[oOgG]'(?!s\b)|\.\.\./.test(r[0]) ? "<span></span>" : `<button class="say" data-say="${esc(sayable(plain(r[0])))}" type="button" aria-label="Tinglash">${SPK}</button>`}</div>`;
+  const body = rp.length ? rp.map((p) => `<div class="card part">${p.h ? `<h3>${esc(p.h)}</h3>` : ""}<div class="tbl">${p.rows.slice(0, 4).map(row).join("")}</div></div>`).join("")
+    : `<div class="card part"><div class="rule">${D.parts[0].t || ""}</div></div>`;
+  html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>${esc(L.title)}</h2></div>
+    <section class="card"><span class="tag pink">⏱ 2-3 daqiqa</span><span class="muted">${D.goal || ""}</span></section>
+    ${body}
+    ${bad.length ? `<div class="card part"><h3>Eng ko'p xato</h3><div class="badl">${bad.slice(0, 2).map((b) => `<div class="bad"><div class="no">✗ ${esc(b[0])}</div><div class="yes">✓ ${esc(b[1])}</div></div>`).join("")}</div></div>` : ""}
+    <button class="btn ghost" id="more" type="button">Batafsil qoida</button>
+    <div class="grow"></div>
+    <button class="btn main" id="go" type="button">Tushundim, o'yinga! 🎮</button>`);
+  $("quit").onclick = yBack;
+  on("[data-say]", (e) => speak(e.currentTarget.dataset.say));
+  $("more").onclick = () => deepRule(li, () => gQisqa(U));
+  $("go").onclick = fin;
+}
+
+// bir xil turdagi savollar ketma-ket kelmasin
+function gMix(q) {
+  const left = q.slice(), out = [];
+  while (left.length) {
+    const prev = out.length ? out[out.length - 1].type : "";
+    let j = left.findIndex((t) => t.type !== prev);
+    if (j < 0) j = 0;
+    out.push(left.splice(j, 1)[0]);
+  }
+  return out;
+}
+
+// ---------- o'yin: 12 savol, 3 jon, combo, tezlik bonusi, rekord ----------
+function gOyin(U) {
+  const L = gL(U.g);
+  if (!L) { ustozEvent("goyin", { pass: true }); return yBack(); }
+  const key = (t) => t.s || t.en || t.uz || JSON.stringify(t.w || t.ws || "");
+  const seen = new Set(), q = [];
+  shuffle(gPool(U.g)).forEach((t) => { if (q.length < 8 && !seen.has(key(t))) { seen.add(key(t)); q.push(gTask(t, U)); } });
+  const sp = shuffle(lessonSay(L))[0];
+  if (sp) q.push(Object.assign({}, sp, { type: "speak", yu: U.id }));
+  // eski mavzulardan 3 ta savol (unutmaslik uchun)
+  const T = GTOPICS(), k = T.findIndex((x) => x.id === U.id), m = (yState() || {}).miss || {};
+  const old = [1, 3, 7].map((d) => T[k - d]).filter(Boolean);
+  const hard = T.slice(0, Math.max(0, k)).sort((a, b) => (m[b.id] || 0) - (m[a.id] || 0))[0];
+  if (hard && !old.includes(hard)) old.push(hard);
+  old.slice(0, 3).forEach((P) => { const t = shuffle(gPool(P.g)).find((x) => !seen.has(key(x))); if (t) { seen.add(key(t)); q.push(gTask(t, P)); } });
+  S.gbest = S.gbest || {};
+  const best = S.gbest[U.g] || 0;
+  html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>🎮 O'yin</h2></div>
+    <section class="card"><span class="tag pink">${esc(U.t)}</span><h3>${q.length} ta savol · ❤️❤️❤️</h3>
+      <ul class="cando"><li>3 marta xato qilsang, jonlar tugaydi va o'yin qaytadan boshlanadi</li><li>🔥 Ketma-ket to'g'ri javob ko'proq ochko beradi</li><li>⚡ 9 soniyada javob bersang, bonus</li>${old.length ? `<li>Oxirgi ${Math.min(3, old.length)} ta savol eski mavzulardan</li>` : ""}</ul></section>
+    <div class="gbig">${best ? `🏆 ${best}` : "⭐"}</div><p class="center muted">${best ? "Rekording. Uni yangilay olasanmi?" : "Birinchi o'yin: rekord o'rnat!"}</p>
+    <div class="grow"></div>
+    <button class="btn main" id="go" type="button">Boshlash</button>`);
+  $("quit").onclick = yBack;
+  $("go").onclick = () => runQueue(gMix(shuffle(q)), {
+    back: yBack, pool: gUzPool(q), onMiss: (t) => yMiss(t.yu),
+    game: { lives: 3, onLose: (G) => gOyinLose(U, G) },
+    onDone: (miss, ok, tot, G) => gOyinWin(U, G, ok, tot),
+  });
+}
+function gOyinLose(U, G) {
+  addXP(5); save();
+  html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Chiqish">×</button><h2>Jonlar tugadi</h2></div>
+    <div class="gbig">💔</div><div class="score">⭐ ${G.score}</div>
+    <p class="center muted">Hechqisi yo'q, xatolar ham o'rgatadi. Qoidaga bir qarab, qayta o'yna: savollar boshqacha bo'ladi.</p>
+    <div class="grow"></div>
+    <button class="btn ghost" id="rl" type="button">Qoidaga qarash</button>
+    <button class="btn main" id="go" type="button">Qayta o'ynash</button>`);
+  $("quit").onclick = yBack;
+  $("rl").onclick = () => gQisqaView(U, () => gOyin(U));
+  $("go").onclick = () => gOyin(U);
+}
+// qoidani faqat ko'rish (bosqichni yopmaydi)
+function gQisqaView(U, then) { const li = gLi(U.g); if (li >= 0) deepRule(li, then); else then(); }
+function gOyinWin(U, G, ok, tot) {
+  S.gbest = S.gbest || {};
+  const prev = S.gbest[U.g] || 0, rec = G.score > prev;
+  if (rec) S.gbest[U.g] = G.score;
+  const L = gL(U.g), sc = tot ? ok / tot : 1, old = S.lessons[U.g] || {};
+  if (L) {
+    S.lessons[U.g] = { stars: Math.max(G.lives === 3 ? 3 : G.lives === 2 ? 2 : 1, old.stars || 0), at: Date.now(), m: true, sc: Math.max(sc, old.sc || 0) };
+    S.lrev = S.lrev || {}; if (!S.lrev[U.g]) S.lrev[U.g] = { n: 0, due: Date.now() + RINT[0] * 864e5 };
+  }
+  addXP(20 + G.lives * 5); bumpStreak(); save(); dayMark("lesson");
+  html(`<div class="bar"><button class="x" id="quit" type="button" aria-label="Chiqish">×</button><h2>${rec ? "Yangi rekord!" : "O'yin tugadi"}</h2></div>
+    <div class="gbig">${rec ? "🏆" : "🎉"}</div><div class="score">⭐ ${G.score}</div>
+    <p class="center muted">${"❤️".repeat(G.lives)}${"🤍".repeat(G.max - G.lives)} · eng uzun combo 🔥 ${G.best}${rec && prev ? ` · eski rekord ${prev}` : !rec && prev ? ` · rekord ${prev}` : ""}</p>
+    <p class="center"><span class="xpgain">+${20 + G.lives * 5} XP</span></p>
+    <div class="grow"></div>
+    <button class="btn ghost" id="rt" type="button">Yana o'ynash (rekord uchun)</button>
+    <button class="btn main" id="go" type="button">Davom etish</button>`);
+  ustozEvent("goyin", { pass: true });
+  $("quit").onclick = yBack;
+  $("go").onclick = yBack;
+  $("rt").onclick = () => gOyin(U);
 }
