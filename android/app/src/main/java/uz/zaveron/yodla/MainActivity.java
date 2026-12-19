@@ -377,6 +377,10 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
                     startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg)));
                 }
+            } else if ("admin".equals(k)) {
+                startActivity(new Intent(android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+                        .putExtra(android.app.admin.DevicePolicyManager.EXTRA_DEVICE_ADMIN, new android.content.ComponentName(this, Himoya.class))
+                        .putExtra(android.app.admin.DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Yoqsang, Yodla'ni dangasalik paytida o'chirib tashlab bo'lmaydi: avval shu himoyani sozlamalardan olib tashlash kerak, dars vaqtida esa sozlamalar yopiq."));
             } else if ("ilova".equals(k)) {
                 startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg)));
             }

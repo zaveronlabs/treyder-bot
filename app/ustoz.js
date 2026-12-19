@@ -502,6 +502,7 @@ function ustozHome() {
   $("uhub").onclick = () => { if (uGate()) return ustozLock("hub"); IEFROM = "ustoz"; ieHub(); };
   uBindPhone(); yBindHome();
   if ($("qset")) $("qset").onclick = () => qulfView();
+  if ($("qadm")) $("qadm").onclick = () => { try { NATIVE.qulfRuxsat("admin"); } catch {} };
   uSync();
 }
 function uRefresh() {
@@ -891,6 +892,7 @@ function qHomeCard() {
   if (!qOn()) return "";
   const h = qHolat() || {};
   if (!h.xizmat) return `<section class="card uphone"><b>📵 Telefon qulfi ishlamayapti</b><span class="muted">Telefon sozlamalarida "Yodla qulfi" o'chib qolgan. Qayta yoq.</span><button class="btn main" id="qset" type="button">Tuzatish</button></section>`;
+  if (h.admin === false) return `<section class="card uphone"><b>🛡 Yodla himoyasini yoq</b><span class="muted">Shunda dangasalik tutgan paytda Yodla'ni o'chirib tashlab bo'lmaydi.</span><button class="btn main" id="qadm" type="button">Yoqish</button></section>`;
   if (qUsul() === "joy" && !h.uyJoy) return `<section class="card uphone"><b>📵 Uy belgilanmagan</b><span class="muted">Uyda turib uyni xaritada belgila, aks holda qulf qachon uydaligingni bilmaydi.</span><button class="btn main" id="qset" type="button">Belgilash</button></section>`;
   if (qUsul() === "joy" && !h.joyYoniq) return `<section class="card uphone"><b>📍 Joylashuv o'chiq</b><span class="muted">Qulf uyga kelganingni bila olmaydi, shuning uchun ${esc(ucfg().main)} da baribir qulflanadi. Yoqib qo'y.</span><button class="btn main" id="qset" type="button">Ochish</button></section>`;
   if (h.dam > Date.now()) return `<section class="card uphone"><b>🚿 Uydasan! Avval yuvin, keyin ovqatlan</b><span class="muted">${hhmm(h.dam)} da dars boshlanadi, o'shanda telefon qulflanadi. Xohlasang, hozir ham boshlashing mumkin.</span></section>`;
@@ -908,6 +910,7 @@ function qulfView() {
   let n = 1;
   const steps = [r("xizmat", h.xizmat, `${n++}. Yodla qulfini yoqish`, "Ochilgan ro'yxatdan «Yodla qulfi»ni top (ba'zan «Yuklab olingan ilovalar» ichida) va yoq."),
     `<span class="muted small">Agar «Cheklangan sozlama» desa: Yodla sozlamalari → yuqoridagi ⋮ → «Cheklangan sozlamalarga ruxsat berish», keyin 1-tugmani qayta bos.</span><button class="btn ghost" id="qapp" type="button">Yodla sozlamalari</button>`];
+  steps.push(r("admin", !!h.admin, `${n++}. Yodla himoyasi`, "Yoqsang, Yodla'ni o'chirib tashlash (uninstall) uchun avval shu himoyani olib tashlash kerak bo'ladi. Dars vaqtida sozlamalar yopiq."));
   if (joy) {
     steps.push(r("joy", h.joyRux && h.fon, `${n++}. Joylashuvga ruxsat: «Doim ruxsat berish»`, "Uyga kelganingni bilish uchun. Ikki marta so'rashi mumkin: ikkinchisida «Doim ruxsat berish»ni tanla."));
     steps.push(r("gps", h.joyYoniq, `${n++}. Telefonda joylashuvni yoqish`, "Yuqoridan pastga tortganda chiqadigan «Joylashuv» doim yoqiq tursin."));

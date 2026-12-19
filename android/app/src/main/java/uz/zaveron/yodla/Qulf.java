@@ -709,6 +709,7 @@ public class Qulf extends AccessibilityService {
             Holat x = hisobla(c, false);
             o.put("xizmat", yoqilgan(c));
             o.put("ozYoqar", ozYoqaOladi(c));
+            try { o.put("admin", ((android.app.admin.DevicePolicyManager) c.getSystemService(Context.DEVICE_POLICY_SERVICE)).isAdminActive(new ComponentName(c, Himoya.class))); } catch (Exception e) { o.put("admin", false); }
             o.put("joy", c.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED);
             o.put("fon", Build.VERSION.SDK_INT < 29 || c.checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED);
             o.put("uyBor", !p.getString("ssid", "").isEmpty() || !p.getString("iz", "").isEmpty());
