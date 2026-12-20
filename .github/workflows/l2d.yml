@@ -7,6 +7,8 @@ permissions:
 jobs:
   r:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Modellar va kutubxonalar
@@ -14,15 +16,15 @@ jobs:
           git clone --depth 1 https://github.com/Live2D/CubismWebSamples cws
           mkdir -p web/models web/lib
           cp -r cws/Samples/Resources/* web/models/ || true
-          mkdir -p zip x
-          for p in 674 13285 13527 13384 13340 13329 13516 13461 13549 13505; do
-            curl -sL -A "Mozilla/5.0" "https://www.live2d.com/en/?p=$p" | grep -oiE 'https?://[^"'"'"' ]+\.zip' >> natija/zip_havolalar.txt || true
+          for r in $(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/orgs/Live2D/repos?per_page=100" | jq -r '.[].name'); do
+            br=$(curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/Live2D/$r | jq -r .default_branch)
+            curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Live2D/$r/git/trees/$br?recursive=1" | jq -r '.tree[]?.path' | grep -i "model3.json$" | sed "s#^#$r $br #"
+          done | tee natija/repo_modellar.txt
+          grep -vi "Samples/Resources/\(Haru\|Hiyori\|Mao\|Rice\|Mark\|Natori\|Ren\|Wanko\)/" natija/repo_modellar.txt | grep -vi "natori\|miku\|unity\|tsumiki" | while read r br pth; do
+            d=$(dirname "$pth"); n=$(basename "$pth" .model3.json); [ -e web/models/$n ] && continue
+            [ -d "rp_$r" ] || git clone -q --depth 1 -b $br https://github.com/Live2D/$r rp_$r || continue
+            mkdir -p web/models/$n; cp -r "rp_$r/$d"/. web/models/$n/
           done
-          sort -u natija/zip_havolalar.txt -o natija/zip_havolalar.txt; cat natija/zip_havolalar.txt
-          i=0; while read u; do i=$((i+1)); case "$u" in *[Mm]iku*|*[Uu]nity*|*natori*|*tsumiki*|*chitose*|*mark*|*gantz*|*tororo*|*wanko*) continue;; esac
-            curl -sL -A "Mozilla/5.0" -o zip/$i.zip "$u" && mkdir -p x/$i && (cd x/$i && unzip -q -o ../../zip/$i.zip) || echo "xato $u"; done < natija/zip_havolalar.txt
-          find x -name "*.model3.json" | tee natija/topilgan.txt
-          while read m; do d=$(dirname "$m"); n=$(basename "$m" .model3.json); k="$n"; [ -e web/models/$k ] && k="${n}_2"; mkdir -p web/models/$k; cp -r "$d"/. web/models/$k/; [ "$n" != "$k" ] && cp "web/models/$k/$n.model3.json" "web/models/$k/$k.model3.json"; done < natija/topilgan.txt
           ls web/models
           curl -sL -o web/lib/core.js https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js
           ls -l web/lib
@@ -34,6 +36,7 @@ jobs:
         run: |
           (cd web && python3 -m http.server 8777 >/dev/null 2>&1 &)
           sleep 1
+          node qidir.js || true; cat natija/sahifa_havolalar.txt
           SKIP=Haru,Hiyori,Mao,Rice,Mark,Natori,Ren,Wanko node ren.js
       - name: Saqlash
         if: always()
