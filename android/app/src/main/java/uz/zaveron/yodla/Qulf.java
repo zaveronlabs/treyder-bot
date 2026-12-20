@@ -60,7 +60,7 @@ public class Qulf extends AccessibilityService {
     static volatile Qulf men;
     static final long UZOQ = 30 * 60000L;        // uydan shuncha vaqt uzoqda bo'lsa (ekran yoniq), qulf yechiladi
     static final long FAVQ = 10 * 60000L;        // favqulodda ochish: 10 daqiqa
-    static final int FAVQ_HAFTA = 2;             // haftasiga 2 marta
+    static final int FAVQ_HAFTA = 1;             // haftasiga 1 marta (Gojo 2026-12-20: majburlash kuchliroq bo'lsin)
     static final long FAVQ_KUT = 60000L;         // ochishdan oldin 1 daqiqa kutish
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("qulf", Context.MODE_PRIVATE); }
@@ -432,12 +432,34 @@ public class Qulf extends AccessibilityService {
                 JSONObject w = uq.getJSONObject(i);
                 if (w.optLong("a") <= now && now < w.optLong("b")) { rej = "uyqu"; k = "uyqu|" + w.optLong("a"); gacha = w.optLong("b"); s = w.optLong("a"); break; }
             }
+            boolean har2 = false;
+            if (rej.isEmpty()) {
+                // QARZ: eng oxirgi o'tib ketgan asosiy dars qilinmagan bo'lsa, keyingi asosiy dars bajarilguncha telefon uyda doim qulf,
+                // 20:00 dan keyin esa joylashuvdan qat'i nazar (uydan qochib qutulib bo'lmaydi). Uyqu qulfi baribir ustun.
+                JSONArray dr = q.optJSONArray("dars");
+                JSONObject oxirgi = null, keyingi = null;
+                if (dr != null) for (int i = 0; i < dr.length(); i++) {
+                    JSONObject w = dr.getJSONObject(i);
+                    if (!w.optBoolean("m")) continue;
+                    if (w.optLong("b") <= now) { if (oxirgi == null || w.optLong("b") > oxirgi.optLong("b")) oxirgi = w; }
+                    else if (!w.optBoolean("f") && !bajarilgan(j, w.optString("k")) && (keyingi == null || w.optLong("b") < keyingi.optLong("b"))) keyingi = w;
+                }
+                if (oxirgi != null && keyingi != null && !oxirgi.optBoolean("f") && !bajarilgan(j, oxirgi.optString("k"))) {
+                    Calendar kk = Calendar.getInstance();
+                    kk.setTimeInMillis(now);
+                    kk.set(Calendar.HOUR_OF_DAY, 20); kk.set(Calendar.MINUTE, 0); kk.set(Calendar.SECOND, 0); kk.set(Calendar.MILLISECOND, 0);
+                    rej = "dars"; k = keyingi.optString("k"); gacha = keyingi.optLong("b");
+                    t = "⚠️ Qarz: oxirgi dars qilinmagan. " + keyingi.optString("t");
+                    s = kk.getTimeInMillis(); aD = s;
+                    har2 = now >= s;
+                }
+            }
             if (rej.isEmpty()) {
                 JSONArray dr = q.optJSONArray("dars");
                 if (dr != null) for (int i = 0; i < dr.length(); i++) {
                     JSONObject w = dr.getJSONObject(i);
                     String wk = w.optString("k");
-                    if (w.optLong("a") <= now && now < w.optLong("b") && !bajarilgan(j, wk)) { rej = "dars"; k = wk; t = w.optString("t"); gacha = w.optLong("b"); s = w.optLong("s", w.optLong("a")); aD = w.optLong("a"); break; }
+                    if (w.optLong("a") <= now && now < w.optLong("b") && !w.optBoolean("f") && !bajarilgan(j, wk)) { rej = "dars"; k = wk; t = w.optString("t"); gacha = w.optLong("b"); s = w.optLong("s", w.optLong("a")); aD = w.optLong("a"); break; }
                 }
             }
             // GPS: uyda ekani aniq bo'lsa qulf; joy noma'lum bo'lsa (joylashuv o'chiq) dars vaqtidan boshlab baribir qulf;
@@ -445,6 +467,7 @@ public class Qulf extends AccessibilityService {
             boolean uzoqda;
             if (x.joyRejim) { x.uy = joy == 1 || (joy == 0 && s > 0 && now >= s); uzoqda = joy == -1; }
             else { x.uy = har || uydami(c); uzoqda = !x.uy; }
+            if (har2) { x.uy = true; uzoqda = false; }
             x.oyna = !rej.isEmpty();
             if (x.oyna && x.sinovKun && k.equals(p.getString("ochiqK", ""))) return x;   // sinov kunlarida ochib qo'yilgan
             String latch = p.getString("latch", "");

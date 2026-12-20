@@ -363,7 +363,7 @@ function uEvents() {
 }
 function uDoneKeys() {
   const out = [];
-  for (let k = 0; k < 14; k++) {
+  for (let k = -3; k < 14; k++) {
     const mid = addDays(Date.now(), k) + 12 * 3600000, rec = S.ust.days[todayStr(mid)];
     if (rec) uBlocks(mid).forEach((b) => { if (rec.fin[b.id] || rec.exc[b.id]) out.push(b.key); });
   }
@@ -626,7 +626,7 @@ function ustozIntro(first) {
       <li>Telefon vaqtida eslatadi va boshlamaguningcha qayta-qayta eslatadi.</li>
       <li>Bajarilmagan dars intizom foizini tushiradi va o'sha mavzu ertaga davom etadi.</li>
       <li>Haftasiga bitta uzrli sabab mumkin.</li>
-      <li>Jadvalni o'zgartirish ertadan, Ustozni o'chirish esa 24 soatdan keyin kuchga kiradi.</li>
+      <li>Jadvalni o'zgartirish ertadan, Ustozni o'chirish esa 7 kundan keyin kuchga kiradi.</li>
     </ol></section>
     <section class="card"><b>Jadvalingni tekshir</b>${uTimeFields(c)}</section>
     <section class="card"><b>Maqsad va imtihon</b>
@@ -681,7 +681,7 @@ function ustozSettings() {
     <section class="card"><b>📵 Telefon qulfi</b><span class="muted">${qOn() ? "Yoqilgan. " + esc(qHolatMatn()) : "Uyda dars tugaguncha va kechasi telefonni qulflaydi."}</span><button class="btn ghost" id="uqulf" type="button">${qOn() ? "Ochish" : "Sozlash"}</button></section>
     <section class="card"><b>Ustozni to'xtatish</b>
       ${u.offAt ? `<span class="muted">Ustoz ${hhmm(u.offAt)} da (${dateUz(u.offAt)}) o'chadi. Fikringdan qaytsang, bekor qil.</span><button class="btn main" id="uon" type="button">Bekor qilish, davom etamiz</button>`
-        : `<span class="muted">O'chirish 24 soatdan keyin kuchga kiradi. Bu vaqtda hamma qoidalar ishlayveradi.</span><button class="btn ghost" id="uoff" type="button">O'chirish so'rovi</button>`}</section>
+        : `<span class="muted">O'chirish 7 kundan keyin kuchga kiradi. Bu vaqtda hamma qoidalar ishlayveradi.</span><button class="btn ghost" id="uoff" type="button">O'chirish so'rovi</button>`}</section>
     <section class="card"><b>Eski 6 oylik reja</b><span class="muted">Boblar, yutuqlar va tinglash rejasi.</span><button class="btn ghost" id="uold" type="button">Ochish</button></section>
   `);
   $("quit").onclick = ustozHome;
@@ -690,7 +690,7 @@ function ustozSettings() {
   on("[data-tg]", (e) => { u.target = +e.currentTarget.dataset.tg; save(); ustozSettings(); });
   on("[data-ex]", (e) => { u.exam = e.currentTarget.dataset.ex; save(); ustozSettings(); });
   if ($("utest")) $("utest").onclick = () => { try { NATIVE.ustozSinov(); lateToast("5 soniyadan keyin eslatma keladi"); } catch {} };
-  if ($("uoff")) $("uoff").onclick = () => { u.offAt = Date.now() + DAY; save(); ustozSettings(); };
+  if ($("uoff")) $("uoff").onclick = () => { u.offAt = Date.now() + 7 * DAY; save(); ustozSettings(); };
   if ($("uon")) $("uon").onclick = () => { delete u.offAt; save(); ustozSettings(); };
   $("uold").onclick = () => { if (uGate()) return ustozLock("plan"); planTabRaw(); };
   $("uqulf").onclick = () => qulfView();
@@ -852,19 +852,22 @@ function qWake(t) { const c = ucfg(t); return Math.max(0, hm(c.morn) - 10); }
 // qulf oynalari: dars (bugungi asosiy dars, kechki takror, dam olishda hafta yakuni) va uyqu
 function qWins() {
   const now = Date.now(), dars = [], uyqu = [], wifi = qUsul() !== "har";
-  for (let k = -1; k < 14; k++) {
+  for (let k = -3; k < 14; k++) {
     const mid = addDays(now, k) + 12 * 3600000, d0 = startOfDay(mid), c = ucfg(mid), dow = new Date(mid).getDay();
     const rec = S.ust.days[todayStr(mid)] || { fin: {}, exc: {} };
     let sl = hm(c.sleep) || 23 * 60;
     if (sl < 12 * 60) sl += 24 * 60;
     const a = d0 + sl * 60000, b = addDays(mid, 1) + qWake(addDays(mid, 1) + 12 * 3600000) * 60000;
     // dam olish kuni kechasi uyqu qulfi ham yo'q
-    if (b > now && b > a && dow !== uDam(c)) uyqu.push({ a, b });
+    if (k >= -1 && b > now && b > a && dow !== uDam(c)) uyqu.push({ a, b });
     for (const x of uBlocks(mid)) {
-      if (!x.core || x.passive || x.id === "ert" || rec.fin[x.id] || rec.exc[x.id] || x.dead <= now) continue;
+      if (!x.core || x.passive || x.id === "ert") continue;
+      const fin = !!(rec.fin[x.id] || rec.exc[x.id]);
+      // asosiy darslar o'tganlari bilan ham yuboriladi (m, f): telefon o'zi "qarz"ni aniqlaydi, ilova ochilmasa ham
+      if (fin || x.dead <= now) { if (x.main && k <= 0) dars.push({ a: x.start, s: x.start, b: x.dead, k: x.key, t: `${KIND[x.kind].ic} ${uTitle(x)}`, m: 1, f: fin ? 1 : 0 }); continue; }
       // ish kunlari asosiy dars uyga kelgan zahoti (17:00 dan keyin uy Wi-Fi'ga ulanganda yoki uyga yetib kelganda) boshlanadi
       const from = x.main && wifi && c.work.includes(dow) ? Math.min(x.start, d0 + 17 * 3600000) : x.start;
-      dars.push({ a: from, s: x.start, b: x.dead, k: x.key, t: `${KIND[x.kind].ic} ${uTitle(x)}` });
+      dars.push({ a: from, s: x.start, b: x.dead, k: x.key, t: `${KIND[x.kind].ic} ${uTitle(x)}`, m: x.main ? 1 : 0 });
     }
   }
   return { dars, uyqu };
@@ -929,8 +932,9 @@ function qulfView() {
       <li>${esc(c.eve)} dagi qisqa takror ham shunday: tugatsang, telefon ochiladi.</li>
       <li>Dam olish kunlari dars ${esc(c.wk)} dan boshlanadi.</li>
       <li><b>${esc(c.sleep)} dan ${wake} gacha</b> telefon uxlaydi: faqat qo'ng'iroq va budilnik.</li>
-      <li>Qo'ng'iroq har doim mumkin. Juda zarur bo'lsa, haftasiga 2 marta 10 daqiqaga favqulodda ochsa bo'ladi.</li>
-      <li>Qulfni o'chirish 24 soatdan keyin kuchga kiradi.</li>
+      <li>Qo'ng'iroq har doim mumkin. Juda zarur bo'lsa, haftasiga 1 marta 10 daqiqaga favqulodda ochsa bo'ladi.</li>
+      <li><b>Qarz:</b> dars qoldirilsa, keyingi dars bajarilguncha telefon uyda doim qulf, 20:00 dan keyin esa qayerda bo'lsang ham.</li>
+      <li>Qulfni o'chirish 7 kundan keyin kuchga kiradi.</li>
     </ol></section>
     ${qon ? `<section class="card"><b>Holat</b><span class="muted">${esc(qHolatMatn(h))}</span>${qSinovda() ? `<span class="muted small">🧪 Sinov kunlari: ${esc(dateUz(qSinovGacha() - 60000))} oxirigacha qulf oynasida «🔓 Ochish» tugmasi bor, o'chirish ham darhol bo'ladi.</span>` : ""}</section>` : ""}
     <section class="card"><b>Uyda ekaningni qanday bilsin</b>
@@ -941,7 +945,7 @@ function qulfView() {
     <section class="card"><b>Sozlash (bir marta)</b>${steps.join("")}</section>
     ${h.xizmat ? `<button class="btn ghost" id="qtest" type="button">Sinab ko'rish: 1 daqiqa qulf</button>` : ""}
     ${qon ? (q.offAt ? `<section class="card"><span class="muted">Qulf ${hhmm(q.offAt)} da (${dateUz(q.offAt)}) o'chadi.</span><button class="btn main" id="qon" type="button">Bekor qilish, qulf qolsin</button></section>`
-        : `<button class="btn ghost" id="qoff" type="button">${qSinovda() ? "O'chirish" : "O'chirish so'rovi (24 soatdan keyin)"}</button>`)
+        : `<button class="btn ghost" id="qoff" type="button">${qSinovda() ? "O'chirish" : "O'chirish so'rovi (7 kundan keyin)"}</button>`)
       : `<button class="btn main" id="qon" type="button" ${ready ? "" : "disabled"}>Qulfni yoqish</button>${ready ? "" : `<p class="center muted small">Avval yuqoridagi qadamlarni bajar.</p>`}`}
   `);
   $("quit").onclick = ustozSettings;
@@ -974,7 +978,7 @@ function qulfView() {
   $("qapp").onclick = () => { try { NATIVE.qulfRuxsat("ilova"); } catch {} };
   if ($("qtest")) $("qtest").onclick = () => { try { NATIVE.qulfSinov(); lateToast("Telefon 1 daqiqaga qulf. Boshqa ilovani ochib ko'r."); } catch {} };
   if ($("qon")) $("qon").onclick = () => { if (!qon && !ready) return; q.on = true; delete q.offAt; save(); uSync(); lateToast("📵 Telefon qulfi yoqildi"); qulfView(); };
-  if ($("qoff")) $("qoff").onclick = () => { if (qSinovda()) { q.on = false; delete q.offAt; } else q.offAt = Date.now() + DAY; save(); uSync(); qulfView(); };
+  if ($("qoff")) $("qoff").onclick = () => { if (qSinovda()) { q.on = false; delete q.offAt; } else q.offAt = Date.now() + 7 * DAY; save(); uSync(); qulfView(); };
 }
 window.yodlaQulfUy = (r) => {
   if (r && r.ok) lateToast(`📍 Uy belgilandi ✓${r.aniq ? ` <small>(±${r.aniq} m)</small>` : ""}`);
