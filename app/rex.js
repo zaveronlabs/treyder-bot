@@ -84,7 +84,7 @@ function rexView() {
     <section class="panel hero rexhero"><div class="rexbig">${ism.slice(0, 1)}</div>
       <div><h2>${ism}</h2><p>${h.yoniq ? (holat || "Yoningda. Pufakcha ekran chetida turadi.") : "O'chiq"}</p></div></section>
     ${h.kalit ? "" : kalitCard}
-    ${h.kalit && h.xato ? `<section class="card"><b>⚠ Oxirgi xato</b><span class="muted small">${esc(h.xato)}</span></section>` : ""}
+    ${h.kalit && h.xato ? `<section class="card"><b>⚠ Oxirgi xato</b><span class="muted small" style="white-space:pre-wrap">${esc(h.xato)}</span></section>` : ""}
     ${h.kalit && !h.yoniq ? `<button class="btn main" id="rexon" type="button">${ism}ni yoqish</button>` : ""}
     ${h.kalit ? `<section class="card"><b>Suhbat</b><div class="rexchat" id="rexchat">${rexChat(h)}</div>
       <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button">➤</button><button class="btn main rexsq" id="rexg" type="button">🎙</button></div>

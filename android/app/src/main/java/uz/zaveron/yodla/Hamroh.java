@@ -666,7 +666,7 @@ public class Hamroh extends Service {
     static final class Aql {
         static final class Xato extends Exception { Xato(String m) { super(m); } }
 
-        static final String[] MODELLAR = {"gemini-3.8-flash", "gemini-4-hydrogen", "gemini-flash-latest", "gemini-3.6-flash", "gemini-2.5-flash",
+        static final String[] MODELLAR = {"gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-flash-latest", "gemini-3.6-flash", "gemini-2.5-flash",
                 "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"};
         static final String[] OVOZ_MODELLAR = {"gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"};
 
@@ -805,7 +805,7 @@ public class Hamroh extends Service {
             JSONObject sxema = new JSONObject().put("type", "OBJECT").put("properties", new JSONObject()
                     .put("eshitdim", new JSONObject().put("type", "STRING"))
                     .put("qismlar", new JSONObject().put("type", "ARRAY").put("items", new JSONObject().put("type", "OBJECT")
-                            .put("properties", new JSONObject().put("til", new JSONObject().put("type", "STRING").put("enum", new JSONArray().put("uz").put("en")))
+                            .put("properties", new JSONObject().put("til", new JSONObject().put("type", "STRING"))
                                     .put("matn", new JSONObject().put("type", "STRING")))
                             .put("required", new JSONArray().put("til").put("matn"))))
                     .put("esla", new JSONObject().put("type", "STRING")))
@@ -831,7 +831,7 @@ public class Hamroh extends Service {
             JSONObject js = new JSONObject().put("type", "object").put("properties", new JSONObject()
                     .put("eshitdim", new JSONObject().put("type", "string"))
                     .put("qismlar", new JSONObject().put("type", "array").put("items", new JSONObject().put("type", "object")
-                            .put("properties", new JSONObject().put("til", new JSONObject().put("type", "string").put("enum", new JSONArray().put("uz").put("en")))
+                            .put("properties", new JSONObject().put("til", new JSONObject().put("type", "string"))
                                     .put("matn", new JSONObject().put("type", "string")))
                             .put("required", new JSONArray().put("til").put("matn"))))
                     .put("esla", new JSONObject().put("type", "string")))
@@ -841,7 +841,7 @@ public class Hamroh extends Service {
                     .put("system_instruction", tizim(hm, c))
                     .put("generation_config", new JSONObject().put("temperature", 0.9))
                     .put("response_format", new JSONObject().put("type", "text").put("mime_type", "application/json").put("schema", js))
-                    .put("store", false);
+;
             String javob = sora(c, tana, ia, MODELLAR, "model");
             try { return new JSONObject(tozalaJson(javob)); } catch (Exception e) { return new JSONObject().put("javob", javob); }
         }
@@ -866,6 +866,7 @@ public class Hamroh extends Service {
             // Interactions yo'li oxirgi marta ishlagan bo'lsa, birinchi o'sha sinaladi (nav'da old turibdi)
             boolean limit = false, tarmoq = false;
             String oxirgi = "";
+            StringBuilder hammasi = new StringBuilder();
             for (String yol : nav) {
                 boolean iaYol = yol.startsWith("ia:");
                 if (iaYol && ia == null) continue;
@@ -900,6 +901,7 @@ public class Hamroh extends Service {
                     }
                     String qisqa = xatoMatn(r);
                     oxirgi = (iaYol ? "IA " : "") + m + " " + kod[0] + ": " + qisqa;
+                    hammasi.append("• ").append(oxirgi).append('\n');
                     if (r.contains("API_KEY_INVALID") || r.contains("API key not valid") || r.contains("API key expired"))
                         { p.edit().putString("xato", oxirgi).apply(); throw new Xato("Gemini kaliti ishlamadi (" + qisqa + "). " + ism(c) + " sahifasida kalitni qaytadan qo'y."); }
                     if (kod[0] == 429) { limit = true; break; }
@@ -907,16 +909,16 @@ public class Hamroh extends Service {
                     break;   // 404, 400, 403, 5xx: keyingi yo'l
                 }
             }
-            p.edit().putString("xato", oxirgi).apply();
+            p.edit().putString("xato", hammasi.length() > 0 ? hammasi.toString().trim() : oxirgi).apply();
             if (limit) throw new Xato("Bugungi bepul limit tugadi. Biroz dam ol, keyinroq yana gaplashamiz.");
             if (tarmoq && oxirgi.startsWith("tarmoq")) throw new Xato("Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r.");
-            throw new Xato("Gemini javob bermadi. Xato: " + oxirgi);
+            throw new Xato("Gemini javob bermadi. Sababi Rex sahifasidagi «Oxirgi xato» qismida.");
         }
 
         private static String xatoMatn(String r) {
             try {
                 JSONObject e = new JSONObject(r).optJSONObject("error");
-                if (e != null) { String m = e.optString("message", e.optString("status")); return m.length() > 160 ? m.substring(0, 160) : m; }
+                if (e != null) { String m = e.optString("message", e.optString("status")); return m.length() > 110 ? m.substring(0, 110) + "…" : m; }
             } catch (Exception x) { }
             return r.length() > 120 ? r.substring(0, 120) : r;
         }
