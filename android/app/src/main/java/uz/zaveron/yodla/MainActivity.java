@@ -313,7 +313,7 @@ public class MainActivity extends Activity {
                         .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true))
                         .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
                         .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
-                        .put("model", p.getString("model", "")).put("holat", Hamroh.men != null ? Hamroh.men.holat : 0)
+                        .put("model", p.getString("model", "")).put("xato", p.getString("xato", "")).put("holat", Hamroh.men != null ? Hamroh.men.holat : 0)
                         .put("tarix", Hamroh.Aql.tarix(MainActivity.this)).put("xotira", Hamroh.Aql.xotira(MainActivity.this));
                 return o.toString();
             } catch (Exception e) { return "{}"; }

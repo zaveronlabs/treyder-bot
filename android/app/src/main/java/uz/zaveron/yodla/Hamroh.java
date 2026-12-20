@@ -666,7 +666,7 @@ public class Hamroh extends Service {
     static final class Aql {
         static final class Xato extends Exception { Xato(String m) { super(m); } }
 
-        static final String[] MODELLAR = {"gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-4-hydrogen", "gemini-2.5-flash",
+        static final String[] MODELLAR = {"gemini-3.8-flash", "gemini-4-hydrogen", "gemini-flash-latest", "gemini-3.6-flash", "gemini-2.5-flash",
                 "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"};
         static final String[] OVOZ_MODELLAR = {"gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"};
 
@@ -815,8 +815,35 @@ public class Hamroh extends Service {
                     .put("contents", contents)
                     .put("generationConfig", new JSONObject().put("temperature", 0.9).put("maxOutputTokens", 2048)
                             .put("responseMimeType", "application/json").put("responseSchema", sxema));
-            String javob = sora(c, tana, MODELLAR, "model");
-            return new JSONObject(tozalaJson(javob));
+            // xuddi shu so'rov yangi Interactions API shaklida (tarix matn ko'rinishida)
+            StringBuilder tr = new StringBuilder();
+            for (int i = Math.max(0, t.length() - 20); i < t.length(); i++) {
+                JSONObject x = t.getJSONObject(i);
+                if (x.optLong("at") < chegara) continue;
+                tr.append("u".equals(x.optString("r")) ? "Gojo: " : ism(c) + ": ").append(x.optString("t")).append('\n');
+            }
+            JSONArray kirish = new JSONArray();
+            StringBuilder hz = new StringBuilder();
+            if (tr.length() > 0) hz.append("OLDINGI SUHBAT:\n").append(tr).append("\n");
+            for (int i = 0; i < hozir.length(); i++) { JSONObject x = hozir.getJSONObject(i); if (x.has("text")) hz.append(x.getString("text")).append('\n'); }
+            kirish.put(new JSONObject().put("type", "text").put("text", hz.toString().trim()));
+            if (wav != null) kirish.put(new JSONObject().put("type", "audio").put("mime_type", "audio/wav").put("data", Base64.encodeToString(wav, Base64.NO_WRAP)));
+            JSONObject js = new JSONObject().put("type", "object").put("properties", new JSONObject()
+                    .put("eshitdim", new JSONObject().put("type", "string"))
+                    .put("qismlar", new JSONObject().put("type", "array").put("items", new JSONObject().put("type", "object")
+                            .put("properties", new JSONObject().put("til", new JSONObject().put("type", "string").put("enum", new JSONArray().put("uz").put("en")))
+                                    .put("matn", new JSONObject().put("type", "string")))
+                            .put("required", new JSONArray().put("til").put("matn"))))
+                    .put("esla", new JSONObject().put("type", "string")))
+                    .put("required", new JSONArray().put("qismlar"));
+            JSONObject ia = new JSONObject()
+                    .put("input", kirish)
+                    .put("system_instruction", tizim(hm, c))
+                    .put("generation_config", new JSONObject().put("temperature", 0.9))
+                    .put("response_format", new JSONObject().put("type", "text").put("mime_type", "application/json").put("schema", js))
+                    .put("store", false);
+            String javob = sora(c, tana, ia, MODELLAR, "model");
+            try { return new JSONObject(tozalaJson(javob)); } catch (Exception e) { return new JSONObject().put("javob", javob); }
         }
 
         private static String tozalaJson(String s) {
@@ -826,58 +853,121 @@ public class Hamroh extends Service {
             return s;
         }
 
-        // modellarni navbat bilan sinaydi: ishlagani eslab qolinadi; limit tugasa keyingisiga o'tadi
-        static String sora(Context c, JSONObject tana, String[] modellar, String saqlash) throws Exception {
+        // modellarni navbat bilan sinaydi: avval klassik generateContent, ishlamasa yangi Interactions API.
+        // ishlagan model va yo'l eslab qolinadi; limit tugasa keyingisiga o'tadi; oxirgi xato ko'rsatiladi
+        static String sora(Context c, JSONObject tana, JSONObject ia, String[] modellar, String saqlash) throws Exception {
             SharedPreferences p = sp(c);
             String kalit = p.getString("kalit", "").trim();
             if (kalit.isEmpty()) throw new Xato("Avval Yodla'dagi " + ism(c) + " sahifasiga Gemini kalitini qo'y.");
             List<String> nav = new ArrayList<>();
             String old = p.getString(saqlash, "");
             if (!old.isEmpty()) nav.add(old);
-            for (String m : modellar) if (!nav.contains(m)) nav.add(m);
+            for (String m : modellar) { if (!nav.contains(m)) nav.add(m); if (ia != null && !nav.contains("ia:" + m)) nav.add("ia:" + m); }
+            // Interactions yo'li oxirgi marta ishlagan bo'lsa, birinchi o'sha sinaladi (nav'da old turibdi)
             boolean limit = false, tarmoq = false;
-            for (String m : nav) {
+            String oxirgi = "";
+            for (String yol : nav) {
+                boolean iaYol = yol.startsWith("ia:");
+                if (iaYol && ia == null) continue;
+                String m = iaYol ? yol.substring(3) : yol;
                 for (int urinish = 0; urinish < 2; urinish++) {
-                    JSONObject b = new JSONObject(tana.toString());
-                    if (urinish == 0 && "model".equals(saqlash)) {
-                        // tezroq javob uchun "o'ylash"ni kamaytiramiz (mos kelmasa, sozlamasiz qayta so'raymiz)
-                        if (m.contains("2.5")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingBudget", 0));
-                        else if (m.startsWith("gemini-3")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingLevel", "low"));
-                        else urinish = 1;
+                    JSONObject b;
+                    String url;
+                    if (iaYol) {
+                        b = new JSONObject(ia.toString()).put("model", m);
+                        if (urinish == 0) b.getJSONObject("generation_config").put("thinking_level", "low"); else urinish = 1;
+                        url = "https://generativelanguage.googleapis.com/v1beta/interactions";
+                    } else {
+                        b = new JSONObject(tana.toString());
+                        if (urinish == 0 && "model".equals(saqlash)) {
+                            // tezroq javob uchun "o'ylash"ni kamaytiramiz (mos kelmasa, sozlamasiz qayta so'raymiz)
+                            if (m.contains("2.5")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingBudget", 0));
+                            else if (m.startsWith("gemini-3")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingLevel", "low"));
+                            else urinish = 1;
+                        } else urinish = 1;
+                        url = "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent";
                     }
                     int[] kod = {0};
                     String r;
-                    try { r = post("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent", kalit, b.toString(), kod); }
-                    catch (java.io.IOException e) { tarmoq = true; break; }
+                    try { r = post(url, kalit, b.toString(), kod); }
+                    catch (java.io.IOException e) { tarmoq = true; oxirgi = "tarmoq: " + e.getMessage(); break; }
                     if (kod[0] == 200) {
-                        JSONObject j = new JSONObject(r);
-                        JSONArray cand = j.optJSONArray("candidates");
-                        if (cand == null || cand.length() == 0) break;
-                        JSONArray pp = cand.getJSONObject(0).optJSONObject("content") == null ? null : cand.getJSONObject(0).getJSONObject("content").optJSONArray("parts");
-                        if (pp == null) break;
-                        StringBuilder s = new StringBuilder();
-                        String audio = null;
-                        for (int i = 0; i < pp.length(); i++) {
-                            JSONObject x = pp.getJSONObject(i);
-                            if (x.optBoolean("thought")) continue;
-                            if (x.has("text")) s.append(x.getString("text"));
-                            JSONObject id = x.optJSONObject("inlineData");
-                            if (id == null) id = x.optJSONObject("inline_data");
-                            if (id != null) audio = id.optString("data");
-                        }
-                        if (!m.equals(old)) p.edit().putString(saqlash, m).apply();
-                        return audio != null ? audio : s.toString();
+                        String javob = iaYol ? iaMatn(r) : gcMatn(r);
+                        if (javob == null || javob.isEmpty()) { oxirgi = m + ": bo'sh javob"; break; }
+                        if (!yol.equals(old)) p.edit().putString(saqlash, yol).apply();
+                        p.edit().putString("xato", "").apply();
+                        return javob;
                     }
-                    if (kod[0] == 401 || (kod[0] == 403 && !r.contains("PERMISSION_DENIED")) || r.contains("API_KEY_INVALID") || r.contains("API key not valid"))
-                        throw new Xato("Gemini kaliti ishlamadi. " + ism(c) + " sahifasida kalitni tekshirib, qaytadan qo'y.");
+                    String qisqa = xatoMatn(r);
+                    oxirgi = (iaYol ? "IA " : "") + m + " " + kod[0] + ": " + qisqa;
+                    if (r.contains("API_KEY_INVALID") || r.contains("API key not valid") || r.contains("API key expired"))
+                        { p.edit().putString("xato", oxirgi).apply(); throw new Xato("Gemini kaliti ishlamadi (" + qisqa + "). " + ism(c) + " sahifasida kalitni qaytadan qo'y."); }
                     if (kod[0] == 429) { limit = true; break; }
-                    if (kod[0] == 400 && urinish == 0 && (r.contains("thinking") || r.contains("Thinking"))) continue;
-                    break;   // 404, 400, 5xx: keyingi model
+                    if (kod[0] == 400 && urinish == 0 && (r.toLowerCase(Locale.ROOT).contains("thinking"))) continue;
+                    break;   // 404, 400, 403, 5xx: keyingi yo'l
                 }
             }
+            p.edit().putString("xato", oxirgi).apply();
             if (limit) throw new Xato("Bugungi bepul limit tugadi. Biroz dam ol, keyinroq yana gaplashamiz.");
-            if (tarmoq) throw new Xato("Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r.");
-            throw new Xato("Gemini javob bermadi. Birozdan keyin qaytadan urinib ko'r.");
+            if (tarmoq && oxirgi.startsWith("tarmoq")) throw new Xato("Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r.");
+            throw new Xato("Gemini javob bermadi. Xato: " + oxirgi);
+        }
+
+        private static String xatoMatn(String r) {
+            try {
+                JSONObject e = new JSONObject(r).optJSONObject("error");
+                if (e != null) { String m = e.optString("message", e.optString("status")); return m.length() > 160 ? m.substring(0, 160) : m; }
+            } catch (Exception x) { }
+            return r.length() > 120 ? r.substring(0, 120) : r;
+        }
+
+        // generateContent javobidan matn yoki ovoz (base64)
+        private static String gcMatn(String r) throws Exception {
+            JSONObject j = new JSONObject(r);
+            JSONArray cand = j.optJSONArray("candidates");
+            if (cand == null || cand.length() == 0) return null;
+            JSONObject ct = cand.getJSONObject(0).optJSONObject("content");
+            JSONArray pp = ct == null ? null : ct.optJSONArray("parts");
+            if (pp == null) return null;
+            StringBuilder s = new StringBuilder();
+            String audio = null;
+            for (int i = 0; i < pp.length(); i++) {
+                JSONObject x = pp.getJSONObject(i);
+                if (x.optBoolean("thought")) continue;
+                if (x.has("text")) s.append(x.getString("text"));
+                JSONObject id = x.optJSONObject("inlineData");
+                if (id == null) id = x.optJSONObject("inline_data");
+                if (id != null) audio = id.optString("data");
+            }
+            return audio != null ? audio : s.toString();
+        }
+
+        // Interactions javobi: model yozgan matn bo'laklari (o'ylash qismlari tashlanadi)
+        static String iaMatn(String r) throws Exception {
+            JSONObject j = new JSONObject(r);
+            String ot = j.optString("output_text", j.optString("outputText", ""));
+            if (!ot.isEmpty()) return ot;
+            List<String> t = new ArrayList<>();
+            yig(j, t, false);
+            return t.isEmpty() ? null : t.get(t.size() - 1);
+        }
+
+        private static void yig(Object o, List<String> t, boolean fikr) throws Exception {
+            if (o instanceof JSONObject) {
+                JSONObject x = (JSONObject) o;
+                String tur = x.optString("type", "").toLowerCase(Locale.ROOT);
+                boolean f = fikr || tur.contains("thought") || tur.contains("thinking") || x.optBoolean("thought") || tur.contains("input") || tur.startsWith("user");
+                if (!f && "text".equals(tur) && x.has("text")) t.add(x.optString("text"));
+                for (java.util.Iterator<String> it = x.keys(); it.hasNext(); ) {
+                    String k = it.next();
+                    if (k.equals("input") || k.equals("system_instruction")) continue;
+                    Object v = x.get(k);
+                    if (v instanceof JSONObject || v instanceof JSONArray) yig(v, t, f);
+                }
+            } else if (o instanceof JSONArray) {
+                JSONArray a = (JSONArray) o;
+                for (int i = 0; i < a.length(); i++) yig(a.get(i), t, fikr);
+            }
         }
 
         static String post(String url, String kalit, String tana, int[] kod) throws java.io.IOException {
@@ -888,6 +978,7 @@ public class Hamroh extends Service {
             u.setDoOutput(true);
             u.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             u.setRequestProperty("x-goog-api-key", kalit);
+            if (url.endsWith("/interactions")) u.setRequestProperty("Api-Revision", "2026-05-20");
             try (OutputStream o = u.getOutputStream()) { o.write(tana.getBytes(StandardCharsets.UTF_8)); }
             kod[0] = u.getResponseCode();
             InputStream in = kod[0] >= 400 ? u.getErrorStream() : u.getInputStream();
@@ -907,7 +998,7 @@ public class Hamroh extends Service {
                         .put("contents", new JSONArray().put(new JSONObject().put("parts", new JSONArray().put(qism(matn)))))
                         .put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO"))
                                 .put("speechConfig", new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", "Orus")))));
-                String b64 = sora(c, tana, OVOZ_MODELLAR, "ovozModel");
+                String b64 = sora(c, tana, null, OVOZ_MODELLAR, "ovozModel");
                 if (b64 == null || b64.isEmpty()) return null;
                 return Base64.decode(b64, Base64.DEFAULT);
             } catch (Exception e) { return null; }
