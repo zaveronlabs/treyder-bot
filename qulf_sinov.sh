@@ -4,13 +4,33 @@ P=uz.zaveron.yodla
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
 adb install -r new.apk; echo "ORNATISH=$?"
-adb shell am start -n $P/.MainActivity
-sleep 12
-adb exec-out screencap -p > natija/0_yodla.png
-adb shell dpm set-active-admin $P/.Himoya 2>&1 | tee natija/admin.txt
-adb shell dumpsys device_policy | grep -i -A2 "himoya" | head -5 | tee -a natija/admin.txt
-echo "--- uninstall (muvaffaqiyatsiz bo'lishi kerak):" | tee -a natija/admin.txt
-adb uninstall $P 2>&1 | tee -a natija/admin.txt
-adb shell pm list packages | grep -c $P | tee -a natija/admin.txt
-adb logcat -d | grep -iE "FATAL|AndroidRuntime.*yodla" | tail -20 > natija/logcat.txt
+adb shell pm grant $P android.permission.RECORD_AUDIO
+adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb logcat -c
+adb shell am start -n $P/.MainActivity --ez rexSinov true
+sleep 30
+adb exec-out screencap -p > natija/1_rex_sinov.png
+echo "--- Edge ovoz sinovi (bayt):" | tee natija/rex.txt
+adb shell cat /sdcard/Android/data/$P/files/rex_sinov.txt | tee -a natija/rex.txt
+echo "--- xizmat:" | tee -a natija/rex.txt
+adb shell dumpsys activity services $P/.Hamroh | grep -iE "ServiceRecord|isForeground|foregroundServiceType|types=" | head -5 | tee -a natija/rex.txt
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+adb exec-out screencap -p > natija/2_bosh_ekran_pufak.png
+adb shell dumpsys window windows | grep -iE "Window\{.*$P" | head -5 | tee -a natija/rex.txt
+# pufakchani bosish (o'ng chet, ekranning 1/3 qismi)
+W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
+D=$(adb shell wm density | grep -oE '[0-9]+' | tail -1)
+X=$(( W - 64*D/160 + 28*D/160 )); Y=$(( H/3 + 28*D/160 ))
+echo "bosish $X $Y" | tee -a natija/rex.txt
+adb shell input tap $X $Y
+sleep 2
+adb exec-out screencap -p > natija/3_bosildi.png
+sleep 10
+adb exec-out screencap -p > natija/4_keyin.png
+adb shell am start -n $P/.MainActivity --es sahifa rex
+sleep 5
+adb exec-out screencap -p > natija/5_rex_sahifa.png
+adb logcat -d | grep -iE "FATAL|AndroidRuntime|Hamroh|EdgeOvoz" | tail -40 > natija/logcat.txt
 cat natija/logcat.txt
