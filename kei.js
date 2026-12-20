@@ -55,7 +55,18 @@
     m.x = W * (chap ? 1 - POZ.x : POZ.x); m.y = H * POZ.y;
   }
 
+  function korinish() {
+    const c = document.getElementById('c');
+    if (Q.get('ramka') === '1') {
+      document.body.style.cssText += ';border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#5eead4,#0f766e);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)';
+      c.style.webkitMaskImage = c.style.maskImage = 'none';
+    } else if (POZ.teskari) {
+      c.style.webkitMaskImage = c.style.maskImage = 'linear-gradient(to top,#000 72%,transparent 98%)';
+    }
+  }
+
   async function boshla() {
+    korinish();
     app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 2.5), autoDensity: true });
     app.ticker.maxFPS = num('fps', 30);
     m = await PIXI.live2d.Live2DModel.from('model/Kei_basic.model3.json', { autoInteract: false });

@@ -4,12 +4,10 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const p = await b.newPage({ viewport: { width: 150, height: 175 }, deviceScaleFactor: 2.75 });
   p.on('console', (m) => console.log('cons', m.text()));
   const V = {
-    T1: [130, 170, 'teskari=1&fw=1&r=172&s=1.05&x=0.45&y=0.30&ay=0.42'],
-    T2: [130, 170, 'teskari=1&fw=-1&r=172&s=1.05&x=0.45&y=0.30&ay=0.42'],
-    T3: [130, 170, 'teskari=1&r=172&s=1.05&x=0.45&y=0.30&ay=0.42'],
+    T1: [130, 170, 'teskari=1&fw=1&r=174&s=1.1&x=0.52&y=0.22&ay=0.42'],
     Y: [150, 165, 'r=0&s=0.95&x=0.5&y=0.40&ay=0.42'],
     M: [100, 170, 'r=-8&s=1.25&x=0.85&y=0.42&ay=0.42'],
-    R: [110, 110, 'r=-6&s=1.35&x=0.5&y=0.52&ay=0.42'],
+    R: [96, 96, 'ramka=1&r=0&s=1.25&x=0.5&y=0.62&ay=0.42'],
   };
   for (const [k, [w, h, q]] of Object.entries(V)) {
     await p.setViewportSize({ width: w, height: h });
