@@ -2,7 +2,7 @@
 (function () {
   const Q = new URLSearchParams(location.search);
   const num = (k, d) => (Q.has(k) ? Number(Q.get(k)) : d);
-  const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong' };
+  const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong', fw: Q.has('fw') ? Number(Q.get('fw')) : null, teskari: Q.get('teskari') === '1' };
   let app, m, cm, holat = 'tinch', og = 0, ogT = -9, ogK = 0, tegT = -9, qaraX = -0.35, qaraY = -0.15, sakrash = 0;
   const t0 = performance.now();
   const yoq = (a, b, k) => a + (b - a) * k;
@@ -36,6 +36,12 @@
     qoy('ParamMouthOpenY', ogK);
     sakrash = yoq(sakrash, 0, 0.08);
     try { cm.setPartOpacityById('Part8', 0); } catch (e) {} // "Basic" yozuvi
+    if (POZ.teskari) {
+      // teskari osilganda sochlar "pastga" (boshdan uzoqqa) tushib, mayatnikdek chayqaladi
+      const sw = Math.sin(t * 1.1), sw2 = Math.sin(t * 1.1 - 0.6);
+      qoy('ParamHairFront', 0.5 * sw); qoy('ParamHairSide', 0.6 * sw2); qoy('ParamHairSide2', -0.6 * sw2); qoy('ParamHairBack', 0.5 * sw);
+    }
+    if (POZ.fw !== null) { qoy('ParamHairFrontFuwa', POZ.fw); qoy('ParamHairSideFuwa', POZ.fw); qoy('ParamHairBackFuwa', POZ.fw); }
   }
 
   function joyla() {
