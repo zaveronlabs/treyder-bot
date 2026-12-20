@@ -36,8 +36,8 @@ jobs:
         run: |
           (cd web && python3 -m http.server 8777 >/dev/null 2>&1 &)
           sleep 1
-          node qidir.js || true; cat natija/sahifa_havolalar.txt
-          SKIP=Haru,Hiyori,Mao,Rice,Mark,Natori,Ren,Wanko node ren.js
+          mkdir -p web/kei/lib web/kei/model && cp kei.html kei.js web/kei/ && cp web/lib/* web/kei/lib/ && cp -r web/models/Kei_basic/. web/kei/model/
+          node kp.js
       - name: Saqlash
         if: always()
         run: |
