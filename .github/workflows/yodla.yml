@@ -34,6 +34,21 @@ jobs:
         run: |
           curl -sIL -o /dev/null -w "model %{http_code} %{url_effective}\n" "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm" || true
           curl -sIL -o /dev/null -w "model4 %{http_code} %{size_download} %{url_effective}\n" "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm" || true
+      - name: Kei (Live2D) fayllari
+        # Live2D namunasi va kutubxonalar repoga yozilmaydi, har yig'ishda olinadi
+        run: |
+          set -e
+          mkdir -p app/kei/lib app/kei/model
+          curl -sfL --retry 4 -o app/kei/lib/core.js https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js
+          npm i --silent --no-save --prefix /tmp/kn pixi.js@6.5.10 pixi-live2d-display@0.4.0
+          cp /tmp/kn/node_modules/pixi.js/dist/browser/pixi.min.js /tmp/kn/node_modules/pixi-live2d-display/dist/cubism4.min.js app/kei/lib/
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/Live2D/CubismWebMotionSyncComponents /tmp/kms
+          (cd /tmp/kms && git sparse-checkout set Samples/Resources/Kei_basic)
+          K=/tmp/kms/Samples/Resources/Kei_basic
+          cp $K/Kei_basic.moc3 $K/Kei_basic.physics3.json $K/Kei_basic.cdi3.json app/kei/model/
+          cp -r $K/Kei_basic.2048 app/kei/model/
+          python3 -c "import json;j=json.load(open('$K/Kei_basic.model3.json'));fr=j['FileReferences'];fr.pop('Motions',None);fr.pop('MotionSync',None);json.dump(j,open('app/kei/model/Kei_basic.model3.json','w'))"
+          ls -la app/kei/lib app/kei/model
       - name: APK yig'ish
         env:
           VERSIYA: ${{ github.run_number }}

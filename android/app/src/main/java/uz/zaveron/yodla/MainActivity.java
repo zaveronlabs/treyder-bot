@@ -310,7 +310,7 @@ public class MainActivity extends Activity {
                 org.json.JSONObject o = new org.json.JSONObject();
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", "uz-UZ-SardorNeural"))
-                        .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true))
+                        .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true))
                         .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
                         .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
                         .put("model", p.getString("model", "")).put("xato", p.getString("xato", "")).put("holat", Hamroh.men != null ? Hamroh.men.holat : 0)
@@ -331,9 +331,10 @@ public class MainActivity extends Activity {
                 if (j.has("ovozUz")) e.putString("ovozUz", j.getString("ovozUz"));
                 if (j.has("pufak")) e.putBoolean("pufak", j.getBoolean("pufak")).putBoolean("yashirin", false);
                 if (j.has("ozi")) e.putBoolean("ozi", j.getBoolean("ozi"));
+                if (j.has("kei")) e.putBoolean("kei", j.getBoolean("kei"));
                 e.apply();
                 Hamroh h = Hamroh.men;
-                if (h != null) h.pufakniYangila();
+                if (h != null) { if (j.has("kei")) h.pufakQayta(); else h.pufakniYangila(); }
             } catch (Exception e) { }
         }
         @JavascriptInterface

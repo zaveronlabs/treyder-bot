@@ -95,6 +95,11 @@ public class Hamroh extends Service {
     private TextToSpeech tts;
     private volatile boolean ttsTayyor = false;
     private String ilova = "";
+    // Kei: Live2D anime qizcha (pufakcha o'rnida)
+    private android.webkit.WebView kei;
+    private volatile boolean keiTayyor = false;
+    private volatile android.media.audiofx.Visualizer viz;
+    private android.content.BroadcastReceiver ekranR;
     private long ilovaDan = 0;
 
     // ---------- boshqaruv ----------
@@ -121,6 +126,18 @@ public class Hamroh extends Service {
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         oldinga();
         h.post(tikR);
+        try {
+            ekranR = new android.content.BroadcastReceiver() {
+                @Override public void onReceive(Context c, Intent i) {
+                    boolean off = Intent.ACTION_SCREEN_OFF.equals(i.getAction());
+                    h.post(() -> { if (kei != null) { if (off) kei.onPause(); else kei.onResume(); } });
+                    js(off ? "kei.pauza(true)" : "kei.pauza(false)");
+                }
+            };
+            android.content.IntentFilter fl = new android.content.IntentFilter(Intent.ACTION_SCREEN_OFF);
+            fl.addAction(Intent.ACTION_SCREEN_ON);
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(ekranR, fl, Context.RECEIVER_NOT_EXPORTED); else registerReceiver(ekranR, fl);
+        } catch (Exception e) { ekranR = null; }
     }
 
     @Override
@@ -139,6 +156,7 @@ public class Hamroh extends Service {
     @Override
     public void onDestroy() {
         men = null;
+        if (ekranR != null) try { unregisterReceiver(ekranR); } catch (Exception e) { }
         h.removeCallbacksAndMessages(null);
         tinglash = false; toxta = true;
         ovozniToxtat();
@@ -192,6 +210,8 @@ public class Hamroh extends Service {
         return p.getBoolean("pufak", true) && !p.getBoolean("yashirin", false) && (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this));
     }
 
+    void pufakQayta() { h.post(() -> { pufakOlib(); if (pufakKerak()) pufakQoy(); }); }
+
     void pufakniYangila() { h.post(() -> { if (pufakKerak()) pufakQoy(); else pufakOlib(); }); }
 
     private int turi() { return Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE; }
@@ -200,22 +220,33 @@ public class Hamroh extends Service {
     private void pufakQoy() {
         if (pufak != null) { rangla(); return; }
         try {
+            final boolean k = keiKerak();
+            final int PW = k ? dp(KEI_W) : dp(56), PH = k ? dp(KEI_H) : dp(56);
             pufak = new FrameLayout(this);
-            yuz = new TextView(this);
-            yuz.setGravity(Gravity.CENTER);
-            yuz.setTextColor(Color.WHITE);
-            yuz.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
-            yuz.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-            pufak.addView(yuz, new FrameLayout.LayoutParams(dp(56), dp(56)));
-            pufak.setElevation(dp(6));
-            lp = new WindowManager.LayoutParams(dp(56), dp(56), turi(),
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
+            View tutqich = pufak;
+            if (k) {
+                kei = keiYasa();
+                pufak.addView(kei, new FrameLayout.LayoutParams(PW, PH));
+                tutqich = new View(this);
+                pufak.addView(tutqich, new FrameLayout.LayoutParams(PW, PH));
+            } else {
+                yuz = new TextView(this);
+                yuz.setGravity(Gravity.CENTER);
+                yuz.setTextColor(Color.WHITE);
+                yuz.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+                yuz.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                pufak.addView(yuz, new FrameLayout.LayoutParams(dp(56), dp(56)));
+                pufak.setElevation(dp(6));
+            }
+            lp = new WindowManager.LayoutParams(PW, PH, turi(),
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+                            | (k ? WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED : 0), PixelFormat.TRANSLUCENT);
             lp.gravity = Gravity.TOP | Gravity.START;
             SharedPreferences p = sp(this);
             int ew = getResources().getDisplayMetrics().widthPixels, eh = getResources().getDisplayMetrics().heightPixels;
-            lp.x = p.getInt("px", ew - dp(64));
-            lp.y = p.getInt("py", eh / 3);
-            pufak.setOnTouchListener(new View.OnTouchListener() {
+            lp.x = k ? p.getInt("kx", ew - PW) : p.getInt("px", ew - dp(64));
+            lp.y = k ? p.getInt("ky", 0) : p.getInt("py", eh / 3);
+            tutqich.setOnTouchListener(new View.OnTouchListener() {
                 float sx, sy; int ox, oy; boolean surildi; long t0;
                 @Override public boolean onTouch(View v, MotionEvent e) {
                     switch (e.getActionMasked()) {
@@ -229,7 +260,7 @@ public class Hamroh extends Service {
                             return true;
                         case MotionEvent.ACTION_UP:
                             if (!surildi) {
-                                if (System.currentTimeMillis() - t0 > 600) sahifaniOch(); else bosildi();
+                                if (System.currentTimeMillis() - t0 > 600) sahifaniOch(); else { js("kei.tegdi()"); bosildi(); }
                                 return true;
                             }
                             int w = getResources().getDisplayMetrics().widthPixels, hh = getResources().getDisplayMetrics().heightPixels;
@@ -239,9 +270,13 @@ public class Hamroh extends Service {
                                 pufakOlib();
                                 return true;
                             }
-                            lp.x = lp.x + dp(28) < w / 2 ? dp(4) : w - dp(60);
+                            if (k) {
+                                lp.x = lp.x + PW / 2 < w / 2 ? 0 : w - PW;
+                                lp.y = Math.max(0, Math.min(hh - PH, lp.y));
+                            } else lp.x = lp.x + dp(28) < w / 2 ? dp(4) : w - dp(60);
                             try { wm.updateViewLayout(pufak, lp); } catch (Exception x) { }
-                            sp(Hamroh.this).edit().putInt("px", lp.x).putInt("py", lp.y).apply();
+                            sp(Hamroh.this).edit().putInt(k ? "kx" : "px", lp.x).putInt(k ? "ky" : "py", lp.y).apply();
+                            tarafQoy();
                             izohJoyi();
                             return true;
                     }
@@ -255,11 +290,95 @@ public class Hamroh extends Service {
 
     private void pufakOlib() {
         izohYop();
+        vizOlib();
         if (pufak != null) { try { wm.removeView(pufak); } catch (Exception e) { } pufak = null; }
+        if (kei != null) { try { kei.destroy(); } catch (Exception e) { } kei = null; keiTayyor = false; }
+        yuz = null;
+    }
+
+    // ---------- Kei (Live2D) ----------
+    static final int KEI_W = 130, KEI_H = 150;
+
+    private boolean keiKerak() {
+        if (!sp(this).getBoolean("kei", true)) return false;
+        try { getAssets().open("kei/model/Kei_basic.model3.json").close(); return true; } catch (Exception e) { return false; }
+    }
+
+    static class KeiKopri {
+        final Hamroh x;
+        KeiKopri(Hamroh x) { this.x = x; }
+        @android.webkit.JavascriptInterface public void tayyor() { x.keiTayyor = true; x.h.post(() -> { x.rangla(); x.tarafQoy(); }); }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private android.webkit.WebView keiYasa() {
+        android.webkit.WebView w = new android.webkit.WebView(this);
+        w.setBackgroundColor(Color.TRANSPARENT);
+        w.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        w.setVerticalScrollBarEnabled(false);
+        w.setHorizontalScrollBarEnabled(false);
+        w.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        android.webkit.WebSettings st = w.getSettings();
+        st.setJavaScriptEnabled(true);
+        st.setAllowFileAccess(false);
+        st.setMediaPlaybackRequiresUserGesture(true);
+        final androidx.webkit.WebViewAssetLoader ld = new androidx.webkit.WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new androidx.webkit.WebViewAssetLoader.AssetsPathHandler(this)).build();
+        w.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override public android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return ld.shouldInterceptRequest(r.getUrl()); }
+            @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return true; }
+        });
+        w.addJavascriptInterface(new KeiKopri(this), "KeiNative");
+        w.loadUrl("https://appassets.androidplatform.net/assets/kei/kei.html");
+        return w;
+    }
+
+    void js(String kod) {
+        h.post(() -> { android.webkit.WebView w = kei; if (w != null && keiTayyor) try { w.evaluateJavascript(kod, null); } catch (Exception e) { } });
+    }
+
+    void tarafQoy() {
+        if (kei == null || lp == null) return;
+        int w = getResources().getDisplayMetrics().widthPixels;
+        js("kei.poz({taraf:'" + (lp.x + lp.width / 2 < w / 2 ? "chap" : "ong") + "'})");
+    }
+
+    // ovoz balandligi -> Kei og'zi
+    private void ogQoy(double daraja) { js("kei.og(" + String.format(Locale.US, "%.2f", Math.max(0, Math.min(1, daraja))) + ")"); }
+
+    private void vizBosh(int sessiya) {
+        if (kei == null || !mikRuxsat()) return;
+        try {
+            android.media.audiofx.Visualizer v = new android.media.audiofx.Visualizer(sessiya);
+            v.setCaptureSize(android.media.audiofx.Visualizer.getCaptureSizeRange()[0]);
+            v.setDataCaptureListener(new android.media.audiofx.Visualizer.OnDataCaptureListener() {
+                @Override public void onWaveFormDataCapture(android.media.audiofx.Visualizer vv, byte[] b, int sr) {
+                    long q = 0;
+                    for (byte x : b) { int d = (x & 0xFF) - 128; q += (long) d * d; }
+                    double rms = Math.sqrt(q / (double) Math.max(1, b.length)) / 128.0;
+                    if (rms > 0.003) ogQoy(rms * 4.0);
+                }
+                @Override public void onFftDataCapture(android.media.audiofx.Visualizer vv, byte[] b, int sr) { }
+            }, Math.min(android.media.audiofx.Visualizer.getMaxCaptureRate(), 20000), true, false);
+            v.setEnabled(true);
+            viz = v;
+        } catch (Throwable e) { viz = null; }
+    }
+
+    private void vizOlib() {
+        android.media.audiofx.Visualizer v = viz; viz = null;
+        if (v != null) try { v.setEnabled(false); v.release(); } catch (Throwable e) { }
+        ogQoy(0);
     }
 
     private void rangla() {
         if (pufak == null) return;
+        if (kei != null) {
+            String[] nomi = {"tinch", "tingla", "oyla", "gapir"};
+            js("kei.holat('" + nomi[Math.max(0, Math.min(3, holat))] + "')");
+            return;
+        }
+        if (yuz == null) return;
         int[] r;
         String belgi = ism(this).substring(0, 1).toUpperCase(Locale.ROOT);
         switch (holat) {
@@ -321,6 +440,12 @@ public class Hamroh extends Service {
     private void izohJoyiHisobla() {
         if (lpIzoh == null || lp == null) return;
         int w = getResources().getDisplayMetrics().widthPixels;
+        if (kei != null) {
+            boolean chap = lp.x + lp.width / 2 < w / 2;
+            lpIzoh.x = chap ? dp(6) : Math.max(dp(4), w - dp(292));
+            lpIzoh.y = lp.y + lp.height - dp(8);
+            return;
+        }
         boolean chapda = lp.x < w / 2;
         lpIzoh.x = chapda ? lp.x + dp(62) : Math.max(dp(4), lp.x - dp(288));
         lpIzoh.y = Math.max(dp(24), lp.y - dp(4));
@@ -504,10 +629,11 @@ public class Hamroh extends Service {
             p.setOnErrorListener((x, a, b) -> { l.countDown(); return true; });
             p.prepare();
             mp = p;
+            vizBosh(p.getAudioSessionId());
             p.start();
             l.await(120, TimeUnit.SECONDS);
         } catch (Exception e) { }
-        finally { MediaPlayer p = mp; mp = null; if (p != null) try { p.release(); } catch (Exception e) { } }
+        finally { vizOlib(); MediaPlayer p = mp; mp = null; if (p != null) try { p.release(); } catch (Exception e) { } }
     }
 
     private void pcmIjro(byte[] pcm) {
@@ -520,7 +646,15 @@ public class Hamroh extends Service {
             t.play();
             long dav = pcm.length / 48L + 300;
             long t0 = System.currentTimeMillis();
-            while (at == t && System.currentTimeMillis() - t0 < dav) Thread.sleep(100);
+            while (at == t && System.currentTimeMillis() - t0 < dav) {
+                if (kei != null) {
+                    int pos = t.getPlaybackHeadPosition() * 2, n = 2400, q = 0; long sum = 0;
+                    for (int j = pos; j + 1 < pcm.length && j < pos + n; j += 2, q++) { int v = (short) ((pcm[j] & 0xFF) | (pcm[j + 1] << 8)); sum += (long) v * v; }
+                    if (q > 0) ogQoy(Math.sqrt(sum / (double) q) / 32768.0 * 5.0);
+                }
+                Thread.sleep(50);
+            }
+            ogQoy(0);
         } catch (Exception e) { }
         finally { AudioTrack t = at; at = null; if (t != null) try { t.stop(); t.release(); } catch (Exception e) { } }
     }
