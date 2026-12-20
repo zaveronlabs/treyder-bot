@@ -1,7 +1,0 @@
-Success: Active admin set to component uz.zaveron.yodla/.Himoya
-    uz.zaveron.yodla/.Himoya:
-      uid=10192
-      testOnlyAdmin=false
---- uninstall (muvaffaqiyatsiz bo'lishi kerak):
-Failure [DELETE_FAILED_DEVICE_POLICY_MANAGER]
-1
