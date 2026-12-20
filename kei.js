@@ -2,8 +2,8 @@
 (function () {
   const Q = new URLSearchParams(location.search);
   const num = (k, d) => (Q.has(k) ? Number(Q.get(k)) : d);
-  const POZ = { s: num('s', 1.9), r: num('r', -24), x: num('x', 0.62), y: num('y', 0.30), ax: num('ax', 0.5), ay: num('ay', 0.36) };
-  let app, m, cm, holat = 'tinch', og = 0, ogK = 0, tegT = -9, qaraX = -0.35, qaraY = -0.15, sakrash = 0;
+  const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong' };
+  let app, m, cm, holat = 'tinch', og = 0, ogT = -9, ogK = 0, tegT = -9, qaraX = -0.35, qaraY = -0.15, sakrash = 0;
   const t0 = performance.now();
   const yoq = (a, b, k) => a + (b - a) * k;
   const S = { ax: 0, ay: 0, az: 0, bx: 0, ex: 0, ey: 0, kul: 0.5 };
@@ -31,20 +31,22 @@
     qoy('ParamMouthForm', S.kul * 2 - 1);
     // og'iz: haqiqiy ovoz darajasi bo'lsa shu, bo'lmasa gapirganda o'zi qimirlaydi
     let o = 0;
-    if (holat === 'gapir') o = og > 0.02 ? og : 0.15 + 0.6 * Math.abs(Math.sin(t * 9.5) * Math.sin(t * 3.7));
+    if (holat === 'gapir') o = t - ogT < 0.4 ? Math.min(1, og * 1.2) : 0.15 + 0.6 * Math.abs(Math.sin(t * 9.5) * Math.sin(t * 3.7));
     ogK = yoq(ogK, o, 0.45);
     qoy('ParamMouthOpenY', ogK);
     sakrash = yoq(sakrash, 0, 0.08);
+    try { cm.setPartOpacityById('Part8', 0); } catch (e) {} // "Basic" yozuvi
   }
 
   function joyla() {
     if (!m) return;
     const W = innerWidth, H = innerHeight;
     m.anchor.set(POZ.ax, POZ.ay);
-    const s = (W * POZ.s) / (m.width / m.scale.x);
-    m.scale.set(s);
-    m.rotation = (POZ.r * Math.PI) / 180;
-    m.x = W * POZ.x; m.y = H * POZ.y;
+    const s = (W * POZ.s) / (m.width / Math.abs(m.scale.x));
+    const chap = POZ.taraf === 'chap';
+    m.scale.set(chap ? -s : s, s);
+    m.rotation = ((chap ? -POZ.r : POZ.r) * Math.PI) / 180;
+    m.x = W * (chap ? 1 - POZ.x : POZ.x); m.y = H * POZ.y;
   }
 
   async function boshla() {
@@ -64,7 +66,7 @@
 
   window.kei = {
     holat(s) { holat = s || 'tinch'; if (holat !== 'gapir') og = 0; },
-    og(v) { og = Math.max(0, Math.min(1, Number(v) || 0)); },
+    og(v) { og = Math.max(0, Math.min(1, Number(v) || 0)); if (og > 0) ogT = (performance.now() - t0) / 1000; },
     qara(x, y) { qaraX = x; qaraY = y; },
     tegdi() { tegT = (performance.now() - t0) / 1000; },
     pauza(p) { if (!app) return; if (p) app.ticker.stop(); else app.ticker.start(); },
