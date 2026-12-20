@@ -1,5 +1,5 @@
 const { chromium } = require('playwright'); const fs = require('fs');
-const dirs = fs.readdirSync('web/models').filter((d) => fs.existsSync(`web/models/${d}/${d}.model3.json`));
+const SKIP=(process.env.SKIP||"").split(","); const dirs = fs.readdirSync('web/models').filter((d)=>!SKIP.includes(d)).filter((d) => fs.existsSync(`web/models/${d}/${d}.model3.json`));
 fs.mkdirSync('natija', { recursive: true });
 const info = {};
 (async () => {
