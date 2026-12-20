@@ -1,0 +1,279 @@
+package uz.zaveron.yodla;
+
+import android.content.SharedPreferences;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.AudioRecord;
+import android.media.AudioTrack;
+import android.media.MediaRecorder;
+import android.util.Base64;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.WebSocket;
+import okhttp3.WebSocketListener;
+import okio.ByteString;
+
+// Jonli suhbat: Gemini Live (ovozdan ovozga, real vaqtda). Mikrofon to'xtovsiz oqadi, javob ovozi kelishi bilan eshitiladi.
+final class Jonli {
+    static final String[] MODELLAR = {"gemini-3.8-live", "gemini-3.1-flash-live-preview", "gemini-2.5-flash-native-audio-preview-12-2025"};
+    static final String URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
+    static final int SUKUT_MS = 25000;          // shuncha jimlikdan keyin suhbat o'zi yopiladi
+    static final long MAKS_MS = 9 * 60000L;    // bitta suhbat eng ko'pi
+
+    private final Hamroh hm;
+    volatile boolean tirik = false;
+    private volatile boolean modelGapir = false, tashla = false, turnTugadi = false;
+    private volatile long oxirgiFaol = 0, boshi = 0, oxirgiOvoz = 0;
+    private WebSocket ws;
+    private OkHttpClient cl;
+    private AudioRecord ar;
+    private AudioTrack at;
+    private final LinkedBlockingQueue<byte[]> navbat = new LinkedBlockingQueue<>();
+    private final StringBuilder senM = new StringBuilder(), uM = new StringBuilder();
+    private String xato = "";
+
+    Jonli(Hamroh hm) { this.hm = hm; }
+
+    // ulanadi (ishchi oqimda chaqiriladi). true = suhbat boshlandi
+    boolean boshla(String ovoz, String tizim, String birinchiGap) {
+        SharedPreferences p = Hamroh.sp(hm);
+        String kalit = p.getString("kalit", "").trim();
+        if (kalit.isEmpty()) return false;
+        cl = new OkHttpClient.Builder().pingInterval(20, TimeUnit.SECONDS).readTimeout(0, TimeUnit.MILLISECONDS).connectTimeout(8, TimeUnit.SECONDS).build();
+        String sm = p.getString("jonliModel", ""); int ss = p.getInt("jonliShakl", -1);
+        StringBuilder xatolar = new StringBuilder();
+        // avval oldin ishlagani, keyin qolganlari
+        java.util.List<Object[]> urin = new java.util.ArrayList<>();
+        if (!sm.isEmpty() && ss >= 0) urin.add(new Object[]{sm, ss});
+        for (String m : MODELLAR) for (int s = 0; s < 3; s++) if (!(m.equals(sm) && s == ss)) urin.add(new Object[]{m, s});
+        String oxirgiModel = null;
+        for (Object[] u : urin) {
+            String m = (String) u[0]; int s = (Integer) u[1];
+            if (m.equals(oxirgiModel) && xato.contains("model")) continue;   // bu model umuman yo'q
+            String r = ulan(kalit, m, s, ovoz, tizim);
+            if (r == null) {
+                p.edit().putString("jonliModel", m).putInt("jonliShakl", s).apply();
+                ishgaTushir(birinchiGap);
+                return true;
+            }
+            oxirgiModel = m;
+            xato = r;
+            xatolar.append("• jonli ").append(m).append('/').append(s).append(": ").append(r).append('\n');
+            String k = r.toLowerCase(Locale.ROOT);
+            if (k.contains("api key") || k.contains("api_key") || k.contains("permission") || k.contains("prepay") || k.contains("billing") || k.contains("unauth")) break;
+            if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
+        }
+        p.edit().putString("xato", xatolar.toString().trim()).apply();
+        yop();
+        return false;
+    }
+
+    private JSONObject setup(String m, int shakl, String ovoz, String tizim) throws Exception {
+        JSONObject sp = new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", ovoz)));
+        JSONObject si = new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", tizim)));
+        JSONObject s = new JSONObject().put("model", "models/" + m).put("systemInstruction", si);
+        if (shakl == 0) {
+            s.put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp));
+            s.put("inputAudioTranscription", new JSONObject()).put("outputAudioTranscription", new JSONObject());
+        } else if (shakl == 1) {
+            s.put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp);
+            s.put("inputAudioTranscription", new JSONObject()).put("outputAudioTranscription", new JSONObject());
+        } else {
+            s.put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")));
+        }
+        return new JSONObject().put("setup", s);
+    }
+
+    // null = tayyor, aks holda xato matni
+    private String ulan(String kalit, String m, int shakl, String ovoz, String tizim) {
+        final CountDownLatch l = new CountDownLatch(1);
+        final String[] natija = {"javob kelmadi"};
+        final boolean[] tayyor = {false};
+        try {
+            final String sJson = setup(m, shakl, ovoz, tizim).toString();
+            Request r = new Request.Builder().url(URL + kalit).build();
+            ws = cl.newWebSocket(r, new WebSocketListener() {
+                @Override public void onOpen(WebSocket w, Response res) { w.send(sJson); }
+                @Override public void onMessage(WebSocket w, String t) { keldi(t, l, natija, tayyor); }
+                @Override public void onMessage(WebSocket w, ByteString b) { keldi(b.utf8(), l, natija, tayyor); }
+                @Override public void onClosing(WebSocket w, int kod, String sabab) {
+                    natija[0] = kod + " " + (sabab == null ? "" : sabab);
+                    w.close(1000, null);
+                    l.countDown();
+                    if (tayyor[0]) tugat(kod == 1000 ? null : "Suhbat uzildi: " + natija[0]);
+                }
+                @Override public void onFailure(WebSocket w, Throwable e, Response res) {
+                    String kod = res != null ? res.code() + " " : "";
+                    natija[0] = kod + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+                    l.countDown();
+                    if (tayyor[0]) tugat("Internet uzildi");
+                }
+            });
+            l.await(9, TimeUnit.SECONDS);
+            if (tayyor[0]) return null;
+            try { ws.cancel(); } catch (Exception e) { }
+            return natija[0].length() > 160 ? natija[0].substring(0, 160) : natija[0];
+        } catch (Exception e) { return String.valueOf(e.getMessage()); }
+    }
+
+    private void keldi(String t, CountDownLatch l, String[] natija, boolean[] tayyor) {
+        try {
+            JSONObject j = new JSONObject(t);
+            if (j.has("setupComplete")) { tayyor[0] = true; l.countDown(); return; }
+            if (j.has("error")) { natija[0] = j.optJSONObject("error") != null ? j.getJSONObject("error").optString("message") : j.optString("error"); l.countDown(); return; }
+            if (j.has("goAway")) { tugat(null); return; }
+            JSONObject sc = j.optJSONObject("serverContent");
+            if (sc == null) return;
+            JSONObject it = sc.optJSONObject("inputTranscription");
+            if (it != null) { synchronized (senM) { senM.append(it.optString("text")); } oxirgiFaol = System.currentTimeMillis(); }
+            JSONObject ot = sc.optJSONObject("outputTranscription");
+            if (ot != null) { synchronized (uM) { uM.append(ot.optString("text")); } hm.izohKorsat(uM.toString().trim(), 0); }
+            if (sc.optBoolean("interrupted")) { tozalaOvoz(); }
+            JSONObject mt = sc.optJSONObject("modelTurn");
+            if (mt != null) {
+                JSONArray ps = mt.optJSONArray("parts");
+                if (ps != null) for (int i = 0; i < ps.length(); i++) {
+                    JSONObject id = ps.getJSONObject(i).optJSONObject("inlineData");
+                    if (id == null) continue;
+                    if (tashla) continue;
+                    byte[] pcm = Base64.decode(id.optString("data"), Base64.DEFAULT);
+                    if (pcm.length == 0) continue;
+                    turnTugadi = false;
+                    if (!modelGapir) { modelGapir = true; hm.jonliHolat(Hamroh.GAPIRYAPTI); }
+                    navbat.offer(pcm);
+                    oxirgiFaol = System.currentTimeMillis();
+                }
+            }
+            if (sc.optBoolean("turnComplete") || sc.optBoolean("generationComplete")) {
+                if (sc.optBoolean("turnComplete")) {
+                    turnTugadi = true;
+                    tashla = false;
+                    String sen, u;
+                    synchronized (senM) { sen = senM.toString().trim(); senM.setLength(0); }
+                    synchronized (uM) { u = uM.toString().trim(); uM.setLength(0); }
+                    if (!sen.isEmpty() || !u.isEmpty()) hm.jonliMatn(sen.isEmpty() ? null : sen, u);
+                }
+            }
+        } catch (Exception e) { }
+    }
+
+    private void tozalaOvoz() {
+        navbat.clear();
+        AudioTrack a = at;
+        if (a != null) try { a.pause(); a.flush(); a.play(); } catch (Exception e) { }
+    }
+
+    // mikrofon va karnay oqimlari
+    private void ishgaTushir(String birinchiGap) {
+        tirik = true;
+        boshi = oxirgiFaol = System.currentTimeMillis();
+        try {
+            int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            at = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+                    new AudioFormat.Builder().setSampleRate(24000).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
+                    Math.max(min, 24000), AudioTrack.MODE_STREAM, AudioManager.AUDIO_SESSION_ID_GENERATE);
+            at.play();
+        } catch (Exception e) { at = null; }
+        new Thread(this::karnay, "kei-karnay").start();
+        new Thread(this::mikrofon, "kei-mik").start();
+        if (birinchiGap != null) {
+            try {
+                ws.send(new JSONObject().put("clientContent", new JSONObject()
+                        .put("turns", new JSONArray().put(new JSONObject().put("role", "user").put("parts", new JSONArray().put(new JSONObject().put("text", birinchiGap)))))
+                        .put("turnComplete", true)).toString());
+            } catch (Exception e) { }
+        }
+    }
+
+    private void karnay() {
+        while (tirik) {
+            try {
+                byte[] b = navbat.poll(120, TimeUnit.MILLISECONDS);
+                AudioTrack a = at;
+                if (b != null && a != null) {
+                    long q = 0; int n = 0;
+                    for (int i = 0; i + 1 < b.length; i += 2) { int v = (short) ((b[i] & 0xFF) | (b[i + 1] << 8)); q += (long) v * v; n++; }
+                    if (n > 0) hm.ogDaraja(Math.sqrt(q / (double) n) / 32768.0 * 5.0);
+                    a.write(b, 0, b.length);
+                    oxirgiOvoz = System.currentTimeMillis();
+                } else if (modelGapir && turnTugadi && navbat.isEmpty() && System.currentTimeMillis() - oxirgiOvoz > 350) {
+                    modelGapir = false;
+                    hm.ogDaraja(0);
+                    oxirgiFaol = System.currentTimeMillis();
+                    hm.jonliHolat(Hamroh.TINGLAYAPTI);
+                }
+                long now = System.currentTimeMillis();
+                if (!modelGapir && now - oxirgiFaol > SUKUT_MS) { tugat(null); break; }
+                if (now - boshi > MAKS_MS && !modelGapir) { tugat(null); break; }
+            } catch (InterruptedException e) { break; }
+        }
+    }
+
+    private void mikrofon() {
+        try {
+            int sr = 16000;
+            int min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            ar = new AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, sr));
+            if (ar.getState() != AudioRecord.STATE_INITIALIZED) { tugat("Mikrofon ochilmadi"); return; }
+            try { if (android.media.audiofx.AcousticEchoCanceler.isAvailable()) android.media.audiofx.AcousticEchoCanceler.create(ar.getAudioSessionId()).setEnabled(true); } catch (Throwable e) { }
+            try { if (android.media.audiofx.NoiseSuppressor.isAvailable()) android.media.audiofx.NoiseSuppressor.create(ar.getAudioSessionId()).setEnabled(true); } catch (Throwable e) { }
+            ar.startRecording();
+            byte[] b = new byte[3200];          // 100 ms
+            byte[] jim = new byte[3200];
+            double fon = 300;
+            while (tirik) {
+                int n = ar.read(b, 0, b.length);
+                if (n <= 0) break;
+                long q = 0; int k = 0;
+                for (int i = 0; i + 1 < n; i += 2) { int v = (short) ((b[i] & 0xFF) | (b[i + 1] << 8)); q += (long) v * v; k++; }
+                double rms = k > 0 ? Math.sqrt(q / (double) k) : 0;
+                // Kei gapirayotganda o'z ovozini eshitib qolmasligi uchun jimlik yuboriladi
+                byte[] yubor = modelGapir ? jim : b;
+                if (!modelGapir) { if (rms > Math.max(fon * 2.5, 400)) oxirgiFaol = System.currentTimeMillis(); else fon = fon * 0.97 + rms * 0.03; }
+                WebSocket w = ws;
+                if (w == null) break;
+                w.send(new JSONObject().put("realtimeInput", new JSONObject().put("audio", new JSONObject()
+                        .put("data", Base64.encodeToString(yubor, 0, n, Base64.NO_WRAP)).put("mimeType", "audio/pcm;rate=16000"))).toString());
+            }
+        } catch (Exception e) { }
+        finally { AudioRecord a = ar; ar = null; if (a != null) try { a.stop(); a.release(); } catch (Exception e) { } }
+    }
+
+    // Kei bosilganda: gapirayotgan bo'lsa jim bo'ladi, aks holda suhbat tugaydi
+    void bosildi() {
+        if (modelGapir) { tashla = true; tozalaOvoz(); modelGapir = false; hm.ogDaraja(0); oxirgiFaol = System.currentTimeMillis(); hm.jonliHolat(Hamroh.TINGLAYAPTI); }
+        else tugat(null);
+    }
+
+    void tugat(String sabab) {
+        if (!tirik && ws == null) return;
+        boolean edi = tirik;
+        tirik = false;
+        String sen, u;
+        synchronized (senM) { sen = senM.toString().trim(); senM.setLength(0); }
+        synchronized (uM) { u = uM.toString().trim(); uM.setLength(0); }
+        if (!sen.isEmpty() || !u.isEmpty()) hm.jonliMatn(sen.isEmpty() ? null : sen, u);
+        yop();
+        if (edi) hm.jonliTugadi(sabab);
+    }
+
+    private void yop() {
+        WebSocket w = ws; ws = null;
+        if (w != null) try { w.close(1000, null); } catch (Exception e) { }
+        navbat.clear();
+        AudioTrack a = at; at = null;
+        if (a != null) try { a.pause(); a.flush(); a.release(); } catch (Exception e) { }
+        if (cl != null) try { cl.dispatcher().executorService().shutdown(); } catch (Exception e) { }
+    }
+}

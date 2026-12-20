@@ -310,7 +310,8 @@ public class MainActivity extends Activity {
                 android.content.SharedPreferences p = Hamroh.sp(MainActivity.this);
                 org.json.JSONObject o = new org.json.JSONObject();
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
-                        .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", "uz-UZ-SardorNeural"))
+                        .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
+                        .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", ""))
                         .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true)).put("modelYol", p.getString("modelYol", "")).put("poz", p.getString("poz", ""))
                         .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
                         .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
@@ -333,6 +334,8 @@ public class MainActivity extends Activity {
                 if (j.has("pufak")) e.putBoolean("pufak", j.getBoolean("pufak")).putBoolean("yashirin", false);
                 if (j.has("ozi")) e.putBoolean("ozi", j.getBoolean("ozi"));
                 if (j.has("kei")) e.putBoolean("kei", j.getBoolean("kei"));
+                if (j.has("jonli")) e.putBoolean("jonli", j.getBoolean("jonli"));
+                if (j.has("jonliOvoz")) e.putString("jonliOvoz", j.getString("jonliOvoz"));
                 e.apply();
                 Hamroh h = Hamroh.men;
                 if (h != null) { if (j.has("kei")) h.pufakQayta(); else h.pufakniYangila(); }

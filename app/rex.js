@@ -67,6 +67,7 @@ function rexChat(h) {
   return t.map((x) => `<div class="rexm ${x.r === "u" ? "sen" : "u"}">${esc(x.t)}</div>`).join("");
 }
 
+const REX_JONLI = { Leda: "Leda · yosh, quvnoq", Aoede: "Aoede · yengil", Zephyr: "Zephyr · yorqin", Sulafat: "Sulafat · iliq", Achernar: "Achernar · mayin", Kore: "Kore · qat'iy" };
 const REX_POZ_KEI = { s: 1.15, x: 0.68, y: 0.4, r: -28, ow: 130, oh: 150 };
 const REX_POZ_BOSHQA = { s: 1.0, x: 0.6, y: 0.45, r: -12, ow: 130, oh: 150 };
 const REX_SURG = [["s", "Kattaligi", 0.3, 3, 0.05], ["x", "Chap ↔ o'ng", -0.2, 1.2, 0.01], ["y", "Tepa ↕ past", -0.2, 1.2, 0.01], ["r", "Qiyaligi", -60, 60, 1], ["ow", "Oyna eni", 80, 300, 2], ["oh", "Oyna bo'yi", 80, 360, 2]];
@@ -104,7 +105,7 @@ function rexView() {
     ${h.kalit && !h.yoniq ? `<button class="btn main" id="rexon" type="button">${ism}ni yoqish</button>` : ""}
     ${h.kalit ? `<section class="card"><b>Suhbat</b><div class="rexchat" id="rexchat">${rexChat(h)}</div>
       <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button">➤</button><button class="btn main rexsq" id="rexg" type="button">🎙</button></div>
-      <small class="muted">Pufakchani bos: gapir. Yana bossang, gaping tugaydi. Uzoq bossang, shu sahifa ochiladi. Pastga tashlasang, yashirinadi.</small></section>` : ""}
+      <small class="muted">${h.jonli !== false ? "Qahramonni bos va gaplash, u darhol javob beradi. U gapirayotganda bossang jim bo'ladi, jim turganda bossang suhbat tugaydi." : "Pufakchani bos: gapir. Yana bossang, gaping tugaydi."} Uzoq bossang, shu sahifa ochiladi. Pastga tashlasang, yashirinadi.</small></section>` : ""}
     <section class="card"><b>Ruxsatlar</b>
       ${r("mik", h.mik, "1. Mikrofon", "Sen bilan ovozda gaplashishi uchun.")}
       ${r("ustga", h.ustga, "2. Boshqa ilovalar ustida ko'rinish", "Pufakcha o'yin va video ustida ham turishi uchun. Ro'yxatdan Yodla'ni topib yoq.")}
@@ -115,6 +116,8 @@ function rexView() {
       <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_OVOZ).map((k) => `<button class="opt ${k === h.ovozUz ? "sel" : ""}" data-rv="${k}" type="button">${REX_OVOZ[k]}</button>`).join("")}</div>
       ${tg("pufak", h.pufak && !h.yashirin, "Ekrandagi pufakcha", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}
       ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Ertalab salom, dars vaqti, uzoq o'yin va kechki suhbat.")}
+      ${tg("jonli", h.jonli !== false, "Jonli suhbat", "Tez javob va tabiiy, his-tuyg'uli ovoz. Bosib gaplashasan, u ham darhol javob beradi.")}
+      ${h.jonli !== false ? `<label class="muted small">Jonli ovozi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JONLI).map((k) => `<button class="opt ${k === h.jonliOvoz ? "sel" : ""}" data-rj="${k}" type="button">${REX_JONLI[k]}</button>`).join("")}</div>` : ""}
       ${tg("kei", h.kei !== false, "Kei qizcha", "Pufakcha o'rniga ekran burchagidagi anime qizcha.")}
       ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Kalitni almashtirish</button>` : ""}
       ${h.yoniq ? `<button class="btn ghost" id="rexoff" type="button">${ism}ni o'chirish</button>` : ""}</section>
@@ -160,12 +163,14 @@ function rexView() {
   if ($("rext")) $("rext").onkeydown = (e) => { if (e.key === "Enter") yubor(); };
   if ($("rexg")) $("rexg").onclick = () => { if (!h.yoniq) NATIVE.hamrohYoq(true); if (!h.mik) return NATIVE.hamrohRuxsat("mik"); NATIVE.hamrohGapir(); };
   if ($("rexis")) $("rexis").onclick = () => { const v = ($("rexi").value || "").trim(); if (v) { NATIVE.hamrohSozla(JSON.stringify({ ism: v })); lateToast("Ismi: " + v); rexView(); } };
+  on("[data-rj]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ jonliOvoz: e.currentTarget.dataset.rj })); rexView(); });
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
   on("[data-ru]", (e) => { NATIVE.hamrohUnut(+e.currentTarget.dataset.ru); rexView(); });
   on("[data-rx]", (e) => {
     const k = e.currentTarget.dataset.rx;
     if (k === "pufak") { NATIVE.hamrohSozla(JSON.stringify({ pufak: !(h.pufak && !h.yashirin) })); return rexView(); }
     if (k === "ozi") { NATIVE.hamrohSozla(JSON.stringify({ ozi: !h.ozi })); return rexView(); }
+    if (k === "jonli") { NATIVE.hamrohSozla(JSON.stringify({ jonli: !(h.jonli !== false) })); return rexView(); }
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);
   });

@@ -75,7 +75,9 @@ public class Hamroh extends Service {
     static final String KANAL = "hamroh";
 
     static SharedPreferences sp(Context c) { return c.getSharedPreferences("hamroh", MODE_PRIVATE); }
-    static String ism(Context c) { String s = sp(c).getString("ism", "Rex").trim(); return s.isEmpty() ? "Rex" : s; }
+    static String ism(Context c) { String s = sp(c).getString("ism", "Kei").trim(); return s.isEmpty() ? "Kei" : s; }
+    static boolean qiz(Context c) { return !"yigit".equals(sp(c).getString("jins", "qiz")); }
+    static String jonliOvoz(Context c) { return sp(c).getString("jonliOvoz", qiz(c) ? "Leda" : "Puck"); }
 
     static final int TINCH = 0, TINGLAYAPTI = 1, OYLAYAPTI = 2, GAPIRYAPTI = 3;
     volatile int holat = TINCH;
@@ -159,6 +161,7 @@ public class Hamroh extends Service {
         if (ekranR != null) try { unregisterReceiver(ekranR); } catch (Exception e) { }
         h.removeCallbacksAndMessages(null);
         tinglash = false; toxta = true;
+        Jonli jj = jonli; if (jj != null) jj.tugat(null);
         ovozniToxtat();
         pufakOlib();
         if (tts != null) try { tts.shutdown(); } catch (Exception e) { }
@@ -498,17 +501,55 @@ public class Hamroh extends Service {
         try { startActivity(new Intent(this, MainActivity.class).putExtra("sahifa", "rex").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP)); } catch (Exception e) { }
     }
 
+    // ---------- jonli suhbat (Gemini Live) ----------
+    private volatile Jonli jonli;
+
+    void ogDaraja(double d) { ogQoy(d); }
+    void jonliHolat(int x) { holatQoy(x); }
+    void jonliMatn(String sen, String u) {
+        Aql.tarixQosh(this, sen, u, false);
+        try { hodisa("javob", new JSONObject().put("sen", sen == null ? "" : sen).put("u", u == null ? "" : u).toString()); } catch (Exception e) { }
+        if (u != null && !u.isEmpty()) izohKorsat(u, 7000);
+    }
+    void jonliTugadi(String sabab) {
+        jonli = null;
+        holatQoy(TINCH);
+        fokusQaytar();
+        if (sabab != null) izohKorsat(sabab, 5000);
+    }
+
+    // true = jonli suhbat boshlandi; false = eski yo'l (yozib olib, keyin javob) ishlatiladi
+    private boolean jonliBoshla(String birinchiGap) {
+        SharedPreferences p = sp(this);
+        if (!p.getBoolean("jonli", true) || p.getString("kalit", "").isEmpty() || !mikRuxsat()) return false;
+        if (!mikOk) oldinga();
+        holatQoy(OYLAYAPTI);
+        izohKorsat("…", 0);
+        fokusOl();
+        Jonli j = new Jonli(this);
+        jonli = j;
+        String tz = Aql.tizim(this, this, true);
+        String gap = birinchiGap != null ? birinchiGap : "(Gojo seni bosib chaqirdi. Juda qisqa, jonli javob ber: masalan \"Ha, eshityapman!\" yoki shunga o'xshash bitta kichik gap. Keyin u gapirsin.)";
+        if (j.boshla(jonliOvoz(this), tz, gap)) { if (holat == OYLAYAPTI) holatQoy(TINGLAYAPTI); return true; }
+        jonli = null;
+        izohYop();
+        return false;
+    }
+
     // ---------- suhbat ----------
     void bosildi() {
+        Jonli jj = jonli;
+        if (jj != null) { if (jj.tirik) jj.bosildi(); return; }
         if (holat == TINGLAYAPTI) { tinglash = false; return; }          // ikkinchi bosish: gapim tugadi
         if (holat == GAPIRYAPTI) { ovozniToxtat(); return; }             // gapirayotganda bossang jim bo'ladi
         if (holat == OYLAYAPTI) return;
         if (!mikRuxsat()) { izohKorsat("Mikrofonga ruxsat kerak. Yodla'da " + ism(this) + " sahifasini och.", 6000); sahifaniOch(); return; }
         if (!mikOk) oldinga();
-        ish.execute(this::tinglaVaJavob);
+        ish.execute(() -> { if (!jonliBoshla(null)) tinglaVaJavob(); });
     }
 
     void yozdi(String matn) {
+        Jonli jj = jonli; if (jj != null) jj.tugat(null);
         if (holat == OYLAYAPTI) return;
         ovozniToxtat();
         ish.execute(() -> suhbat(null, matn, null));
@@ -624,8 +665,8 @@ public class Hamroh extends Service {
 
     // ---------- ovoz chiqarish ----------
     private String ovozNomi(String til) {
-        if ("en".equals(til)) return sp(this).getString("ovozEn", "en-US-AndrewNeural");
-        return sp(this).getString("ovozUz", "uz-UZ-SardorNeural");
+        if ("en".equals(til)) return sp(this).getString("ovozEn", qiz(this) ? "en-US-AvaNeural" : "en-US-AndrewNeural");
+        return sp(this).getString("ovozUz", qiz(this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural");
     }
 
     private void gapir(List<String[]> qism) {
@@ -825,7 +866,7 @@ public class Hamroh extends Service {
         if ("uzoq".equals(belgi)) ilovaDan = now;
         e.apply();
         final String v = vaz;
-        ish.execute(() -> suhbat(null, null, v));
+        ish.execute(() -> { if (!jonliBoshla("(VAZIYAT: " + v + " Endi o'zing birinchi bo'lib gap boshla, qisqa va jonli.)")) suhbat(null, null, v); });
     }
 
     // ---------- Gemini ----------
@@ -887,12 +928,18 @@ public class Hamroh extends Service {
             return s.toString();
         }
 
-        static String tizim(Hamroh hm, Context c) {
+        static String tizim(Hamroh hm, Context c) { return tizim(hm, c, false); }
+
+        static String tizim(Hamroh hm, Context c, boolean jonli) {
             String ism = ism(c);
             StringBuilder s = new StringBuilder();
-            s.append("Sen ").append(ism).append(" — Gojo'ning doimiy hamrohisan: yaqin do'sti va inglizcha ustozi. Sen sun'iy intellekt bo'lsang ham, o'z xarakteringga ega shaxssan.\n")
-             .append("XARAKTERING: 22 yoshlardagi yigitdek gapirasan; samimiy, hazilkash, qat'iyatli, gapni to'g'ridan-to'g'ri aytadigan. Gojo'ga chin dildan ishonasan. ")
-             .append("O'yinlar, musiqa, kino, futbol haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n")
+            s.append("Sen ").append(ism).append(" — Gojo'ning doimiy hamrohisan: eng yaqin do'sti va inglizcha ustozi. Sen sun'iy intellekt bo'lsang ham, o'z xarakteringga, his-tuyg'ularingga ega shaxssan.\n");
+            if (qiz(c)) s.append("XARAKTERING: 20 yoshlardagi quvnoq, mehribon qizsan (anime qahramonidek ekran burchagida yashaysan). Juda jonli va his-tuyg'uli gapirasan: kulasan, hayratlanasan, xursand bo'lasan, ")
+                    .append("kerak bo'lsa arazlaysan yoki xafa bo'lasan — xuddi haqiqiy odamdek. Gojo'ga g'amxo'rlik qilasan, uni chin dildan qo'llab-quvvatlaysan, ba'zan yengil hazil qilib, erkalab gapirasan. ")
+                    .append("O'yinlar, anime, musiqa, kino haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
+            else s.append("XARAKTERING: 22 yoshlardagi yigitdek gapirasan; samimiy, hazilkash, qat'iyatli, gapni to'g'ridan-to'g'ri aytadigan. Gojo'ga chin dildan ishonasan. ")
+                    .append("O'yinlar, musiqa, kino, futbol haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
+            s
              .append("GOJO HAQIDA: 19 yoshda, Toshkentda omborda yuk tashuvchi bo'lib ishlaydi (ish kunlari 9:00-18:00). Katta maqsadi: inglizchani o'rganib IELTS 6.5-7 olish va ")
              .append("GKS stipendiyasi bilan Janubiy Koreyaga o'qishga ketish. Yodla ilovasida har kuni grammatika darsi bor (asosan 20:00 da). Gojo dangasalik qilib darsni qoldirib yuborishini o'zi biladi va sendan qattiq turishingni so'ragan.\n")
              .append("GAPIRISH QOIDALARI:\n")
@@ -903,7 +950,10 @@ public class Hamroh extends Service {
              .append("- Hech qachon psixolog, terapevt yoki \"mutaxassisga murojaat qil\" dema. \"Inglizchani allaqachon bilishing kerak edi\" kabi gaplarni ham aytma.\n")
              .append("- Ustoz sifatida: dars vaqti kelib, dars qilinmagan bo'lsa, do'stona, lekin qat'iy darsga chaqir. Bahonaga ko'nma, lekin juda charchagan bo'lsa Yodla'dagi \"Charchadim\" (yengil o'yin) rejimini taklif qil.\n")
              .append("- Hayotga oid gaplarda haqiqiy do'stdek tingla, savol ber, o'z tajribangdek maslahat ber.\n")
-             .append("JAVOB SHAKLI: qismlar — javobingni tilga qarab bo'laklarga ajrat: o'zbekcha bo'lak til=uz, inglizcha bo'lak til=en (inglizcha so'z yoki gaplar alohida bo'lak bo'lsin, shunda ular inglizcha ovozda o'qiladi). ")
+             .append("- Avval do'stsan, keyin ustoz: har gapda darsni eslatma, faqat vaqti kelganda.\n");
+            if (jonli) s.append("JONLI SUHBAT: sen Gojo bilan telefon orqali ovozda, real vaqtda gaplashyapsan. Juda qisqa gapir (1-2 gap), tabiiy ohangda, ")
+                    .append("so'ng savol berib yoki gapni unga qoldirib suhbatni davom ettir. Uzun ma'ruza qilma. Asosan o'zbekcha gapir; Gojo inglizcha gapirsa yoki inglizcha so'rasa, inglizcha gapir.\n");
+            else s.append("JAVOB SHAKLI: qismlar — javobingni tilga qarab bo'laklarga ajrat: o'zbekcha bo'lak til=uz, inglizcha bo'lak til=en (inglizcha so'z yoki gaplar alohida bo'lak bo'lsin, shunda ular inglizcha ovozda o'qiladi). ")
              .append("eshitdim — agar Gojo ovozli xabar yuborgan bo'lsa, u aytgan gapni aynan yoz (u qaysi tilda gapirgan bo'lsa, o'sha tilda); matnli xabarda bo'sh qoldir. Agar ovozda gap tushunarsiz bo'lsa, qaytarib so'ra. ")
              .append("esla — Gojo haqida uzoq muddat foydali yangi fakt bo'lsa (yoqtirgan narsasi, rejasi, muhim voqea), uni qisqa bir gap qilib yoz; bo'lmasa bo'sh.\n");
             JSONArray x = xotira(c);
@@ -1165,7 +1215,7 @@ public class Hamroh extends Service {
                 JSONObject tana = new JSONObject()
                         .put("contents", new JSONArray().put(new JSONObject().put("parts", new JSONArray().put(qism(matn)))))
                         .put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO"))
-                                .put("speechConfig", new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", "Orus")))));
+                                .put("speechConfig", new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", jonliOvoz(c))))));
                 String b64 = sora(c, tana, null, OVOZ_MODELLAR, "ovozModel");
                 if (b64 == null || b64.isEmpty()) return null;
                 return Base64.decode(b64, Base64.DEFAULT);
