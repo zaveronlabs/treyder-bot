@@ -67,6 +67,22 @@ function rexChat(h) {
   return t.map((x) => `<div class="rexm ${x.r === "u" ? "sen" : "u"}">${esc(x.t)}</div>`).join("");
 }
 
+const REX_POZ_KEI = { s: 1.15, x: 0.68, y: 0.4, r: -28, ow: 130, oh: 150 };
+const REX_POZ_BOSHQA = { s: 1.0, x: 0.6, y: 0.45, r: -12, ow: 130, oh: 150 };
+const REX_SURG = [["s", "Kattaligi", 0.3, 3, 0.05], ["x", "Chap ↔ o'ng", -0.2, 1.2, 0.01], ["y", "Tepa ↕ past", -0.2, 1.2, 0.01], ["r", "Qiyaligi", -60, 60, 1], ["ow", "Oyna eni", 80, 300, 2], ["oh", "Oyna bo'yi", 80, 360, 2]];
+window.rexXabar = (m) => lateToast(m);
+function rexPoz(h) { let p = {}; try { p = JSON.parse(h.poz || "{}"); } catch (e) {} return Object.assign({}, h.modelYol ? REX_POZ_BOSHQA : REX_POZ_KEI, p); }
+function rexQahramonCard(h) {
+  if (h.kei === false) return "";
+  const p = rexPoz(h);
+  return `<section class="card"><b>🎎 Qahramon</b>
+    <span class="muted small">Hozir: ${h.modelYol ? esc(h.modelYol.split("/").pop().replace(/\.model3\.json$/i, "")) : "Kei"}</span>
+    <button class="btn main" id="rexqt" type="button">📂 Zip'dan qahramon tanlash</button>
+    ${h.modelYol ? `<button class="btn ghost" id="rexqk" type="button">Kei'ga qaytish</button>` : ""}
+    <span class="muted small">Booth yoki itch.io'dan yuklagan Live2D zip faylini tanla. Keyin pastdagi surgichlar bilan sozla, o'zgarish darhol ekranda ko'rinadi.</span>
+    ${REX_SURG.map(([k, t, a, b, st]) => `<label class="muted small">${t}: <b id="rexpv_${k}">${p[k]}</b></label><input type="range" class="rexsl" data-rp="${k}" min="${a}" max="${b}" step="${st}" value="${p[k]}" style="width:100%">`).join("")}
+    <button class="btn ghost" id="rexqr" type="button">Joyini tiklash</button></section>`;
+}
 function rexView() {
   if (!NATIVE || !NATIVE.hamrohHolat) return lateToast("Rex faqat telefondagi Yodla ilovasida ishlaydi");
   if (!$("rexv") && !REX_ORQA) {
@@ -102,11 +118,25 @@ function rexView() {
       ${tg("kei", h.kei !== false, "Kei qizcha", "Pufakcha o'rniga ekran burchagidagi anime qizcha.")}
       ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Kalitni almashtirish</button>` : ""}
       ${h.yoniq ? `<button class="btn ghost" id="rexoff" type="button">${ism}ni o'chirish</button>` : ""}</section>
+    ${rexQahramonCard(h)}
     ${(h.xotira || []).length ? `<section class="card"><b>Sen haqingda eslab qolganlari</b>${h.xotira.map((x, i) => `<div class="rexfakt"><span>${esc(x)}</span><button class="yg" data-ru="${i}" type="button">✕</button></div>`).join("")}</section>` : ""}
     ${(h.tarix || []).length ? `<button class="btn ghost" id="rexclr" type="button">Suhbat tarixini tozalash</button>` : ""}
     <p class="muted small" style="text-align:center;opacity:.7">Kei: This content uses sample data owned and copyrighted by Live2D Inc.</p>
   `);
   $("quit").onclick = rexChiq;
+  if ($("rexqt")) $("rexqt").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("tanla");
+  if ($("rexqk")) $("rexqk").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("kei");
+  if ($("rexqr")) $("rexqr").onclick = () => { NATIVE.hamrohPoz(JSON.stringify(h.modelYol ? REX_POZ_BOSHQA : REX_POZ_KEI)); setTimeout(rexView, 200); };
+  let pozT = 0;
+  document.querySelectorAll("[data-rp]").forEach((el) => {
+    el.oninput = () => {
+      const p = rexPoz(h);
+      document.querySelectorAll("[data-rp]").forEach((x) => { p[x.dataset.rp] = +x.value; });
+      $("rexpv_" + el.dataset.rp).textContent = el.value;
+      h.poz = JSON.stringify(p);
+      clearTimeout(pozT); pozT = setTimeout(() => NATIVE.hamrohPoz && NATIVE.hamrohPoz(h.poz), 60);
+    };
+  });
   const chat = $("rexchat");
   if (chat) chat.scrollTop = chat.scrollHeight;
   if ($("rexks")) $("rexks").onclick = () => {
@@ -148,6 +178,8 @@ window.hamrohHodisa = (o) => {
   if (o && o.tur === "xato") { lateToast(o.m || "Xato"); }
   const inp = $("rext"), yozilyapti = inp && document.activeElement === inp && inp.value;
   if (yozilyapti) return;
+  const ae = document.activeElement;
+  if (ae && ae.dataset && ae.dataset.rp) return; // surgich surilyapti
   rexView();
 };
 window.yodlaSahifa = (s) => { if (s === "rex") rexView(); };

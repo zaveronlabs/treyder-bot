@@ -49,6 +49,7 @@ public class MainActivity extends Activity {
     private static final int MIK = 7;
     private static final int JOY = 31;
     private static final int REX_MIK = 32;
+    private static final int QAHRAMON = 33;
     static volatile MainActivity faol;
 
     // Rex xizmatidan ilovaga: holat va yangi javoblar (sahifa ochiq bo'lsa yangilanadi)
@@ -310,7 +311,7 @@ public class MainActivity extends Activity {
                 org.json.JSONObject o = new org.json.JSONObject();
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", "uz-UZ-SardorNeural"))
-                        .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true))
+                        .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true)).put("modelYol", p.getString("modelYol", "")).put("poz", p.getString("poz", ""))
                         .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
                         .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
                         .put("model", p.getString("model", "")).put("xato", p.getString("xato", "")).put("holat", Hamroh.men != null ? Hamroh.men.holat : 0)
@@ -345,6 +346,29 @@ public class MainActivity extends Activity {
                 if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REX_MIK);
                 Hamroh.boshla(MainActivity.this);
             });
+        }
+        @JavascriptInterface
+        public void hamrohQahramon(String k) {
+            runOnUiThread(() -> {
+                if ("kei".equals(k)) {
+                    Hamroh.sp(MainActivity.this).edit().remove("modelYol").remove("poz").putBoolean("kei", true).apply();
+                    Hamroh h = Hamroh.men; if (h != null) h.pufakQayta();
+                    js("window.yodlaQaytdi&&window.yodlaQaytdi()");
+                    return;
+                }
+                try {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"});
+                    startActivityForResult(i, QAHRAMON);
+                } catch (Exception e) { js("window.rexXabar&&window.rexXabar('Fayl tanlash oynasi ochilmadi')"); }
+            });
+        }
+        @JavascriptInterface
+        public void hamrohPoz(String json) {
+            Hamroh.sp(MainActivity.this).edit().putString("poz", json).apply();
+            Hamroh h = Hamroh.men; if (h != null) h.pozYangila();
         }
         @JavascriptInterface
         public void hamrohRuxsat(String k) {
@@ -619,6 +643,63 @@ public class MainActivity extends Activity {
 
 
     private void js(String kod) { web.evaluateJavascript(kod, null); }
+
+    @Override
+    protected void onActivityResult(int kod, int natija, Intent d) {
+        super.onActivityResult(kod, natija, d);
+        if (kod != QAHRAMON) return;
+        if (natija != RESULT_OK || d == null || d.getData() == null) return;
+        final Uri u = d.getData();
+        js("window.rexXabar&&window.rexXabar('Qahramon ochilyapti...')");
+        new Thread(() -> {
+            String xato = null, yol = null;
+            try { yol = qahramonOch(u); } catch (Exception e) { xato = e.getMessage(); }
+            final String x = xato, y = yol;
+            runOnUiThread(() -> {
+                if (y != null) {
+                    Hamroh.sp(this).edit().putString("modelYol", y).remove("poz").putBoolean("kei", true).apply();
+                    Hamroh h = Hamroh.men; if (h != null) h.pufakQayta();
+                    js("window.rexXabar&&window.rexXabar('Yangi qahramon tayyor! Endi kattaligi va joyini sozla.')");
+                } else js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote("Ochilmadi: " + (x == null ? "zip ichida .model3.json topilmadi" : x)) + ")");
+                js("window.yodlaQaytdi&&window.yodlaQaytdi()");
+            });
+        }).start();
+    }
+
+    // zip'ni ilovaning ichki papkasiga ochadi, .model3.json yo'lini qaytaradi
+    private String qahramonOch(Uri u) throws Exception {
+        java.io.File papka = new java.io.File(getFilesDir(), "qahramon_yangi");
+        ochir(papka); papka.mkdirs();
+        String kanon = papka.getCanonicalPath() + java.io.File.separator;
+        String topildi = null; long jami = 0;
+        try (java.io.InputStream in = getContentResolver().openInputStream(u);
+             java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(in))) {
+            java.util.zip.ZipEntry e; byte[] b = new byte[65536];
+            while ((e = z.getNextEntry()) != null) {
+                java.io.File f = new java.io.File(papka, e.getName());
+                if (!f.getCanonicalPath().startsWith(kanon)) continue; // xavfli yo'l
+                if (e.isDirectory()) { f.mkdirs(); continue; }
+                f.getParentFile().mkdirs();
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
+                    int n; while ((n = z.read(b)) > 0) { o.write(b, 0, n); jami += n; if (jami > 300L * 1024 * 1024) throw new Exception("fayl juda katta"); }
+                }
+                String nom = e.getName();
+                if (nom.toLowerCase(java.util.Locale.ROOT).endsWith(".model3.json") && !nom.contains("__MACOSX") && (topildi == null || nom.length() < topildi.length())) topildi = nom;
+            }
+        }
+        if (topildi == null) { ochir(papka); return null; }
+        java.io.File eski = new java.io.File(getFilesDir(), "qahramon");
+        ochir(eski);
+        if (!papka.renameTo(eski)) throw new Exception("saqlab bo'lmadi");
+        return topildi;
+    }
+
+    private static void ochir(java.io.File f) {
+        if (f == null || !f.exists()) return;
+        java.io.File[] k = f.listFiles();
+        if (k != null) for (java.io.File x : k) ochir(x);
+        f.delete();
+    }
 
     private void xato(String kod) { js("window.yodlaXato&&window.yodlaXato(" + JSONObject.quote(kod) + ")"); }
 

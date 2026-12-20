@@ -2,7 +2,11 @@
 (function () {
   const Q = new URLSearchParams(location.search);
   const num = (k, d) => (Q.has(k) ? Number(Q.get(k)) : d);
-  const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong' };
+  const MODEL = Q.get('m') || 'model/Kei_basic.model3.json';
+  const BOSHQA = Q.has('m');
+  const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong', fw: Q.has('fw') ? Number(Q.get('fw')) : null, teskari: Q.get('teskari') === '1' };
+  if (BOSHQA) Object.assign(POZ, { s: num('s', 1.0), r: num('r', -12), x: num('x', 0.6), y: num('y', 0.45), ay: num('ay', 0.35) });
+  try { if (Q.get('poz')) Object.assign(POZ, JSON.parse(Q.get('poz'))); } catch (e) {}
   let app, m, cm, holat = 'tinch', og = 0, ogT = -9, ogK = 0, tegT = -9, qaraX = -0.35, qaraY = -0.15, sakrash = 0;
   const t0 = performance.now();
   const yoq = (a, b, k) => a + (b - a) * k;
@@ -35,7 +39,13 @@
     ogK = yoq(ogK, o, 0.45);
     qoy('ParamMouthOpenY', ogK);
     sakrash = yoq(sakrash, 0, 0.08);
-    try { cm.setPartOpacityById('Part8', 0); } catch (e) {} // "Basic" yozuvi
+    if (!BOSHQA) try { cm.setPartOpacityById('Part8', 0); } catch (e) {} // "Basic" yozuvi
+    if (POZ.teskari) {
+      // teskari osilganda sochlar "pastga" (boshdan uzoqqa) tushib, mayatnikdek chayqaladi
+      const sw = Math.sin(t * 1.1), sw2 = Math.sin(t * 1.1 - 0.6);
+      qoy('ParamHairFront', 0.5 * sw); qoy('ParamHairSide', 0.6 * sw2); qoy('ParamHairSide2', -0.6 * sw2); qoy('ParamHairBack', 0.5 * sw);
+    }
+    if (POZ.fw !== null) { qoy('ParamHairFrontFuwa', POZ.fw); qoy('ParamHairSideFuwa', POZ.fw); qoy('ParamHairBackFuwa', POZ.fw); }
   }
 
   function joyla() {
@@ -49,10 +59,21 @@
     m.x = W * (chap ? 1 - POZ.x : POZ.x); m.y = H * POZ.y;
   }
 
+  function korinish() {
+    const c = document.getElementById('c');
+    if (Q.get('ramka') === '1') {
+      document.body.style.cssText += ';border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#5eead4,#0f766e);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)';
+      c.style.webkitMaskImage = c.style.maskImage = 'none';
+    } else if (POZ.teskari) {
+      c.style.webkitMaskImage = c.style.maskImage = 'linear-gradient(to top,#000 72%,transparent 98%)';
+    }
+  }
+
   async function boshla() {
+    korinish();
     app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 2.5), autoDensity: true });
     app.ticker.maxFPS = num('fps', 30);
-    m = await PIXI.live2d.Live2DModel.from('model/Kei_basic.model3.json', { autoInteract: false });
+    m = await PIXI.live2d.Live2DModel.from(MODEL, { autoInteract: false });
     cm = m.internalModel.coreModel;
     // ko'z pirpiratish va nafas kutubxonada; boshni biz boshqaramiz
     m.internalModel.on('beforeModelUpdate', kadr);

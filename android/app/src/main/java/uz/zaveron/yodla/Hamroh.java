@@ -221,7 +221,8 @@ public class Hamroh extends Service {
         if (pufak != null) { rangla(); return; }
         try {
             final boolean k = keiKerak();
-            final int PW = k ? dp(KEI_W) : dp(56), PH = k ? dp(KEI_H) : dp(56);
+            JSONObject pz; try { pz = new JSONObject(sp(this).getString("poz", "{}")); } catch (Exception e) { pz = new JSONObject(); }
+            final int PW = k ? dp((float) pz.optDouble("ow", KEI_W)) : dp(56), PH = k ? dp((float) pz.optDouble("oh", KEI_H)) : dp(56);
             pufak = new FrameLayout(this);
             View tutqich = pufak;
             if (k) {
@@ -271,8 +272,8 @@ public class Hamroh extends Service {
                                 return true;
                             }
                             if (k) {
-                                lp.x = lp.x + PW / 2 < w / 2 ? 0 : w - PW;
-                                lp.y = Math.max(0, Math.min(hh - PH, lp.y));
+                                lp.x = lp.x + lp.width / 2 < w / 2 ? 0 : w - lp.width;
+                                lp.y = Math.max(0, Math.min(hh - lp.height, lp.y));
                             } else lp.x = lp.x + dp(28) < w / 2 ? dp(4) : w - dp(60);
                             try { wm.updateViewLayout(pufak, lp); } catch (Exception x) { }
                             sp(Hamroh.this).edit().putInt(k ? "kx" : "px", lp.x).putInt(k ? "ky" : "py", lp.y).apply();
@@ -301,6 +302,7 @@ public class Hamroh extends Service {
 
     private boolean keiKerak() {
         if (!sp(this).getBoolean("kei", true)) return false;
+        if (!sp(this).getString("modelYol", "").isEmpty() && new File(getFilesDir(), "qahramon").isDirectory()) return true;
         try { getAssets().open("kei/model/Kei_basic.model3.json").close(); return true; } catch (Exception e) { return false; }
     }
 
@@ -323,18 +325,48 @@ public class Hamroh extends Service {
         st.setAllowFileAccess(false);
         st.setMediaPlaybackRequiresUserGesture(true);
         final androidx.webkit.WebViewAssetLoader ld = new androidx.webkit.WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new androidx.webkit.WebViewAssetLoader.AssetsPathHandler(this)).build();
+                .addPathHandler("/assets/", new androidx.webkit.WebViewAssetLoader.AssetsPathHandler(this))
+                .addPathHandler("/qahramon/", new androidx.webkit.WebViewAssetLoader.InternalStoragePathHandler(this, new File(getFilesDir(), "qahramon"))).build();
         w.setWebViewClient(new android.webkit.WebViewClient() {
             @Override public android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return ld.shouldInterceptRequest(r.getUrl()); }
             @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return true; }
         });
         w.addJavascriptInterface(new KeiKopri(this), "KeiNative");
-        w.loadUrl("https://appassets.androidplatform.net/assets/kei/kei.html");
+        String yol = sp(this).getString("modelYol", "");
+        String q = "";
+        try {
+            if (!yol.isEmpty()) q += "&m=" + java.net.URLEncoder.encode("/qahramon/" + yol, "UTF-8");
+            String poz = sp(this).getString("poz", "");
+            if (!poz.isEmpty()) q += "&poz=" + java.net.URLEncoder.encode(poz, "UTF-8");
+        } catch (Exception e) { }
+        w.loadUrl("https://appassets.androidplatform.net/assets/kei/kei.html?v=1" + q);
         return w;
     }
 
     void js(String kod) {
         h.post(() -> { android.webkit.WebView w = kei; if (w != null && keiTayyor) try { w.evaluateJavascript(kod, null); } catch (Exception e) { } });
+    }
+
+    // Rex sahifasidagi surgichlar: kattalik/joy/qiyalik/oyna
+    void pozYangila() {
+        h.post(() -> {
+            String poz = sp(this).getString("poz", "");
+            if (kei == null) return;
+            js("kei.poz(" + (poz.isEmpty() ? "{}" : poz) + ")");
+            try {
+                JSONObject j = new JSONObject(poz.isEmpty() ? "{}" : poz);
+                int ow = dp((float) j.optDouble("ow", KEI_W)), oh = dp((float) j.optDouble("oh", KEI_H));
+                if (lp != null && pufak != null && (lp.width != ow || lp.height != oh)) {
+                    int w = getResources().getDisplayMetrics().widthPixels;
+                    boolean ong = lp.x + lp.width / 2 >= w / 2;
+                    lp.width = ow; lp.height = oh;
+                    if (ong) lp.x = w - ow;
+                    for (int i = 0; i < pufak.getChildCount(); i++) { android.view.ViewGroup.LayoutParams l = pufak.getChildAt(i).getLayoutParams(); l.width = ow; l.height = oh; pufak.getChildAt(i).setLayoutParams(l); }
+                    wm.updateViewLayout(pufak, lp);
+                    izohJoyi();
+                }
+            } catch (Exception e) { }
+        });
     }
 
     void tarafQoy() {
