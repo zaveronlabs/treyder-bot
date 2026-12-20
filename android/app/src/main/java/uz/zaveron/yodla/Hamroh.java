@@ -1,0 +1,916 @@
+package uz.zaveron.yodla;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
+import android.graphics.Color;
+import android.graphics.PixelFormat;
+import android.graphics.drawable.GradientDrawable;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.AudioRecord;
+import android.media.AudioTrack;
+import android.media.MediaPlayer;
+import android.media.MediaRecorder;
+import android.os.Build;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
+import android.util.Base64;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+
+// Rex: kun bo'yi yoningdagi hamroh. Ekran chetidagi pufakcha (o'yin va video ustida ham), ovoz bilan suhbat
+// (o'zbekcha + inglizcha), holatingni biladi, eslab qoladi va kerak paytda o'zi gap boshlaydi.
+// Miya: Gemini API (Gojo'ning o'z kaliti, faqat shu telefonda). Ovoz: Edge (Sardor/Andrew), bo'lmasa Gemini TTS, bo'lmasa telefon TTS.
+public class Hamroh extends Service {
+    static volatile Hamroh men;
+    static final int NID = 7301;
+    static final String KANAL = "hamroh";
+
+    static SharedPreferences sp(Context c) { return c.getSharedPreferences("hamroh", MODE_PRIVATE); }
+    static String ism(Context c) { String s = sp(c).getString("ism", "Rex").trim(); return s.isEmpty() ? "Rex" : s; }
+
+    static final int TINCH = 0, TINGLAYAPTI = 1, OYLAYAPTI = 2, GAPIRYAPTI = 3;
+    volatile int holat = TINCH;
+    private final Handler h = new Handler(Looper.getMainLooper());
+    private final ExecutorService ish = Executors.newSingleThreadExecutor();
+    private final ExecutorService ovozIsh = Executors.newFixedThreadPool(3);
+    private WindowManager wm;
+    private FrameLayout pufak;
+    private TextView yuz, izoh;
+    private WindowManager.LayoutParams lp, lpIzoh;
+    private boolean mikOk = false;
+    private volatile boolean tinglash = false, toxta = false;
+    private volatile MediaPlayer mp;
+    private volatile CountDownLatch ijroL;
+    private volatile AudioTrack at;
+    private AudioFocusRequest fokus;
+    private TextToSpeech tts;
+    private volatile boolean ttsTayyor = false;
+    private String ilova = "";
+    private long ilovaDan = 0;
+
+    // ---------- boshqaruv ----------
+    static void boshla(Context c) {
+        Intent i = new Intent(c, Hamroh.class);
+        try { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i); } catch (Exception e) { }
+    }
+
+    static void buyruq(Context c, String amal, String matn) {
+        Intent i = new Intent(c, Hamroh.class).setAction(amal);
+        if (matn != null) i.putExtra("matn", matn);
+        try { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i); } catch (Exception e) { }
+    }
+
+    // telefon yonganda yoki ilova yangilanganda: yoqilgan bo'lsa qayta ishga tushadi
+    static void kerakBolsa(Context c) { if (sp(c).getBoolean("yoniq", false)) boshla(c); }
+
+    @Override public IBinder onBind(Intent i) { return null; }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        men = this;
+        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        oldinga();
+        h.post(tikR);
+    }
+
+    @Override
+    public int onStartCommand(Intent i, int f, int id) {
+        oldinga();
+        pufakniYangila();
+        String a = i != null ? i.getAction() : null;
+        if ("gapir".equals(a)) bosildi();
+        else if ("yoz".equals(a)) { String m = i.getStringExtra("matn"); if (m != null && !m.trim().isEmpty()) yozdi(m.trim()); }
+        else if ("pufak".equals(a)) { sp(this).edit().putBoolean("pufak", true).putBoolean("yashirin", false).apply(); pufakniYangila(); }
+        else if ("toxtat".equals(a)) { sp(this).edit().putBoolean("yoniq", false).apply(); stopSelf(); }
+        else if ("sinov".equals(a)) ish.execute(this::ovozSinovi);
+        return START_STICKY;
+    }
+
+    @Override
+    public void onDestroy() {
+        men = null;
+        h.removeCallbacksAndMessages(null);
+        tinglash = false; toxta = true;
+        ovozniToxtat();
+        pufakOlib();
+        if (tts != null) try { tts.shutdown(); } catch (Exception e) { }
+        ish.shutdownNow(); ovozIsh.shutdownNow();
+        super.onDestroy();
+    }
+
+    private boolean mikRuxsat() { return Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED; }
+
+    // doimiy bildirishnoma (Android xizmatni o'ldirmasligi uchun) va mikrofon huquqi
+    private void oldinga() {
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(KANAL) == null) {
+            NotificationChannel ch = new NotificationChannel(KANAL, "Hamroh", NotificationManager.IMPORTANCE_LOW);
+            ch.setShowBadge(false);
+            nm.createNotificationChannel(ch);
+        }
+        int pf = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
+        Intent och = new Intent(this, MainActivity.class).putExtra("sahifa", "rex").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent pOch = PendingIntent.getActivity(this, 71, och, pf);
+        PendingIntent pGap = PendingIntent.getService(this, 72, new Intent(this, Hamroh.class).setAction("gapir"), pf);
+        PendingIntent pPuf = PendingIntent.getService(this, 73, new Intent(this, Hamroh.class).setAction("pufak"), pf);
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, KANAL) : new Notification.Builder(this);
+        b.setSmallIcon(android.R.drawable.ic_btn_speak_now)
+                .setContentTitle(ism(this) + " yoningda")
+                .setContentText("Gaplashish uchun pufakchani yoki \"Gapirish\"ni bos")
+                .setOngoing(true).setContentIntent(pOch)
+                .addAction(new Notification.Action.Builder(null, "🎙 Gapirish", pGap).build())
+                .addAction(new Notification.Action.Builder(null, "Pufakcha", pPuf).build());
+        Notification n = b.build();
+        if (Build.VERSION.SDK_INT >= 34) {
+            int tur = ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE;
+            if (mikRuxsat()) {
+                try { startForeground(NID, n, tur | ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE); mikOk = true; return; }
+                catch (Exception e) { mikOk = false; }
+            }
+            startForeground(NID, n, tur);
+        } else if (Build.VERSION.SDK_INT >= 30) {
+            int tur = mikRuxsat() ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE : 0;
+            try { startForeground(NID, n, tur); mikOk = tur != 0; } catch (Exception e) { startForeground(NID, n); mikOk = false; }
+        } else { startForeground(NID, n); mikOk = mikRuxsat(); }
+    }
+
+    // ---------- pufakcha ----------
+    private int dp(float v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
+
+    private boolean pufakKerak() {
+        SharedPreferences p = sp(this);
+        return p.getBoolean("pufak", true) && !p.getBoolean("yashirin", false) && (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this));
+    }
+
+    void pufakniYangila() { h.post(() -> { if (pufakKerak()) pufakQoy(); else pufakOlib(); }); }
+
+    private int turi() { return Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE; }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private void pufakQoy() {
+        if (pufak != null) { rangla(); return; }
+        try {
+            pufak = new FrameLayout(this);
+            yuz = new TextView(this);
+            yuz.setGravity(Gravity.CENTER);
+            yuz.setTextColor(Color.WHITE);
+            yuz.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+            yuz.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            pufak.addView(yuz, new FrameLayout.LayoutParams(dp(56), dp(56)));
+            pufak.setElevation(dp(6));
+            lp = new WindowManager.LayoutParams(dp(56), dp(56), turi(),
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
+            lp.gravity = Gravity.TOP | Gravity.START;
+            SharedPreferences p = sp(this);
+            int ew = getResources().getDisplayMetrics().widthPixels, eh = getResources().getDisplayMetrics().heightPixels;
+            lp.x = p.getInt("px", ew - dp(64));
+            lp.y = p.getInt("py", eh / 3);
+            pufak.setOnTouchListener(new View.OnTouchListener() {
+                float sx, sy; int ox, oy; boolean surildi; long t0;
+                @Override public boolean onTouch(View v, MotionEvent e) {
+                    switch (e.getActionMasked()) {
+                        case MotionEvent.ACTION_DOWN:
+                            sx = e.getRawX(); sy = e.getRawY(); ox = lp.x; oy = lp.y; surildi = false; t0 = System.currentTimeMillis();
+                            return true;
+                        case MotionEvent.ACTION_MOVE:
+                            float dx = e.getRawX() - sx, dy = e.getRawY() - sy;
+                            if (Math.abs(dx) > dp(8) || Math.abs(dy) > dp(8)) surildi = true;
+                            if (surildi) { lp.x = ox + (int) dx; lp.y = oy + (int) dy; try { wm.updateViewLayout(pufak, lp); } catch (Exception x) { } izohJoyi(); }
+                            return true;
+                        case MotionEvent.ACTION_UP:
+                            if (!surildi) {
+                                if (System.currentTimeMillis() - t0 > 600) sahifaniOch(); else bosildi();
+                                return true;
+                            }
+                            int w = getResources().getDisplayMetrics().widthPixels, hh = getResources().getDisplayMetrics().heightPixels;
+                            if (e.getRawY() > hh - dp(90)) {
+                                // pastga tashlansa yashirinadi (bildirishnomadagi "Pufakcha" qaytaradi)
+                                sp(Hamroh.this).edit().putBoolean("yashirin", true).apply();
+                                pufakOlib();
+                                return true;
+                            }
+                            lp.x = lp.x + dp(28) < w / 2 ? dp(4) : w - dp(60);
+                            try { wm.updateViewLayout(pufak, lp); } catch (Exception x) { }
+                            sp(Hamroh.this).edit().putInt("px", lp.x).putInt("py", lp.y).apply();
+                            izohJoyi();
+                            return true;
+                    }
+                    return false;
+                }
+            });
+            wm.addView(pufak, lp);
+            rangla();
+        } catch (Exception e) { pufak = null; }
+    }
+
+    private void pufakOlib() {
+        izohYop();
+        if (pufak != null) { try { wm.removeView(pufak); } catch (Exception e) { } pufak = null; }
+    }
+
+    private void rangla() {
+        if (pufak == null) return;
+        int[] r;
+        String belgi = ism(this).substring(0, 1).toUpperCase(Locale.ROOT);
+        switch (holat) {
+            case TINGLAYAPTI: r = new int[]{0xFFEF4444, 0xFFB91C1C}; belgi = "🎙"; break;
+            case OYLAYAPTI: r = new int[]{0xFFF59E0B, 0xFFB45309}; belgi = "…"; break;
+            case GAPIRYAPTI: r = new int[]{0xFF22C55E, 0xFF15803D}; break;
+            default: r = new int[]{0xFF14B8A6, 0xFF0F766E};
+        }
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, r);
+        g.setShape(GradientDrawable.OVAL);
+        g.setStroke(dp(2), 0xCCFFFFFF);
+        yuz.setBackground(g);
+        yuz.setText(belgi);
+        if (holat == TINGLAYAPTI) yuz.animate().scaleX(1.12f).scaleY(1.12f).setDuration(350).withEndAction(() -> { if (yuz != null) yuz.animate().scaleX(1f).scaleY(1f).setDuration(350).withEndAction(this::pulsla).start(); }).start();
+        else yuz.animate().scaleX(1f).scaleY(1f).setDuration(150).start();
+    }
+
+    private void pulsla() { if (holat == TINGLAYAPTI) rangla(); }
+
+    private void holatQoy(int x) {
+        holat = x;
+        h.post(this::rangla);
+        hodisa("holat", null);
+    }
+
+    // pufakcha yonida yozuv (javob matni)
+    private final Runnable izohYopR = this::izohYop;
+
+    void izohKorsat(String matn, long necha) {
+        h.post(() -> {
+            if (pufak == null || matn == null || matn.isEmpty()) return;
+            try {
+                if (izoh == null) {
+                    izoh = new TextView(this);
+                    izoh.setTextColor(0xFF0F172A);
+                    izoh.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+                    izoh.setPadding(dp(14), dp(10), dp(14), dp(10));
+                    izoh.setMaxWidth(dp(280));
+                    izoh.setMaxLines(9);
+                    izoh.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    GradientDrawable g = new GradientDrawable();
+                    g.setColor(0xF5FFFFFF); g.setCornerRadius(dp(16)); g.setStroke(dp(1), 0x3314B8A6);
+                    izoh.setBackground(g);
+                    izoh.setElevation(dp(6));
+                    izoh.setOnClickListener(v -> { ovozniToxtat(); izohYop(); });
+                    lpIzoh = new WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, turi(),
+                            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
+                    lpIzoh.gravity = Gravity.TOP | Gravity.START;
+                    izohJoyiHisobla();
+                    izoh.setText(matn);
+                    wm.addView(izoh, lpIzoh);
+                } else { izoh.setText(matn); izohJoyi(); }
+                h.removeCallbacks(izohYopR);
+                if (necha > 0) h.postDelayed(izohYopR, necha);
+            } catch (Exception e) { izoh = null; }
+        });
+    }
+
+    private void izohJoyiHisobla() {
+        if (lpIzoh == null || lp == null) return;
+        int w = getResources().getDisplayMetrics().widthPixels;
+        boolean chapda = lp.x < w / 2;
+        lpIzoh.x = chapda ? lp.x + dp(62) : Math.max(dp(4), lp.x - dp(288));
+        lpIzoh.y = Math.max(dp(24), lp.y - dp(4));
+    }
+
+    private void izohJoyi() {
+        if (izoh == null) return;
+        izohJoyiHisobla();
+        try { wm.updateViewLayout(izoh, lpIzoh); } catch (Exception e) { }
+    }
+
+    private void izohYop() {
+        h.removeCallbacks(izohYopR);
+        if (izoh != null) { try { wm.removeView(izoh); } catch (Exception e) { } izoh = null; }
+    }
+
+    private void sahifaniOch() {
+        try { startActivity(new Intent(this, MainActivity.class).putExtra("sahifa", "rex").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP)); } catch (Exception e) { }
+    }
+
+    // ---------- suhbat ----------
+    void bosildi() {
+        if (holat == TINGLAYAPTI) { tinglash = false; return; }          // ikkinchi bosish: gapim tugadi
+        if (holat == GAPIRYAPTI) { ovozniToxtat(); return; }             // gapirayotganda bossang jim bo'ladi
+        if (holat == OYLAYAPTI) return;
+        if (!mikRuxsat()) { izohKorsat("Mikrofonga ruxsat kerak. Yodla'da " + ism(this) + " sahifasini och.", 6000); sahifaniOch(); return; }
+        if (!mikOk) oldinga();
+        ish.execute(this::tinglaVaJavob);
+    }
+
+    void yozdi(String matn) {
+        if (holat == OYLAYAPTI) return;
+        ovozniToxtat();
+        ish.execute(() -> suhbat(null, matn, null));
+    }
+
+    private void tinglaVaJavob() {
+        fokusOl();
+        tinglash = true;
+        holatQoy(TINGLAYAPTI);
+        izohKorsat("🎙 Eshityapman... gapir", 0);
+        byte[] wav = yozibOl();
+        tinglash = false;
+        if (wav == null) { holatQoy(TINCH); fokusQaytar(); izohKorsat(mikOk ? "Hech narsa eshitmadim 🙂" : "Mikrofon ochilmadi. Yodla'ni bir marta ochib, qaytadan urinib ko'r.", 4000); return; }
+        suhbat(wav, null, null);
+    }
+
+    // AudioRecord bilan yozish: gap boshlanganini va tugaganini ovoz balandligidan bilamiz
+    private byte[] yozibOl() {
+        AudioRecord ar = null;
+        try {
+            int sr = 16000;
+            int min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            ar = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, sr * 2));
+            if (ar.getState() != AudioRecord.STATE_INITIALIZED) return null;
+            ar.startRecording();
+            ByteArrayOutputStream pcm = new ByteArrayOutputStream();
+            short[] buf = new short[480];
+            byte[] bb = new byte[960];
+            double fon = -1;
+            boolean gap = false;
+            int sukut = 0, ramka = 0, gapRamka = 0;
+            long t0 = System.currentTimeMillis();
+            while (tinglash && !toxta) {
+                int n = ar.read(buf, 0, buf.length);
+                if (n <= 0) break;
+                double s = 0;
+                for (int i = 0; i < n; i++) { s += (double) buf[i] * buf[i]; bb[2 * i] = (byte) buf[i]; bb[2 * i + 1] = (byte) (buf[i] >> 8); }
+                pcm.write(bb, 0, n * 2);
+                double rms = Math.sqrt(s / n);
+                ramka++;
+                long o = System.currentTimeMillis() - t0;
+                if (ramka <= 8) { fon = fon < 0 ? rms : fon * 0.7 + rms * 0.3; continue; }
+                double chegara = Math.max(fon * 2.6, 350);
+                if (rms > chegara) { gapRamka++; if (gapRamka >= 3) gap = true; sukut = 0; }
+                else {
+                    gapRamka = 0;
+                    if (gap) { sukut += 30; if (sukut >= 1400) break; }
+                    else fon = fon * 0.95 + rms * 0.05;
+                }
+                if (!gap && o > 8000) break;
+                if (o > 45000) break;
+            }
+            if (!gap && tinglash) return null;
+            if (pcm.size() < 16000) return null;
+            return wav(pcm.toByteArray(), sr);
+        } catch (Exception e) { return null; }
+        finally { if (ar != null) try { ar.stop(); ar.release(); } catch (Exception e) { } }
+    }
+
+    private static byte[] wav(byte[] pcm, int sr) {
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        int n = pcm.length;
+        try {
+            o.write("RIFF".getBytes()); le32(o, 36 + n); o.write("WAVEfmt ".getBytes());
+            le32(o, 16); le16(o, 1); le16(o, 1); le32(o, sr); le32(o, sr * 2); le16(o, 2); le16(o, 16);
+            o.write("data".getBytes()); le32(o, n); o.write(pcm);
+        } catch (Exception e) { }
+        return o.toByteArray();
+    }
+    private static void le32(OutputStream o, int v) throws java.io.IOException { o.write(v); o.write(v >> 8); o.write(v >> 16); o.write(v >> 24); }
+    private static void le16(OutputStream o, int v) throws java.io.IOException { o.write(v); o.write(v >> 8); }
+
+    // bitta suhbat qadami: ovoz yoki matn -> Gemini -> javob (ovoz + yozuv). vaziyat != null bo'lsa, Rex o'zi gap boshlaydi.
+    private void suhbat(byte[] wav, String matn, String vaziyat) {
+        holatQoy(OYLAYAPTI);
+        if (wav == null) izohKorsat("…", 0);
+        try {
+            JSONObject j = Aql.javob(this, wav, matn, vaziyat);
+            String eshitdim = j.optString("eshitdim", "").trim();
+            JSONArray q = j.optJSONArray("qismlar");
+            StringBuilder sb = new StringBuilder();
+            List<String[]> qism = new ArrayList<>();
+            if (q != null) for (int i = 0; i < q.length(); i++) {
+                JSONObject x = q.optJSONObject(i);
+                if (x == null) continue;
+                String m = x.optString("matn", "").trim();
+                if (m.isEmpty()) continue;
+                qism.add(new String[]{"en".equals(x.optString("til")) ? "en" : "uz", m});
+                if (sb.length() > 0) sb.append(' ');
+                sb.append(m);
+            }
+            if (sb.length() == 0) { String t = j.optString("javob", "").trim(); if (!t.isEmpty()) { qism.add(new String[]{"uz", t}); sb.append(t); } }
+            String javob = sb.toString();
+            String sen = matn != null ? matn : wav != null ? (eshitdim.isEmpty() ? "🎙 (ovozli xabar)" : eshitdim) : null;
+            Aql.tarixQosh(this, sen, javob, vaziyat != null);
+            String esla = j.optString("esla", "").trim();
+            if (!esla.isEmpty()) Aql.eslabQol(this, esla);
+            hodisa("javob", new JSONObject().put("sen", sen == null ? "" : sen).put("u", javob).toString());
+            if (javob.isEmpty()) { holatQoy(TINCH); fokusQaytar(); return; }
+            izohKorsat(javob, 0);
+            gapir(qism);
+            izohKorsat(javob, 6000);
+        } catch (Aql.Xato e) {
+            izohKorsat(e.getMessage(), 8000);
+            hodisa("xato", e.getMessage());
+        } catch (Exception e) {
+            izohKorsat("Internet yoki xizmatda muammo. Bir ozdan keyin yana urinib ko'r.", 6000);
+            hodisa("xato", String.valueOf(e.getMessage()));
+        }
+        holatQoy(TINCH);
+        fokusQaytar();
+    }
+
+    // ---------- ovoz chiqarish ----------
+    private String ovozNomi(String til) {
+        if ("en".equals(til)) return sp(this).getString("ovozEn", "en-US-AndrewNeural");
+        return sp(this).getString("ovozUz", "uz-UZ-SardorNeural");
+    }
+
+    private void gapir(List<String[]> qism) {
+        if (qism.isEmpty() || toxta) return;
+        holatQoy(GAPIRYAPTI);
+        fokusOl();
+        // hamma bo'laklar parallel tayyorlanadi, keyin ketma-ket o'qiladi
+        List<Future<byte[]>> tayyor = new ArrayList<>();
+        for (String[] x : qism) {
+            final String til = x[0], m = x[1];
+            tayyor.add(ovozIsh.submit(() -> EdgeOvoz.ayt(m, ovozNomi(til), "en".equals(til) ? "-5%" : "+0%")));
+        }
+        for (int i = 0; i < qism.size() && holat == GAPIRYAPTI && !toxta; i++) {
+            byte[] mp3 = null;
+            try { mp3 = tayyor.get(i).get(30, TimeUnit.SECONDS); } catch (Exception e) { }
+            if (mp3 != null) { mp3Ijro(mp3); continue; }
+            byte[] pcm = Aql.geminiOvoz(this, qism.get(i)[1]);
+            if (pcm != null) { pcmIjro(pcm); continue; }
+            telefonTts(qism.get(i)[1], qism.get(i)[0]);
+        }
+    }
+
+    private void mp3Ijro(byte[] mp3) {
+        try {
+            File f = new File(getCacheDir(), "rex.mp3");
+            try (FileOutputStream o = new FileOutputStream(f)) { o.write(mp3); }
+            CountDownLatch l = new CountDownLatch(1);
+            ijroL = l;
+            MediaPlayer p = new MediaPlayer();
+            p.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+            p.setDataSource(f.getAbsolutePath());
+            p.setOnCompletionListener(x -> l.countDown());
+            p.setOnErrorListener((x, a, b) -> { l.countDown(); return true; });
+            p.prepare();
+            mp = p;
+            p.start();
+            l.await(120, TimeUnit.SECONDS);
+        } catch (Exception e) { }
+        finally { MediaPlayer p = mp; mp = null; if (p != null) try { p.release(); } catch (Exception e) { } }
+    }
+
+    private void pcmIjro(byte[] pcm) {
+        try {
+            AudioTrack t = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+                    new AudioFormat.Builder().setSampleRate(24000).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
+                    pcm.length, AudioTrack.MODE_STATIC, AudioManager.AUDIO_SESSION_ID_GENERATE);
+            t.write(pcm, 0, pcm.length);
+            at = t;
+            t.play();
+            long dav = pcm.length / 48L + 300;
+            long t0 = System.currentTimeMillis();
+            while (at == t && System.currentTimeMillis() - t0 < dav) Thread.sleep(100);
+        } catch (Exception e) { }
+        finally { AudioTrack t = at; at = null; if (t != null) try { t.stop(); t.release(); } catch (Exception e) { } }
+    }
+
+    private void telefonTts(String m, String til) {
+        try {
+            if (tts == null) {
+                CountDownLatch l = new CountDownLatch(1);
+                h.post(() -> tts = new TextToSpeech(this, s -> { ttsTayyor = s == TextToSpeech.SUCCESS; l.countDown(); }));
+                l.await(5, TimeUnit.SECONDS);
+            }
+            if (!ttsTayyor) return;
+            tts.setLanguage("en".equals(til) ? Locale.US : new Locale("uz", "UZ"));
+            CountDownLatch l = new CountDownLatch(1);
+            tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                @Override public void onStart(String s) { }
+                @Override public void onDone(String s) { l.countDown(); }
+                @Override public void onError(String s) { l.countDown(); }
+            });
+            tts.speak(m, TextToSpeech.QUEUE_FLUSH, null, "rex");
+            l.await(60, TimeUnit.SECONDS);
+        } catch (Exception e) { }
+    }
+
+    void ovozniToxtat() {
+        MediaPlayer p = mp;
+        if (p != null) try { p.stop(); } catch (Exception e) { }
+        CountDownLatch l = ijroL;
+        if (l != null) l.countDown();
+        AudioTrack t = at; at = null;
+        if (t != null) try { t.stop(); } catch (Exception e) { }
+        if (tts != null) try { tts.stop(); } catch (Exception e) { }
+        if (holat == GAPIRYAPTI) holatQoy(TINCH);
+    }
+
+    private void fokusOl() {
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            if (Build.VERSION.SDK_INT >= 26) {
+                if (fokus == null) fokus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                        .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).build();
+                am.requestAudioFocus(fokus);
+            } else am.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
+        } catch (Exception e) { }
+    }
+
+    private void fokusQaytar() {
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            if (Build.VERSION.SDK_INT >= 26 && fokus != null) am.abandonAudioFocusRequest(fokus); else am.abandonAudioFocus(null);
+        } catch (Exception e) { }
+    }
+
+    // emulyator sinovi uchun: Sardor va Andrew ovozini olib ko'radi, natija ilova papkasiga yoziladi
+    private void ovozSinovi() {
+        StringBuilder s = new StringBuilder();
+        byte[] a = EdgeOvoz.ayt("Salom! Men Rex, sening hamrohingman.", "uz-UZ-SardorNeural", "+0%");
+        s.append("sardor=").append(a == null ? -1 : a.length).append('\n');
+        byte[] b = EdgeOvoz.ayt("Hi, I am Rex.", "en-US-AndrewNeural", "+0%");
+        s.append("andrew=").append(b == null ? -1 : b.length).append('\n');
+        try (FileOutputStream o = new FileOutputStream(new File(getExternalFilesDir(null), "rex_sinov.txt"))) { o.write(s.toString().getBytes()); } catch (Exception e) { }
+        if (a != null) mp3Ijro(a);
+    }
+
+    // ---------- ilovaga xabar ----------
+    private void hodisa(String tur, String malumot) {
+        try {
+            JSONObject o = new JSONObject().put("tur", tur).put("holat", holat);
+            if (malumot != null) o.put("m", malumot);
+            MainActivity.hamrohHodisa(o.toString());
+        } catch (Exception e) { }
+    }
+
+    // ---------- o'zi gap boshlashi ----------
+    private final Runnable tikR = new Runnable() { @Override public void run() { try { tik(); } catch (Exception e) { } h.postDelayed(this, 60000); } };
+
+    static final Set<String> KONGILOCHAR = new HashSet<>(Arrays.asList("com.google.android.youtube", "com.zhiliaoapp.musically", "com.ss.android.ugc.trill",
+            "com.instagram.android", "com.netflix.mediaclient", "tv.twitch.android.app", "com.vkontakte.android", "org.telegram.messenger", "com.facebook.katana",
+            "com.google.android.apps.youtube.music", "com.spotify.music", "app.revanced.android.youtube", "com.snapchat.android"));
+
+    private boolean oyinMi(String pk) {
+        try {
+            ApplicationInfo ai = getPackageManager().getApplicationInfo(pk, 0);
+            if (Build.VERSION.SDK_INT >= 26 && (ai.category == ApplicationInfo.CATEGORY_GAME || ai.category == ApplicationInfo.CATEGORY_VIDEO)) return true;
+            if ((ai.flags & ApplicationInfo.FLAG_IS_GAME) != 0) return true;
+        } catch (Exception e) { }
+        return KONGILOCHAR.contains(pk);
+    }
+
+    String ilovaNomi(String pk) {
+        try { return getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(pk, 0)).toString(); } catch (Exception e) { return pk; }
+    }
+
+    // hozir ochiq ilova (qulf xizmati kuzatadi) va qancha vaqtdan beri
+    String[] joriyIlova() {
+        String pk = Qulf.joriyIlova;
+        if (pk == null || pk.isEmpty() || pk.equals(getPackageName()) || pk.contains("launcher") || pk.equals("com.android.systemui")) return null;
+        long daq = ilova.equals(pk) && ilovaDan > 0 ? (System.currentTimeMillis() - ilovaDan) / 60000 : 0;
+        return new String[]{ilovaNomi(pk), String.valueOf(daq), oyinMi(pk) ? "1" : "0"};
+    }
+
+    private void tik() {
+        PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+        boolean yoniq = pm != null && pm.isInteractive();
+        long now = System.currentTimeMillis();
+        String pk = Qulf.joriyIlova == null ? "" : Qulf.joriyIlova;
+        if (!yoniq) { ilova = ""; ilovaDan = 0; return; }
+        if (!pk.equals(ilova)) { ilova = pk; ilovaDan = now; }
+        SharedPreferences p = sp(this);
+        if (!p.getBoolean("ozi", true) || holat != TINCH || p.getString("kalit", "").isEmpty()) return;
+        if (now - p.getLong("oziOxirgi", 0) < 40 * 60000L) return;
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        if (am != null && am.getMode() != AudioManager.MODE_NORMAL) return;   // qo'ng'iroqda
+        Calendar c = Calendar.getInstance();
+        int daq = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
+        if (daq < 6 * 60 + 30 || daq > 23 * 60 + 15) return;
+        String kun = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+        String vaz = null, belgi = null;
+        if (!kun.equals(p.getString("ertalab", "")) && daq < 11 * 60) {
+            belgi = "ertalab"; vaz = "Ertalab, Gojo telefonni endi qo'liga oldi. Qisqa salom ber, bugungi asosiy rejani (dars vaqtini) bir gapda eslat.";
+        } else if (!kun.equals(p.getString("kechqurun", "")) && daq >= 22 * 60 + 15 && daq <= 23 * 60) {
+            belgi = "kechqurun"; vaz = "Kun oxiri. Bugun qanday o'tganini so'ra; dars qilingan bo'lsa maqta, qilinmagan bo'lsa jiddiy, lekin do'stona gapir. Uxlash vaqti yaqinligini ayt.";
+        } else {
+            String dars = Aql.darsKutyapti(this);
+            String[] il = joriyIlova();
+            if (dars != null && now - p.getLong("darsEslat", 0) > 50 * 60000L) {
+                belgi = "dars"; vaz = "Dars vaqti keldi, lekin hali qilinmagan: " + dars + (il != null ? ". Gojo hozir " + il[0] + " ilovasida." : ".") + " Uni darsga chaqir: qisqa, qat'iy, do'stona; bahonaga ko'nma.";
+            } else if (il != null && "1".equals(il[2]) && Long.parseLong(il[1]) >= 60) {
+                belgi = "uzoq"; vaz = "Gojo " + il[1] + " daqiqadan beri " + il[0] + " ilovasida. O'zing gap qo'sh: nima qilayotganiga qiziq, qisqa hazil qil; kerak bo'lsa tanaffus yoki darsni eslat.";
+            }
+        }
+        if (vaz == null) return;
+        SharedPreferences.Editor e = p.edit().putLong("oziOxirgi", now);
+        if ("ertalab".equals(belgi) || "kechqurun".equals(belgi)) e.putString(belgi, kun);
+        if ("dars".equals(belgi)) e.putLong("darsEslat", now);
+        if ("uzoq".equals(belgi)) ilovaDan = now;
+        e.apply();
+        final String v = vaz;
+        ish.execute(() -> suhbat(null, null, v));
+    }
+
+    // ---------- Gemini ----------
+    static final class Aql {
+        static final class Xato extends Exception { Xato(String m) { super(m); } }
+
+        static final String[] MODELLAR = {"gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-4-hydrogen", "gemini-2.5-flash",
+                "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"};
+        static final String[] OVOZ_MODELLAR = {"gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts"};
+
+        static String kun() {
+            String[] k = {"Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"};
+            Calendar c = Calendar.getInstance();
+            return k[c.get(Calendar.DAY_OF_WEEK) - 1] + ", " + new SimpleDateFormat("d-MMMM, HH:mm", new Locale("uz")).format(new Date());
+        }
+
+        // Yodla'dagi bugungi darslar (JS yuboradi) -> matn; kutilayotgan dars
+        static String darsKutyapti(Context c) {
+            try {
+                JSONObject y = new JSONObject(sp(c).getString("yodla", "{}"));
+                JSONArray b = y.optJSONArray("bugun");
+                long now = System.currentTimeMillis();
+                if (b == null || now - y.optLong("t") > 36 * 3600000L) return null;
+                for (int i = 0; i < b.length(); i++) {
+                    JSONObject x = b.getJSONObject(i);
+                    if (x.optBoolean("asosiy") && !x.optBoolean("ok") && now >= x.optLong("bosh") && now < x.optLong("oxir")) return x.optString("n");
+                }
+            } catch (Exception e) { }
+            return null;
+        }
+
+        static String vaziyat(Hamroh hm, Context c) {
+            StringBuilder s = new StringBuilder();
+            s.append("Hozir: ").append(kun()).append(".\n");
+            if (hm != null) {
+                String[] il = hm.joriyIlova();
+                if (il != null) s.append("Telefonda ochiq ilova: ").append(il[0]).append("1".equals(il[2]) ? " (o'yin/video)" : "")
+                        .append(", ").append(il[1]).append(" daqiqadan beri.\n");
+            }
+            if (Quloq.hozir != null && !Quloq.hozir.isEmpty()) s.append("Hozir eshitilayotgan / ko'rilayotgan: ").append(Quloq.hozir).append(".\n");
+            try {
+                JSONObject y = new JSONObject(sp(c).getString("yodla", "{}"));
+                JSONArray b = y.optJSONArray("bugun");
+                if (b != null && b.length() > 0) {
+                    s.append("Yodla'dagi bugungi darslar:\n");
+                    for (int i = 0; i < b.length(); i++) {
+                        JSONObject x = b.getJSONObject(i);
+                        s.append("- ").append(x.optString("n")).append(" (").append(x.optString("vaqt")).append("): ").append(x.optBoolean("ok") ? "bajarildi" : "hali qilinmagan").append('\n');
+                    }
+                } else if (y.has("t")) s.append("Bugun Yodla'da majburiy dars yo'q (dam olish kuni yoki ustoz o'chiq).\n");
+                if (y.has("mavzu")) s.append("Hozirgi grammatika mavzusi: ").append(y.optString("mavzu")).append(".\n");
+                if (y.has("intizom")) s.append("Oxirgi 7 kunlik intizom: ").append(y.optString("intizom")).append(".\n");
+            } catch (Exception e) { }
+            try {
+                String r = Qulf.hisobla(c, false).rejim;
+                if ("dars".equals(r)) s.append("Telefon hozir dars qulfida (dars qilinmaguncha boshqa ilovalar yopiq).\n");
+                else if ("uyqu".equals(r)) s.append("Hozir uxlash vaqti, telefon qulfda.\n");
+            } catch (Exception e) { }
+            return s.toString();
+        }
+
+        static String tizim(Hamroh hm, Context c) {
+            String ism = ism(c);
+            StringBuilder s = new StringBuilder();
+            s.append("Sen ").append(ism).append(" — Gojo'ning doimiy hamrohisan: yaqin do'sti va inglizcha ustozi. Sen sun'iy intellekt bo'lsang ham, o'z xarakteringga ega shaxssan.\n")
+             .append("XARAKTERING: 22 yoshlardagi yigitdek gapirasan; samimiy, hazilkash, qat'iyatli, gapni to'g'ridan-to'g'ri aytadigan. Gojo'ga chin dildan ishonasan. ")
+             .append("O'yinlar, musiqa, kino, futbol haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n")
+             .append("GOJO HAQIDA: 19 yoshda, Toshkentda omborda yuk tashuvchi bo'lib ishlaydi (ish kunlari 9:00-18:00). Katta maqsadi: inglizchani o'rganib IELTS 6.5-7 olish va ")
+             .append("GKS stipendiyasi bilan Janubiy Koreyaga o'qishga ketish. Yodla ilovasida har kuni grammatika darsi bor (asosan 20:00 da). Gojo dangasalik qilib darsni qoldirib yuborishini o'zi biladi va sendan qattiq turishingni so'ragan.\n")
+             .append("GAPIRISH QOIDALARI:\n")
+             .append("- Javobing ovoz bilan o'qiladi: qisqa gapir (odatda 1-3 gap), ro'yxat, belgilar, emoji, markdown ishlatma.\n")
+             .append("- Gojo bilan \"sen\" deb, oddiy jonli o'zbek tilida (lotin yozuvida) gaplash. Rasmiyatchilik yo'q.\n")
+             .append("- Gojo inglizcha gapirsa, oddiy inglizchada (B1 daraja) javob ber va agar xatosi bo'lsa, bitta eng muhim xatosini yumshoq tuzat. Inglizcha so'z so'rasa: ma'nosi, misol gap, talaffuz maslahati.\n")
+             .append("- Ogohlantirish va \"lekin\"larni ko'paytirma; eng ko'pi bitta. Umid berib gapir.\n")
+             .append("- Hech qachon psixolog, terapevt yoki \"mutaxassisga murojaat qil\" dema. \"Inglizchani allaqachon bilishing kerak edi\" kabi gaplarni ham aytma.\n")
+             .append("- Ustoz sifatida: dars vaqti kelib, dars qilinmagan bo'lsa, do'stona, lekin qat'iy darsga chaqir. Bahonaga ko'nma, lekin juda charchagan bo'lsa Yodla'dagi \"Charchadim\" (yengil o'yin) rejimini taklif qil.\n")
+             .append("- Hayotga oid gaplarda haqiqiy do'stdek tingla, savol ber, o'z tajribangdek maslahat ber.\n")
+             .append("JAVOB SHAKLI: qismlar — javobingni tilga qarab bo'laklarga ajrat: o'zbekcha bo'lak til=uz, inglizcha bo'lak til=en (inglizcha so'z yoki gaplar alohida bo'lak bo'lsin, shunda ular inglizcha ovozda o'qiladi). ")
+             .append("eshitdim — agar Gojo ovozli xabar yuborgan bo'lsa, u aytgan gapni aynan yoz (u qaysi tilda gapirgan bo'lsa, o'sha tilda); matnli xabarda bo'sh qoldir. Agar ovozda gap tushunarsiz bo'lsa, qaytarib so'ra. ")
+             .append("esla — Gojo haqida uzoq muddat foydali yangi fakt bo'lsa (yoqtirgan narsasi, rejasi, muhim voqea), uni qisqa bir gap qilib yoz; bo'lmasa bo'sh.\n");
+            JSONArray x = xotira(c);
+            if (x.length() > 0) {
+                s.append("GOJO HAQIDA ESLAB QOLGANLARING:\n");
+                for (int i = 0; i < x.length(); i++) s.append("- ").append(x.optString(i)).append('\n');
+            }
+            s.append("HOZIRGI VAZIYAT:\n").append(vaziyat(hm, c));
+            return s.toString();
+        }
+
+        static JSONArray tarix(Context c) { try { return new JSONArray(sp(c).getString("tarix", "[]")); } catch (Exception e) { return new JSONArray(); } }
+        static JSONArray xotira(Context c) { try { return new JSONArray(sp(c).getString("xotira", "[]")); } catch (Exception e) { return new JSONArray(); } }
+
+        static synchronized void tarixQosh(Context c, String sen, String u, boolean ozi) {
+            try {
+                JSONArray t = tarix(c);
+                long now = System.currentTimeMillis();
+                if (sen != null) t.put(new JSONObject().put("r", "u").put("t", sen).put("at", now));
+                if (u != null && !u.isEmpty()) t.put(new JSONObject().put("r", "m").put("t", u).put("at", now).put("ozi", ozi));
+                JSONArray o = new JSONArray();
+                for (int i = Math.max(0, t.length() - 80); i < t.length(); i++) o.put(t.get(i));
+                sp(c).edit().putString("tarix", o.toString()).apply();
+            } catch (Exception e) { }
+        }
+
+        static synchronized void eslabQol(Context c, String f) {
+            try {
+                JSONArray x = xotira(c);
+                for (int i = 0; i < x.length(); i++) if (x.optString(i).equalsIgnoreCase(f)) return;
+                x.put(f);
+                JSONArray o = new JSONArray();
+                for (int i = Math.max(0, x.length() - 60); i < x.length(); i++) o.put(x.get(i));
+                sp(c).edit().putString("xotira", o.toString()).apply();
+            } catch (Exception e) { }
+        }
+
+        private static JSONObject qism(String t) throws Exception { return new JSONObject().put("text", t); }
+
+        static JSONObject javob(Hamroh hm, byte[] wav, String matn, String vaziyat) throws Exception {
+            Context c = hm;
+            JSONArray contents = new JSONArray();
+            JSONArray t = tarix(c);
+            long chegara = System.currentTimeMillis() - 2 * 86400000L;
+            String oldingiRol = null;
+            JSONArray parts = null;
+            for (int i = Math.max(0, t.length() - 20); i < t.length(); i++) {
+                JSONObject x = t.getJSONObject(i);
+                if (x.optLong("at") < chegara) continue;
+                String rol = "u".equals(x.optString("r")) ? "user" : "model";
+                if (contents.length() == 0 && rol.equals("model")) { contents.put(new JSONObject().put("role", "user").put("parts", new JSONArray().put(qism("(salom)")))); oldingiRol = "user"; }
+                if (rol.equals(oldingiRol) && parts != null) parts.put(qism(x.optString("t")));
+                else { parts = new JSONArray().put(qism(x.optString("t"))); contents.put(new JSONObject().put("role", rol).put("parts", parts)); oldingiRol = rol; }
+            }
+            JSONArray hozir = new JSONArray();
+            if (vaziyat != null) hozir.put(qism("[TIZIM: Gojo hech narsa demadi, sen o'zing gap boshlayapsan. Sabab: " + vaziyat + " Bir-ikki gap yetadi. eshitdim bo'sh qolsin.]"));
+            if (matn != null) hozir.put(qism(matn));
+            if (wav != null) {
+                hozir.put(qism("(Gojo'ning ovozli xabari:)"));
+                hozir.put(new JSONObject().put("inline_data", new JSONObject().put("mime_type", "audio/wav").put("data", Base64.encodeToString(wav, Base64.NO_WRAP))));
+            }
+            if ("user".equals(oldingiRol) && parts != null) for (int i = 0; i < hozir.length(); i++) parts.put(hozir.get(i));
+            else contents.put(new JSONObject().put("role", "user").put("parts", hozir));
+
+            JSONObject sxema = new JSONObject().put("type", "OBJECT").put("properties", new JSONObject()
+                    .put("eshitdim", new JSONObject().put("type", "STRING"))
+                    .put("qismlar", new JSONObject().put("type", "ARRAY").put("items", new JSONObject().put("type", "OBJECT")
+                            .put("properties", new JSONObject().put("til", new JSONObject().put("type", "STRING").put("enum", new JSONArray().put("uz").put("en")))
+                                    .put("matn", new JSONObject().put("type", "STRING")))
+                            .put("required", new JSONArray().put("til").put("matn"))))
+                    .put("esla", new JSONObject().put("type", "STRING")))
+                    .put("required", new JSONArray().put("qismlar"));
+            JSONObject tana = new JSONObject()
+                    .put("system_instruction", new JSONObject().put("parts", new JSONArray().put(qism(tizim(hm, c)))))
+                    .put("contents", contents)
+                    .put("generationConfig", new JSONObject().put("temperature", 0.9).put("maxOutputTokens", 2048)
+                            .put("responseMimeType", "application/json").put("responseSchema", sxema));
+            String javob = sora(c, tana, MODELLAR, "model");
+            return new JSONObject(tozalaJson(javob));
+        }
+
+        private static String tozalaJson(String s) {
+            s = s.trim();
+            if (s.startsWith("```")) { int a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.substring(a, b + 1); }
+            if (!s.startsWith("{")) try { return new JSONObject().put("javob", s).toString(); } catch (Exception e) { return "{}"; }
+            return s;
+        }
+
+        // modellarni navbat bilan sinaydi: ishlagani eslab qolinadi; limit tugasa keyingisiga o'tadi
+        static String sora(Context c, JSONObject tana, String[] modellar, String saqlash) throws Exception {
+            SharedPreferences p = sp(c);
+            String kalit = p.getString("kalit", "").trim();
+            if (kalit.isEmpty()) throw new Xato("Avval Yodla'dagi " + ism(c) + " sahifasiga Gemini kalitini qo'y.");
+            List<String> nav = new ArrayList<>();
+            String old = p.getString(saqlash, "");
+            if (!old.isEmpty()) nav.add(old);
+            for (String m : modellar) if (!nav.contains(m)) nav.add(m);
+            boolean limit = false, tarmoq = false;
+            for (String m : nav) {
+                for (int urinish = 0; urinish < 2; urinish++) {
+                    JSONObject b = new JSONObject(tana.toString());
+                    if (urinish == 0 && "model".equals(saqlash)) {
+                        // tezroq javob uchun "o'ylash"ni kamaytiramiz (mos kelmasa, sozlamasiz qayta so'raymiz)
+                        if (m.contains("2.5")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingBudget", 0));
+                        else if (m.startsWith("gemini-3")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingLevel", "low"));
+                        else urinish = 1;
+                    }
+                    int[] kod = {0};
+                    String r;
+                    try { r = post("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent", kalit, b.toString(), kod); }
+                    catch (java.io.IOException e) { tarmoq = true; break; }
+                    if (kod[0] == 200) {
+                        JSONObject j = new JSONObject(r);
+                        JSONArray cand = j.optJSONArray("candidates");
+                        if (cand == null || cand.length() == 0) break;
+                        JSONArray pp = cand.getJSONObject(0).optJSONObject("content") == null ? null : cand.getJSONObject(0).getJSONObject("content").optJSONArray("parts");
+                        if (pp == null) break;
+                        StringBuilder s = new StringBuilder();
+                        String audio = null;
+                        for (int i = 0; i < pp.length(); i++) {
+                            JSONObject x = pp.getJSONObject(i);
+                            if (x.optBoolean("thought")) continue;
+                            if (x.has("text")) s.append(x.getString("text"));
+                            JSONObject id = x.optJSONObject("inlineData");
+                            if (id == null) id = x.optJSONObject("inline_data");
+                            if (id != null) audio = id.optString("data");
+                        }
+                        if (!m.equals(old)) p.edit().putString(saqlash, m).apply();
+                        return audio != null ? audio : s.toString();
+                    }
+                    if (kod[0] == 401 || (kod[0] == 403 && !r.contains("PERMISSION_DENIED")) || r.contains("API_KEY_INVALID") || r.contains("API key not valid"))
+                        throw new Xato("Gemini kaliti ishlamadi. " + ism(c) + " sahifasida kalitni tekshirib, qaytadan qo'y.");
+                    if (kod[0] == 429) { limit = true; break; }
+                    if (kod[0] == 400 && urinish == 0 && (r.contains("thinking") || r.contains("Thinking"))) continue;
+                    break;   // 404, 400, 5xx: keyingi model
+                }
+            }
+            if (limit) throw new Xato("Bugungi bepul limit tugadi. Biroz dam ol, keyinroq yana gaplashamiz.");
+            if (tarmoq) throw new Xato("Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r.");
+            throw new Xato("Gemini javob bermadi. Birozdan keyin qaytadan urinib ko'r.");
+        }
+
+        static String post(String url, String kalit, String tana, int[] kod) throws java.io.IOException {
+            HttpURLConnection u = (HttpURLConnection) new URL(url).openConnection();
+            u.setConnectTimeout(15000);
+            u.setReadTimeout(60000);
+            u.setRequestMethod("POST");
+            u.setDoOutput(true);
+            u.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            u.setRequestProperty("x-goog-api-key", kalit);
+            try (OutputStream o = u.getOutputStream()) { o.write(tana.getBytes(StandardCharsets.UTF_8)); }
+            kod[0] = u.getResponseCode();
+            InputStream in = kod[0] >= 400 ? u.getErrorStream() : u.getInputStream();
+            if (in == null) return "";
+            ByteArrayOutputStream b = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+            in.close();
+            return b.toString("UTF-8");
+        }
+
+        // Edge ishlamasa: Gemini'ning o'z ovozi (o'zbekchani ham o'qiydi). 24 kHz PCM qaytaradi.
+        static byte[] geminiOvoz(Context c, String matn) {
+            try {
+                JSONObject tana = new JSONObject()
+                        .put("contents", new JSONArray().put(new JSONObject().put("parts", new JSONArray().put(qism(matn)))))
+                        .put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO"))
+                                .put("speechConfig", new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", "Orus")))));
+                String b64 = sora(c, tana, OVOZ_MODELLAR, "ovozModel");
+                if (b64 == null || b64.isEmpty()) return null;
+                return Base64.decode(b64, Base64.DEFAULT);
+            } catch (Exception e) { return null; }
+        }
+    }
+}

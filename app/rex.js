@@ -1,0 +1,158 @@
+// Rex: kun bo'yi yoningdagi hamroh (do'st + inglizcha ustoz). Asosiy ish telefonning o'zida (Hamroh xizmati):
+// pufakcha, ovoz, Gemini. Bu yerda: sozlash, suhbat tarixi, eslab qolganlari va Yodla holatini Rex'ga yuborish.
+const REX_OVOZ = { "uz-UZ-SardorNeural": "Sardor (erkak)", "uz-UZ-MadinaNeural": "Madina (ayol)" };
+
+function rexH() {
+  try { return JSON.parse(NATIVE.hamrohHolat()) || {}; } catch { return {}; }
+}
+
+// Yodla'dagi bugungi darslar va mavzu: Rex holatni bilishi uchun
+function rexSync() {
+  if (!NATIVE || !NATIVE.hamrohYodla) return;
+  try {
+    const o = { t: Date.now() };
+    if (typeof uOn === "function" && uOn()) {
+      const now = Date.now(), rec = S.ust.days[todayStr(now)] || { fin: {}, exc: {} };
+      o.bugun = uBlocks(now).filter((b) => b.core).map((b) => ({ n: uTitle(b), vaqt: hhmm(b.start) + "–" + hhmm(b.dead), bosh: b.start, oxir: b.dead, asosiy: !!b.main, ok: !!(rec.fin[b.id] || rec.exc[b.id]) }));
+      const d = uDisc(7);
+      if (d !== null) o.intizom = d + "%";
+    }
+    const U = typeof yCur === "function" ? yCur() : null;
+    if (U) o.mavzu = typeof yName === "function" ? yName(U) : U.t;
+    NATIVE.hamrohYodla(JSON.stringify(o));
+  } catch (e) { console.error(e); }
+}
+if (typeof uSync === "function") {
+  const _rexUSync = uSync;
+  uSync = function () { _rexUSync.apply(this, arguments); rexSync(); };
+}
+
+function rexCard() {
+  if (!NATIVE || !NATIVE.hamrohHolat) return "";
+  const h = rexH(), ism = esc(h.ism || "Rex");
+  const sub = !h.kalit ? "Bir marta sozlaysan, keyin kun bo'yi yoningda bo'ladi." : h.yoniq ? "Yoningda. Pufakchani bos va gapir." : "Hozir o'chiq.";
+  return `<button class="card rexc" id="rexo" type="button"><span class="rexav">${ism.slice(0, 1)}</span><span><b>${ism} — do'sting va ustozing</b><br><small class="muted">${sub}</small></span></button>`;
+}
+if (typeof qHomeCard === "function") {
+  const _rexQ = qHomeCard;
+  qHomeCard = function () { return rexCard() + _rexQ.apply(this, arguments); };
+}
+if (typeof ustozHome === "function") {
+  const _rexUH = ustozHome;
+  ustozHome = function () { _rexUH.apply(this, arguments); if ($("rexo")) $("rexo").onclick = () => rexView(); };
+}
+if (typeof home === "function") {
+  const _rexHome = home;
+  home = function () {
+    _rexHome.apply(this, arguments);
+    const hero = document.querySelector(".panel.hero");
+    if (hero && !$("rexo") && NATIVE && NATIVE.hamrohHolat) {
+      hero.insertAdjacentHTML("afterend", rexCard());
+      if ($("rexo")) $("rexo").onclick = () => rexView();
+    }
+  };
+}
+
+let REX_ORQA = null;
+function rexChiq() {
+  const f = REX_ORQA; REX_ORQA = null;
+  if (f) return f();
+  if (typeof uOn === "function" && uOn()) return ustozHome();
+  return home();
+}
+
+function rexChat(h) {
+  const t = (h.tarix || []).slice(-40);
+  if (!t.length) return `<p class="muted center">Hali gaplashmadingiz. Pastdagi 🎙 ni bos yoki yoz.</p>`;
+  return t.map((x) => `<div class="rexm ${x.r === "u" ? "sen" : "u"}">${esc(x.t)}</div>`).join("");
+}
+
+function rexView() {
+  if (!NATIVE || !NATIVE.hamrohHolat) return lateToast("Rex faqat telefondagi Yodla ilovasida ishlaydi");
+  if (!$("rexv") && !REX_ORQA) {
+    const onUst = !!document.querySelector(".tab.on[data-t=ustoz]");
+    REX_ORQA = onUst ? () => ustozHome() : null;
+  }
+  const h = rexH(), ism = esc(h.ism || "Rex");
+  const tg = (k, ok, t, d) => `<button class="opt rextg ${ok ? "sel" : ""}" data-rx="${k}" type="button"><span>${t}<small>${d}</small></span><i>${ok ? "Yoqiq" : "O'chiq"}</i></button>`;
+  const r = (k, ok, t, d) => `<button class="mrow ${ok ? "on" : ""}" data-rx="${k}" type="button"><span class="mchk">${ok ? CHECK : ""}</span><span>${t}${d ? `<br><small class="muted">${d}</small>` : ""}</span></button>`;
+  const kalitCard = `<section class="card"><b>🔑 Gemini kaliti</b>
+      <ol class="urules"><li>Telefonda <b>aistudio.google.com</b> saytini och, Google akkauntingga kir.</li><li><b>Get API key</b> → <b>Create API key</b>, chiqqan kodni nusxa ol.</li><li>Shu yerga qo'y va saqla. Kalit faqat shu telefonda turadi.</li></ol>
+      <input class="rexin" id="rexk" type="password" autocomplete="off" placeholder="Kalitni shu yerga qo'y"><button class="btn main" id="rexks" type="button">Saqlash</button></section>`;
+  const holat = ["", "🎙 Eshityapti...", "💭 O'ylayapti...", "🔊 Gapiryapti..."][h.holat || 0] || "";
+  html(`<div class="bar" id="rexv"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>${ism}</h2></div>
+    <section class="panel hero rexhero"><div class="rexbig">${ism.slice(0, 1)}</div>
+      <div><h2>${ism}</h2><p>${h.yoniq ? (holat || "Yoningda. Pufakcha ekran chetida turadi.") : "O'chiq"}</p></div></section>
+    ${h.kalit ? "" : kalitCard}
+    ${h.kalit && !h.yoniq ? `<button class="btn main" id="rexon" type="button">${ism}ni yoqish</button>` : ""}
+    ${h.kalit ? `<section class="card"><b>Suhbat</b><div class="rexchat" id="rexchat">${rexChat(h)}</div>
+      <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button">➤</button><button class="btn main rexsq" id="rexg" type="button">🎙</button></div>
+      <small class="muted">Pufakchani bos: gapir. Yana bossang, gaping tugaydi. Uzoq bossang, shu sahifa ochiladi. Pastga tashlasang, yashirinadi.</small></section>` : ""}
+    <section class="card"><b>Ruxsatlar</b>
+      ${r("mik", h.mik, "1. Mikrofon", "Sen bilan ovozda gaplashishi uchun.")}
+      ${r("ustga", h.ustga, "2. Boshqa ilovalar ustida ko'rinish", "Pufakcha o'yin va video ustida ham turishi uchun. Ro'yxatdan Yodla'ni topib yoq.")}
+      ${h.xiaomi === false ? "" : `<span class="muted small">Xiaomi'da: Yodla sozlamalari → Boshqa ruxsatlar → «Fonda oynalarni ochish» ham yoqiq bo'lsin.</span>`}</section>
+    <section class="card"><b>Sozlamalar</b>
+      <label class="muted small">Ismi</label><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div>
+      <label class="muted small">O'zbekcha ovozi (inglizchasi: Andrew)</label>
+      <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_OVOZ).map((k) => `<button class="opt ${k === h.ovozUz ? "sel" : ""}" data-rv="${k}" type="button">${REX_OVOZ[k]}</button>`).join("")}</div>
+      ${tg("pufak", h.pufak && !h.yashirin, "Ekrandagi pufakcha", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}
+      ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Ertalab salom, dars vaqti, uzoq o'yin va kechki suhbat.")}
+      ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Kalitni almashtirish</button>` : ""}
+      ${h.yoniq ? `<button class="btn ghost" id="rexoff" type="button">${ism}ni o'chirish</button>` : ""}</section>
+    ${(h.xotira || []).length ? `<section class="card"><b>Sen haqingda eslab qolganlari</b>${h.xotira.map((x, i) => `<div class="rexfakt"><span>${esc(x)}</span><button class="yg" data-ru="${i}" type="button">✕</button></div>`).join("")}</section>` : ""}
+    ${(h.tarix || []).length ? `<button class="btn ghost" id="rexclr" type="button">Suhbat tarixini tozalash</button>` : ""}
+  `);
+  $("quit").onclick = rexChiq;
+  const chat = $("rexchat");
+  if (chat) chat.scrollTop = chat.scrollHeight;
+  if ($("rexks")) $("rexks").onclick = () => {
+    const k = ($("rexk").value || "").trim();
+    if (k.length < 20) return lateToast("Kalit to'liq emasga o'xshaydi");
+    NATIVE.hamrohKalit(k); NATIVE.hamrohYoq(true); rexSync();
+    lateToast("Saqlandi ✓"); setTimeout(rexView, 500);
+  };
+  if ($("rexkn")) $("rexkn").onclick = () => { NATIVE.hamrohKalit(""); rexView(); };
+  if ($("rexon")) $("rexon").onclick = () => { NATIVE.hamrohYoq(true); rexSync(); setTimeout(rexView, 700); };
+  if ($("rexoff")) $("rexoff").onclick = () => { NATIVE.hamrohYoq(false); setTimeout(rexView, 300); };
+  const yubor = () => {
+    const t = ($("rext").value || "").trim();
+    if (!t) return;
+    if (!h.yoniq) NATIVE.hamrohYoq(true);
+    NATIVE.hamrohYoz(t); $("rext").value = "";
+    const c = $("rexchat");
+    if (c) { c.insertAdjacentHTML("beforeend", `<div class="rexm sen">${esc(t)}</div><div class="rexm u kut">…</div>`); c.scrollTop = c.scrollHeight; }
+  };
+  if ($("rexs")) $("rexs").onclick = yubor;
+  if ($("rext")) $("rext").onkeydown = (e) => { if (e.key === "Enter") yubor(); };
+  if ($("rexg")) $("rexg").onclick = () => { if (!h.yoniq) NATIVE.hamrohYoq(true); if (!h.mik) return NATIVE.hamrohRuxsat("mik"); NATIVE.hamrohGapir(); };
+  if ($("rexis")) $("rexis").onclick = () => { const v = ($("rexi").value || "").trim(); if (v) { NATIVE.hamrohSozla(JSON.stringify({ ism: v })); lateToast("Ismi: " + v); rexView(); } };
+  on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
+  on("[data-ru]", (e) => { NATIVE.hamrohUnut(+e.currentTarget.dataset.ru); rexView(); });
+  on("[data-rx]", (e) => {
+    const k = e.currentTarget.dataset.rx;
+    if (k === "pufak") { NATIVE.hamrohSozla(JSON.stringify({ pufak: !(h.pufak && !h.yashirin) })); return rexView(); }
+    if (k === "ozi") { NATIVE.hamrohSozla(JSON.stringify({ ozi: !h.ozi })); return rexView(); }
+    NATIVE.hamrohRuxsat(k);
+  });
+  if ($("rexclr")) $("rexclr").onclick = () => { if (confirm("Suhbat tarixi o'chirilsinmi? (Eslab qolganlari qoladi)")) { NATIVE.hamrohTozala(); rexView(); } };
+}
+
+// xizmatdan kelgan yangiliklar: sahifa ochiq bo'lsa suhbat va holat yangilanadi
+window.hamrohHodisa = (o) => {
+  if (!$("rexv")) return;
+  if (o && o.tur === "xato") { lateToast(o.m || "Xato"); }
+  const inp = $("rext"), yozilyapti = inp && document.activeElement === inp && inp.value;
+  if (yozilyapti) return;
+  rexView();
+};
+window.yodlaSahifa = (s) => { if (s === "rex") rexView(); };
+
+// Rex qaytgandan keyin (ruxsat berib qaytganda) sahifa yangilanadi
+{
+  const _rexQ2 = window.yodlaQaytdi;
+  window.yodlaQaytdi = () => { try { if (_rexQ2) _rexQ2(); } finally { if ($("rexv")) rexView(); } };
+}
+document.addEventListener("DOMContentLoaded", () => setTimeout(() => {
+  try { rexSync(); const s = NATIVE && NATIVE.sahifaKirish ? NATIVE.sahifaKirish() : ""; if (s === "rex") rexView(); } catch (e) { console.error(e); }
+}, 700));

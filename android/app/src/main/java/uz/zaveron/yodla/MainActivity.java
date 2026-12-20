@@ -48,6 +48,15 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int MIK = 7;
     private static final int JOY = 31;
+    private static final int REX_MIK = 32;
+    static volatile MainActivity faol;
+
+    // Rex xizmatidan ilovaga: holat va yangi javoblar (sahifa ochiq bo'lsa yangilanadi)
+    static void hamrohHodisa(String json) {
+        MainActivity a = faol;
+        if (a == null || a.web == null) return;
+        a.runOnUiThread(() -> a.js("window.hamrohHodisa&&window.hamrohHodisa(" + json + ")"));
+    }
     // orqaga tugmasi: ochiq mashqdan chiqish, boshqa bo'limdan So'zlarga qaytish, keyin ilovadan chiqish
     private static final String ORQAGA = "(function(){var q=document.getElementById('quit');if(q){q.click();return 1}"
             + "var t=document.querySelector('.tab.on'),f=document.querySelector('.tab');if(t&&f&&t!==f){f.click();return 1}return 0})()";
@@ -101,6 +110,7 @@ public class MainActivity extends Activity {
         setContentView(web);
         if (saved == null || web.restoreState(saved) == null) web.loadUrl("https://" + HOST + "/assets/index.html");
         if (getIntent() != null && getIntent().getBooleanExtra("qulfSinov", false)) Qulf.sinov(this);
+        if (getIntent() != null && getIntent().getBooleanExtra("rexSinov", false)) Hamroh.buyruq(this, "sinov", null);
         Qulf.qaytaYoq(this);
     }
 
@@ -291,6 +301,82 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void ustozRuxsat(String k) { runOnUiThread(() -> ruxsatOch(k)); }
+
+        // --- Rex (hamroh) ---
+        @JavascriptInterface
+        public String hamrohHolat() {
+            try {
+                android.content.SharedPreferences p = Hamroh.sp(MainActivity.this);
+                org.json.JSONObject o = new org.json.JSONObject();
+                o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
+                        .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", "uz-UZ-SardorNeural"))
+                        .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true))
+                        .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
+                        .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
+                        .put("model", p.getString("model", "")).put("holat", Hamroh.men != null ? Hamroh.men.holat : 0)
+                        .put("tarix", Hamroh.Aql.tarix(MainActivity.this)).put("xotira", Hamroh.Aql.xotira(MainActivity.this));
+                return o.toString();
+            } catch (Exception e) { return "{}"; }
+        }
+        @JavascriptInterface
+        public void hamrohKalit(String k) {
+            Hamroh.sp(MainActivity.this).edit().putString("kalit", k == null ? "" : k.trim()).putString("model", "").apply();
+        }
+        @JavascriptInterface
+        public void hamrohSozla(String json) {
+            try {
+                org.json.JSONObject j = new org.json.JSONObject(json);
+                android.content.SharedPreferences.Editor e = Hamroh.sp(MainActivity.this).edit();
+                if (j.has("ism")) e.putString("ism", j.getString("ism"));
+                if (j.has("ovozUz")) e.putString("ovozUz", j.getString("ovozUz"));
+                if (j.has("pufak")) e.putBoolean("pufak", j.getBoolean("pufak")).putBoolean("yashirin", false);
+                if (j.has("ozi")) e.putBoolean("ozi", j.getBoolean("ozi"));
+                e.apply();
+                Hamroh h = Hamroh.men;
+                if (h != null) h.pufakniYangila();
+            } catch (Exception e) { }
+        }
+        @JavascriptInterface
+        public void hamrohYoq(boolean on) {
+            runOnUiThread(() -> {
+                Hamroh.sp(MainActivity.this).edit().putBoolean("yoniq", on).apply();
+                if (!on) { stopService(new Intent(MainActivity.this, Hamroh.class)); return; }
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REX_MIK);
+                Hamroh.boshla(MainActivity.this);
+            });
+        }
+        @JavascriptInterface
+        public void hamrohRuxsat(String k) {
+            runOnUiThread(() -> {
+                try {
+                    if ("ustga".equals(k)) startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+                    else if ("mik".equals(k)) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REX_MIK);
+                } catch (Exception e) { }
+            });
+        }
+        @JavascriptInterface
+        public void hamrohYoz(String matn) { Hamroh.buyruq(MainActivity.this, "yoz", matn); }
+        @JavascriptInterface
+        public void hamrohGapir() { Hamroh.buyruq(MainActivity.this, "gapir", null); }
+        @JavascriptInterface
+        public void hamrohJim() { Hamroh h = Hamroh.men; if (h != null) h.ovozniToxtat(); }
+        @JavascriptInterface
+        public void hamrohUnut(int i) {
+            org.json.JSONArray x = Hamroh.Aql.xotira(MainActivity.this), o = new org.json.JSONArray();
+            for (int k = 0; k < x.length(); k++) if (k != i) o.put(x.optString(k));
+            Hamroh.sp(MainActivity.this).edit().putString("xotira", o.toString()).apply();
+        }
+        @JavascriptInterface
+        public void hamrohTozala() { Hamroh.sp(MainActivity.this).edit().putString("tarix", "[]").apply(); }
+        @JavascriptInterface
+        public void hamrohYodla(String json) { Hamroh.sp(MainActivity.this).edit().putString("yodla", json).apply(); }
+        @JavascriptInterface
+        public String sahifaKirish() {
+            Intent i = getIntent();
+            String s = i != null ? i.getStringExtra("sahifa") : null;
+            if (s != null) i.removeExtra("sahifa");
+            return s == null ? "" : s;
+        }
 
         // --- Telefon qulfi ---
         @JavascriptInterface
@@ -594,6 +680,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int kod, String[] p, int[] natija) {
+        if (kod == REX_MIK) { if (Hamroh.sp(this).getBoolean("yoniq", false)) Hamroh.boshla(this); if (web != null) js("window.yodlaQaytdi&&window.yodlaQaytdi()"); return; }
         if (kod == JOY) { Qulf.yangila(); if (web != null) js("window.yodlaQaytdi&&window.yodlaQaytdi()"); return; }
         if (kod != MIK) return;
         String til = kutilganTil;
@@ -608,11 +695,15 @@ public class MainActivity extends Activity {
         setIntent(i);
         if (i != null && i.getBooleanExtra("qulfSinov", false)) Qulf.sinov(this);
         if (web != null && i != null && i.getBooleanExtra("ustoz", false)) js("window.yodlaUstoz&&window.yodlaUstoz()");
+        if (web != null && i != null && i.getStringExtra("sahifa") != null) js("window.yodlaSahifa&&window.yodlaSahifa(YodlaNative.sahifaKirish())");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        faol = this;
+        // ilova oldinda turganda xizmat mikrofon huquqi bilan qayta ulanadi
+        if (Hamroh.sp(this).getBoolean("yoniq", false)) Hamroh.boshla(this);
         Ustoz.oldinda = true;
         Qulf.qaytaYoq(this);
         recentsdanYashir();
@@ -630,6 +721,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (faol == this) faol = null;
         if (sr != null) sr.destroy();
         if (miya != null) miya.yop();
         if (tts != null) tts.shutdown();

@@ -1,4 +1,24 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Rex hamroh */
+.rexc { flex-direction: row; align-items: center; gap: 14px; text-align: left; color: inherit; font: inherit; width: 100%; }
+.rexav, .rexbig { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #14B8A6, #0F766E); color: #fff; font: 800 22px var(--display); box-shadow: 0 6px 16px -6px rgba(15, 118, 110, .7); }
+.rexbig { width: 64px; height: 64px; font-size: 30px; }
+.rexhero { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.rexchat { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; padding: 2px; }
+.rexm { max-width: 85%; padding: 10px 14px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--line); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rexm.sen { align-self: flex-end; background: var(--cyan); color: #fff; border-color: transparent; border-bottom-right-radius: 6px; }
+.rexm.u { align-self: flex-start; border-bottom-left-radius: 6px; }
+.rexm.kut { opacity: .6; }
+.rexrow { display: flex; gap: 8px; align-items: center; }
+.rexrow > .btn { flex: none !important; width: auto !important; min-width: 0; padding: 0 16px; }
+.rexrow > .rexsq { width: 52px !important; padding: 0; }
+.rextg { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; text-align: left !important; font-size: 15px !important; }
+.rextg small { display: block; font-weight: 500; opacity: .75; }
+.rextg i { font-style: normal; flex: none; font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--line); }
+.rextg.sel i { background: var(--cyan); color: #fff; }
+.rexin { flex: 1 1 auto; min-width: 0; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 600 16px var(--body); }
+.rexsq { flex: none; width: 52px; min-width: 52px; padding: 0; }
+.rexfakt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+</style></head><body>
 <title>Yodla</title>
 <meta name="theme-color" id="tcol" content="#E4F6F3">
 <link rel="manifest" href="manifest.json">
@@ -3234,5 +3254,6 @@ if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) {
 <script src="yol.js"></script>
 <script src="yol_gram.js"></script>
 <script src="ovozjavob.js"></script>
+<script src="rex.js"></script>
 
 </body></html>

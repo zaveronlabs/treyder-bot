@@ -58,6 +58,7 @@ import java.util.Locale;
 // Qaysi vaqtda qulf bo'lishini ilova yuboradi (Ustoz jadvalidagi "qulf"), bajarilgan darslar "done" ro'yxatida.
 public class Qulf extends AccessibilityService {
     static volatile Qulf men;
+    static volatile String joriyIlova = "";   // hozir ochiq ilova (Rex hamrohi uchun)
     static final long UZOQ = 30 * 60000L;        // uydan shuncha vaqt uzoqda bo'lsa (ekran yoniq), qulf yechiladi
     static final long FAVQ = 10 * 60000L;        // favqulodda ochish: 10 daqiqa
     static final int FAVQ_HAFTA = 1;             // haftasiga 1 marta (Gojo 2026-12-20: majburlash kuchliroq bo'lsin)
@@ -175,6 +176,7 @@ public class Qulf extends AccessibilityService {
         }
         if (cl != null && faoliyat(e, pk, cl.toString())) {
             oldPaket = pk;
+            joriyIlova = pk;
             tekshir();
         } else if (qoshilgan && soya(pk)) {
             // qulf paytida bildirishnoma pardasi (Wi-Fi, samolyot rejimi) yopiladi

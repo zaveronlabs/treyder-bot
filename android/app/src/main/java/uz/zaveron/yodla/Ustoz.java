@@ -49,7 +49,7 @@ public class Ustoz extends BroadcastReceiver {
 
     // telefon qayta yonganda, vaqt yoki ilova yangilanganda signal qayta qo'yiladi
     public static class Boot extends BroadcastReceiver {
-        @Override public void onReceive(Context c, Intent i) { Qulf.qaytaYoq(c); rejala(c); }
+        @Override public void onReceive(Context c, Intent i) { Qulf.qaytaYoq(c); rejala(c); Hamroh.kerakBolsa(c); }
     }
 
     // ---- ilovadan ----
