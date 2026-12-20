@@ -352,6 +352,9 @@ function uEvents() {
         if (at < b.dead - 5 * 60000) ev.push({ at, k: b.key, t: `${K.ic} ${K.t} kutyapti`, m: NAGS[b.main ? j : j + 1], o: b.main ? 1 : 0 });
       });
     }
+    // ishdan qaytishda avtobusda dars: uyga kelganda telefon to'liq ochiq bo'ladi
+    const mb = uBlocks(mid).find((x) => x.main && x.kind === "yol"), dw = new Date(mid).getDay();
+    if (mb && c.work.includes(dw) && !rec.fin[mb.id] && !rec.exc[mb.id]) ev.push({ at: startOfDay(mid) + (18 * 60 + 10) * 60000, k: mb.key, t: "🚌 Uyga ketyapsanmi?", m: "Darsni avtobusda qil, 15 daqiqa. Uyga kelganingda telefon to'liq ochiq bo'ladi.", o: 1 });
     if (new Date(mid).getDay() !== uDam(c)) ev.push({ at: startOfDay(mid) + (hm(c.sleep) - 15) * 60000, k: "", t: "🌙 15 daqiqadan keyin uxlash", m: "Telefonni qo'y. Yaxshi uyqu = ertaga yaxshi xotira." });
   }
   if (S.ust.debt.length) {
@@ -401,7 +404,35 @@ function ustozBack() {
   }
   ustozHome();
 }
-window.yodlaUstoz = () => { if (uOn() && !UCTX) ustozHome(); };
+window.yodlaUstoz = () => { if (uOn() && !UCTX) uQuick(); };
+// Gojo (2026-12-20): "boshlash og'ir" -> eslatma yoki qulfdagi "Darsga o'tish" menyusiz to'g'ri navbatdagi qadamga olib kiradi
+function uQuick() {
+  const now = Date.now(), g = uGate(now);
+  let b = g && g.b;
+  if (!b) b = uBlocks(now).find((x) => x.main && x.kind === "yol" && !uDay(x.dk).fin[x.id] && !uDay(x.dk).exc[x.id] && now < x.dead);
+  if (!b) return ustozHome();
+  const c = { t: b.start, bid: b.id }, ctx = { b };
+  uEnsure(b, true); uAutoMark(ctx);
+  const st = uSteps(ctx).find((s) => !uDoneMap(ctx)[s.id]);
+  return st ? uGo(c, st) : ustozHome();
+}
+// joriy qadam tugagach, ro'yxatga qaytmasdan keyingisiga o'tish
+function uNext() {
+  const c = UCTX, ctx = c && uFindCtx(c);
+  if (!ctx) return ustozBack();
+  uAutoMark(ctx);
+  const st = uSteps(ctx).find((s) => !uDoneMap(ctx)[s.id]);
+  if (!st || ctx.debt || uDay(ctx.b.dk).fin[ctx.b.id]) return ustozBack();
+  uGo(c, st);
+}
+// shu blokdagi k turidagi qadamni bajarilgan deb belgilash (charchagan kun: yozuv o'tkazib yuboriladi)
+function uSkipStep(k) {
+  const c = UCTX, ctx = c && uFindCtx(c);
+  if (!ctx) return;
+  const done = uDoneMap(ctx);
+  uSteps(ctx).forEach((s) => { if (s.k === k && !done[s.id]) done[s.id] = Date.now(); });
+  save(); uAutoMark(ctx);
+}
 
 // ---------- ekranlar ----------
 function uStatus(b, rec, now) {
@@ -788,7 +819,9 @@ function ustozStart() {
   yInit();
   uProcess();
   uSync();
-  ustozHome();
+  let kir = false;
+  try { kir = !!(NATIVE && NATIVE.ustozKirish && NATIVE.ustozKirish()); } catch {}
+  kir ? uQuick() : ustozHome();
 }
 // mashq tugagach yoki chiqilganda: Ustoz ichida bo'lsa, Ustozga qaytadi; dars vaqtida boshqa bo'limlar yopiq
 const planTabRaw = planTab;

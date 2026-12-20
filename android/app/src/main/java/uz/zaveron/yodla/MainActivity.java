@@ -294,6 +294,13 @@ public class MainActivity extends Activity {
 
         // --- Telefon qulfi ---
         @JavascriptInterface
+        public boolean ustozKirish() {
+            Intent i = getIntent();
+            boolean b = i != null && i.getBooleanExtra("ustoz", false);
+            if (b) i.removeExtra("ustoz");
+            return b;
+        }
+        @JavascriptInterface
         public String qulfHolat() { return Qulf.holat(MainActivity.this); }
 
         @JavascriptInterface
