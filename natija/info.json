@@ -1,1 +1,34 @@
-{}
+{
+ "Clipping": {
+  "motions": {},
+  "expr": [],
+  "groups": []
+ },
+ "Kei_basic": {
+  "motions": {
+   "": 4
+  },
+  "expr": [],
+  "groups": [
+   "LipSync:ParamMouthOpenY",
+   "EyeBlink:ParamEyeLOpen|ParamEyeROpen"
+  ]
+ },
+ "Kei_vowels": {
+  "motions": {
+   "": 4
+  },
+  "expr": [],
+  "groups": [
+   "LipSync:",
+   "EyeBlink:ParamEyeLOpen|ParamEyeROpen"
+  ]
+ },
+ "Koharu": {
+  "motions": {},
+  "expr": [],
+  "groups": [
+   "EyeBlink:PARAM_EYE_L_OPEN|PARAM_EYE_R_OPEN"
+  ]
+ }
+}
