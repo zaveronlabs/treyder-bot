@@ -3840,54 +3840,46 @@
  },
  "ai_sham": "2026-10-18 00:00",
  "ai": {
-  "sham": "2026-12-20 00:00",
-  "vaqt": "2026-12-20 04:32",
+  "sham": "2026-12-20 04:00",
+  "vaqt": "2026-12-20 08:22",
   "model": "qwen2.5:14b",
   "tangalar": {
    "BTC": {
-    "tahlil": "BTC is currently in a bearish trend with EMA 50 below EMA 150 and 600, indicating a downtrend. The price is near support at 46191.05 but also close to resistance at 48745.12. RSI is at 54, suggesting some overbought conditions in the short term. Volume is below average, and the daily structure is bearish, with a recent lower high. The ML forecast is slightly positive, but the news score is negative, adding to the bearish sentiment.",
+    "tahlil": "BTC/USDT is currently in a bearish trend with the EMA 50 below the EMA 150 and 600, indicating a downtrend. The price is near resistance at 47478.0, and the RSI is at 54.4, suggesting some overbought conditions but not extreme. The daily structure is bearish, and the Fear & Greed index is at extreme fear, indicating potential for a continued downtrend. The ML forecast is slightly positive, but the market news score is negative, adding to the bearish sentiment.",
     "qaror": "kutish",
-    "ishonch": 30,
+    "ishonch": 75,
     "sabablar": [
      "trend_past",
      "hajm_kam",
      "kunlik_salbiy"
     ],
-    "narx": 46503.28
+    "narx": 46556.09
    },
    "ETH": {
-    "tahlil": "ETH/USDT is currently in a sideways market structure with a recent breakout above the swing high, but the trend is not confirmed by EMAs. The RSI is overbought at 61.7, indicating potential near-term weakness. The daily structure is bearish, and the BTC context is also bearish, suggesting caution. The ML forecast is slightly positive, but the news score is neutral.",
+    "tahlil": "ETH/USDT is currently in a bearish market structure with a recent higher high and lower low pattern, indicating a weakening trend. The price is near resistance at 1589.97, and the RSI is overbought at 62.2, suggesting potential for a pullback. The daily structure is also bearish, with the price below the EMA 50 and 200. The ML forecast is slightly positive, but the market news score is negative, adding to the bearish sentiment.",
     "qaror": "kutish",
-    "ishonch": 40,
-    "sabablar": [
-     "trend_past",
-     "kunlik_salbiy"
-    ],
-    "narx": 1547.91
-   },
-   "SOL": {
-    "tahlil": "SOL/USDT is currently in a sideways market structure with recent higher lows and higher highs, but the trend is not confirmed by EMAs. Price is near resistance at 62.35 and has recently broken above its swing high, showing some bullish momentum. However, the daily structure is bearish and the RSI is neutral, indicating potential for a pullback. The ML forecast is slightly positive but the news score is neutral.",
-    "qaror": "kutish",
-    "ishonch": 30,
-    "sabablar": [
-     "trend_past",
-     "kunlik_salbiy"
-    ],
-    "narx": 59.47
-   },
-   "BNB": {
-    "tahlil": "BNB/USDT is currently in a bearish market structure with a lower high and lower low pattern, indicating a downtrend. The price is near resistance at 460.0, and the RSI is at 56.3, suggesting some overbought conditions in the short term. The daily structure is also bearish, with the price below the EMA 50 and 200. The ML forecast is slightly positive, but the market context and recent price action suggest caution.",
-    "qaror": "kutish",
-    "ishonch": 30,
+    "ishonch": 70,
     "sabablar": [
      "trend_past",
      "hajm_kam",
      "kunlik_salbiy"
     ],
-    "narx": 450.2
+    "narx": 1550.98
    },
-   "XRP": {
-    "tahlil": "XRP/USDT is currently in a sideways market structure with recent price action showing lower highs and lower lows, indicating a bearish trend. The price is near resistance at 0.7923 and has been trading below support at 0.7801. The RSI is at 54.4, suggesting the market is neither overbought nor oversold, and volume is below average, indicating a lack of strong buying pressure. The ML forecast is negative, and the market context for BTC is also bearish.",
+   "SOL": {
+    "tahlil": "SOL/USDT is currently in a bearish market structure with a recent higher low and lower high pattern, indicating a weakening trend. The price is near resistance at 62.35, and the RSI is overbought at 60.6, suggesting potential for a pullback. The daily structure is also bearish, with the price below the EMA 50 and 200. The ML forecast is slightly positive, but the news score is negative, adding to the bearish sentiment.",
+    "qaror": "kutish",
+    "ishonch": 45,
+    "sabablar": [
+     "trend_past",
+     "hajm_kam",
+     "kunlik_salbiy",
+     "yangilik_salbiy"
+    ],
+    "narx": 59.71
+   },
+   "BNB": {
+    "tahlil": "BNB/USDT is currently in a bearish market structure with higher highs and higher lows, indicating a potential downtrend. The price is near resistance at 457.63, and the RSI is at 57.4, suggesting some overbought conditions. The daily structure is bearish, and the trend is not aligned with the broader BTC context, adding to the risk. The ML forecast is slightly positive, but the market news score is negative, indicating potential headwinds.",
     "qaror": "kutish",
     "ishonch": 30,
     "sabablar": [
@@ -3896,11 +3888,23 @@
      "hajm_kam",
      "kunlik_salbiy"
     ],
-    "narx": 0.7824
+    "narx": 451.4
+   },
+   "XRP": {
+    "tahlil": "XRP/USDT is currently in a bearish market structure with higher highs and higher lows failing to hold, indicating potential weakness. The price is near resistance at 0.7923, and the RSI is neutral at 55.1, suggesting limited upside momentum. The daily timeframe also shows a bearish trend with the price below the EMA 50, 150, and 600, reinforcing the bearish bias. The ML forecast is slightly positive, but the market news score is negative, adding to the cautious sentiment.",
+    "qaror": "kutish",
+    "ishonch": 40,
+    "sabablar": [
+     "trend_past",
+     "qarshilik_yaqin",
+     "hajm_kam",
+     "kunlik_salbiy"
+    ],
+    "narx": 0.7837
    }
   }
  },
- "ai_vaqt": "2026-12-20 04:32",
+ "ai_vaqt": "2026-12-20 08:22",
  "yangilik": {
   "vaqt": "2026-12-20 07:22",
   "soni": 25,
