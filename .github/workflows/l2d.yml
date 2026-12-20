@@ -1,0 +1,36 @@
+name: Live2D ko'rinish
+on:
+  push:
+    branches: [live2d-korinish]
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Modellar va kutubxonalar
+        run: |
+          git clone --depth 1 https://github.com/Live2D/CubismWebSamples cws
+          mkdir -p web/models web/lib
+          cp -r cws/Samples/Resources/* web/models/ || true
+          ls web/models
+          curl -sL -o web/lib/core.js https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js
+          ls -l web/lib
+          npm i --silent pixi.js@6.5.10 pixi-live2d-display@0.4.0 playwright@1.49.1
+          cp node_modules/pixi.js/dist/browser/pixi.min.js web/lib/
+          cp node_modules/pixi-live2d-display/dist/cubism4.min.js web/lib/
+          npx playwright install --with-deps chromium
+      - name: Rasmga olish
+        run: |
+          (cd web && python3 -m http.server 8777 >/dev/null 2>&1 &)
+          sleep 1
+          node ren.js
+      - name: Saqlash
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898315+github-actions[bot]@users.noreply.github.com"
+          git add natija || true
+          git commit -m "rasmlar [skip ci]" || true
+          git push || true
