@@ -67,7 +67,9 @@ function rexChat(h) {
   return t.map((x) => `<div class="rexm ${x.r === "u" ? "sen" : "u"}">${esc(x.t)}</div>`).join("");
 }
 
-const REX_JONLI = { Leda: "Leda · yosh, quvnoq", Aoede: "Aoede · yengil", Zephyr: "Zephyr · yorqin", Sulafat: "Sulafat · iliq", Achernar: "Achernar · mayin", Kore: "Kore · qat'iy" };
+const REX_JONLI = { Leda: "Leda · yosh", Aoede: "Aoede · yengil", Zephyr: "Zephyr · yorqin", Sulafat: "Sulafat · iliq", Achernar: "Achernar · mayin", Kore: "Kore · qat'iy",
+  Laomedeia: "Laomedeia · sho'x", Autonoe: "Autonoe · yorqin", Despina: "Despina · silliq", Callirrhoe: "Callirrhoe · bemalol", Vindemiatrix: "Vindemiatrix · nozik", Pulcherrima: "Pulcherrima · dadil" };
+const REX_JMODEL = { "": "Avtomatik", "gemini-2.5-flash-native-audio-preview-12-2025": "Native Audio (eng his-tuyg'uli)", "gemini-3.8-live": "3.8 Live", "gemini-3.1-flash-live-preview": "3.1 Flash Live" };
 const REX_POZ_KEI = { s: 1.15, x: 0.68, y: 0.4, r: -28, ow: 130, oh: 150 };
 const REX_POZ_BOSHQA = { s: 1.0, x: 0.6, y: 0.45, r: -12, ow: 130, oh: 150 };
 const REX_SURG = [["s", "Kattaligi", 0.3, 3, 0.05], ["x", "Chap ↔ o'ng", -0.2, 1.2, 0.01], ["y", "Tepa ↕ past", -0.2, 1.2, 0.01], ["r", "Qiyaligi", -60, 60, 1], ["ow", "Oyna eni", 80, 300, 2], ["oh", "Oyna bo'yi", 80, 360, 2]];
@@ -117,7 +119,8 @@ function rexView() {
       ${tg("pufak", h.pufak && !h.yashirin, "Ekrandagi pufakcha", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}
       ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Ertalab salom, dars vaqti, uzoq o'yin va kechki suhbat.")}
       ${tg("jonli", h.jonli !== false, "Jonli suhbat", "Tez javob va tabiiy, his-tuyg'uli ovoz. Bosib gaplashasan, u ham darhol javob beradi.")}
-      ${h.jonli !== false ? `<label class="muted small">Jonli ovozi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JONLI).map((k) => `<button class="opt ${k === h.jonliOvoz ? "sel" : ""}" data-rj="${k}" type="button">${REX_JONLI[k]}</button>`).join("")}</div>` : ""}
+      ${h.jonli !== false ? `<label class="muted small">Jonli ovozi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JONLI).map((k) => `<button class="opt ${k === h.jonliOvoz ? "sel" : ""}" data-rj="${k}" type="button">${REX_JONLI[k]}</button>`).join("")}</div>
+      <label class="muted small">Ovoz modeli${h.jonliModel ? ` (hozir: ${esc(h.jonliModel)})` : ""}</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JMODEL).map((k) => `<button class="opt ${k === (h.jonliTanlov || "") ? "sel" : ""}" data-rm="${k}" type="button">${REX_JMODEL[k]}</button>`).join("")}</div>` : ""}
       ${tg("kei", h.kei !== false, "Kei qizcha", "Pufakcha o'rniga ekran burchagidagi anime qizcha.")}
       ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Kalitni almashtirish</button>` : ""}
       ${h.yoniq ? `<button class="btn ghost" id="rexoff" type="button">${ism}ni o'chirish</button>` : ""}</section>
@@ -163,6 +166,7 @@ function rexView() {
   if ($("rext")) $("rext").onkeydown = (e) => { if (e.key === "Enter") yubor(); };
   if ($("rexg")) $("rexg").onclick = () => { if (!h.yoniq) NATIVE.hamrohYoq(true); if (!h.mik) return NATIVE.hamrohRuxsat("mik"); NATIVE.hamrohGapir(); };
   if ($("rexis")) $("rexis").onclick = () => { const v = ($("rexi").value || "").trim(); if (v) { NATIVE.hamrohSozla(JSON.stringify({ ism: v })); lateToast("Ismi: " + v); rexView(); } };
+  on("[data-rm]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ jonliTanlov: e.currentTarget.dataset.rm })); rexView(); });
   on("[data-rj]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ jonliOvoz: e.currentTarget.dataset.rj })); rexView(); });
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
   on("[data-ru]", (e) => { NATIVE.hamrohUnut(+e.currentTarget.dataset.ru); rexView(); });

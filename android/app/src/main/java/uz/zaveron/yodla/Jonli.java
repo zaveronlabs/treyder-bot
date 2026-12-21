@@ -52,11 +52,14 @@ final class Jonli {
         if (kalit.isEmpty()) return false;
         cl = new OkHttpClient.Builder().pingInterval(20, TimeUnit.SECONDS).readTimeout(0, TimeUnit.MILLISECONDS).connectTimeout(8, TimeUnit.SECONDS).build();
         String sm = p.getString("jonliModel", ""); int ss = p.getInt("jonliShakl", -1);
+        String tanlov = p.getString("jonliTanlov", "");   // Gojo o'zi tanlagan model (bo'sh = avtomatik)
+        if (!tanlov.isEmpty() && !tanlov.equals(sm)) { sm = tanlov; ss = -1; }
         StringBuilder xatolar = new StringBuilder();
         // avval oldin ishlagani, keyin qolganlari
         java.util.List<Object[]> urin = new java.util.ArrayList<>();
         if (!sm.isEmpty() && ss >= 0) urin.add(new Object[]{sm, ss});
-        for (String m : MODELLAR) for (int s = 0; s < 3; s++) if (!(m.equals(sm) && s == ss)) urin.add(new Object[]{m, s});
+        if (!tanlov.isEmpty()) for (int s = 0; s < 3; s++) if (s != ss) urin.add(new Object[]{tanlov, s});
+        for (String m : MODELLAR) for (int s = 0; s < 3; s++) if (!(m.equals(sm) && s == ss) && !m.equals(tanlov)) urin.add(new Object[]{m, s});
         String oxirgiModel = null;
         for (Object[] u : urin) {
             String m = (String) u[0]; int s = (Integer) u[1];
@@ -84,7 +87,9 @@ final class Jonli {
         JSONObject si = new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", tizim)));
         JSONObject s = new JSONObject().put("model", "models/" + m).put("systemInstruction", si);
         if (shakl == 0) {
-            s.put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp));
+            JSONObject gc = new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp);
+            if (m.contains("native-audio")) gc.put("enableAffectiveDialog", true);   // his-tuyg'uli ohang
+            s.put("generationConfig", gc);
             s.put("inputAudioTranscription", new JSONObject()).put("outputAudioTranscription", new JSONObject());
         } else if (shakl == 1) {
             s.put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp);
