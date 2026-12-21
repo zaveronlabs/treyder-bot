@@ -395,13 +395,20 @@ public class MainActivity extends Activity {
                     js("window.yodlaQaytdi&&window.yodlaQaytdi()");
                     return;
                 }
+                // "tanla" = telefonning fayl menejeri (Xiaomi'da ruxsat muammosi yo'q), "tanla2" = Android hujjat oynasi
+                boolean hujjat = "tanla2".equals(k);
                 try {
-                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    Intent i = new Intent(hujjat ? Intent.ACTION_OPEN_DOCUMENT : Intent.ACTION_GET_CONTENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
-                    i.setType("*/*");
-                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"});
-                    startActivityForResult(i, QAHRAMON);
-                } catch (Exception e) { js("window.rexXabar&&window.rexXabar('Fayl tanlash oynasi ochilmadi')"); }
+                    i.setType(hujjat ? "*/*" : "application/zip");
+                    if (hujjat) i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"});
+                    startActivityForResult(hujjat ? i : Intent.createChooser(i, "Zip faylni tanla"), QAHRAMON);
+                } catch (Exception e) {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                        startActivityForResult(i, QAHRAMON);
+                    } catch (Exception e2) { js("window.rexXabar&&window.rexXabar('Fayl tanlash oynasi ochilmadi')"); }
+                }
             });
         }
         @JavascriptInterface
@@ -692,7 +699,9 @@ public class MainActivity extends Activity {
         js("window.rexXabar&&window.rexXabar('Qahramon ochilyapti...')");
         new Thread(() -> {
             String xato = null, yol = null;
-            try { yol = qahramonOch(u); } catch (Throwable e) { xato = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage(); }
+            try { yol = qahramonOch(u); }
+            catch (SecurityException e) { xato = "telefon bu joydagi faylga ruxsat bermadi. «📁 Fayl menejeridan zip tanlash» tugmasini bosib, Fayllar (File Manager) → Download papkasidan tanla"; }
+            catch (Throwable e) { xato = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage(); }
             Hamroh.sp(this).edit().putString("qahramonXato", yol != null ? "" : "Ochilmadi: " + (xato == null ? "noma'lum xato" : xato)).apply();
             final String x = xato, y = yol;
             runOnUiThread(() -> {

@@ -108,7 +108,8 @@ function rexQahramonCard(h) {
   const p = rexPoz(h);
   return `<section class="card"><b>🎎 Qahramon</b>
     <span class="muted small">Hozir: ${h.modelYol ? esc(h.modelYol.split("/").pop().replace(/\.model3\.json$/i, "")) : "Kei"}</span>
-    <button class="btn main" id="rexqt" type="button">📂 Zip'dan qahramon tanlash</button>
+    <button class="btn main" id="rexqt" type="button">📁 Fayl menejeridan zip tanlash</button>
+    <button class="btn ghost" id="rexqt2" type="button">📂 Boshqa oyna orqali tanlash</button>
     ${h.modelYol ? `<button class="btn ghost" id="rexqk" type="button">Kei'ga qaytish</button>` : ""}
     ${h.qahramonXato ? `<span class="small" style="color:#d9534f;white-space:pre-wrap">⚠ ${esc(h.qahramonXato)}</span>` : ""}
     <span class="muted small">Booth yoki itch.io'dan yuklagan Live2D zip faylini tanla. Keyin pastdagi surgichlar bilan sozla, o'zgarish darhol ekranda ko'rinadi.</span>
@@ -165,6 +166,7 @@ function rexView() {
   `);
   $("quit").onclick = rexChiq;
   if ($("rexqt")) $("rexqt").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("tanla");
+  if ($("rexqt2")) $("rexqt2").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("tanla2");
   if ($("rexqk")) $("rexqk").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("kei");
   if ($("rexqr")) $("rexqr").onclick = () => { NATIVE.hamrohPoz(JSON.stringify(h.modelYol ? REX_POZ_BOSHQA : REX_POZ_KEI)); setTimeout(rexView, 200); };
   let pozT = 0;
