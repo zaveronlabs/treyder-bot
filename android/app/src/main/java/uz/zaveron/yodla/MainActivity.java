@@ -313,6 +313,9 @@ public class MainActivity extends Activity {
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
                         .put("uzXizmat", p.getString("uzXizmat", "")).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
+                        .put("qahramonXato", p.getString("qahramonXato", "")).put("ozTez", p.getInt("ozTez", 25))
+                        .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
+                        .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
                         .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true)).put("modelYol", p.getString("modelYol", "")).put("poz", p.getString("poz", ""))
                         .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
                         .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
@@ -366,6 +369,7 @@ public class MainActivity extends Activity {
                 if (j.has("jonliOvoz")) e.putString("jonliOvoz", j.getString("jonliOvoz"));
                 if (j.has("jonliTanlov")) e.putString("jonliTanlov", j.getString("jonliTanlov"));
                 if (j.has("uzXizmat")) e.putString("uzXizmat", j.getString("uzXizmat"));
+                if (j.has("ozTez")) e.putInt("ozTez", j.getInt("ozTez"));
                 if (j.has("neuronKalit")) e.putString("neuronKalit", j.getString("neuronKalit").trim());
                 if (j.has("neuronOvoz")) e.putString("neuronOvoz", j.getString("neuronOvoz"));
                 e.apply();
@@ -688,14 +692,15 @@ public class MainActivity extends Activity {
         js("window.rexXabar&&window.rexXabar('Qahramon ochilyapti...')");
         new Thread(() -> {
             String xato = null, yol = null;
-            try { yol = qahramonOch(u); } catch (Exception e) { xato = e.getMessage(); }
+            try { yol = qahramonOch(u); } catch (Throwable e) { xato = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage(); }
+            Hamroh.sp(this).edit().putString("qahramonXato", yol != null ? "" : "Ochilmadi: " + (xato == null ? "noma'lum xato" : xato)).apply();
             final String x = xato, y = yol;
             runOnUiThread(() -> {
                 if (y != null) {
                     Hamroh.sp(this).edit().putString("modelYol", y).remove("poz").putBoolean("kei", true).apply();
                     Hamroh h = Hamroh.men; if (h != null) h.pufakQayta();
                     js("window.rexXabar&&window.rexXabar('Yangi qahramon tayyor! Endi kattaligi va joyini sozla.')");
-                } else js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote("Ochilmadi: " + (x == null ? "zip ichida .model3.json topilmadi" : x)) + ")");
+                } else js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote("Ochilmadi: " + (x == null ? "noma'lum xato" : x)) + ")");
                 js("window.yodlaQaytdi&&window.yodlaQaytdi()");
             });
         }).start();
@@ -704,29 +709,71 @@ public class MainActivity extends Activity {
     // zip'ni ilovaning ichki papkasiga ochadi, .model3.json yo'lini qaytaradi
     private String qahramonOch(Uri u) throws Exception {
         java.io.File papka = new java.io.File(getFilesDir(), "qahramon_yangi");
-        ochir(papka); papka.mkdirs();
-        String kanon = papka.getCanonicalPath() + java.io.File.separator;
-        String topildi = null; long jami = 0;
-        try (java.io.InputStream in = getContentResolver().openInputStream(u);
-             java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(in))) {
-            java.util.zip.ZipEntry e; byte[] b = new byte[65536];
-            while ((e = z.getNextEntry()) != null) {
-                java.io.File f = new java.io.File(papka, e.getName());
-                if (!f.getCanonicalPath().startsWith(kanon)) continue; // xavfli yo'l
-                if (e.isDirectory()) { f.mkdirs(); continue; }
-                f.getParentFile().mkdirs();
-                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
-                    int n; while ((n = z.read(b)) > 0) { o.write(b, 0, n); jami += n; if (jami > 300L * 1024 * 1024) throw new Exception("fayl juda katta"); }
-                }
-                String nom = e.getName();
-                if (nom.toLowerCase(java.util.Locale.ROOT).endsWith(".model3.json") && !nom.contains("__MACOSX") && (topildi == null || nom.length() < topildi.length())) topildi = nom;
-            }
+        String sabab = null;
+        // yapon zip'larida fayl nomlari Shift_JIS bo'ladi: navbat bilan urinib ko'ramiz
+        for (String cs : new String[]{"UTF-8", "Shift_JIS", "CP437"}) {
+            ochir(papka); papka.mkdirs();
+            try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
+                zipOch(in, papka, java.nio.charset.Charset.forName(cs), 0, new long[]{0});
+                sabab = null;
+                break;
+            } catch (IllegalArgumentException | java.util.zip.ZipException e) { sabab = e.getMessage(); }
         }
-        if (topildi == null) { ochir(papka); return null; }
+        if (sabab != null) { ochir(papka); throw new Exception("zip o'qilmadi (" + sabab + ")"); }
+        java.util.List<String> m3 = new java.util.ArrayList<>(), m2 = new java.util.ArrayList<>();
+        izla(papka, "", m3, m2);
+        if (m3.isEmpty()) {
+            ochir(papka);
+            if (!m2.isEmpty()) throw new Exception("bu eski Cubism 2 modeli (.model.json). Hozircha faqat Cubism 3/4 modellari (.model3.json) ishlaydi");
+            throw new Exception("zip ichida Live2D modeli (.model3.json) topilmadi");
+        }
+        String topildi = m3.get(0);
+        for (String x : m3) if (x.length() < topildi.length()) topildi = x;
         java.io.File eski = new java.io.File(getFilesDir(), "qahramon");
         ochir(eski);
         if (!papka.renameTo(eski)) throw new Exception("saqlab bo'lmadi");
         return topildi;
+    }
+
+    private void zipOch(java.io.InputStream in, java.io.File papka, java.nio.charset.Charset cs, int chuqur, long[] jami) throws Exception {
+        String kanon = papka.getCanonicalPath() + java.io.File.separator;
+        java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(in), cs);
+        java.util.zip.ZipEntry e; byte[] b = new byte[65536];
+        while ((e = z.getNextEntry()) != null) {
+            String nom = e.getName();
+            if (nom.contains("__MACOSX")) continue;
+            java.io.File f = new java.io.File(papka, nom);
+            if (!f.getCanonicalPath().startsWith(kanon)) continue; // xavfli yo'l
+            if (e.isDirectory()) { f.mkdirs(); continue; }
+            f.getParentFile().mkdirs();
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
+                int n; while ((n = z.read(b)) > 0) { o.write(b, 0, n); jami[0] += n; if (jami[0] > 400L * 1024 * 1024) throw new Exception("fayl juda katta"); }
+            }
+            // zip ichidagi zip (booth'da ko'p uchraydi)
+            if (chuqur < 2 && nom.toLowerCase(java.util.Locale.ROOT).endsWith(".zip")) {
+                java.io.File ich = new java.io.File(f.getParentFile(), f.getName().replaceAll("(?i)\\.zip$", "") + "_zip");
+                ich.mkdirs();
+                for (String c2 : new String[]{cs.name(), "Shift_JIS", "UTF-8"}) {
+                    try (java.io.InputStream i2 = new java.io.FileInputStream(f)) { zipOch(i2, ich, java.nio.charset.Charset.forName(c2), chuqur + 1, jami); break; }
+                    catch (IllegalArgumentException | java.util.zip.ZipException x) { ochir(ich); ich.mkdirs(); }
+                }
+                f.delete();
+            }
+        }
+    }
+
+    private static void izla(java.io.File d, String yol, java.util.List<String> m3, java.util.List<String> m2) {
+        java.io.File[] k = d.listFiles();
+        if (k == null) return;
+        for (java.io.File x : k) {
+            String y = yol.isEmpty() ? x.getName() : yol + "/" + x.getName();
+            if (x.isDirectory()) izla(x, y, m3, m2);
+            else {
+                String n = x.getName().toLowerCase(java.util.Locale.ROOT);
+                if (n.endsWith(".model3.json")) m3.add(y);
+                else if (n.endsWith(".model.json")) m2.add(y);
+            }
+        }
     }
 
     private static void ochir(java.io.File f) {

@@ -310,7 +310,8 @@ final class Jonli {
         try {
             int sr = 16000;
             int min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
-            ar = new AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, sr));
+            // VOICE_COMMUNICATION ba'zi telefonlarda (Xiaomi) musiqa ovozini o'chirib qo'yadi, shuning uchun VOICE_RECOGNITION
+            ar = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, sr));
             if (ar.getState() != AudioRecord.STATE_INITIALIZED) { tugat("Mikrofon ochilmadi"); return; }
             try { if (android.media.audiofx.AcousticEchoCanceler.isAvailable()) android.media.audiofx.AcousticEchoCanceler.create(ar.getAudioSessionId()).setEnabled(true); } catch (Throwable e) { }
             try { if (android.media.audiofx.NoiseSuppressor.isAvailable()) android.media.audiofx.NoiseSuppressor.create(ar.getAudioSessionId()).setEnabled(true); } catch (Throwable e) { }

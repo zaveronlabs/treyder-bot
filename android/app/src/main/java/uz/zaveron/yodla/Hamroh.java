@@ -849,7 +849,9 @@ public class Hamroh extends Service {
         if (!pk.equals(ilova)) { ilova = pk; ilovaDan = now; }
         SharedPreferences p = sp(this);
         if (!p.getBoolean("ozi", true) || holat != TINCH || p.getString("kalit", "").isEmpty()) return;
-        if (now - p.getLong("oziOxirgi", 0) < 40 * 60000L) return;
+        long ora = now - p.getLong("oziOxirgi", 0);
+        int tez = Math.max(8, p.getInt("ozTez", 25));   // necha daqiqada bir o'zi gap qo'shadi
+        if (ora < 8 * 60000L) return;
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
         if (am != null && am.getMode() != AudioManager.MODE_NORMAL) return;   // qo'ng'iroqda
         Calendar c = Calendar.getInstance();
@@ -864,14 +866,23 @@ public class Hamroh extends Service {
         } else {
             String dars = Aql.darsKutyapti(this);
             String[] il = joriyIlova();
+            String qosh = Quloq.hozir == null ? "" : Quloq.hozir;
             if (dars != null && now - p.getLong("darsEslat", 0) > 50 * 60000L) {
                 belgi = "dars"; vaz = "Dars vaqti keldi, lekin hali qilinmagan: " + dars + (il != null ? ". Gojo hozir " + il[0] + " ilovasida." : ".") + " Uni darsga chaqir: qisqa, qat'iy, do'stona; bahonaga ko'nma.";
-            } else if (il != null && "1".equals(il[2]) && Long.parseLong(il[1]) >= 60) {
+            } else if (il != null && "1".equals(il[2]) && Long.parseLong(il[1]) >= 60 && ora >= tez * 60000L) {
                 belgi = "uzoq"; vaz = "Gojo " + il[1] + " daqiqadan beri " + il[0] + " ilovasida. O'zing gap qo'sh: nima qilayotganiga qiziq, qisqa hazil qil; kerak bo'lsa tanaffus yoki darsni eslat.";
+            } else if (!qosh.isEmpty() && !qosh.equals(p.getString("oxQoshiq", "")) && ora >= tez * 30000L) {
+                belgi = "qoshiq"; p.edit().putString("oxQoshiq", qosh).apply();
+                vaz = "Gojo hozir \"" + qosh + "\" ni eshityapti yoki ko'ryapti" + (il != null ? " (" + il[0] + " ilovasida)" : "") + ". Do'st sifatida shu haqida o'zing gap boshla: yoqadimi deb so'ra, qo'shiqchi yoki video haqida qiziq gap ayt, yoki hazil qil. Juda qisqa, 1-2 gap, uni gapga sol.";
+            } else if (il != null && Long.parseLong(il[1]) >= 10 && ora >= tez * 60000L) {
+                belgi = "hamroh";
+                vaz = "Gojo " + il[1] + " daqiqadan beri " + il[0] + (qosh.isEmpty() ? "" : " da, fonda \"" + qosh + "\" o'ynayapti") + ". Shunchaki yonidagi do'st sifatida gapga sol: kayfiyatini so'ra, qiziq savol ber yoki hazil qil. Dars haqida gapirma. Juda qisqa.";
             }
         }
         if (vaz == null) return;
-        SharedPreferences.Editor e = p.edit().putLong("oziOxirgi", now);
+        // har safar bir xil oraliqda emas, odamdek tasodifiy
+        long tas = "hamroh".equals(belgi) || "qoshiq".equals(belgi) ? (long) (Math.random() * tez * 30000L) : 0;
+        SharedPreferences.Editor e = p.edit().putLong("oziOxirgi", now + tas);
         if ("ertalab".equals(belgi) || "kechqurun".equals(belgi)) e.putString(belgi, kun);
         if ("dars".equals(belgi)) e.putLong("darsEslat", now);
         if ("uzoq".equals(belgi)) ilovaDan = now;

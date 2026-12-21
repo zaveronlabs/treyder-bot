@@ -110,6 +110,7 @@ function rexQahramonCard(h) {
     <span class="muted small">Hozir: ${h.modelYol ? esc(h.modelYol.split("/").pop().replace(/\.model3\.json$/i, "")) : "Kei"}</span>
     <button class="btn main" id="rexqt" type="button">📂 Zip'dan qahramon tanlash</button>
     ${h.modelYol ? `<button class="btn ghost" id="rexqk" type="button">Kei'ga qaytish</button>` : ""}
+    ${h.qahramonXato ? `<span class="small" style="color:#d9534f;white-space:pre-wrap">⚠ ${esc(h.qahramonXato)}</span>` : ""}
     <span class="muted small">Booth yoki itch.io'dan yuklagan Live2D zip faylini tanla. Keyin pastdagi surgichlar bilan sozla, o'zgarish darhol ekranda ko'rinadi.</span>
     ${REX_SURG.map(([k, t, a, b, st]) => `<label class="muted small">${t}: <b id="rexpv_${k}">${p[k]}</b></label><input type="range" class="rexsl" data-rp="${k}" min="${a}" max="${b}" step="${st}" value="${p[k]}" style="width:100%">`).join("")}
     <button class="btn ghost" id="rexqr" type="button">Joyini tiklash</button></section>`;
@@ -139,13 +140,17 @@ function rexView() {
     <section class="card"><b>Ruxsatlar</b>
       ${r("mik", h.mik, "1. Mikrofon", "Sen bilan ovozda gaplashishi uchun.")}
       ${r("ustga", h.ustga, "2. Boshqa ilovalar ustida ko'rinish", "Pufakcha o'yin va video ustida ham turishi uchun. Ro'yxatdan Yodla'ni topib yoq.")}
+      ${r("quloq", h.quloq, "3. Musiqa va videoni bilish", "Nima eshitayotganingni bilib, shu haqida gaplashishi uchun. Ro'yxatdan Yodla'ni yoq.")}
+      ${r("batareya", h.batareya, "4. Fonda o'chib qolmaslik", "Telefon Kei'ni uxlatib qo'ymasligi uchun: «Cheklovsiz» ni tanla.")}
+      ${r("xiaomi", false, "5. Avto-ishga tushish (Xiaomi)", "Ro'yxatdan Yodla'ni topib yoq, telefon o'chib-yonsa ham Kei qaytadi.")}
       ${h.xiaomi === false ? "" : `<span class="muted small">Xiaomi'da: Yodla sozlamalari → Boshqa ruxsatlar → «Fonda oynalarni ochish» ham yoqiq bo'lsin.</span>`}</section>
     <section class="card"><b>Sozlamalar</b>
       <label class="muted small">Ismi</label><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div>
       <label class="muted small">O'zbekcha ovozi (inglizchasi: Andrew)</label>
       <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_OVOZ).map((k) => `<button class="opt ${k === h.ovozUz ? "sel" : ""}" data-rv="${k}" type="button">${REX_OVOZ[k]}</button>`).join("")}</div>
       ${tg("pufak", h.pufak && !h.yashirin, "Ekrandagi pufakcha", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}
-      ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Ertalab salom, dars vaqti, uzoq o'yin va kechki suhbat.")}
+      ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Musiqa yoki video ko'rayotganingda gapga soladi, ertalab salom, dars vaqti va kechki suhbat.")}
+      ${h.ozi ? `<label class="muted small">Qanchalik tez-tez o'zi gap qo'shsin</label><div class="grid3">${[[45, "Kamroq"], [25, "O'rtacha"], [12, "Ko'proq"]].map(([v, t]) => `<button class="opt ${v === (h.ozTez || 25) ? "sel" : ""}" data-rt="${v}" type="button">${t}</button>`).join("")}</div>` : ""}
       ${tg("jonli", h.jonli !== false, "Jonli suhbat", "Tez javob va tabiiy, his-tuyg'uli ovoz. Bosib gaplashasan, u ham darhol javob beradi.")}
       ${h.jonli !== false ? `<label class="muted small">Jonli ovozi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JONLI).map((k) => `<button class="opt ${k === h.jonliOvoz ? "sel" : ""}" data-rj="${k}" type="button">${REX_JONLI[k]}</button>`).join("")}</div>
       <label class="muted small">Ovoz modeli${h.jonliModel ? ` (hozir: ${esc(h.jonliModel)})` : ""}</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JMODEL).map((k) => `<button class="opt ${k === (h.jonliTanlov || "") ? "sel" : ""}" data-rm="${k}" type="button">${REX_JMODEL[k]}</button>`).join("")}</div>` : ""}
@@ -203,6 +208,7 @@ function rexView() {
   if ($("rext")) $("rext").onkeydown = (e) => { if (e.key === "Enter") yubor(); };
   if ($("rexg")) $("rexg").onclick = () => { if (!h.yoniq) NATIVE.hamrohYoq(true); if (!h.mik) return NATIVE.hamrohRuxsat("mik"); NATIVE.hamrohGapir(); };
   if ($("rexis")) $("rexis").onclick = () => { const v = ($("rexi").value || "").trim(); if (v) { NATIVE.hamrohSozla(JSON.stringify({ ism: v })); lateToast("Ismi: " + v); rexView(); } };
+  on("[data-rt]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ozTez: +e.currentTarget.dataset.rt })); rexView(); });
   on("[data-rm]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ jonliTanlov: e.currentTarget.dataset.rm })); rexView(); });
   on("[data-rj]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ jonliOvoz: e.currentTarget.dataset.rj })); rexView(); });
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
@@ -212,6 +218,8 @@ function rexView() {
     if (k === "pufak") { NATIVE.hamrohSozla(JSON.stringify({ pufak: !(h.pufak && !h.yashirin) })); return rexView(); }
     if (k === "ozi") { NATIVE.hamrohSozla(JSON.stringify({ ozi: !h.ozi })); return rexView(); }
     if (k === "jonli") { NATIVE.hamrohSozla(JSON.stringify({ jonli: !(h.jonli !== false) })); return rexView(); }
+    if (k === "quloq") { NATIVE.quloqRuxsat && NATIVE.quloqRuxsat(); return; }
+    if (k === "batareya" || k === "xiaomi") { NATIVE.ustozRuxsat && NATIVE.ustozRuxsat(k); return; }
     if (k === "uzx") { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: h.uzXizmat === "neuron" ? "" : "neuron" })); return rexView(); }
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);
