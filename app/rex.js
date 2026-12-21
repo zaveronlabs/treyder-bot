@@ -75,6 +75,34 @@ const REX_POZ_BOSHQA = { s: 1.0, x: 0.6, y: 0.45, r: -12, ow: 130, oh: 150 };
 const REX_SURG = [["s", "Kattaligi", 0.3, 3, 0.05], ["x", "Chap ↔ o'ng", -0.2, 1.2, 0.01], ["y", "Tepa ↕ past", -0.2, 1.2, 0.01], ["r", "Qiyaligi", -60, 60, 1], ["ow", "Oyna eni", 80, 300, 2], ["oh", "Oyna bo'yi", 80, 360, 2]];
 window.rexXabar = (m) => lateToast(m);
 function rexPoz(h) { let p = {}; try { p = JSON.parse(h.poz || "{}"); } catch (e) {} return Object.assign({}, h.modelYol ? REX_POZ_BOSHQA : REX_POZ_KEI, p); }
+// O'zbekcha tabiiy ovoz (NeuronAI): Gemini o'ylaydi, o'zbekchani ona tilidek ovoz o'qiydi
+function rexNeuronCard(h) {
+  const on = h.uzXizmat === "neuron";
+  const kalit = h.neuronKalit
+    ? `<button class="btn ghost" id="rexnkn" type="button">NeuronAI kalitini almashtirish</button>`
+    : `<ol class="urules"><li>Telefonda <b>my.neuronai.uz</b> saytini och va ro'yxatdan o't.</li><li>Balansni to'ldir (oz pul ham uzoqqa yetadi).</li><li><b>API kalit</b> yarat, nusxa olib shu yerga qo'y.</li></ol>
+      <div class="rexrow"><input class="rexin" id="rexnk" type="password" autocomplete="off" placeholder="NeuronAI kaliti"><button class="btn main" id="rexnks" type="button">Saqlash</button></div>`;
+  return `<section class="card"><b>🇺🇿 Toza o'zbekcha ovoz</b>
+    <button class="opt rextg ${on ? "sel" : ""}" data-rx="uzx" type="button"><span>NeuronAI ovozi<small>Kei o'ylaydi, javobini ona tilidek o'zbekcha ovoz o'qiydi. Kulishni ham biladi.</small></span><i>${on ? "Yoqiq" : "O'chiq"}</i></button>
+    ${kalit}
+    ${h.neuronKalit ? `<label class="muted small">Ovozni bos: tanlanadi va namunasi eshitiladi</label><div class="grid3" id="rexnv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><span class="muted small">Ovozlar yuklanyapti...</span></div>` : ""}
+  </section>`;
+}
+let REX_NV = null;
+window.rexNeuronOvozlar = (js) => {
+  const el = $("rexnv"); if (!el) return;
+  let d = {}; try { d = JSON.parse(js); } catch (e) {}
+  if ((d.ovozlar || []).length) REX_NV = js;
+  if (d.xato || !(d.ovozlar || []).length) { el.innerHTML = `<span class="muted small">${esc(d.xato || "Ovozlar topilmadi")}</span>`; return; }
+  const h = rexH();
+  const tanl = h.neuronOvoz || "";
+  el.innerHTML = d.ovozlar.map((v) => `<button class="opt ${v.id === tanl ? "sel" : ""}" data-nv="${esc(v.id)}" type="button">${esc(v.name || v.id)}${v.language ? ` · ${esc(v.language)}` : ""}</button>`).join("");
+  el.querySelectorAll("[data-nv]").forEach((b) => b.addEventListener("click", () => {
+    NATIVE.hamrohSozla(JSON.stringify({ neuronOvoz: b.dataset.nv }));
+    el.querySelectorAll("[data-nv]").forEach((x) => x.classList.toggle("sel", x === b));
+    NATIVE.neuronSinov && NATIVE.neuronSinov(b.dataset.nv);
+  }));
+};
 function rexQahramonCard(h) {
   if (h.kei === false) return "";
   const p = rexPoz(h);
@@ -124,6 +152,7 @@ function rexView() {
       ${tg("kei", h.kei !== false, "Kei qizcha", "Pufakcha o'rniga ekran burchagidagi anime qizcha.")}
       ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Kalitni almashtirish</button>` : ""}
       ${h.yoniq ? `<button class="btn ghost" id="rexoff" type="button">${ism}ni o'chirish</button>` : ""}</section>
+    ${rexNeuronCard(h)}
     ${rexQahramonCard(h)}
     ${(h.xotira || []).length ? `<section class="card"><b>Sen haqingda eslab qolganlari</b>${h.xotira.map((x, i) => `<div class="rexfakt"><span>${esc(x)}</span><button class="yg" data-ru="${i}" type="button">✕</button></div>`).join("")}</section>` : ""}
     ${(h.tarix || []).length ? `<button class="btn ghost" id="rexclr" type="button">Suhbat tarixini tozalash</button>` : ""}
@@ -151,6 +180,14 @@ function rexView() {
     NATIVE.hamrohKalit(k); NATIVE.hamrohYoq(true); rexSync();
     lateToast("Saqlandi ✓"); setTimeout(rexView, 500);
   };
+  if ($("rexnks")) $("rexnks").onclick = () => {
+    const k = ($("rexnk").value || "").trim();
+    if (k.length < 12) return lateToast("Kalit to'liq emasga o'xshaydi");
+    NATIVE.hamrohSozla(JSON.stringify({ neuronKalit: k, uzXizmat: "neuron" }));
+    lateToast("Saqlandi ✓"); setTimeout(rexView, 300);
+  };
+  if ($("rexnkn")) $("rexnkn").onclick = () => { NATIVE.hamrohSozla(JSON.stringify({ neuronKalit: "" })); rexView(); };
+  if ($("rexnv")) { if (REX_NV) window.rexNeuronOvozlar(REX_NV); else if (NATIVE.neuronOvozlar) NATIVE.neuronOvozlar(); }
   if ($("rexkn")) $("rexkn").onclick = () => { NATIVE.hamrohKalit(""); rexView(); };
   if ($("rexon")) $("rexon").onclick = () => { NATIVE.hamrohYoq(true); rexSync(); setTimeout(rexView, 700); };
   if ($("rexoff")) $("rexoff").onclick = () => { NATIVE.hamrohYoq(false); setTimeout(rexView, 300); };
@@ -175,6 +212,7 @@ function rexView() {
     if (k === "pufak") { NATIVE.hamrohSozla(JSON.stringify({ pufak: !(h.pufak && !h.yashirin) })); return rexView(); }
     if (k === "ozi") { NATIVE.hamrohSozla(JSON.stringify({ ozi: !h.ozi })); return rexView(); }
     if (k === "jonli") { NATIVE.hamrohSozla(JSON.stringify({ jonli: !(h.jonli !== false) })); return rexView(); }
+    if (k === "uzx") { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: h.uzXizmat === "neuron" ? "" : "neuron" })); return rexView(); }
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);
   });

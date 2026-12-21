@@ -675,11 +675,22 @@ public class Hamroh extends Service {
         fokusOl();
         // hamma bo'laklar parallel tayyorlanadi, keyin ketma-ket o'qiladi
         List<Future<byte[]>> tayyor = new ArrayList<>();
+        final boolean nr = NeuronOvoz.yoniq(this);
         for (String[] x : qism) {
             final String til = x[0], m = x[1];
-            tayyor.add(ovozIsh.submit(() -> EdgeOvoz.ayt(m, ovozNomi(til), "en".equals(til) ? "-5%" : "+0%")));
+            tayyor.add(ovozIsh.submit(() -> nr ? NeuronOvoz.ayt(this, m) : EdgeOvoz.ayt(m, ovozNomi(til), "en".equals(til) ? "-5%" : "+0%")));
         }
         for (int i = 0; i < qism.size() && holat == GAPIRYAPTI && !toxta; i++) {
+            if (nr) {
+                byte[] p = null;
+                try { p = tayyor.get(i).get(30, TimeUnit.SECONDS); } catch (Exception e) { }
+                if (p != null && p.length > 0) { pcmIjro(p); continue; }
+                sp(this).edit().putString("xato", NeuronOvoz.oxirgiXato).apply();
+                byte[] mp3 = EdgeOvoz.ayt(qism.get(i)[1], ovozNomi(qism.get(i)[0]), "+0%");
+                if (mp3 != null) { mp3Ijro(mp3); continue; }
+                telefonTts(qism.get(i)[1], qism.get(i)[0]);
+                continue;
+            }
             byte[] mp3 = null;
             try { mp3 = tayyor.get(i).get(30, TimeUnit.SECONDS); } catch (Exception e) { }
             if (mp3 != null) { mp3Ijro(mp3); continue; }

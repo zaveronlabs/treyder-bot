@@ -42,6 +42,13 @@ final class Jonli {
     private final LinkedBlockingQueue<byte[]> navbat = new LinkedBlockingQueue<>();
     private final StringBuilder senM = new StringBuilder(), uM = new StringBuilder();
     private String xato = "";
+    // NeuronAI rejimi: Gemini o'ylaydi, o'zbekcha ovozni NeuronAI o'qiydi
+    private volatile boolean nr = false;
+    private volatile int avlod = 0;
+    private final java.util.concurrent.atomic.AtomicInteger ttsKut = new java.util.concurrent.atomic.AtomicInteger();
+    private final LinkedBlockingQueue<Object[]> ttsNavbat = new LinkedBlockingQueue<>();
+    private final StringBuilder jumla = new StringBuilder();
+    private final java.util.List<byte[]> gBuf = new java.util.ArrayList<>();
 
     Jonli(Hamroh hm) { this.hm = hm; }
 
@@ -143,7 +150,16 @@ final class Jonli {
             JSONObject it = sc.optJSONObject("inputTranscription");
             if (it != null) { synchronized (senM) { senM.append(it.optString("text")); } oxirgiFaol = System.currentTimeMillis(); }
             JSONObject ot = sc.optJSONObject("outputTranscription");
-            if (ot != null) { synchronized (uM) { uM.append(ot.optString("text")); } hm.izohKorsat(uM.toString().trim(), 0); }
+            if (ot != null) {
+                String tx = ot.optString("text");
+                synchronized (uM) { uM.append(tx); }
+                hm.izohKorsat(uM.toString().trim(), 0);
+                if (nr && !tashla) {
+                    if (!modelGapir) { modelGapir = true; hm.jonliHolat(Hamroh.GAPIRYAPTI); }
+                    turnTugadi = false;
+                    synchronized (jumla) { jumla.append(tx); jumlaKes(false); }
+                }
+            }
             if (sc.optBoolean("interrupted")) { tozalaOvoz(); }
             JSONObject mt = sc.optJSONObject("modelTurn");
             if (mt != null) {
@@ -154,14 +170,18 @@ final class Jonli {
                     if (tashla) continue;
                     byte[] pcm = Base64.decode(id.optString("data"), Base64.DEFAULT);
                     if (pcm.length == 0) continue;
+                    if (turnTugadi) synchronized (gBuf) { gBuf.clear(); }
                     turnTugadi = false;
                     if (!modelGapir) { modelGapir = true; hm.jonliHolat(Hamroh.GAPIRYAPTI); }
-                    navbat.offer(pcm);
+                    if (nr) { synchronized (gBuf) { gBuf.add(pcm); } }
+                    else navbat.offer(pcm);
                     oxirgiFaol = System.currentTimeMillis();
                 }
             }
             if (sc.optBoolean("turnComplete") || sc.optBoolean("generationComplete")) {
                 if (sc.optBoolean("turnComplete")) {
+                    if (nr && !tashla) synchronized (jumla) { jumlaKes(true); }
+                    synchronized (jumla) { jumla.setLength(0); }
                     turnTugadi = true;
                     tashla = false;
                     String sen, u;
@@ -173,7 +193,66 @@ final class Jonli {
         } catch (Exception e) { }
     }
 
+    // tayyor bo'lgan gaplarni NeuronAI navbatiga beradi (birinchi gap tezroq eshitilishi uchun)
+    private void jumlaKes(boolean hammasi) {
+        while (true) {
+            int k = -1;
+            for (int i = 0; i < jumla.length(); i++) {
+                char ch = jumla.charAt(i);
+                if ((ch == '.' || ch == '!' || ch == '?' || ch == '…') && i >= 18 && (i + 1 >= jumla.length() || Character.isWhitespace(jumla.charAt(i + 1)))) { k = i; break; }
+            }
+            if (k < 0 || (k + 1 >= jumla.length() && !hammasi)) break;
+            String g = jumla.substring(0, k + 1).trim();
+            jumla.delete(0, k + 1);
+            if (!g.isEmpty()) { ttsKut.incrementAndGet(); ttsNavbat.offer(new Object[]{avlod, g}); }
+        }
+        if (hammasi) {
+            String g = jumla.toString().trim();
+            jumla.setLength(0);
+            if (!g.isEmpty()) { ttsKut.incrementAndGet(); ttsNavbat.offer(new Object[]{avlod, g}); }
+        }
+    }
+
+    private void ttsIsh() {
+        while (tirik) {
+            Object[] x;
+            try { x = ttsNavbat.poll(200, TimeUnit.MILLISECONDS); } catch (InterruptedException e) { break; }
+            if (x == null) continue;
+            try {
+                if ((Integer) x[0] != avlod) continue;
+                byte[] pcm = NeuronOvoz.ayt(hm, (String) x[1]);
+                if ((Integer) x[0] != avlod) continue;
+                if (pcm == null || pcm.length == 0) {
+                    // NeuronAI ishlamadi: shu suhbatda Gemini ovoziga qaytamiz
+                    if (nr) {
+                        nr = false;
+                        Hamroh.sp(hm).edit().putString("xato", NeuronOvoz.oxirgiXato).apply();
+                        hm.izohKorsat("O'zbekcha ovoz ishlamadi, Gemini ovozida davom etaman", 5000);
+                        bosh();
+                        synchronized (gBuf) { for (byte[] b : gBuf) navbat.offer(b); gBuf.clear(); }
+                    }
+                    continue;
+                }
+                for (int i = 0; i < pcm.length; i += 4800) {
+                    int n = Math.min(4800, pcm.length - i);
+                    byte[] b = new byte[n]; System.arraycopy(pcm, i, b, 0, n);
+                    navbat.offer(b);
+                }
+                oxirgiFaol = System.currentTimeMillis();
+            } finally { ttsKut.decrementAndGet(); }
+        }
+    }
+
+    private void bosh() {
+        java.util.List<Object[]> o = new java.util.ArrayList<>();
+        ttsNavbat.drainTo(o);
+        if (!o.isEmpty()) ttsKut.addAndGet(-o.size());
+    }
+
     private void tozalaOvoz() {
+        avlod++;
+        bosh();
+        synchronized (jumla) { jumla.setLength(0); }
         navbat.clear();
         AudioTrack a = at;
         if (a != null) try { a.pause(); a.flush(); a.play(); } catch (Exception e) { }
@@ -182,6 +261,7 @@ final class Jonli {
     // mikrofon va karnay oqimlari
     private void ishgaTushir(String birinchiGap) {
         tirik = true;
+        nr = NeuronOvoz.yoniq(hm);
         boshi = oxirgiFaol = System.currentTimeMillis();
         try {
             int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
@@ -192,6 +272,7 @@ final class Jonli {
         } catch (Exception e) { at = null; }
         new Thread(this::karnay, "kei-karnay").start();
         new Thread(this::mikrofon, "kei-mik").start();
+        if (nr) new Thread(this::ttsIsh, "kei-tts").start();
         if (birinchiGap != null) {
             try {
                 ws.send(new JSONObject().put("clientContent", new JSONObject()
@@ -212,7 +293,7 @@ final class Jonli {
                     if (n > 0) hm.ogDaraja(Math.sqrt(q / (double) n) / 32768.0 * 5.0);
                     a.write(b, 0, b.length);
                     oxirgiOvoz = System.currentTimeMillis();
-                } else if (modelGapir && turnTugadi && navbat.isEmpty() && System.currentTimeMillis() - oxirgiOvoz > 350) {
+                } else if (modelGapir && turnTugadi && navbat.isEmpty() && ttsKut.get() <= 0 && System.currentTimeMillis() - oxirgiOvoz > 350) {
                     modelGapir = false;
                     hm.ogDaraja(0);
                     oxirgiFaol = System.currentTimeMillis();

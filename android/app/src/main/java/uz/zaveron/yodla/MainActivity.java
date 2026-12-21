@@ -312,6 +312,7 @@ public class MainActivity extends Activity {
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
+                        .put("uzXizmat", p.getString("uzXizmat", "")).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
                         .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true)).put("modelYol", p.getString("modelYol", "")).put("poz", p.getString("poz", ""))
                         .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
                         .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
@@ -319,6 +320,33 @@ public class MainActivity extends Activity {
                         .put("tarix", Hamroh.Aql.tarix(MainActivity.this)).put("xotira", Hamroh.Aql.xotira(MainActivity.this));
                 return o.toString();
             } catch (Exception e) { return "{}"; }
+        }
+        @JavascriptInterface
+        public void neuronOvozlar() {
+            new Thread(() -> {
+                String r = NeuronOvoz.ovozlar(MainActivity.this);
+                runOnUiThread(() -> js("window.rexNeuronOvozlar&&window.rexNeuronOvozlar(" + org.json.JSONObject.quote(r) + ")"));
+            }).start();
+        }
+        @JavascriptInterface
+        public void neuronSinov(String ovoz) {
+            new Thread(() -> {
+                byte[] pcm = NeuronOvoz.ayt(MainActivity.this, "Salom Gojo! [laughter] Bugun qalaysan? Men seni sog'indim-ku.", ovoz);
+                if (pcm == null || pcm.length == 0) {
+                    String x = NeuronOvoz.oxirgiXato;
+                    runOnUiThread(() -> js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote(x.isEmpty() ? "Ovoz kelmadi" : x) + ")"));
+                    return;
+                }
+                try {
+                    android.media.AudioTrack t = new android.media.AudioTrack(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ASSISTANT).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+                            new android.media.AudioFormat.Builder().setSampleRate(24000).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build(),
+                            pcm.length, android.media.AudioTrack.MODE_STATIC, android.media.AudioManager.AUDIO_SESSION_ID_GENERATE);
+                    t.write(pcm, 0, pcm.length);
+                    t.play();
+                    Thread.sleep(pcm.length / 48L + 400);
+                    t.release();
+                } catch (Exception e) { }
+            }).start();
         }
         @JavascriptInterface
         public void hamrohKalit(String k) {
@@ -337,6 +365,9 @@ public class MainActivity extends Activity {
                 if (j.has("jonli")) e.putBoolean("jonli", j.getBoolean("jonli"));
                 if (j.has("jonliOvoz")) e.putString("jonliOvoz", j.getString("jonliOvoz"));
                 if (j.has("jonliTanlov")) e.putString("jonliTanlov", j.getString("jonliTanlov"));
+                if (j.has("uzXizmat")) e.putString("uzXizmat", j.getString("uzXizmat"));
+                if (j.has("neuronKalit")) e.putString("neuronKalit", j.getString("neuronKalit").trim());
+                if (j.has("neuronOvoz")) e.putString("neuronOvoz", j.getString("neuronOvoz"));
                 e.apply();
                 Hamroh h = Hamroh.men;
                 if (h != null) { if (j.has("kei")) h.pufakQayta(); else h.pufakniYangila(); }
