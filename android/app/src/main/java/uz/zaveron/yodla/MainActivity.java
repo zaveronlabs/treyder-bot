@@ -313,7 +313,7 @@ public class MainActivity extends Activity {
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
                         .put("uzXizmat", p.getString("uzXizmat", "")).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
-                        .put("qahramonXato", p.getString("qahramonXato", "")).put("ozTez", p.getInt("ozTez", 25))
+                        .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25))
                         .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
                         .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
                         .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true)).put("modelYol", p.getString("modelYol", "")).put("poz", p.getString("poz", ""))
@@ -422,6 +422,10 @@ public class MainActivity extends Activity {
                 try {
                     if ("ustga".equals(k)) startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
                     else if ("mik".equals(k)) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REX_MIK);
+                    else if ("fayl".equals(k) && Build.VERSION.SDK_INT >= 30) {
+                        try { startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + getPackageName()))); }
+                        catch (Exception e) { startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)); }
+                    }
                 } catch (Exception e) { }
             });
         }
@@ -699,30 +703,30 @@ public class MainActivity extends Activity {
         js("window.rexXabar&&window.rexXabar('Qahramon ochilyapti...')");
         new Thread(() -> {
             String xato = null, yol = null;
-            try { yol = qahramonOch(u); }
-            catch (SecurityException e) { xato = "telefon bu joydagi faylga ruxsat bermadi. «📁 Fayl menejeridan zip tanlash» tugmasini bosib, Fayllar (File Manager) → Download papkasidan tanla"; }
+            try { yol = qahramonOch(this, u); }
+            catch (SecurityException e) { xato = "RUXSAT".equals(e.getMessage()) ? "RUXSAT" : "telefon faylga ruxsat bermadi (" + e.getMessage() + ")"; }
             catch (Throwable e) { xato = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage(); }
-            Hamroh.sp(this).edit().putString("qahramonXato", yol != null ? "" : "Ochilmadi: " + (xato == null ? "noma'lum xato" : xato)).apply();
+            Hamroh.sp(this).edit().putString("qahramonXato", yol != null ? "" : "RUXSAT".equals(xato) ? "RUXSAT" : "Ochilmadi: " + (xato == null ? "noma'lum xato" : xato)).apply();
             final String x = xato, y = yol;
             runOnUiThread(() -> {
                 if (y != null) {
                     Hamroh.sp(this).edit().putString("modelYol", y).remove("poz").putBoolean("kei", true).apply();
                     Hamroh h = Hamroh.men; if (h != null) h.pufakQayta();
                     js("window.rexXabar&&window.rexXabar('Yangi qahramon tayyor! Endi kattaligi va joyini sozla.')");
-                } else js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote("Ochilmadi: " + (x == null ? "noma'lum xato" : x)) + ")");
+                } else js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote("RUXSAT".equals(x) ? "Telefon faylni bermadi. Pastdagi ruxsatni yoqib, qayta tanla" : "Ochilmadi: " + (x == null ? "noma'lum xato" : x)) + ")");
                 js("window.yodlaQaytdi&&window.yodlaQaytdi()");
             });
         }).start();
     }
 
     // zip'ni ilovaning ichki papkasiga ochadi, .model3.json yo'lini qaytaradi
-    private String qahramonOch(Uri u) throws Exception {
-        java.io.File papka = new java.io.File(getFilesDir(), "qahramon_yangi");
+    static String qahramonOch(android.content.Context c, Uri u) throws Exception {
+        java.io.File papka = new java.io.File(c.getFilesDir(), "qahramon_yangi");
         String sabab = null;
         // yapon zip'larida fayl nomlari Shift_JIS bo'ladi: navbat bilan urinib ko'ramiz
         for (String cs : new String[]{"UTF-8", "Shift_JIS", "CP437"}) {
             ochir(papka); papka.mkdirs();
-            try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
+            try (java.io.InputStream in = och(c, u)) {
                 zipOch(in, papka, java.nio.charset.Charset.forName(cs), 0, new long[]{0});
                 sabab = null;
                 break;
@@ -738,13 +742,44 @@ public class MainActivity extends Activity {
         }
         String topildi = m3.get(0);
         for (String x : m3) if (x.length() < topildi.length()) topildi = x;
-        java.io.File eski = new java.io.File(getFilesDir(), "qahramon");
+        java.io.File eski = new java.io.File(c.getFilesDir(), "qahramon");
         ochir(eski);
         if (!papka.renameTo(eski)) throw new Exception("saqlab bo'lmadi");
         return topildi;
     }
 
-    private void zipOch(java.io.InputStream in, java.io.File papka, java.nio.charset.Charset cs, int chuqur, long[] jami) throws Exception {
+    // fayl oqimini ochadi. Xiaomi'dagi "Yuklamalar" ruxsat xatosida fayl yo'li orqali o'qiydi (barcha fayllarga ruxsat kerak)
+    static java.io.InputStream och(android.content.Context c, Uri u) throws Exception {
+        try { return c.getContentResolver().openInputStream(u); }
+        catch (SecurityException se) {
+            String yol = null;
+            try {
+                if ("file".equals(u.getScheme())) yol = u.getPath();
+                else {
+                    String id = null;
+                    try { if (android.provider.DocumentsContract.isDocumentUri(c, u)) id = android.provider.DocumentsContract.getDocumentId(u); } catch (Exception e) { }
+                    if (id != null && id.startsWith("raw:")) yol = id.substring(4);
+                    else {
+                        String raqam = null;
+                        if (id != null && id.startsWith("msf:")) raqam = id.substring(4);
+                        else if (id != null && id.matches("\\d+")) raqam = id;
+                        else if ("media".equals(u.getAuthority())) raqam = u.getLastPathSegment();
+                        if (raqam != null) {
+                            try (android.database.Cursor cr = c.getContentResolver().query(android.provider.MediaStore.Files.getContentUri("external"),
+                                    new String[]{"_data"}, "_id=?", new String[]{raqam}, null)) {
+                                if (cr != null && cr.moveToFirst()) yol = cr.getString(0);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) { }
+            boolean ruxsat = Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager();
+            if (yol != null && ruxsat) return new java.io.FileInputStream(yol);
+            throw new SecurityException(ruxsat ? "fayl yo'li topilmadi" : "RUXSAT");
+        }
+    }
+
+    private static void zipOch(java.io.InputStream in, java.io.File papka, java.nio.charset.Charset cs, int chuqur, long[] jami) throws Exception {
         String kanon = papka.getCanonicalPath() + java.io.File.separator;
         java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(in), cs);
         java.util.zip.ZipEntry e; byte[] b = new byte[65536];

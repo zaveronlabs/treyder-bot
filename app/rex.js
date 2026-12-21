@@ -111,7 +111,9 @@ function rexQahramonCard(h) {
     <button class="btn main" id="rexqt" type="button">📁 Fayl menejeridan zip tanlash</button>
     <button class="btn ghost" id="rexqt2" type="button">📂 Boshqa oyna orqali tanlash</button>
     ${h.modelYol ? `<button class="btn ghost" id="rexqk" type="button">Kei'ga qaytish</button>` : ""}
-    ${h.qahramonXato ? `<span class="small" style="color:#d9534f;white-space:pre-wrap">⚠ ${esc(h.qahramonXato)}</span>` : ""}
+    ${h.qahramonXato === "RUXSAT" ? `<span class="small" style="color:#d9534f">⚠ Telefon bu faylni Yodla'ga bermadi.</span>` : h.qahramonXato ? `<span class="small" style="color:#d9534f;white-space:pre-wrap">⚠ ${esc(h.qahramonXato)}</span>` : ""}
+    ${h.faylRuxsat ? "" : `<button class="btn ${h.qahramonXato === "RUXSAT" ? "main" : "ghost"}" id="rexqf" type="button">🔓 Barcha fayllarga ruxsat berish</button><span class="muted small">Ro'yxatda Yodla'ni yoq, keyin qaytib zip'ni qayta tanla.</span>`}
+    <span class="muted small">Yoki: <b>Fayllar</b> ilovasida zip'ni uzoq bos → <b>Ulashish</b> → <b>Kei qahramoni</b>.</span>
     <span class="muted small">Booth yoki itch.io'dan yuklagan Live2D zip faylini tanla. Keyin pastdagi surgichlar bilan sozla, o'zgarish darhol ekranda ko'rinadi.</span>
     ${REX_SURG.map(([k, t, a, b, st]) => `<label class="muted small">${t}: <b id="rexpv_${k}">${p[k]}</b></label><input type="range" class="rexsl" data-rp="${k}" min="${a}" max="${b}" step="${st}" value="${p[k]}" style="width:100%">`).join("")}
     <button class="btn ghost" id="rexqr" type="button">Joyini tiklash</button></section>`;
@@ -166,6 +168,7 @@ function rexView() {
   `);
   $("quit").onclick = rexChiq;
   if ($("rexqt")) $("rexqt").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("tanla");
+  if ($("rexqf")) $("rexqf").onclick = () => NATIVE.hamrohRuxsat("fayl");
   if ($("rexqt2")) $("rexqt2").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("tanla2");
   if ($("rexqk")) $("rexqk").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("kei");
   if ($("rexqr")) $("rexqr").onclick = () => { NATIVE.hamrohPoz(JSON.stringify(h.modelYol ? REX_POZ_BOSHQA : REX_POZ_KEI)); setTimeout(rexView, 200); };
