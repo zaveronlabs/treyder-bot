@@ -1,7 +1,7 @@
 {
  "chat_id": 8859413416,
  "update_id": 74030519,
- "oxirgi_sana": "2026-12-21 20:00",
+ "oxirgi_sana": "2026-12-22 00:00",
  "holat": {
   "BTC": 0,
   "ETH": 0,
@@ -10,30 +10,30 @@
   "XRP": 0
  },
  "narx": {
-  "BTC": 45047.52,
-  "ETH": 1487.46,
-  "SOL": 58.03,
-  "BNB": 441.4,
-  "XRP": 0.7544,
+  "BTC": 45854.77,
+  "ETH": 1508.11,
+  "SOL": 58.17,
+  "BNB": 446.7,
+  "XRP": 0.7568,
   "DOGE": 0.08007,
   "ADA": 0.2228,
   "AVAX": 9.897,
   "LINK": 12.074,
   "LTC": 59.36,
-  "PAXG": 3607.16
+  "PAXG": 3596.53
  },
  "rejim": "4h-5-avto3",
  "miya": {
-  "BTC": -0.09280220961949431,
-  "ETH": -0.019480471733084218,
-  "SOL": 0.03433333671948025,
-  "BNB": -0.08909497934593978,
-  "XRP": 0.33723984530258,
-  "DOGE": -0.04374465859474054,
-  "ADA": 0.3900303933906677,
-  "AVAX": 0.5044776520772979,
-  "LINK": -0.0819289409612527,
-  "LTC": 0.1970394433074355
+  "BTC": -0.07817071902450937,
+  "ETH": -0.07189510126502145,
+  "SOL": -0.08590472292432734,
+  "BNB": -0.10222582500784093,
+  "XRP": 0.4193350239846996,
+  "DOGE": -0.0793480017987264,
+  "ADA": 0.4986098377770851,
+  "AVAX": 0.47474188706034925,
+  "LINK": -0.07850806251083231,
+  "LTC": 0.22583064192047164
  },
  "sinov_boshi": "2026-10-17 20:00",
  "oxirgi_hisobot": 1797768029.574411,
@@ -212,11 +212,6 @@
      "miqdor": 510.399387520735,
      "kirish_narx": 0.7837,
      "kirish_sana": "2026-12-20 04:00"
-    },
-    "SOL": {
-     "miqdor": 6.9930069930069925,
-     "kirish_narx": 57.2,
-     "kirish_sana": "2026-12-21 16:00"
     }
    },
    "jurnal": [
@@ -804,10 +799,19 @@
      "chiqish_narx": 59.5,
      "foyda": 30.009038322487346,
      "sabab": "miya salbiy (-0.11)"
+    },
+    {
+     "belgi": "SOL",
+     "kirish_sana": "2026-12-21 16:00",
+     "kirish_narx": 57.2,
+     "chiqish_sana": "2026-12-22 00:00",
+     "chiqish_narx": 58.17,
+     "foyda": 6.579825174825166,
+     "sabab": "miya salbiy (-0.09)"
     }
    ],
-   "naqd": 190.1439664581191,
-   "komissiya": 26.208176071264656
+   "naqd": 396.7237916329443,
+   "komissiya": 26.411567679656265
   },
   "ai": {
    "portfel": {},
@@ -932,7 +936,14 @@
    "komissiya": 2.3958756032918296
   },
   "short": {
-   "portfel": {},
+   "portfel": {
+    "BNB": {
+     "miqdor": 0.8954555630176853,
+     "kirish_narx": 446.7,
+     "kirish_sana": "2026-12-22 00:00",
+     "yon": -1
+    }
+   },
    "jurnal": [
     {
      "belgi": "BTC",
@@ -1457,8 +1468,8 @@
      "sabab": "miya endi tushish kutmayapti (-0.09)"
     }
    ],
-   "naqd": 1436.3216681492806,
-   "komissiya": 22.970353988930867
+   "naqd": 1236.1216681492806,
+   "komissiya": 23.170353988930867
   },
   "longshort": {
    "portfel": {},
@@ -3979,46 +3990,46 @@
  },
  "ai_vaqt": "2026-12-22 00:49",
  "yangilik": {
-  "vaqt": "2026-12-21 23:23",
+  "vaqt": "2026-12-22 03:22",
   "soni": 50,
   "model": "qwen2.5:7b",
   "bozor": {
-   "baho": -0.12,
-   "izoh": "Umumiy bozor: 50 ta yangilik (12 yaxshi, 17 yomon). Kayfiyat salbiy."
+   "baho": -0.18,
+   "izoh": "Umumiy bozor: 50 ta yangilik (6 yaxshi, 20 yomon). Kayfiyat salbiy."
   },
   "tangalar": {
    "BTC": {
-    "baho": -0.09,
-    "izoh": "Bitcoin haqida 23 ta yangilik (6 yaxshi, 5 yomon). Kayfiyat betaraf."
+    "baho": -0.16,
+    "izoh": "Bitcoin haqida 24 ta yangilik (4 yaxshi, 10 yomon). Kayfiyat salbiy."
    },
    "ETH": {
-    "baho": -0.06,
-    "izoh": "Ethereum haqida 7 ta yangilik (3 yaxshi, 3 yomon). Kayfiyat betaraf."
+    "baho": -0.09,
+    "izoh": "Ethereum haqida 4 ta yangilik (2 yaxshi, 2 yomon). Kayfiyat betaraf."
    },
    "SOL": {
-    "baho": -0.31,
-    "izoh": "Solana haqida 2 ta yangilik (0 yaxshi, 2 yomon). Kayfiyat salbiy."
+    "baho": -0.21,
+    "izoh": "Solana haqida 2 ta yangilik (0 yaxshi, 1 yomon). Kayfiyat salbiy."
    },
    "BNB": {
-    "baho": -0.12,
+    "baho": -0.18,
     "izoh": "Alohida yangilik yo'q, umumiy bozorga qaraldi."
    },
    "XRP": {
-    "baho": -0.12,
+    "baho": -0.18,
     "izoh": "Alohida yangilik yo'q, umumiy bozorga qaraldi."
    }
   }
  },
  "short_miya": {
-  "BTC": 0.24169277973716793,
-  "ETH": 0.2753667988366086,
-  "SOL": 0.26274130944287594,
-  "BNB": 0.43570752926602563,
-  "XRP": 0.0983342129398058,
-  "DOGE": 0.27978966178940895,
-  "ADA": 0.3108514934541747,
-  "AVAX": 0.13096062685460078,
-  "LINK": 0.2106021589587592,
-  "LTC": 0.4041367770732937
+  "BTC": 0.24463139427717714,
+  "ETH": 0.255443425223225,
+  "SOL": 0.29952849558317024,
+  "BNB": 0.4381445753431302,
+  "XRP": 0.08044465169073906,
+  "DOGE": 0.29366182995229717,
+  "ADA": 0.2585269230191335,
+  "AVAX": 0.12379330350828832,
+  "LINK": 0.22522508445032804,
+  "LTC": 0.3846080619939478
  }
 }
