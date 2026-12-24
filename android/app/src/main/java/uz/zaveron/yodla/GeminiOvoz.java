@@ -26,8 +26,8 @@ final class GeminiOvoz {
     private static final String URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
     private static final String[] MODELLAR = {"gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"};
     private static final OkHttpClient CL = new OkHttpClient.Builder().connectTimeout(6, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS).build();
-    private static final Pattern KULGI = Pattern.compile("(?iu)(\\*\\s*(kuladi|kulib|laughs?|laughing|giggles?)\\s*\\*|\\((kuladi|kulib|laughs?|laughing|giggles?)\\)|\\b(ha-?){2,}h?\\b|\\b(hi-?){2,}\\b|\\b(he-?){2,}\\b|\\bxa-?xa(-?xa)*\\b)");
-    private static final Pattern XORSIN = Pattern.compile("(?iu)(\\*\\s*(xo'rsinadi|sighs?)\\s*\\*|\\((xo'rsinadi|sighs?)\\))");
+    static final Pattern KULGI = Pattern.compile("(?iu)(\\*\\s*(kuladi|kulib|laughs?|laughing|giggles?)\\s*\\*|\\((kuladi|kulib|laughs?|laughing|giggles?)\\)|\\b(ha-?){2,}h?\\b|\\b(hi-?){2,}\\b|\\b(he-?){2,}\\b|\\bxa-?xa(-?xa)*\\b)");
+    static final Pattern XORSIN = Pattern.compile("(?iu)(\\*\\s*(xo'rsinadi|sighs?)\\s*\\*|\\((xo'rsinadi|sighs?)\\))");
     static volatile String oxirgiXato = "";
     private static final java.util.Set<Call> joriy = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static volatile String limitModel = "";     // limiti tugagan model bir soat chetlab o'tiladi

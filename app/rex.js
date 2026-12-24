@@ -30,12 +30,8 @@ if (typeof uSync === "function") {
 function rexCard() {
   if (!NATIVE || !NATIVE.hamrohHolat) return "";
   const h = rexH(), ism = esc(h.ism || "Rex");
-  const sub = !h.kalit ? "Bir marta sozlaysan, keyin kun bo'yi yoningda bo'ladi." : h.yoniq ? "Yoningda. Pufakchani bos va gapir." : "Hozir o'chiq.";
-  return `<button class="card rexc" id="rexo" type="button"><span class="rexav">${ism.slice(0, 1)}</span><span><b>${ism} — do'sting va ustozing</b><br><small class="muted">${sub}</small></span></button>`;
-}
-if (typeof qHomeCard === "function") {
-  const _rexQ = qHomeCard;
-  qHomeCard = function () { return rexCard() + _rexQ.apply(this, arguments); };
+  const sub = !h.kalit ? "Bir marta sozlaysan, keyin kun bo'yi yoningda bo'ladi." : h.yoniq ? "Yoningda. Gaplashish va sozlash." : "Hozir o'chiq.";
+  return `<button class="card rexc" id="rexo" type="button"><span class="rexav">${ism.slice(0, 1)}</span><span><b>${ism}</b><br><small class="muted">${sub}</small></span></button>`;
 }
 if (typeof ustozHome === "function") {
   const _rexUH = ustozHome;
@@ -82,11 +78,9 @@ function rexNeuronCard(h) {
     ? `<button class="btn ghost" id="rexnkn" type="button">NeuronAI kalitini almashtirish</button>`
     : `<ol class="urules"><li>Telefonda <b>my.neuronai.uz</b> saytini och va ro'yxatdan o't.</li><li>Balansni to'ldir (oz pul ham uzoqqa yetadi).</li><li><b>API kalit</b> yarat, nusxa olib shu yerga qo'y.</li></ol>
       <div class="rexrow"><input class="rexin" id="rexnk" type="password" autocomplete="off" placeholder="NeuronAI kaliti"><button class="btn main" id="rexnks" type="button">Saqlash</button></div>`;
-  return `<section class="card"><b>🇺🇿 Toza o'zbekcha ovoz</b>
-    <button class="opt rextg ${on ? "sel" : ""}" data-rx="uzx" type="button"><span>NeuronAI ovozi<small>Kei o'ylaydi, javobini ona tilidek o'zbekcha ovoz o'qiydi. Kulishni ham biladi.</small></span><i>${on ? "Yoqiq" : "O'chiq"}</i></button>
+  return `<button class="opt rextg ${on ? "sel" : ""}" data-rx="uzx" type="button"><span>NeuronAI (pullik)<small>O'z kaliting bilan ishlaydi.</small></span><i>${on ? "Yoqiq" : "O'chiq"}</i></button>
     ${kalit}
-    ${h.neuronKalit ? `<label class="muted small">Ovozni bos: tanlanadi va namunasi eshitiladi</label><div class="grid3" id="rexnv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><span class="muted small">Ovozlar yuklanyapti...</span></div>` : ""}
-  </section>`;
+    ${h.neuronKalit ? `<label class="muted small">Ovozni bos: tanlanadi va namunasi eshitiladi</label><div class="grid3" id="rexnv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><span class="muted small">Ovozlar yuklanyapti...</span></div>` : ""}`;
 }
 let REX_NV = null;
 window.rexNeuronOvozlar = (js) => {
@@ -106,18 +100,41 @@ window.rexNeuronOvozlar = (js) => {
 function rexQahramonCard(h) {
   if (h.kei === false) return "";
   const p = rexPoz(h);
-  return `<section class="card"><b>🎎 Qahramon</b>
-    <span class="muted small">Hozir: ${h.modelYol ? esc(h.modelYol.split("/").pop().replace(/\.model3\.json$/i, "")) : "Kei"}</span>
-    <button class="btn main" id="rexqt" type="button">📁 Fayl menejeridan zip tanlash</button>
-    <button class="btn ghost" id="rexqt2" type="button">📂 Boshqa oyna orqali tanlash</button>
+  return `<section class="card"><b>Qahramon: ${h.modelYol ? esc(h.modelYol.split("/").pop().replace(/\.model3\.json$/i, "")) : "Kei"}</b>
+    <span class="muted small">Booth yoki itch.io'dan yuklagan Live2D zip faylini qo'ysang, Kei o'rnida o'sha chiqadi.</span>
+    <button class="btn main" id="rexqt" type="button">📁 Boshqa qahramon (zip) tanlash</button>
     ${h.modelYol ? `<button class="btn ghost" id="rexqk" type="button">Kei'ga qaytish</button>` : ""}
     ${h.qahramonXato === "RUXSAT" ? `<span class="small" style="color:#d9534f">⚠ Telefon bu faylni Yodla'ga bermadi.</span>` : h.qahramonXato ? `<span class="small" style="color:#d9534f;white-space:pre-wrap">⚠ ${esc(h.qahramonXato)}</span>` : ""}
-    ${h.faylRuxsat ? "" : `<button class="btn ${h.qahramonXato === "RUXSAT" ? "main" : "ghost"}" id="rexqf" type="button">🔓 Barcha fayllarga ruxsat berish</button><span class="muted small">Ro'yxatda Yodla'ni yoq, keyin qaytib zip'ni qayta tanla.</span>`}
-    <span class="muted small">Yoki: <b>Fayllar</b> ilovasida zip'ni uzoq bos → <b>Ulashish</b> → <b>Kei qahramoni</b>.</span>
-    <span class="muted small">Booth yoki itch.io'dan yuklagan Live2D zip faylini tanla. Keyin pastdagi surgichlar bilan sozla, o'zgarish darhol ekranda ko'rinadi.</span>
+    <details class="rexd" ${h.qahramonXato ? "open" : ""}><summary>Zip ochilmasa</summary>
+      ${h.faylRuxsat ? "" : `<button class="btn ${h.qahramonXato === "RUXSAT" ? "main" : "ghost"}" id="rexqf" type="button">🔓 Barcha fayllarga ruxsat berish</button><span class="muted small">Ro'yxatda Yodla'ni yoq, keyin qaytib zip'ni qayta tanla.</span>`}
+      <button class="btn ghost" id="rexqt2" type="button">📂 Boshqa oyna orqali tanlash</button>
+      <span class="muted small">Yoki: <b>Fayllar</b> ilovasida zip'ni uzoq bos → <b>Ulashish</b> → <b>Kei qahramoni</b>.</span></details></section>
+    <section class="card"><b>Joyi va kattaligi</b><span class="muted small">Surib ko'r, ekranda darhol o'zgaradi.</span>
     ${REX_SURG.map(([k, t, a, b, st]) => `<label class="muted small">${t}: <b id="rexpv_${k}">${p[k]}</b></label><input type="range" class="rexsl" data-rp="${k}" min="${a}" max="${b}" step="${st}" value="${p[k]}" style="width:100%">`).join("")}
     <button class="btn ghost" id="rexqr" type="button">Joyini tiklash</button></section>`;
 }
+
+// ---------- telefonda ishlaydigan o'zbekcha ovoz ----------
+function rexUz() { try { return JSON.parse(NATIVE.uzOvozHolat()) || {}; } catch { return {}; } }
+function rexUzHtml(u) {
+  if (u.tayyor) return "";
+  if (u.yuklanyapti) return `<div class="rexpb"><i style="width:${u.foiz || 0}%"></i></div><span class="muted small">Ovoz yuklanyapti: ${u.foiz || 0}%. Shu sahifada turganing ma'qul. Tugaguncha jonli ovoz gapiradi.</span>`;
+  return `${u.xato ? `<span class="small" style="color:#d9534f">⚠ ${esc(u.xato)}</span>` : ""}<button class="btn main" id="rexuzy" type="button">⬇ ${u.foiz > 0 ? `Davom ettirish (${u.foiz}%)` : `Yuklab olish (${u.mb || 117} MB, bir marta)`}</button>`;
+}
+function rexUzBind() {
+  if ($("rexuzy")) $("rexuzy").onclick = () => { NATIVE.uzOvozYukla(); setTimeout(rexUzYangila, 200); };
+}
+function rexUzYangila() {
+  const el = $("rexuzh"); if (!el) return;
+  const u = rexUz();
+  if (u.tayyor && el.innerHTML) { lateToast("Ovoz tayyor ✓"); return rexView(); }
+  el.innerHTML = rexUzHtml(u); rexUzBind();
+}
+
+let REX_TAB = "suhbat";
+const REX_TABS = [["suhbat", "💬", "Suhbat"], ["ovoz", "🔊", "Ovoz"], ["qahramon", "🎎", "Qahramon"], ["sozla", "⚙️", "Sozlash"]];
+function rexTab(k) { REX_TAB = k; rexView(); window.scrollTo(0, 0); }
+
 function rexView() {
   if (!NATIVE || !NATIVE.hamrohHolat) return lateToast("Rex faqat telefondagi Yodla ilovasida ishlaydi");
   if (!$("rexv") && !REX_ORQA) {
@@ -127,50 +144,74 @@ function rexView() {
   const h = rexH(), ism = esc(h.ism || "Rex");
   const tg = (k, ok, t, d) => `<button class="opt rextg ${ok ? "sel" : ""}" data-rx="${k}" type="button"><span>${t}<small>${d}</small></span><i>${ok ? "Yoqiq" : "O'chiq"}</i></button>`;
   const r = (k, ok, t, d) => `<button class="mrow ${ok ? "on" : ""}" data-rx="${k}" type="button"><span class="mchk">${ok ? CHECK : ""}</span><span>${t}${d ? `<br><small class="muted">${d}</small>` : ""}</span></button>`;
+  const grid = (attr, list, sel, ust = 2) => `<div class="grid3" style="grid-template-columns:repeat(${ust},minmax(0,1fr))">${list.map(([k, t]) => `<button class="opt ${k === sel ? "sel" : ""}" data-${attr}="${k}" type="button">${t}</button>`).join("")}</div>`;
   const kalitCard = `<section class="card"><b>🔑 Gemini kaliti</b>
       <ol class="urules"><li>Telefonda <b>aistudio.google.com</b> saytini och, Google akkauntingga kir.</li><li><b>Get API key</b> → <b>Create API key</b>, chiqqan kodni nusxa ol.</li><li>Shu yerga qo'y va saqla. Kalit faqat shu telefonda turadi.</li></ol>
       <input class="rexin" id="rexk" type="password" autocomplete="off" placeholder="Kalitni shu yerga qo'y"><button class="btn main" id="rexks" type="button">Saqlash</button></section>`;
   const holat = ["", "🎙 Eshityapti...", "💭 O'ylayapti...", "🔊 Gapiryapti..."][h.holat || 0] || "";
-  html(`<div class="bar" id="rexv"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>${ism}</h2></div>
-    <section class="panel hero rexhero"><div class="rexbig">${ism.slice(0, 1)}</div>
-      <div><h2>${ism}</h2><p>${h.yoniq ? (holat || "Yoningda. Pufakcha ekran chetida turadi.") : "O'chiq"}</p></div></section>
-    ${h.kalit ? "" : kalitCard}
-    ${h.kalit && h.xato ? `<section class="card"><b>⚠ Oxirgi xato</b><span class="muted small" style="white-space:pre-wrap">${esc(h.xato)}</span></section>` : ""}
-    ${h.kalit && !h.yoniq ? `<button class="btn main" id="rexon" type="button">${ism}ni yoqish</button>` : ""}
-    ${h.kalit ? `<section class="card"><b>Suhbat</b><div class="rexchat" id="rexchat">${rexChat(h)}</div>
-      <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button">➤</button><button class="btn main rexsq" id="rexg" type="button">🎙</button></div>
-      <small class="muted">${h.jonli !== false ? "Qahramonni bos va gaplash, u darhol javob beradi. U gapirayotganda bossang jim bo'ladi, jim turganda bossang suhbat tugaydi." : "Pufakchani bos: gapir. Yana bossang, gaping tugaydi."} Uzoq bossang, shu sahifa ochiladi. Pastga tashlasang, yashirinadi.</small></section>` : ""}
-    <section class="card"><b>Ruxsatlar</b>
-      ${r("mik", h.mik, "1. Mikrofon", "Sen bilan ovozda gaplashishi uchun.")}
-      ${r("ustga", h.ustga, "2. Boshqa ilovalar ustida ko'rinish", "Pufakcha o'yin va video ustida ham turishi uchun. Ro'yxatdan Yodla'ni topib yoq.")}
-      ${r("quloq", h.quloq, "3. Musiqa va videoni bilish", "Nima eshitayotganingni bilib, shu haqida gaplashishi uchun. Ro'yxatdan Yodla'ni yoq.")}
-      ${r("batareya", h.batareya, "4. Fonda o'chib qolmaslik", "Telefon Kei'ni uxlatib qo'ymasligi uchun: «Cheklovsiz» ni tanla.")}
-      ${r("xiaomi", false, "5. Avto-ishga tushish (Xiaomi)", "Ro'yxatdan Yodla'ni topib yoq, telefon o'chib-yonsa ham Kei qaytadi.")}
-      ${h.xiaomi === false ? "" : `<span class="muted small">Xiaomi'da: Yodla sozlamalari → Boshqa ruxsatlar → «Fonda oynalarni ochish» ham yoqiq bo'lsin.</span>`}</section>
-    <section class="card"><b>Sozlamalar</b>
-      <label class="muted small">Ismi</label><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div>
-      <label class="muted small">O'zbekcha ovozi (inglizchasi: Andrew)</label>
-      <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_OVOZ).map((k) => `<button class="opt ${k === h.ovozUz ? "sel" : ""}" data-rv="${k}" type="button">${REX_OVOZ[k]}</button>`).join("")}</div>
-      ${tg("pufak", h.pufak && !h.yashirin, "Ekrandagi pufakcha", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}
-      ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Ertalab salom, dars vaqti, uzoq o'yin va kechki suhbat.")}
-      ${h.ozi ? `<label class="muted small">Qanchalik tez-tez o'zi gap qo'shsin</label><div class="grid3">${[[45, "Kamroq"], [25, "O'rtacha"], [12, "Ko'proq"]].map(([v, t]) => `<button class="opt ${v === (h.ozTez || 25) ? "sel" : ""}" data-rt="${v}" type="button">${t}</button>`).join("")}</div>
-      ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, qo'shiq yoki video o'ynayotganda o'zi gap boshlamaydi.")}` : ""}
-      ${tg("jonli", h.jonli !== false, "Jonli suhbat", "Tez javob va tabiiy, his-tuyg'uli ovoz. Bosib gaplashasan, u ham darhol javob beradi.")}
-      ${h.jonli !== false ? `<label class="muted small">Jonli ovozi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JONLI).map((k) => `<button class="opt ${k === h.jonliOvoz ? "sel" : ""}" data-rj="${k}" type="button">${REX_JONLI[k]}</button>`).join("")}</div>
-      <label class="muted small">O'zbekcha talaffuzi</label><div class="grid3">${[["", "⚡ Eng tez"], ["gemini-lite", "🇺🇿 Aniq, yengil"], ["gemini", "🇺🇿 Aniq"]].map(([k, t]) => `<button class="opt ${k === (/^gemini/.test(h.uzXizmat) ? h.uzXizmat : "") ? "sel" : ""}" data-ru2="${k}" type="button">${t}</button>`).join("")}</div>
-      <button class="btn ghost" id="rexgs" type="button">▶ Aniq ovozni eshitib ko'rish</button>
-      <span class="muted small">Aniq ovozlar bepul, lekin kunlik chegarasi bor. Tugasa, o'zi eng tez ovozga qaytadi.${/^gemini/.test(h.uzXizmat) && h.ovozMs ? ` Oxirgi javobda ovoz ${(h.ovozMs / 1000).toFixed(1)} soniyada chiqdi.` : ""}</span>
-      <label class="muted small">Ovoz modeli${h.jonliModel ? ` (hozir: ${esc(h.jonliModel)})` : ""}</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JMODEL).map((k) => `<button class="opt ${k === (h.jonliTanlov || "") ? "sel" : ""}" data-rm="${k}" type="button">${REX_JMODEL[k]}</button>`).join("")}</div>` : ""}
-      ${tg("kei", h.kei !== false, "Kei qizcha", "Pufakcha o'rniga ekran burchagidagi anime qizcha.")}
-      ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Kalitni almashtirish</button>` : ""}
-      ${h.yoniq ? `<button class="btn ghost" id="rexoff" type="button">${ism}ni o'chirish</button>` : ""}</section>
-    ${rexNeuronCard(h)}
-    ${rexQahramonCard(h)}
-    ${(h.xotira || []).length ? `<section class="card"><b>Sen haqingda eslab qolganlari</b>${h.xotira.map((x, i) => `<div class="rexfakt"><span>${esc(x)}</span><button class="yg" data-ru="${i}" type="button">✕</button></div>`).join("")}</section>` : ""}
-    ${(h.kundalik || []).length ? `<section class="card"><b>📔 ${ism} kundaligi</b>${h.kundalik.slice(-6).reverse().map((x) => `<div class="rexfakt"><span><small class="muted">${esc(x.d)}</small><br>${esc(x.t)}</span></div>`).join("")}</section>` : ""}
-    ${(h.tarix || []).length ? `<button class="btn ghost" id="rexclr" type="button">Suhbat tarixini tozalash</button>` : ""}
-    <p class="muted small" style="text-align:center;opacity:.7">Kei: This content uses sample data owned and copyrighted by Live2D Inc.</p>
-  `);
+  const jon = h.jonli !== false, usul = h.uzXizmat === "neuron" ? "neuron" : /^gemini/.test(h.uzXizmat) ? "gemini" : h.uzXizmat === "uz" ? "uz" : "";
+  // hali berilmagan ruxsatlar (Xiaomi'dagi avto-ishga tushishni telefon aytmaydi, u alohida turadi)
+  const RUX = [["mik", h.mik, "Mikrofon", "Sen bilan ovozda gaplashishi uchun."],
+    ["ustga", h.ustga, "Boshqa ilovalar ustida ko'rinish", "O'yin va video ustida ham turishi uchun. Ro'yxatdan Yodla'ni topib yoq."],
+    ["quloq", h.quloq, "Musiqa va videoni bilish", "Nima eshitayotganingni bilib, shu haqida gaplashishi uchun. Ro'yxatdan Yodla'ni yoq."],
+    ["batareya", h.batareya, "Fonda o'chib qolmaslik", "Telefon uni uxlatib qo'ymasligi uchun: «Cheklovsiz» ni tanla."]];
+  const kam = RUX.filter((x) => !x[1]);
+  const ruxCard = kam.length ? `<section class="card"><b>⚠ Ruxsat kerak</b>${kam.map((x) => r(...x)).join("")}</section>` : "";
+  const xatoCard = h.kalit && h.xato ? `<details class="card"><summary><b>⚠ Oxirgi xato</b></summary><span class="muted small" style="white-space:pre-wrap">${esc(h.xato)}</span></details>` : "";
+  const B = {
+    suhbat: () => `${h.kalit ? "" : kalitCard}
+      ${h.kalit && !h.yoniq ? `<button class="btn main" id="rexon" type="button">${ism}ni yoqish</button>` : ""}
+      ${h.kalit ? ruxCard : ""}
+      ${h.kalit ? `<section class="card"><div class="rexchat" id="rexchat">${rexChat(h)}</div>
+        <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button" aria-label="Yuborish">➤</button><button class="btn main rexsq" id="rexg" type="button" aria-label="Gapirish">🎙</button></div></section>` : ""}
+      ${(h.kundalik || []).length ? `<details class="card"><summary><b>📔 ${ism} kundaligi</b></summary>${h.kundalik.slice(-6).reverse().map((x) => `<div class="rexfakt"><span><small class="muted">${esc(x.d)}</small><br>${esc(x.t)}</span></div>`).join("")}</details>` : ""}
+      ${(h.xotira || []).length ? `<details class="card"><summary><b>🧠 Sen haqingda bilganlari (${h.xotira.length})</b></summary>${h.xotira.map((x, i) => `<div class="rexfakt"><span>${esc(x)}</span><button class="yg" data-ru="${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
+      <details class="card"><summary><b>❔ Qanday ishlatiladi</b></summary><span class="muted small">${jon ? "Ekrandagi qahramonni bir marta bos va gapir. U gapirayotganda bossang, jim bo'ladi. Jim turganda bossang, suhbat tugaydi." : "Qahramonni bos va gapir. Yana bossang, gaping tugaydi."} Uzoq bossang, shu sahifa ochiladi. Pastga tashlasang, yashirinadi.</span></details>
+      ${xatoCard}`,
+    ovoz: () => `<section class="card"><b>O'zbekchani qaysi ovoz o'qisin?</b>
+        <button class="opt rextg ${usul === "uz" ? "sel" : ""}" data-ru2="uz" type="button"><span>📱 Telefon ovozi<small>Limiti yo'q, toza o'zbekcha.</small></span><i>${usul === "uz" ? "✓" : "Tanlash"}</i></button>
+        ${usul === "uz" ? `<div id="rexuzh" style="display:grid;gap:8px">${rexUzHtml(rexUz())}</div>` : ""}
+        <button class="opt rextg ${usul === "" ? "sel" : ""}" data-ru2="" type="button"><span>⚡ Jonli ovoz<small>Eng tez va hissiyotli, lekin aksenti bor.</small></span><i>${usul === "" ? "✓" : "Tanlash"}</i></button>
+        ${usul === "uz" && rexUz().tayyor || usul === "gemini" ? `<button class="btn ghost" id="rexgs" type="button">▶ Namunani eshitish</button>` : ""}
+        ${usul && h.ovozMs ? `<span class="muted small">Oxirgi javobda ovoz ${(h.ovozMs / 1000).toFixed(1)} soniyada chiqdi.${usul === "uz" && h.uzTez ? ` Telefon tezligi: ${h.uzTez.toFixed(1)}x.` : ""}</span>` : ""}
+        ${jon ? "" : `<span class="muted small">«Jonli suhbat» o'chiq. Uni Sozlash bo'limida yoqsang, tezroq javob beradi.</span>`}</section>
+      ${jon ? `<section class="card"><b>Jonli ovoz turi</b><span class="muted small">${usul === "" ? "Hamma gapini shu ovoz aytadi." : "Inglizcha gaplarni shu ovoz aytadi."}</span>${grid("rj", Object.entries(REX_JONLI), h.jonliOvoz)}</section>` : ""}
+      <details class="card"><summary><b>Qo'shimcha</b></summary>
+        ${jon ? `<label class="muted small">Jonli suhbat modeli${h.jonliModel ? ` (hozir: ${esc(h.jonliModel)})` : ""}</label>${grid("rm", Object.entries(REX_JMODEL), h.jonliTanlov || "")}` : ""}
+        <button class="opt rextg ${usul === "gemini" ? "sel" : ""}" data-ru2="gemini" type="button"><span>Google ovozi<small>Toza, lekin sekinroq va kunlik limiti kichik.</small></span><i>${usul === "gemini" ? "✓" : "Tanlash"}</i></button>
+        ${rexNeuronCard(h)}
+        <label class="muted small">Zaxira ovoz (jonli suhbat ishlamaganda)</label>${grid("rv", Object.entries(REX_OVOZ), h.ovozUz)}</details>
+      <p class="muted small" style="text-align:center;opacity:.7">Telefon ovozi: Gapiring by Gapi (gapi.uz), an adaptation of Kyutai Pocket TTS, CC BY 4.0.</p>`,
+    qahramon: () => `<section class="card">${tg("kei", h.kei !== false, "Anime qahramon", "O'chirsang, o'rnida oddiy pufakcha turadi.")}</section>
+      ${rexQahramonCard(h)}
+      <p class="muted small" style="text-align:center;opacity:.7">Kei: This content uses sample data owned and copyrighted by Live2D Inc.</p>`,
+    sozla: () => `<section class="card"><b>Suhbat</b>
+        ${tg("jonli", jon, "Jonli suhbat", "Bosib gaplashasan, u darhol javob beradi.")}
+        ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Ertalab salom, dars vaqti va kun davomida.")}
+        ${h.ozi ? `${grid("rt", [[45, "Kamroq"], [25, "O'rtacha"], [12, "Ko'proq"]], h.ozTez || 25, 3)}
+        ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, xalaqit bermaydi.")}` : ""}
+        ${tg("pufak", h.pufak && !h.yashirin, "Ekranda ko'rinib tursin", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}</section>
+      <section class="card"><b>Ismi</b><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div></section>
+      ${ruxCard}
+      <details class="card"><summary><b>${kam.length ? "Boshqa ruxsatlar" : "✓ Ruxsatlar joyida"}</b></summary>
+        ${RUX.filter((x) => x[1]).map((x) => r(x[0], true, x[2], "")).join("")}
+        ${r("xiaomi", false, "Avto-ishga tushish (Xiaomi)", "Ro'yxatdan Yodla'ni topib yoq, telefon o'chib-yonsa ham qaytadi.")}
+        <span class="muted small">Xiaomi'da: Yodla sozlamalari → Boshqa ruxsatlar → «Fonda oynalarni ochish» ham yoqiq bo'lsin.</span></details>
+      ${xatoCard}
+      <section class="card"><b>Boshqa</b>
+        ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Gemini kalitini almashtirish</button>` : ""}
+        ${(h.tarix || []).length ? `<button class="btn ghost" id="rexclr" type="button">Suhbat tarixini tozalash</button>` : ""}
+        ${h.yoniq ? `<button class="btn ghost" id="rexoff" type="button">${ism}ni o'chirish</button>` : `<button class="btn main" id="rexon" type="button">${ism}ni yoqish</button>`}</section>`,
+  };
+  const ochiq = [...document.querySelectorAll("#rexv ~ details, #rexv ~ * details")].filter((d) => d.open).map((d) => d.querySelector("summary").textContent);
+  const sy = $("rexv") ? window.scrollY : 0;
+  html(`<div class="bar" id="rexv"><button class="x" id="quit" type="button" aria-label="Orqaga">←</button><h2>${ism}</h2><span class="rexst ${h.yoniq ? "on" : ""}">${h.yoniq ? holat || "Yoningda" : "O'chiq"}</span></div>
+    <div class="rextabs" role="tablist">${REX_TABS.map(([k, i, t]) => `<button class="${k === REX_TAB ? "on" : ""}" data-rtab="${k}" type="button" role="tab" aria-selected="${k === REX_TAB}"><span>${i}</span>${t}</button>`).join("")}</div>
+    ${B[REX_TAB]()}`);
+  $app.querySelectorAll("details").forEach((d) => { if (ochiq.includes(d.querySelector("summary").textContent)) d.open = true; });
+  if (sy) window.scrollTo(0, sy);
+  on("[data-rtab]", (e) => rexTab(e.currentTarget.dataset.rtab));
+  if (REX_TAB === "ovoz" && usul === "uz") { rexUzBind(); every(rexUzYangila, 1000); }
   $("quit").onclick = rexChiq;
   if ($("rexqt")) $("rexqt").onclick = () => NATIVE.hamrohQahramon && NATIVE.hamrohQahramon("tanla");
   if ($("rexqf")) $("rexqf").onclick = () => NATIVE.hamrohRuxsat("fayl");
@@ -220,9 +261,9 @@ function rexView() {
   if ($("rexis")) $("rexis").onclick = () => { const v = ($("rexi").value || "").trim(); if (v) { NATIVE.hamrohSozla(JSON.stringify({ ism: v })); lateToast("Ismi: " + v); rexView(); } };
   on("[data-rt]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ozTez: +e.currentTarget.dataset.rt })); rexView(); });
   on("[data-rm]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ jonliTanlov: e.currentTarget.dataset.rm })); rexView(); });
-  on("[data-rj]", (e) => { const v = e.currentTarget.dataset.rj; NATIVE.hamrohSozla(JSON.stringify({ jonliOvoz: v })); if (/^gemini/.test(h.uzXizmat) && NATIVE.geminiSinov) NATIVE.geminiSinov(v); rexView(); });
-  on("[data-ru2]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: e.currentTarget.dataset.ru2 })); rexView(); });
-  if ($("rexgs")) $("rexgs").onclick = () => { if (!NATIVE.geminiSinov) return; lateToast("Ovoz kelyapti..."); NATIVE.geminiSinov(h.jonliOvoz || ""); };
+  on("[data-rj]", (e) => { const v = e.currentTarget.dataset.rj; NATIVE.hamrohSozla(JSON.stringify({ jonliOvoz: v })); if (/^gemini/.test(h.uzXizmat) && NATIVE.ovozSinov) NATIVE.ovozSinov("gemini", v); rexView(); });
+  on("[data-ru2]", (e) => { const v = e.currentTarget.dataset.ru2; NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: v })); if (v === "uz" && !rexUz().tayyor) NATIVE.uzOvozYukla(); rexView(); });
+  if ($("rexgs")) $("rexgs").onclick = () => { if (!NATIVE.ovozSinov) return; lateToast("Ovoz kelyapti..."); NATIVE.ovozSinov(usul, h.jonliOvoz || ""); };
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
   on("[data-ru]", (e) => { NATIVE.hamrohUnut(+e.currentTarget.dataset.ru); rexView(); });
   on("[data-rx]", (e) => {

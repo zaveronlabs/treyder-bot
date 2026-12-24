@@ -44,10 +44,12 @@ final class Jonli {
     private String xato = "";
     // alohida o'qiydigan ovoz rejimi: jonli model o'ylaydi, matnni esa boshqa ovoz (Gemini TTS yoki NeuronAI) o'qiydi
     private volatile boolean nr = false;
-    private boolean gem = false;                 // true = Gemini TTS, false = NeuronAI
+    private boolean gem = false, uz = false;     // gem = Gemini TTS, uz = telefondagi ovoz, ikkalasi ham bo'lmasa NeuronAI
+    private boolean inglizcha = false;           // shu javob inglizcha: jonli ovozning o'zi o'qiydi
     private volatile int aytilgan = 0;           // shu javobdan nechta harf o'qib bo'lindi
     private volatile boolean birinchiKetdi = false;
     private volatile long javobBosh = 0;
+    private boolean bolakBor = false;            // shu javobdan o'qishga berilgan bo'lak bormi
     private volatile int avlod = 0;
     private final java.util.concurrent.atomic.AtomicInteger ttsKut = new java.util.concurrent.atomic.AtomicInteger();
     private final LinkedBlockingQueue<Bolak> ttsNavbat = new LinkedBlockingQueue<>();
@@ -66,6 +68,7 @@ final class Jonli {
         String tanlov = p.getString("jonliTanlov", "");   // Gojo o'zi tanlagan model (bo'sh = avtomatik)
         if (!tanlov.isEmpty() && !tanlov.equals(sm)) { sm = tanlov; ss = -1; }
         if (GeminiOvoz.yoniq(hm)) GeminiOvoz.isit(hm);
+        UzOvoz.isit(hm);
         StringBuilder xatolar = new StringBuilder();
         // avval oldin ishlagani, keyin qolganlari
         java.util.List<Object[]> urin = new java.util.ArrayList<>();
@@ -180,7 +183,7 @@ final class Jonli {
                     if (pcm.length == 0) continue;
                     yangiJavob();
                     if (!modelGapir) { modelGapir = true; hm.jonliHolat(Hamroh.GAPIRYAPTI); }
-                    if (nr) { synchronized (gBuf) { gBuf.add(pcm); } }
+                    if (nr && !inglizcha) { synchronized (gBuf) { gBuf.add(pcm); } }
                     else navbat.offer(pcm);
                     oxirgiFaol = System.currentTimeMillis();
                 }
@@ -210,6 +213,8 @@ final class Jonli {
         turnTugadi = false;
         aytilgan = 0;
         birinchiKetdi = false;
+        inglizcha = false;
+        bolakBor = false;
         javobBosh = 0;
         synchronized (gBuf) { gBuf.clear(); }
     }
@@ -223,7 +228,14 @@ final class Jonli {
     }
 
     private void bolakBer(String g) {
-        if (g.isEmpty()) return;
+        if (g.isEmpty() || inglizcha) return;
+        if (!bolakBor && "en".equals(NeuronOvoz.til(g))) {
+            // inglizcha javob: jonli ovozning talaffuzi yaxshi, uni o'z holicha chalamiz
+            inglizcha = true;
+            synchronized (gBuf) { for (byte[] b : gBuf) navbat.offer(b); gBuf.clear(); }
+            return;
+        }
+        bolakBor = true;
         final Bolak x = new Bolak(avlod, g);
         ttsKut.incrementAndGet();
         if (gem) {
@@ -240,12 +252,12 @@ final class Jonli {
     // keyingilari esa yirikroq (kunlik so'rov tejalsin va ohang bo'linmasin)
     private void jumlaKes(boolean hammasi) {
         while (true) {
-            int k = -1, kam = !gem ? 18 : birinchiKetdi ? 40 : 7;
+            int k = -1, kam = gem ? (birinchiKetdi ? 40 : 7) : uz ? 7 : 18;
             for (int i = kam; i < jumla.length(); i++) {
                 char ch = jumla.charAt(i);
                 boolean oxir = i + 1 >= jumla.length();
                 if (ch == '.' || ch == '!' || ch == '?' || ch == '…') {
-                    if (oxir ? hammasi || gem && !Character.isDigit(jumla.charAt(i - 1)) : Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
+                    if (oxir ? hammasi || (gem || uz) && !Character.isDigit(jumla.charAt(i - 1)) : Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
                 } else if (gem && !birinchiKetdi && ch == ',' && i >= 14 && !oxir && Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
             }
             if (k < 0) break;
@@ -287,6 +299,8 @@ final class Jonli {
                         else if (oxiri) break;
                     }
                     ok = x.ok;
+                } else if (uz) {
+                    ok = UzOvoz.ayt(hm, gap, b -> { if (av != avlod || !tirik) return false; vaqtYoz(); navbatga(b); return true; });
                 } else {
                     byte[] pcm = NeuronOvoz.ayt(hm, gap);
                     ok = pcm != null && pcm.length > 0;
@@ -297,7 +311,7 @@ final class Jonli {
                 // alohida ovoz ishlamadi: shu suhbatda jonli ovozga qaytamiz
                 if (nr) {
                     nr = false;
-                    Hamroh.sp(hm).edit().putString("xato", "Aniq talaffuzli ovoz: " + (gem ? GeminiOvoz.oxirgiXato : NeuronOvoz.oxirgiXato)).apply();
+                    Hamroh.sp(hm).edit().putString("xato", "Aniq talaffuzli ovoz: " + (uz ? UzOvoz.oxirgiXato : gem ? GeminiOvoz.oxirgiXato : NeuronOvoz.oxirgiXato)).apply();
                     bosh();
                     // javobning o'qilgan qismini taxminan tashlab, qolganini jonli ovozda beramiz
                     int jami; synchronized (uM) { jami = Math.max(1, uM.length()); }
@@ -344,7 +358,8 @@ final class Jonli {
     private void ishgaTushir(String birinchiGap) {
         tirik = true;
         gem = GeminiOvoz.yoniq(hm);
-        nr = gem || NeuronOvoz.yoniq(hm);
+        uz = UzOvoz.yoniq(hm);
+        nr = gem || uz || NeuronOvoz.yoniq(hm);
         boshi = oxirgiFaol = System.currentTimeMillis();
         try {
             int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
@@ -439,6 +454,7 @@ final class Jonli {
     }
 
     private void yop() {
+        UzOvoz.keyinBoshat();
         WebSocket w = ws; ws = null;
         if (w != null) try { w.close(1000, null); } catch (Exception e) { }
         navbat.clear();

@@ -494,7 +494,8 @@ function ustozHome() {
   } else {
     big = `<div class="ubig ok"><span class="tag pink">Bugun</span><h2>Bugungi reja bajarildi</h2><p>${tb ? `Ertaga ${hhmm(tb.start)}: ${esc(tb.kind === "yol" && yCur() ? yName(yCur()) : KIND[tb.kind].t)}.` : ""} Vaqtida uxla.</p></div>`;
   }
-  const tl = blocks.map((b) => {
+  // o'tib ketgan ixtiyoriy darslar ro'yxatni to'ldirmasin
+  const tl = blocks.filter((b) => !(b.opt && uStatus(b, rec, now) === "skip")).map((b) => {
     const s = uStatus(b, rec, now), K = KIND[b.kind];
     const steps = rec.plan[b.id], dn = rec.done[b.id] || {};
     const prog = b.passive ? `${Math.min(60, listenToday())}/60 daq` : steps ? `${steps.filter((x) => dn[x.id]).length}/${steps.length}` : `${b.len} daq`;
@@ -516,12 +517,12 @@ function ustozHome() {
     </section>
     ${qHomeCard()}
     ${uPhoneCard()}
-    ${yHomeCard()}
-    <div class="sec">Bugungi jadval</div>
-    <div class="tline">${tl}</div>
     ${debts ? `<div class="sec">Qarzlar</div><div class="tline">${debts}</div>` : ""}
-    <section class="card"><div class="mhead"><b>IELTS ballaring</b><button class="yg" id="uprog" type="button">Batafsil</button></div>${uSkillsHtml()}</section>
-    <section class="card"><div class="mhead"><b>Oxirgi 7 kun</b><span class="muted">to'liq kunlar ketma-ket: ${uFullDays()}</span></div><div class="week">${days}</div></section>
+    ${tl ? `<div class="sec">Bugungi jadval</div><div class="tline">${tl}</div>` : ""}
+    <section class="card"><div class="mhead"><b>Oxirgi 7 kun</b><span class="muted small">ketma-ket: ${uFullDays()}</span></div><div class="week">${days}</div></section>
+    ${yHomeCard()}
+    ${typeof rexCard === "function" ? rexCard() : ""}
+    <details class="card"><summary><b>IELTS ballaring</b></summary>${uSkillsHtml()}<button class="yg" id="uprog" type="button">Batafsil</button></details>
     <div class="row2"><button class="btn ghost" id="uhub" type="button">IELTS zali</button><button class="btn ghost" id="uset" type="button">Jadval va qoidalar</button></div>
   `, "ustoz");
   bindTop();

@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Rex hamroh */
-.rexc { flex-direction: row; align-items: center; gap: 14px; text-align: left; color: inherit; font: inherit; width: 100%; }
-.rexav, .rexbig { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #14B8A6, #0F766E); color: #fff; font: 800 22px var(--display); box-shadow: 0 6px 16px -6px rgba(15, 118, 110, .7); }
+.card.rexc { display: flex; flex-direction: row; align-items: center; gap: 14px; text-align: left; color: inherit; font: inherit; width: 100%; }
+.rexav, .rexbig { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--cyan); color: #fff; font: 800 22px var(--display); box-shadow: 0 6px 16px -6px rgba(15, 118, 110, .7); }
 .rexbig { width: 64px; height: 64px; font-size: 30px; }
 .rexhero { display: flex; flex-direction: row; align-items: center; gap: 16px; }
 .rexchat { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; padding: 2px; }
@@ -17,6 +17,16 @@
 .rextg.sel i { background: var(--cyan); color: #fff; }
 .rexin { flex: 1 1 auto; min-width: 0; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 600 16px var(--body); }
 .rexsq { flex: none; width: 52px; min-width: 52px; padding: 0; }
+.rextabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); position: sticky; top: 8px; z-index: 5; }
+.rextabs button { display: grid; justify-items: center; gap: 2px; min-height: 50px; padding: 6px 2px; border: 0; border-radius: 14px; background: none; color: var(--soft); font: 700 12.5px var(--body); cursor: pointer; }
+.rextabs button span { font-size: 17px; line-height: 1; }
+.rextabs button.on { background: var(--cyan); color: #fff; }
+.rexst { margin-left: auto; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 99px; background: var(--line); white-space: nowrap; }
+.rexst.on { background: var(--lime); color: #fff; }
+#rexuzh:empty { display: none !important; }
+.rexpb { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; } .rexpb i { display: block; height: 100%; background: var(--cyan); }
+details.card { display: block; } details.card > summary { list-style-position: inside; } details.card[open] > summary { margin-bottom: 10px; } details.card > * + * { margin-top: 8px; }
+.rexd summary { cursor: pointer; font-weight: 600; font-size: 14px; } .rexd > * + * { margin-top: 8px; }
 .rexfakt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 </style></head><body>
 <title>Yodla</title>
@@ -3122,19 +3132,24 @@ function practiceTab() {
       <div><h2>Mashq zali</h2><p>${ok ? `O'rgangan ${n} ta so'zingiz va ularning misol gaplari bilan mashq qiling.` : "Mashqlar o'rgangan so'zlaringizdan tuziladi. Avval So'zlar bo'limida 1-paketni tugating."}</p></div>
     </section>
     ${brainCard()}
-    <button class="card aicta" id="m10" type="button"><span class="ic">${M_IELTS}</span><span><b>IELTS zali</b><span class="muted">Reading, Listening, Writing, Speaking: imtihondagidek, vaqt bilan va ball bilan</span></span></button>
-    <button class="card aicta" id="m11" type="button"><span class="ic">${M_PHONE}</span><span><b>Andrew'ga qo'ng'iroq</b><span class="muted">Hech narsa bosmasdan, telefonda gaplashgandek erkin suhbat</span></span></button>
-    <button class="card aicta" id="m9" type="button"><span class="ic">${M_BRAIN}</span><span><b>AI suhbatdosh</b><span class="muted">Andrew bilan erkin gaplash: u tushunadi, javob beradi va xatolaringni tuzatadi</span></span></button>
+    <div class="sec">Gapirish</div>
     <div class="modes">
-      <button class="mode v" id="m5" type="button"><span class="ic">${MIC}</span><b>Gapirish</b><span>Gaplarni ovoz chiqarib ayting, ilova tekshiradi</span></button>
-      <button class="mode r" id="m6" type="button"><span class="ic">${M_CHAT}</span><b>Suhbat o'yini</b><span>Andrew bilan navbatma-navbat gaplashing</span></button>
+      <button class="mode r" id="m11" type="button"><span class="ic">${M_PHONE}</span><b>Andrew'ga qo'ng'iroq</b><span>Telefonda gaplashgandek erkin suhbat</span></button>
+      <button class="mode g" id="m9" type="button"><span class="ic">${M_BRAIN}</span><b>AI suhbatdosh</b><span>Javob beradi va xatongni tuzatadi</span></button>
+      <button class="mode v" id="m5" type="button"><span class="ic">${MIC}</span><b>Gapirish</b><span>Gapni ovoz chiqarib ayt, ilova tekshiradi</span></button>
+      <button class="mode r" id="m6" type="button"><span class="ic">${M_CHAT}</span><b>Suhbat o'yini</b><span>Andrew bilan navbatma-navbat gaplash</span></button>
       <button class="mode g" id="m7" type="button"><span class="ic">${M_ME}</span><b>O'zim haqimda</b><span>Savollarga o'zing haqingda javob ber</span></button>
       <button class="mode p" id="m8" type="button"><span class="ic">${M_SHADOW}</span><b>Soya</b><span>Andrew'dan keyin darhol takrorla</span></button>
-      <button class="mode c" id="m1" type="button" ${ok ? "" : 'aria-disabled="true"'}><span class="ic">${M_ORDER}</span><b>Gap tuzish</b><span>So'zlardan to'liq gap yig'ing</span></button>
-      <button class="mode p" id="m2" type="button" ${ok ? "" : 'aria-disabled="true"'}><span class="ic">${M_LISTEN}</span><b>Tinglab tushunish</b><span>Gapni eshitib, ma'nosini toping</span></button>
+    </div>
+    <div class="sec">So'zlar</div>
+    <div class="modes">
+      <button class="mode c" id="m1" type="button" ${ok ? "" : 'aria-disabled="true"'}><span class="ic">${M_ORDER}</span><b>Gap tuzish</b><span>So'zlardan to'liq gap yig'</span></button>
+      <button class="mode p" id="m2" type="button" ${ok ? "" : 'aria-disabled="true"'}><span class="ic">${M_LISTEN}</span><b>Tinglab tushunish</b><span>Gapni eshitib, ma'nosini top</span></button>
       <button class="mode g" id="m3" type="button" ${ok ? "" : 'aria-disabled="true"'}><span class="ic">${M_SPEED}</span><b>Tezkor sinov</b><span>60 soniya · rekord: ${S.best.speed || 0}</span></button>
       <button class="mode l" id="m4" type="button"><span class="ic">${M_VOCAB}</span><b>Lug'atim</b><span>${n} ta so'z va takrorlash kunlari</span></button>
     </div>
+    <div class="sec">Imtihon</div>
+    <button class="card aicta" id="m10" type="button"><span class="ic">${M_IELTS}</span><span><b>IELTS zali</b><span class="muted">Reading, Listening, Writing, Speaking: vaqt va ball bilan</span></span></button>
   `, "practice");
   bindTop();
   if (ok) { $("m1").onclick = practiceOrder; $("m2").onclick = practiceListen; $("m3").onclick = speedQuiz; }

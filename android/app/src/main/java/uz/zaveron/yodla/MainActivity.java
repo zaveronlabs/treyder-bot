@@ -312,7 +312,7 @@ public class MainActivity extends Activity {
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
-                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
+                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
                         .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25)).put("musiqada", p.getBoolean("musiqada", false))
                         .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
                         .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
@@ -331,9 +331,14 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> js("window.rexNeuronOvozlar&&window.rexNeuronOvozlar(" + org.json.JSONObject.quote(r) + ")"));
             }).start();
         }
-        // Aniq talaffuzli Gemini ovozidan namuna
+        // telefonda ishlaydigan o'zbekcha ovoz: holati va yuklab olish
         @JavascriptInterface
-        public void geminiSinov(String ovoz) {
+        public String uzOvozHolat() { return UzOvoz.holat(MainActivity.this); }
+        @JavascriptInterface
+        public void uzOvozYukla() { UzOvoz.yukla(MainActivity.this); }
+        // tanlangan ovozdan namuna
+        @JavascriptInterface
+        public void ovozSinov(String tur, String ovoz) {
             new Thread(() -> {
                 android.media.AudioTrack t = null;
                 try {
@@ -342,9 +347,12 @@ public class MainActivity extends Activity {
                             48000, android.media.AudioTrack.MODE_STREAM, android.media.AudioManager.AUDIO_SESSION_ID_GENERATE);
                     a.play();
                     final long[] jami = {0};
-                    long bosh = System.currentTimeMillis();
-                    boolean ok = GeminiOvoz.ayt(MainActivity.this, "Voy, Gojo, keldingmi? Haha, men seni kutib o'tirgandim! Qani, bugun ishda nimalar bo'ldi, gapirib ber.", ovoz, b -> { jami[0] += b.length; a.write(b, 0, b.length); return true; });
-                    if (!ok) { String x = GeminiOvoz.oxirgiXato; runOnUiThread(() -> js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote(x.isEmpty() ? "Ovoz kelmadi" : x) + ")")); return; }
+                    final long bosh = System.currentTimeMillis();
+                    final String gap = "Voy, Gojo, keldingmi? Haha, men seni kutib o'tirgandim! Qani, bugun ishda nimalar bo'ldi, gapirib ber.";
+                    GeminiOvoz.Oqim o = b -> { jami[0] += b.length; a.write(b, 0, b.length); return true; };
+                    boolean uz = "uz".equals(tur), ok = uz ? UzOvoz.ayt(MainActivity.this, gap, o) : GeminiOvoz.ayt(MainActivity.this, gap, ovoz, o);
+                    if (uz) UzOvoz.keyinBoshat();
+                    if (!ok) { String x = uz ? UzOvoz.oxirgiXato : GeminiOvoz.oxirgiXato; runOnUiThread(() -> js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote(x.isEmpty() ? "Ovoz kelmadi" : x) + ")")); return; }
                     a.stop();     // qolgan ovozni oxirigacha chaladi
                     while (a.getPlaybackHeadPosition() < jami[0] / 2 && System.currentTimeMillis() - bosh < 40000) Thread.sleep(100);
                 } catch (Exception e) { }
