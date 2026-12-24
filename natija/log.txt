@@ -1,0 +1,24 @@
+Soat 20:00 da 3 ta dars, 85% bor => Soat yigirma da uch ta dars, sakson besh foiz bor
+2026-yil 28-dekabr => ikki ming yigirma oltinchi yil yigirma sakkizinchi dekabr
+IELTS 6.5 kerak => IELTS olti yarim kerak
+1 250 000 so'm => bir million ikki yuz ellik ming so'm
+15 daqiqa, 1000 ta, 5-dars => o'n besh daqiqa, ming ta, beshinchi dars
+9:30 da kel => to'qqiz o'ttiz da kel
+yuklash ms 679
+IDS iliq [4002, 4019, 2689, 262, 1749, 1426, 262, 349, 2488, 295, 401, 1511, 1674, 264, 260, 785, 411, 2681]
+iliq: 4.16 s ovoz, birinchi 39 ms, 4.9x real vaqtdan tez, rms 0.1095
+IDS quvnoq [4002, 4020, 2580, 260, 281, 271, 463, 2681, 670, 1072, 2108, 1327, 262, 861, 1676, 274, 261, 397, 585, 2488, 295]
+quvnoq: 4.16 s ovoz, birinchi 36 ms, 5.5x real vaqtdan tez, rms 0.1103
+IDS hazil [4001, 4006, 1320, 477, 293, 294, 260, 292, 262, 4026, 261, 3119, 345, 610, 1246, 1222, 262, 344, 776, 468, 263]
+hazil: 5.20 s ovoz, birinchi 29 ms, 5.0x real vaqtdan tez, rms 0.0872
+IDS hamdard [4002, 4021, 2043, 281, 318, 371, 606, 271, 265, 262, 4029, 1878, 262, 861, 261, 397, 343, 1280, 873, 263]
+hamdard: 4.24 s ovoz, birinchi 41 ms, 4.6x real vaqtdan tez, rms 0.0912
+IDS dost [4001, 4005, 609, 414, 262, 2381, 606, 295, 1446, 388, 265, 328, 266, 267, 260, 375, 262, 632, 311, 383, 263]
+dost: 4.08 s ovoz, birinchi 25 ms, 5.7x real vaqtdan tez, rms 0.1312
+IDS qiziq [4001, 4008, 3750, 274, 341, 295, 542, 328, 267, 260, 375, 295]
+qiziq: 2.96 s ovoz, birinchi 25 ms, 5.0x real vaqtdan tez, rms 0.0863
+IDS qisqa [4002, 4019, 573, 262, 539, 746, 2681]
+qisqa: 1.84 s ovoz, birinchi 25 ms, 5.4x real vaqtdan tez, rms 0.0903
+IDS solishtir [4002, 4019, 621, 2095, 404, 486, 274, 1887, 372, 404, 265, 379, 3137, 3557, 3208, 304, 290, 1318, 365, 294, 725, 277, 260, 2485, 263, 378, 715, 410, 1463, 265, 261, 372, 296, 1291, 261, 1549, 1384, 331, 271, 450, 261, 494, 279, 261, 2805, 1314, 305, 1749, 1359, 1127, 3470, 333, 325, 261, 838, 264, 260, 1030, 370, 2494, 263]
+solishtir: 10.08 s ovoz, birinchi 39 ms, 4.7x real vaqtdan tez, rms 0.1005
+to'xtatish: 13440
