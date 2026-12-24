@@ -1034,6 +1034,7 @@ public class Hamroh extends Service {
                 String os = oxirgiSuhbat(c);
                 if (!os.isEmpty()) s.append("OXIRGI SUHBATINGIZ (davomi sifatida gaplash, qaytarma):\n").append(os);
             }
+            if (Ekran.yoniq(c)) s.append(Ekran.QOIDA);
             s.append("HOZIRGI VAZIYAT:\n").append(vaziyat(hm, c));
             return s.toString();
         }
@@ -1190,6 +1191,11 @@ public class Hamroh extends Service {
                 hozir.put(qism("(Gojo'ning ovozli xabari:)"));
                 hozir.put(new JSONObject().put("inline_data", new JSONObject().put("mime_type", "audio/wav").put("data", Base64.encodeToString(wav, Base64.NO_WRAP))));
             }
+            final byte[] rasm = wav != null && Ekran.yoniq(c) ? Ekran.ol(1280, 65) : null;
+            if (rasm != null) {
+                hozir.put(qism("(Hozir telefon ekrani:)"));
+                hozir.put(new JSONObject().put("inline_data", new JSONObject().put("mime_type", "image/jpeg").put("data", Base64.encodeToString(rasm, Base64.NO_WRAP))));
+            }
             if ("user".equals(oldingiRol) && parts != null) for (int i = 0; i < hozir.length(); i++) parts.put(hozir.get(i));
             else contents.put(new JSONObject().put("role", "user").put("parts", hozir));
 
@@ -1219,6 +1225,7 @@ public class Hamroh extends Service {
             for (int i = 0; i < hozir.length(); i++) { JSONObject x = hozir.getJSONObject(i); if (x.has("text")) hz.append(x.getString("text")).append('\n'); }
             kirish.put(new JSONObject().put("type", "text").put("text", hz.toString().trim()));
             if (wav != null) kirish.put(new JSONObject().put("type", "audio").put("mime_type", "audio/wav").put("data", Base64.encodeToString(wav, Base64.NO_WRAP)));
+            if (rasm != null) kirish.put(new JSONObject().put("type", "image").put("mime_type", "image/jpeg").put("data", Base64.encodeToString(rasm, Base64.NO_WRAP)));
             JSONObject js = new JSONObject().put("type", "object").put("properties", new JSONObject()
                     .put("eshitdim", new JSONObject().put("type", "string"))
                     .put("qismlar", new JSONObject().put("type", "array").put("items", new JSONObject().put("type", "object")

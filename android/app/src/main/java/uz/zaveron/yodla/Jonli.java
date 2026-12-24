@@ -46,6 +46,9 @@ final class Jonli {
     // alohida o'qiydigan ovoz rejimi: jonli model o'ylaydi, matnni esa boshqa ovoz (Gemini TTS yoki NeuronAI) o'qiydi
     private volatile boolean nr = false;
     private boolean gem = false, uz = false;     // gem = Gemini TTS, uz = telefondagi ovoz, ikkalasi ham bo'lmasa NeuronAI
+    private volatile boolean ekran = false;      // Kei ekranni ko'radi
+    private final java.util.concurrent.atomic.AtomicBoolean ekranBand = new java.util.concurrent.atomic.AtomicBoolean();
+    private volatile long ekranVaqt = 0;
     private boolean inglizcha = false;           // shu javob inglizcha: jonli ovozning o'zi o'qiydi
     private volatile int aytilgan = 0;           // shu javobdan nechta harf o'qib bo'lindi
     private volatile boolean birinchiKetdi = false;
@@ -72,6 +75,7 @@ final class Jonli {
         if (!tanlov.isEmpty() && !tanlov.equals(sm)) { sm = tanlov; ss = -1; }
         if (GeminiOvoz.yoniq(hm)) GeminiOvoz.isit(hm);
         UzOvoz.isit(hm);
+        ekran = Ekran.yoniq(hm);
         StringBuilder xatolar = new StringBuilder();
         // avval oldin ishlagani, keyin qolganlari
         java.util.List<Object[]> urin = new java.util.ArrayList<>();
@@ -107,6 +111,8 @@ final class Jonli {
         // gap tugaganini tezroq bilsin (odatdagisi ~0.8 soniya kutadi)
         if (shakl == 0 || shakl == 1) s.put("realtimeInputConfig", new JSONObject().put("automaticActivityDetection", new JSONObject()
                 .put("endOfSpeechSensitivity", "END_SENSITIVITY_HIGH").put("prefixPaddingMs", 200).put("silenceDurationMs", 550)));
+        // rasmli suhbat xotirani tez to'ldiradi: eskisi siqib boriladi, suhbat uzilib qolmasin
+        if (ekran && (shakl == 0 || shakl == 1)) s.put("contextWindowCompression", new JSONObject().put("slidingWindow", new JSONObject()));
         if (shakl == 0 || shakl == 3) {
             JSONObject gc = new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp);
             if (m.contains("native-audio")) gc.put("enableAffectiveDialog", true);   // his-tuyg'uli ohang
@@ -379,6 +385,7 @@ final class Jonli {
         uz = UzOvoz.yoniq(hm);
         nr = gem || uz || NeuronOvoz.yoniq(hm);
         boshi = oxirgiFaol = System.currentTimeMillis();
+        ekranYubor();
         try {
             int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
             at = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
@@ -459,6 +466,7 @@ final class Jonli {
                         qayta = sokin > 10;     // jimlikdan keyin gap davom etdi: so'z boshi kesilmasin
                         sokin = 0;
                         if (gapli >= 4 && modelBosh == 0) gapOxiri = oxirgiFaol;
+                        if (gapli >= 4 && oxirgiFaol - ekranVaqt > 4000) ekranYubor();
                     } else if (gapli >= 4) {
                         // gapdan keyingi shovqin o'rniga toza jimlik ketadi: server gap tugaganini darhol tushunadi
                         if (++sokin > 10) yubor = jim;
@@ -474,6 +482,21 @@ final class Jonli {
             }
         } catch (Exception e) { }
         finally { AudioRecord a = ar; ar = null; if (a != null) try { a.stop(); a.release(); } catch (Exception e) { } }
+    }
+
+    // Gojo gapira boshlaganda (uzoq gapirsa, har 4 soniyada) ekranning bitta rasmini yuboradi
+    private void ekranYubor() {
+        if (!ekran || !ekranBand.compareAndSet(false, true)) return;
+        ekranVaqt = System.currentTimeMillis();
+        new Thread(() -> {
+            try {
+                byte[] j = Ekran.ol(1280, 65);
+                WebSocket w = ws;
+                if (j != null && tirik && w != null) w.send(new JSONObject().put("realtimeInput", new JSONObject().put("video", new JSONObject()
+                        .put("data", Base64.encodeToString(j, Base64.NO_WRAP)).put("mimeType", "image/jpeg"))).toString());
+            } catch (Exception e) { }
+            finally { ekranBand.set(false); }
+        }, "kei-ekran").start();
     }
 
     private static void yubor(WebSocket w, byte[] b, int n) throws Exception {

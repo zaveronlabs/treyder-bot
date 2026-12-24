@@ -141,6 +141,18 @@ function rexVaqt(h, usul) {
   return (t ? `<span class="muted small">${t}</span>` : "") + (h.jonliXato && h.jonli !== false ? `<details class="rexd"><summary>⚠ Jonli suhbat ulanmadi, sekin yo'l ishlayapti</summary><span class="muted small" style="white-space:pre-wrap">${esc(h.jonliXato)}</span></details>` : "");
 }
 
+// Kei ekranni ko'rishi
+function rexEkranCard(h, tg, r) {
+  if (h.ekranHolat === undefined) return "";
+  const x = h.ekranHolat;
+  return `<section class="card"><b>Ekran</b>
+    ${x === "eski" ? `<span class="muted small">Buning uchun Android 11 yoki yangirog'i kerak.</span>` : `${tg("ekran", !!h.ekran, "👀 Ekranimni ko'rsin", "Gaplashayotganda nima ochiq turganini ko'radi.")}
+    ${h.ekran && x === "xizmat" ? r("ekranx", false, "Yodla qulfi xizmatini yoqish", "Ro'yxatdan «Yodla qulfi»ni top va yoq.") : ""}
+    ${h.ekran && x === "qayta" ? r("ekranx", false, "Xizmatni bir marta o'chirib yoqish", "Yangi ruxsat kuchga kirishi uchun: «Yodla qulfi»ni o'chir, keyin qayta yoq.") : ""}
+    ${h.ekran && !x ? `<button class="btn ghost" id="rexek" type="button">Sinab ko'rish</button><div id="rexeko" style="display:flex;gap:12px;align-items:center"></div>` : ""}
+    <span class="muted small">Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi. Bank ilovalari, SMS va parol yozayotgan paytingda yuborilmaydi.</span>`}</section>`;
+}
+
 let REX_TAB = "suhbat";
 const REX_TABS = [["suhbat", "💬", "Suhbat"], ["ovoz", "🔊", "Ovoz"], ["qahramon", "🎎", "Qahramon"], ["sozla", "⚙️", "Sozlash"]];
 function rexTab(k) { REX_TAB = k; rexView(); window.scrollTo(0, 0); }
@@ -201,6 +213,7 @@ function rexView() {
         ${h.ozi ? `${grid("rt", [[45, "Kamroq"], [25, "O'rtacha"], [12, "Ko'proq"]], h.ozTez || 25, 3)}
         ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, xalaqit bermaydi.")}` : ""}
         ${tg("pufak", h.pufak && !h.yashirin, "Ekranda ko'rinib tursin", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}</section>
+      ${rexEkranCard(h, tg, r)}
       <section class="card"><b>Ismi</b><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div></section>
       ${ruxCard}
       <details class="card"><summary><b>${kam.length ? "Boshqa ruxsatlar" : "✓ Ruxsatlar joyida"}</b></summary>
@@ -284,10 +297,16 @@ function rexView() {
     if (k === "quloq") { NATIVE.quloqRuxsat && NATIVE.quloqRuxsat(); return; }
     if (k === "batareya" || k === "xiaomi") { NATIVE.ustozRuxsat && NATIVE.ustozRuxsat(k); return; }
     if (k === "musiqada") { NATIVE.hamrohSozla(JSON.stringify({ musiqada: !h.musiqada })); return rexView(); }
+    if (k === "ekran") { NATIVE.hamrohSozla(JSON.stringify({ ekran: !h.ekran })); return rexView(); }
+    if (k === "ekranx") { NATIVE.qulfRuxsat && NATIVE.qulfRuxsat("xizmat"); return; }
     if (k === "uzx") { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: h.uzXizmat === "neuron" ? "" : "neuron" })); return rexView(); }
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);
   });
+  if ($("rexek")) $("rexek").onclick = () => {
+    const v = NATIVE.ekranSinov(), el = $("rexeko");
+    el.innerHTML = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? `<img src="${v}" alt="Kei ko'rayotgan ekran" style="width:120px;border-radius:12px;border:2px solid var(--ink)"><span class="muted small">Kei hozir shuni ko'rdi ✓</span>` : `<span class="small" style="color:#d9534f">⚠ ${esc(v)}</span>`;
+  };
   if ($("rexclr")) $("rexclr").onclick = () => { if (confirm("Suhbat tarixi va kundalik o'chirilsinmi? (Eslab qolganlari qoladi)")) { NATIVE.hamrohTozala(); rexView(); } };
 }
 

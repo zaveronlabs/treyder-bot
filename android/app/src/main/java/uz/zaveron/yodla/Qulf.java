@@ -345,9 +345,9 @@ public class Qulf extends AccessibilityService {
     static final String[] BANK_NOM = {"ipak yuli mobile", "ipak yuli", "zoomrad", "kapitalbank", "uzum bank", "anorbank",
             "tbc uz", "tbc bank", "click", "click superapp", "payme", "paynet"};
     static final String[] BANK_PAKET = {"uz.dida.payme", "air.com.ssdsoftwaresolutions.clickuz"};
-    private final java.util.HashMap<String, Boolean> bankKesh = new java.util.HashMap<>();
+    private final java.util.Map<String, Boolean> bankKesh = new java.util.concurrent.ConcurrentHashMap<>();
 
-    private boolean bank(String pk) {
+    boolean bank(String pk) {
         Boolean b = bankKesh.get(pk);
         if (b != null) return b;
         boolean ha = false;
@@ -362,7 +362,7 @@ public class Qulf extends AccessibilityService {
     }
 
     // SMS: bank tasdiqlash kodlari uchun
-    private boolean sms(String pk) {
+    boolean sms(String pk) {
         switch (pk) {
             case "com.google.android.apps.messaging": case "com.android.mms": case "com.samsung.android.messaging":
             case "com.android.messaging":
