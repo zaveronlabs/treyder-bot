@@ -116,7 +116,12 @@ final class UzOvoz {
     // suhbat boshlanishida modelni xotiraga oladi (birinchi gap kutib qolmasin)
     static void isit(Context c) {
         if (!yoniq(c)) return;
-        new Thread(() -> { try { ol(c); } catch (Throwable e) { oxirgiXato = "Telefon ovozi ochilmadi: " + e.getMessage(); } }, "uzovoz-isit").start();
+        new Thread(() -> { try {
+            // birinchi hisob doim sekin bo'ladi: uni suhbatdan oldin, ovozsiz qilib qo'yamiz
+            boolean yangi = miya == null;
+            UzMiya m = ol(c);
+            if (yangi) m.ayt("Ha.", UzMiya.ILIQ, 1, a -> false);
+        } catch (Throwable e) { oxirgiXato = "Telefon ovozi ochilmadi: " + e.getMessage(); } }, "uzovoz-isit").start();
     }
 
     // suhbat tugagach bir ozdan keyin xotirani bo'shatadi
@@ -156,20 +161,27 @@ final class UzOvoz {
             if (t.replaceAll("\\[[a-z]+\\]", "").replaceAll("[^\\p{L}]", "").isEmpty() && !t.contains("[")) return true;
             final SharedPreferences p = Hamroh.sp(c);
             final float tezlik = p.getFloat("uzTez", 0);
-            final boolean yig = tezlik > 0 && tezlik < 1.15f;       // telefon ulgurmasa, gap to'liq tayyor bo'lgach chalinadi
             final boolean[] davom = {true};
             UzMiya m = ol(c);
             for (String b : bol(t)) {
                 if (!davom[0]) break;
                 final ByteArrayOutputStream y = new ByteArrayOutputStream();
+                // telefon ulgurmasa, uzilib qolmasligi uchun gapning faqat yetmaydigan qismi oldindan yig'iladi
+                final int kerak = tezlik > 0 && tezlik < 1.15f ? (int) (48000 * (b.length() / 14.0 * (1.15 - tezlik) + 0.1)) : 0;
+                final boolean[] boshlandi = {kerak == 0};
                 long t0 = System.nanoTime();
                 int n = m.ayt(b, uslub(b), t0, a -> {
                     byte[] d = pcm(a);
-                    if (yig) { y.write(d, 0, d.length); return true; }
+                    if (!boshlandi[0]) {
+                        y.write(d, 0, d.length);
+                        if (y.size() < kerak) return true;
+                        boshlandi[0] = true;
+                        d = y.toByteArray();
+                    }
                     return davom[0] = oqim.keldi(d);
                 });
                 double sek = (System.nanoTime() - t0) / 1e9;
-                if (yig && y.size() > 0) davom[0] = oqim.keldi(y.toByteArray());
+                if (!boshlandi[0] && y.size() > 0) davom[0] = oqim.keldi(y.toByteArray());
                 if (n > 24000 && davom[0]) {
                     float tz = (float) (n / 24000.0 / sek);
                     SharedPreferences.Editor e = p.edit().putFloat("uzTez", tz);

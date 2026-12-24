@@ -603,7 +603,7 @@ public class Hamroh extends Service {
                 if (rms > chegara) { gapRamka++; if (gapRamka >= 3) gap = true; sukut = 0; }
                 else {
                     gapRamka = 0;
-                    if (gap) { sukut += 30; if (sukut >= 1400) break; }
+                    if (gap) { sukut += 30; if (sukut >= 900) break; }
                     else fon = fon * 0.95 + rms * 0.05;
                 }
                 if (!gap && o > 8000) break;
@@ -631,10 +631,12 @@ public class Hamroh extends Service {
 
     // bitta suhbat qadami: ovoz yoki matn -> Gemini -> javob (ovoz + yozuv). vaziyat != null bo'lsa, Rex o'zi gap boshlaydi.
     private void suhbat(byte[] wav, String matn, String vaziyat) {
+        final long t0 = System.currentTimeMillis();
         holatQoy(OYLAYAPTI);
         if (wav == null) izohKorsat("…", 0);
         try {
             JSONObject j = Aql.javob(this, wav, matn, vaziyat);
+            if (vaziyat == null) sp(this).edit().putString("vaqt", (wav != null ? "eski " : "yozma ") + (System.currentTimeMillis() - t0)).apply();
             String eshitdim = j.optString("eshitdim", "").trim();
             JSONArray q = j.optJSONArray("qismlar");
             StringBuilder sb = new StringBuilder();
@@ -676,7 +678,13 @@ public class Hamroh extends Service {
         return sp(this).getString("ovozUz", qiz(this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural");
     }
 
-    private void gapir(List<String[]> qism) {
+    private void gapir(List<String[]> qism0) {
+        // telefon ovozida har gap alohida tayyorlanadi: birinchisi tayyor bo'lishi bilan eshitiladi
+        List<String[]> qism = qism0;
+        if (UzOvoz.yoniq(this)) {
+            qism = new ArrayList<>();
+            for (String[] x : qism0) if ("en".equals(x[0])) qism.add(x); else for (String g : x[1].split("(?<=[.!?…])\\s+")) if (!g.trim().isEmpty()) qism.add(new String[]{x[0], g});
+        }
         if (qism.isEmpty() || toxta) return;
         holatQoy(GAPIRYAPTI);
         fokusOl();
@@ -743,7 +751,7 @@ public class Hamroh extends Service {
             t.write(pcm, 0, pcm.length);
             at = t;
             t.play();
-            long dav = pcm.length / 48L + 300;
+            long dav = pcm.length / 48L + 180;
             long t0 = System.currentTimeMillis();
             while (at == t && System.currentTimeMillis() - t0 < dav) {
                 if (kei != null) {

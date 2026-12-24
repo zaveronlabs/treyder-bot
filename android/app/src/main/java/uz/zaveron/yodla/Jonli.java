@@ -28,6 +28,7 @@ import okio.ByteString;
 final class Jonli {
     static final String[] MODELLAR = {"gemini-3.8-live", "gemini-3.1-flash-live-preview", "gemini-2.5-flash-native-audio-preview-12-2025"};
     static final String URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
+    static final int[] SHAKLLAR = {0, 3, 1, 2};  // sozlama shakllari: 0 = to'liq, 3 = gap tugashini sezish sozlamasisiz, qolganlari eski modellar uchun
     static final int SUKUT_MS = 25000;          // shuncha jimlikdan keyin suhbat o'zi yopiladi
     static final long MAKS_MS = 9 * 60000L;    // bitta suhbat eng ko'pi
 
@@ -51,6 +52,8 @@ final class Jonli {
     private volatile long javobBosh = 0;
     private boolean bolakBor = false;            // shu javobdan o'qishga berilgan bo'lak bormi
     private volatile int avlod = 0;
+    // o'lchov: gap tugadi -> model javob boshladi -> matni keldi -> ovoz chiqdi
+    private volatile long gapOxiri = 0, modelBosh = 0, matnBosh = 0;
     private final java.util.concurrent.atomic.AtomicInteger ttsKut = new java.util.concurrent.atomic.AtomicInteger();
     private final LinkedBlockingQueue<Bolak> ttsNavbat = new LinkedBlockingQueue<>();
     private final StringBuilder jumla = new StringBuilder();
@@ -73,15 +76,15 @@ final class Jonli {
         // avval oldin ishlagani, keyin qolganlari
         java.util.List<Object[]> urin = new java.util.ArrayList<>();
         if (!sm.isEmpty() && ss >= 0) urin.add(new Object[]{sm, ss});
-        if (!tanlov.isEmpty()) for (int s = 0; s < 3; s++) if (s != ss) urin.add(new Object[]{tanlov, s});
-        for (String m : MODELLAR) for (int s = 0; s < 3; s++) if (!(m.equals(sm) && s == ss) && !m.equals(tanlov)) urin.add(new Object[]{m, s});
+        if (!tanlov.isEmpty()) for (int s : SHAKLLAR) if (s != ss) urin.add(new Object[]{tanlov, s});
+        for (String m : MODELLAR) for (int s : SHAKLLAR) if (!(m.equals(sm) && s == ss) && !m.equals(tanlov)) urin.add(new Object[]{m, s});
         String oxirgiModel = null;
         for (Object[] u : urin) {
             String m = (String) u[0]; int s = (Integer) u[1];
             if (m.equals(oxirgiModel) && xato.contains("model")) continue;   // bu model umuman yo'q
             String r = ulan(kalit, m, s, ovoz, tizim);
             if (r == null) {
-                p.edit().putString("jonliModel", m).putInt("jonliShakl", s).apply();
+                p.edit().putString("jonliModel", m).putInt("jonliShakl", s).putString("jonliXato", "").apply();
                 ishgaTushir(birinchiGap);
                 return true;
             }
@@ -92,7 +95,7 @@ final class Jonli {
             if (k.contains("api key") || k.contains("api_key") || k.contains("permission") || k.contains("prepay") || k.contains("billing") || k.contains("unauth")) break;
             if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
         }
-        p.edit().putString("xato", xatolar.toString().trim()).apply();
+        p.edit().putString("xato", xatolar.toString().trim()).putString("jonliXato", xatolar.toString().trim()).apply();
         yop();
         return false;
     }
@@ -101,7 +104,10 @@ final class Jonli {
         JSONObject sp = new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", ovoz)));
         JSONObject si = new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", tizim)));
         JSONObject s = new JSONObject().put("model", "models/" + m).put("systemInstruction", si);
-        if (shakl == 0) {
+        // gap tugaganini tezroq bilsin (odatdagisi ~0.8 soniya kutadi)
+        if (shakl == 0 || shakl == 1) s.put("realtimeInputConfig", new JSONObject().put("automaticActivityDetection", new JSONObject()
+                .put("endOfSpeechSensitivity", "END_SENSITIVITY_HIGH").put("prefixPaddingMs", 200).put("silenceDurationMs", 550)));
+        if (shakl == 0 || shakl == 3) {
             JSONObject gc = new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp);
             if (m.contains("native-audio")) gc.put("enableAffectiveDialog", true);   // his-tuyg'uli ohang
             s.put("generationConfig", gc);
@@ -157,9 +163,11 @@ final class Jonli {
             if (sc == null) return;
             JSONObject it = sc.optJSONObject("inputTranscription");
             if (it != null) { synchronized (senM) { senM.append(it.optString("text")); } oxirgiFaol = System.currentTimeMillis(); }
+            if (gapOxiri > 0 && modelBosh == 0 && !tashla && (sc.has("outputTranscription") || sc.has("modelTurn"))) modelBosh = System.currentTimeMillis();
             JSONObject ot = sc.optJSONObject("outputTranscription");
             if (ot != null) {
                 String tx = ot.optString("text");
+                if (modelBosh > 0 && matnBosh == 0) matnBosh = System.currentTimeMillis();
                 String hammasi;
                 synchronized (uM) { uM.append(tx); hammasi = toza(uM.toString()); }
                 hm.izohKorsat(hammasi, 0);
@@ -258,7 +266,7 @@ final class Jonli {
                 boolean oxir = i + 1 >= jumla.length();
                 if (ch == '.' || ch == '!' || ch == '?' || ch == '…') {
                     if (oxir ? hammasi || (gem || uz) && !Character.isDigit(jumla.charAt(i - 1)) : Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
-                } else if (gem && !birinchiKetdi && ch == ',' && i >= 14 && !oxir && Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
+                } else if ((gem || uz) && !birinchiKetdi && ch == ',' && i >= 14 && !oxir && Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
             }
             if (k < 0) break;
             String g = jumla.substring(0, k + 1).trim();
@@ -279,6 +287,16 @@ final class Jonli {
         if (b == 0) return;
         javobBosh = 0;
         Hamroh.sp(hm).edit().putInt("ovozMs", (int) (System.currentTimeMillis() - b)).apply();
+    }
+
+    // oxirgi javob vaqti bosqichlar bo'yicha (Kei sahifasi, Ovoz bo'limi)
+    private void olchov() {
+        long g = gapOxiri, m = modelBosh;
+        if (g == 0 || m == 0) return;
+        long now = System.currentTimeMillis(), t = matnBosh > 0 ? matnBosh : m;
+        gapOxiri = modelBosh = matnBosh = 0;
+        if (now - g > 60000) return;
+        Hamroh.sp(hm).edit().putString("vaqt", "jonli " + (m - g) + " " + (t - m) + " " + (now - t)).apply();
     }
 
     private void ttsIsh() {
@@ -390,6 +408,7 @@ final class Jonli {
                     for (int i = 0; i + 1 < b.length; i += 2) { int v = (short) ((b[i] & 0xFF) | (b[i + 1] << 8)); q += (long) v * v; n++; }
                     if (n > 0) hm.ogDaraja(Math.sqrt(q / (double) n) / 32768.0 * 5.0);
                     a.write(b, 0, b.length);
+                    olchov();
                     oxirgiOvoz = System.currentTimeMillis();
                 } else if (modelGapir && turnTugadi && navbat.isEmpty() && ttsKut.get() <= 0 && System.currentTimeMillis() - oxirgiOvoz > 350) {
                     modelGapir = false;
@@ -414,9 +433,11 @@ final class Jonli {
             try { if (android.media.audiofx.AcousticEchoCanceler.isAvailable()) android.media.audiofx.AcousticEchoCanceler.create(ar.getAudioSessionId()).setEnabled(true); } catch (Throwable e) { }
             try { if (android.media.audiofx.NoiseSuppressor.isAvailable()) android.media.audiofx.NoiseSuppressor.create(ar.getAudioSessionId()).setEnabled(true); } catch (Throwable e) { }
             ar.startRecording();
-            byte[] b = new byte[3200];          // 100 ms
-            byte[] jim = new byte[3200];
+            byte[] b = new byte[1280];          // 40 ms
+            byte[] jim = new byte[1280];
             double fon = 300;
+            int gapli = 0, sokin = 0;           // ketma-ket bo'laklar: gap va undan keyingi jimlik
+            java.util.ArrayDeque<byte[]> oldin = new java.util.ArrayDeque<>();
             while (tirik) {
                 int n = ar.read(b, 0, b.length);
                 if (n <= 0) break;
@@ -425,14 +446,39 @@ final class Jonli {
                 double rms = k > 0 ? Math.sqrt(q / (double) k) : 0;
                 // Kei gapirayotganda o'z ovozini eshitib qolmasligi uchun jimlik yuboriladi
                 byte[] yubor = modelGapir ? jim : b;
-                if (!modelGapir) { if (rms > Math.max(fon * 2.5, 400)) oxirgiFaol = System.currentTimeMillis(); else fon = fon * 0.97 + rms * 0.03; }
+                boolean qayta = false;
+                if (modelGapir) { gapli = sokin = 0; oldin.clear(); }
+                else {
+                    // fon shovqini: tez pasayadi, sekin ko'tariladi (ko'cha yoki ventilyator ovoziga ham moslashadi)
+                    boolean gapda = gapli >= 4 && sokin <= 10;        // gap ichida pastroq ovoz ham gap hisoblanadi
+                    boolean baland = rms > (gapda ? Math.max(fon * 1.7, 220) : Math.max(fon * 2.5, 400));
+                    fon = rms < fon ? fon * 0.8 + rms * 0.2 : Math.min(rms, fon * 1.005);
+                    if (baland) {
+                        oxirgiFaol = System.currentTimeMillis();
+                        gapli++;
+                        qayta = sokin > 10;     // jimlikdan keyin gap davom etdi: so'z boshi kesilmasin
+                        sokin = 0;
+                        if (gapli >= 4 && modelBosh == 0) gapOxiri = oxirgiFaol;
+                    } else if (gapli >= 4) {
+                        // gapdan keyingi shovqin o'rniga toza jimlik ketadi: server gap tugaganini darhol tushunadi
+                        if (++sokin > 10) yubor = jim;
+                        if (sokin > 45) { gapli = sokin = 0; }
+                    } else if (++sokin > 10) { gapli = sokin = 0; }
+                }
                 WebSocket w = ws;
                 if (w == null) break;
-                w.send(new JSONObject().put("realtimeInput", new JSONObject().put("audio", new JSONObject()
-                        .put("data", Base64.encodeToString(yubor, 0, n, Base64.NO_WRAP)).put("mimeType", "audio/pcm;rate=16000"))).toString());
+                if (qayta) for (byte[] o : oldin) yubor(w, o, o.length);
+                oldin.addLast(java.util.Arrays.copyOf(b, n));
+                if (oldin.size() > 4) oldin.pollFirst();
+                yubor(w, yubor, n);
             }
         } catch (Exception e) { }
         finally { AudioRecord a = ar; ar = null; if (a != null) try { a.stop(); a.release(); } catch (Exception e) { } }
+    }
+
+    private static void yubor(WebSocket w, byte[] b, int n) throws Exception {
+        w.send(new JSONObject().put("realtimeInput", new JSONObject().put("audio", new JSONObject()
+                .put("data", Base64.encodeToString(b, 0, n, Base64.NO_WRAP)).put("mimeType", "audio/pcm;rate=16000"))).toString());
     }
 
     // Kei bosilganda: gapirayotgan bo'lsa jim bo'ladi, aks holda suhbat tugaydi

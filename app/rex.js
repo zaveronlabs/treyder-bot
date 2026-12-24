@@ -131,6 +131,16 @@ function rexUzYangila() {
   el.innerHTML = rexUzHtml(u); rexUzBind();
 }
 
+// oxirgi javob qancha kutdirgani, bosqichlari bilan
+function rexVaqt(h, usul) {
+  const v = String(h.vaqt || "").split(" "), sn = (x) => (x / 1000).toFixed(1).replace(".", ",");
+  let t = "";
+  if (v[0] === "jonli") t = `Oxirgi javobni ${sn(+v[1] + +v[2] + +v[3])} soniyada boshladi (o'ylash ${sn(+v[1])}, matn ${sn(+v[2])}, ovoz ${sn(+v[3])}).`;
+  else if (v[0] === "eski" || v[0] === "yozma") t = `Oxirgi javobni ${sn(+v[1])} soniya o'yladi (${v[0] === "eski" ? "sekin yo'l" : "yozma"}).`;
+  if (t && usul === "uz" && h.uzTez) t += ` Telefon tezligi: ${h.uzTez.toFixed(1)}x.`;
+  return (t ? `<span class="muted small">${t}</span>` : "") + (h.jonliXato && h.jonli !== false ? `<details class="rexd"><summary>⚠ Jonli suhbat ulanmadi, sekin yo'l ishlayapti</summary><span class="muted small" style="white-space:pre-wrap">${esc(h.jonliXato)}</span></details>` : "");
+}
+
 let REX_TAB = "suhbat";
 const REX_TABS = [["suhbat", "💬", "Suhbat"], ["ovoz", "🔊", "Ovoz"], ["qahramon", "🎎", "Qahramon"], ["sozla", "⚙️", "Sozlash"]];
 function rexTab(k) { REX_TAB = k; rexView(); window.scrollTo(0, 0); }
@@ -173,7 +183,7 @@ function rexView() {
         ${usul === "uz" ? `<div id="rexuzh" style="display:grid;gap:8px">${rexUzHtml(rexUz())}</div>` : ""}
         <button class="opt rextg ${usul === "" ? "sel" : ""}" data-ru2="" type="button"><span>⚡ Jonli ovoz<small>Eng tez va hissiyotli, lekin aksenti bor.</small></span><i>${usul === "" ? "✓" : "Tanlash"}</i></button>
         ${usul === "uz" && rexUz().tayyor || usul === "gemini" ? `<button class="btn ghost" id="rexgs" type="button">▶ Namunani eshitish</button>` : ""}
-        ${usul && h.ovozMs ? `<span class="muted small">Oxirgi javobda ovoz ${(h.ovozMs / 1000).toFixed(1)} soniyada chiqdi.${usul === "uz" && h.uzTez ? ` Telefon tezligi: ${h.uzTez.toFixed(1)}x.` : ""}</span>` : ""}
+        ${rexVaqt(h, usul)}
         ${jon ? "" : `<span class="muted small">«Jonli suhbat» o'chiq. Uni Sozlash bo'limida yoqsang, tezroq javob beradi.</span>`}</section>
       ${jon ? `<section class="card"><b>Jonli ovoz turi</b><span class="muted small">${usul === "" ? "Hamma gapini shu ovoz aytadi." : "Inglizcha gaplarni shu ovoz aytadi."}</span>${grid("rj", Object.entries(REX_JONLI), h.jonliOvoz)}</section>` : ""}
       <details class="card"><summary><b>Qo'shimcha</b></summary>
