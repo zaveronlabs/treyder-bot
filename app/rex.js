@@ -157,10 +157,9 @@ function rexView() {
       ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, qo'shiq yoki video o'ynayotganda o'zi gap boshlamaydi.")}` : ""}
       ${tg("jonli", h.jonli !== false, "Jonli suhbat", "Tez javob va tabiiy, his-tuyg'uli ovoz. Bosib gaplashasan, u ham darhol javob beradi.")}
       ${h.jonli !== false ? `<label class="muted small">Jonli ovozi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JONLI).map((k) => `<button class="opt ${k === h.jonliOvoz ? "sel" : ""}" data-rj="${k}" type="button">${REX_JONLI[k]}</button>`).join("")}</div>
-      <label class="muted small">O'zbekcha talaffuzi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <button class="opt ${h.uzXizmat === "gemini" ? "" : "sel"}" data-ru2="" type="button">⚡ Tezroq (hozirgi)</button><button class="opt ${h.uzXizmat === "gemini" ? "sel" : ""}" data-ru2="gemini" type="button">🇺🇿 Aniqroq (yangi)</button></div>
-      <button class="btn ghost" id="rexgs" type="button">▶ Yangi ovozni eshitib ko'rish</button>
-      <span class="muted small">Yangisi bepul, lekin javob biroz kechroq keladi va kunlik chegarasi bor. Tugasa, o'zi hozirgi ovozga qaytadi.</span>
+      <label class="muted small">O'zbekcha talaffuzi</label><div class="grid3">${[["", "⚡ Eng tez"], ["gemini-lite", "🇺🇿 Aniq, yengil"], ["gemini", "🇺🇿 Aniq"]].map(([k, t]) => `<button class="opt ${k === (/^gemini/.test(h.uzXizmat) ? h.uzXizmat : "") ? "sel" : ""}" data-ru2="${k}" type="button">${t}</button>`).join("")}</div>
+      <button class="btn ghost" id="rexgs" type="button">▶ Aniq ovozni eshitib ko'rish</button>
+      <span class="muted small">Aniq ovozlar bepul, lekin kunlik chegarasi bor. Tugasa, o'zi eng tez ovozga qaytadi.${/^gemini/.test(h.uzXizmat) && h.ovozMs ? ` Oxirgi javobda ovoz ${(h.ovozMs / 1000).toFixed(1)} soniyada chiqdi.` : ""}</span>
       <label class="muted small">Ovoz modeli${h.jonliModel ? ` (hozir: ${esc(h.jonliModel)})` : ""}</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JMODEL).map((k) => `<button class="opt ${k === (h.jonliTanlov || "") ? "sel" : ""}" data-rm="${k}" type="button">${REX_JMODEL[k]}</button>`).join("")}</div>` : ""}
       ${tg("kei", h.kei !== false, "Kei qizcha", "Pufakcha o'rniga ekran burchagidagi anime qizcha.")}
       ${h.kalit ? `<button class="btn ghost" id="rexkn" type="button">Kalitni almashtirish</button>` : ""}
@@ -221,7 +220,7 @@ function rexView() {
   if ($("rexis")) $("rexis").onclick = () => { const v = ($("rexi").value || "").trim(); if (v) { NATIVE.hamrohSozla(JSON.stringify({ ism: v })); lateToast("Ismi: " + v); rexView(); } };
   on("[data-rt]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ozTez: +e.currentTarget.dataset.rt })); rexView(); });
   on("[data-rm]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ jonliTanlov: e.currentTarget.dataset.rm })); rexView(); });
-  on("[data-rj]", (e) => { const v = e.currentTarget.dataset.rj; NATIVE.hamrohSozla(JSON.stringify({ jonliOvoz: v })); if (h.uzXizmat === "gemini" && NATIVE.geminiSinov) NATIVE.geminiSinov(v); rexView(); });
+  on("[data-rj]", (e) => { const v = e.currentTarget.dataset.rj; NATIVE.hamrohSozla(JSON.stringify({ jonliOvoz: v })); if (/^gemini/.test(h.uzXizmat) && NATIVE.geminiSinov) NATIVE.geminiSinov(v); rexView(); });
   on("[data-ru2]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: e.currentTarget.dataset.ru2 })); rexView(); });
   if ($("rexgs")) $("rexgs").onclick = () => { if (!NATIVE.geminiSinov) return; lateToast("Ovoz kelyapti..."); NATIVE.geminiSinov(h.jonliOvoz || ""); };
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });

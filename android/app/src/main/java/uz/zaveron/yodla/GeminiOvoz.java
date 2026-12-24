@@ -29,16 +29,26 @@ final class GeminiOvoz {
     private static final Pattern KULGI = Pattern.compile("(?iu)(\\*\\s*(kuladi|kulib|laughs?|laughing|giggles?)\\s*\\*|\\((kuladi|kulib|laughs?|laughing|giggles?)\\)|\\b(ha-?){2,}h?\\b|\\b(hi-?){2,}\\b|\\b(he-?){2,}\\b|\\bxa-?xa(-?xa)*\\b)");
     private static final Pattern XORSIN = Pattern.compile("(?iu)(\\*\\s*(xo'rsinadi|sighs?)\\s*\\*|\\((xo'rsinadi|sighs?)\\))");
     static volatile String oxirgiXato = "";
-    private static volatile Call joriy;
-    private static volatile int boshModel = 0;       // birinchisining limiti tugasa, ikkinchisidan boshlaymiz
-    private static volatile long boshModelAt = 0;
+    private static final java.util.Set<Call> joriy = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static volatile String limitModel = "";     // limiti tugagan model bir soat chetlab o'tiladi
+    private static volatile long limitAt = 0;
 
     static boolean yoniq(Context c) {
         SharedPreferences p = Hamroh.sp(c);
-        return "gemini".equals(p.getString("uzXizmat", "")) && !p.getString("kalit", "").trim().isEmpty();
+        return p.getString("uzXizmat", "").startsWith("gemini") && !p.getString("kalit", "").trim().isEmpty();
     }
 
-    static void toxtat() { Call k = joriy; if (k != null) try { k.cancel(); } catch (Exception e) { } }
+    static void toxtat() { for (Call k : joriy) try { k.cancel(); } catch (Exception e) { } }
+
+    // suhbat boshida server bilan aloqani oldindan ochib qo'yadi, birinchi javob ulanishni kutmaydi
+    static void isit(Context c) {
+        final String kalit = Hamroh.sp(c).getString("kalit", "").trim();
+        if (kalit.isEmpty()) return;
+        new Thread(() -> {
+            try (Response r = CL.newCall(new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1").header("x-goog-api-key", kalit).build()).execute()) { if (r.body() != null) r.body().bytes(); }
+            catch (Exception e) { }
+        }).start();
+    }
 
     static String teglar(String m) {
         m = Jonli.toza(m);
@@ -51,7 +61,7 @@ final class GeminiOvoz {
         String s = Hamroh.qiz(c)
                 ? "A lively, warm young woman from Tashkent chatting with her close friend on the phone. "
                 : "A friendly, energetic young man from Tashkent chatting with his close friend on the phone. ";
-        s += "Native Uzbek speaker with natural Tashkent pronunciation and intonation, relaxed everyday pace, real emotion, never like a newsreader.";
+        s += "Native Uzbek speaker with natural Tashkent pronunciation and intonation, quick lively conversational pace, real emotion, never like a newsreader.";
         if (t.contains("<laugh>")) s += " Amused and playful.";
         else if (t.contains("<sigh>")) s += " Soft and caring.";
         else if (t.endsWith("!")) s += " Bright and excited.";
@@ -65,10 +75,14 @@ final class GeminiOvoz {
         String t = teglar(matn);
         if (t.isEmpty()) return true;
         if (ovoz == null || ovoz.isEmpty()) ovoz = Hamroh.jonliOvoz(c);
-        if (System.currentTimeMillis() - boshModelAt > 3600000L) boshModel = 0;
-        for (int i = boshModel; i < MODELLAR.length; i++) {
+        if (System.currentTimeMillis() - limitAt > 3600000L) limitModel = "";
+        boolean yengil = "gemini-lite".equals(Hamroh.sp(c).getString("uzXizmat", ""));
+        final boolean[] keldiBor = {false};
+        for (int i = 0; i < MODELLAR.length; i++) {
+            final String model = MODELLAR[yengil ? MODELLAR.length - 1 - i : i];
+            if (model.equals(limitModel)) continue;
             try {
-                JSONObject b = new JSONObject().put("model", MODELLAR[i]).put("stream", true)
+                JSONObject b = new JSONObject().put("model", model).put("stream", true)
                         .put("input", new JSONArray().put(new JSONObject().put("type", "user_input").put("content", new JSONArray().put(
                                 new JSONObject().put("type", "text").put("text", t).put("annotations", new JSONArray().put(
                                         new JSONObject().put("type", "speech_metadata").put("style", uslub(c, t))))))))
@@ -77,29 +91,28 @@ final class GeminiOvoz {
                 Request r = new Request.Builder().url(URL).header("x-goog-api-key", kalit)
                         .post(RequestBody.create(b.toString(), MediaType.get("application/json"))).build();
                 Call k = CL.newCall(r);
-                joriy = k;
+                joriy.add(k);
                 try (Response res = k.execute()) {
                     if (res.isSuccessful()) {
-                        int n = oqi(res.body().source(), oqim);
+                        int n = oqi(res.body().source(), oqim, keldiBor);
                         if (n != 0) { oxirgiXato = ""; return true; }
-                        oxirgiXato = MODELLAR[i] + ": ovoz kelmadi";
+                        oxirgiXato = model + ": ovoz kelmadi";
                         continue;
                     }
                     String xm = res.body() != null ? res.body().string() : "";
                     try { xm = new JSONObject(xm).getJSONObject("error").optString("message", xm); } catch (Exception e) { }
-                    oxirgiXato = MODELLAR[i] + " " + res.code() + ": " + (xm.length() > 160 ? xm.substring(0, 160) : xm);
-                    if (res.code() == 429 && i + 1 < MODELLAR.length) { boshModel = i + 1; boshModelAt = System.currentTimeMillis(); }
-                } finally { joriy = null; }
-            } catch (Exception e) { oxirgiXato = MODELLAR[i] + ": " + e.getMessage(); if (keldiBor) return true; }
+                    oxirgiXato = model + " " + res.code() + ": " + (xm.length() > 160 ? xm.substring(0, 160) : xm);
+                    if (res.code() == 429) { limitModel = model; limitAt = System.currentTimeMillis(); }
+                } finally { joriy.remove(k); }
+            } catch (Exception e) { oxirgiXato = model + ": " + e.getMessage(); if (keldiBor[0]) return true; if (bekor(e)) return false; }
         }
         return false;
     }
 
-    private static volatile boolean keldiBor;
+    private static boolean bekor(Exception e) { return "Canceled".equals(e.getMessage()); }   // o'zimiz to'xtatdik
 
     // SSE ("data: {...}") yoki oddiy JSON javobdan ovoz bo'laklarini oladi. Qaytadi: bo'laklar soni (-1 = tinglovchi to'xtatdi)
-    private static int oqi(BufferedSource s, Oqim oqim) throws Exception {
-        keldiBor = false;
+    private static int oqi(BufferedSource s, Oqim oqim, boolean[] keldiBor) throws Exception {
         int n = 0;
         byte[] qoldiq = null;
         StringBuilder oddiy = new StringBuilder();
@@ -119,7 +132,7 @@ final class GeminiOvoz {
             if (qoldiq != null) { byte[] y = new byte[a.length + 1]; y[0] = qoldiq[0]; System.arraycopy(a, 0, y, 1, a.length); a = y; qoldiq = null; }
             if ((a.length & 1) == 1) { qoldiq = new byte[]{a[a.length - 1]}; a = java.util.Arrays.copyOf(a, a.length - 1); }
             if (a.length == 0) continue;
-            n++; keldiBor = true;
+            n++; keldiBor[0] = true;
             if (!oqim.keldi(a)) return -1;
         }
         if (n == 0 && oddiy.length() > 0) {
@@ -131,7 +144,7 @@ final class GeminiOvoz {
                     if (!"audio".equals(x.optString("type"))) continue;
                     byte[] a = NeuronOvoz.pcm(Base64.decode(x.optString("data"), Base64.DEFAULT));
                     if (a.length == 0) continue;
-                    n++; keldiBor = true;
+                    n++; keldiBor[0] = true;
                     if (!oqim.keldi(a)) return -1;
                 }
             }
