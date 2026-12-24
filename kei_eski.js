@@ -2,7 +2,11 @@
 (function () {
   const Q = new URLSearchParams(location.search);
   const num = (k, d) => (Q.has(k) ? Number(Q.get(k)) : d);
+  const MODEL = Q.get('m') || 'model/Kei_basic.model3.json';
+  const BOSHQA = Q.has('m');
   const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong', fw: Q.has('fw') ? Number(Q.get('fw')) : null, teskari: Q.get('teskari') === '1' };
+  if (BOSHQA) Object.assign(POZ, { s: num('s', 1.0), r: num('r', -12), x: num('x', 0.6), y: num('y', 0.45), ay: num('ay', 0.35) });
+  try { if (Q.get('poz')) Object.assign(POZ, JSON.parse(Q.get('poz'))); } catch (e) {}
   let app, m, cm, holat = 'tinch', og = 0, ogT = -9, ogK = 0, tegT = -9, qaraX = -0.35, qaraY = -0.15, sakrash = 0;
   const t0 = performance.now();
   const yoq = (a, b, k) => a + (b - a) * k;
@@ -35,7 +39,7 @@
     ogK = yoq(ogK, o, 0.45);
     qoy('ParamMouthOpenY', ogK);
     sakrash = yoq(sakrash, 0, 0.08);
-    try { cm.setPartOpacityById('Part8', 0); } catch (e) {} // "Basic" yozuvi
+    if (!BOSHQA) try { cm.setPartOpacityById('Part8', 0); } catch (e) {} // "Basic" yozuvi
     if (POZ.teskari) {
       // teskari osilganda sochlar "pastga" (boshdan uzoqqa) tushib, mayatnikdek chayqaladi
       const sw = Math.sin(t * 1.1), sw2 = Math.sin(t * 1.1 - 0.6);
@@ -67,10 +71,12 @@
 
   async function boshla() {
     korinish();
-    app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 2.5), autoDensity: true });
+    app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 3), autoDensity: true });
     app.ticker.maxFPS = num('fps', 30);
-    m = await PIXI.live2d.Live2DModel.from('model/Kei_basic.model3.json', { autoInteract: false });
+    m = await PIXI.live2d.Live2DModel.from(MODEL, { autoInteract: false });
     cm = m.internalModel.coreModel;
+    // ko'z va soch chetlari tiniqroq chiqishi uchun niqob o'lchami (kutubxonada 256)
+    try { if (cm.isUsingMasking()) m.internalModel.renderer.setClippingMaskBufferSize(1024); } catch (e) { console.log('KEI NIQOB ' + e.message); }
     // ko'z pirpiratish va nafas kutubxonada; boshni biz boshqaramiz
     m.internalModel.on('beforeModelUpdate', kadr);
     try { m.internalModel.motionManager.stopAllMotions(); m.internalModel.motionManager.state.shouldRequestIdleMotion = () => false; } catch (e) {}
