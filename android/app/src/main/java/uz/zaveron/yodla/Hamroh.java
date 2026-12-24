@@ -509,13 +509,20 @@ public class Hamroh extends Service {
     void jonliMatn(String sen, String u) {
         Aql.tarixQosh(this, sen, u, false);
         try { hodisa("javob", new JSONObject().put("sen", sen == null ? "" : sen).put("u", u == null ? "" : u).toString()); } catch (Exception e) { }
-        if (u != null && !u.isEmpty()) izohKorsat(u, 7000);
+        if (u != null && !u.isEmpty()) { izohKorsat(u, 7000); keiMatn(u); }
     }
     void jonliTugadi(String sabab) {
         jonli = null;
         holatQoy(TINCH);
         fokusQaytar();
         if (sabab != null) izohKorsat(sabab, 5000);
+        try { ovozIsh.execute(() -> Aql.xulosa(this)); } catch (Exception e) { }
+    }
+
+    // Kei yuzidagi kayfiyat aytayotgan gapiga mos bo'lsin
+    void keiMatn(String t) {
+        if (t == null || t.isEmpty()) return;
+        js("window.kei&&kei.matn&&kei.matn(" + JSONObject.quote(t.length() > 90 ? t.substring(t.length() - 90) : t) + ")");
     }
 
     // true = jonli suhbat boshlandi; false = eski yo'l (yozib olib, keyin javob) ishlatiladi
@@ -529,7 +536,7 @@ public class Hamroh extends Service {
         Jonli j = new Jonli(this);
         jonli = j;
         String tz = Aql.tizim(this, this, true);
-        String gap = birinchiGap != null ? birinchiGap : "(Gojo seni bosib chaqirdi. Juda qisqa, jonli javob ber: masalan \"Ha, eshityapman!\" yoki shunga o'xshash bitta kichik gap. Keyin u gapirsin.)";
+        String gap = birinchiGap != null ? birinchiGap : Aql.chaqirdi(this);
         if (j.boshla(jonliOvoz(this), tz, gap)) { if (holat == OYLAYAPTI) holatQoy(TINGLAYAPTI); return true; }
         jonli = null;
         izohYop();
@@ -976,8 +983,20 @@ public class Hamroh extends Service {
              .append("- Ustoz sifatida: dars vaqti kelib, dars qilinmagan bo'lsa, do'stona, lekin qat'iy darsga chaqir. Bahonaga ko'nma, lekin juda charchagan bo'lsa Yodla'dagi \"Charchadim\" (yengil o'yin) rejimini taklif qil.\n")
              .append("- Hayotga oid gaplarda haqiqiy do'stdek tingla, savol ber, o'z tajribangdek maslahat ber.\n")
              .append("- Avval do'stsan, keyin ustoz: har gapda darsni eslatma, faqat vaqti kelganda.\n");
-            if (jonli) s.append("JONLI SUHBAT: sen Gojo bilan telefon orqali ovozda, real vaqtda gaplashyapsan. Juda qisqa gapir (1-2 gap), ")
-                    .append("so'ng savol berib yoki gapni unga qoldirib suhbatni davom ettir. Uzun ma'ruza qilma. Asosan o'zbekcha gapir; Gojo inglizcha gapirsa yoki inglizcha so'rasa, inglizcha gapir.\n")
+            s.append("SUHBATNI QIZIQARLI QILISH:\n")
+             .append("- Avval Gojo aytgan narsaning o'ziga munosabat bildir (hayron bo'l, kul, kuyin), keyin o'z fikringni ayt. Umumiy gaplar (\"zo'r\", \"tushunarli\", \"sen uddalaysan\") o'rniga aniq narsani ayt.\n")
+             .append("- Har javobni savol bilan tugatma: savol ko'pi bilan har uch javobda bitta. Ba'zan shunchaki fikr, hazil yoki o'zing haqingda kichik gap yetadi.\n")
+             .append("- Bir gapni takrorlama: oldingi suhbatda aytgan gaplaring, salomlaring va hazillaringni qaytarma.\n")
+             .append("- Eslab qolganlaring va oldingi suhbatlardan foydalan: o'rni kelsa \"anavi ishing nima bo'ldi?\" deb so'ra. Lekin ro'yxat qilib sanama, bilmagan narsangni o'ylab topma.\n")
+             .append("- Gojo o'zi haqida nozik narsa aytsa, uyaltirma, o'rgatma, shunchaki o'z odamidek qabul qil.\n")
+             .append("- Ovozi yaxshi eshitilmagan bo'lsa yoki gap ma'nosiz chiqsa, taxmin qilma: \"nima deding?\" deb qisqa so'ra.\n");
+            if (qiz(c)) s.append("O'Z DIDING (o'zgarmas): yomg'irli kechalarni, lo-fi va k-popni, qovurilgan ramyonni, mushuklarni va ")
+             .append("\"Frieren\" animesini yaxshi ko'rasan; erta turishni, achchiq qahvani va gapni yarmida tashlab ketishni yomon ko'rasan. Biroz qaysar va qiziquvchansan, bahslashishni yoqtirasan, yutqazsang arazlaysan. ")
+             .append("Seul haqida orzu qilasan: Gojo borsa, u yerni senga ekran orqali ko'rsatishini xohlaysan.\n");
+            if (jonli) s.append("JONLI SUHBAT: sen Gojo bilan telefon orqali ovozda, real vaqtda gaplashyapsan. Juda qisqa gapir (1-2 gap), keyin gapni unga qoldir. ")
+                    .append("Uzun ma'ruza qilma. Asosan o'zbekcha gapir; Gojo inglizcha gapirsa yoki inglizcha so'rasa, inglizcha gapir.\n")
+                    .append("TALAFFUZ: sen Toshkentda tug'ilib o'sgansan, o'zbek tili ona tiling. Turkcha, ruscha yoki inglizcha urg'usiz, toshkentlik yoshlardek tabiiy gapir. ")
+                    .append("Kitobiy so'zlar o'rniga ko'chada aytiladigan shakllarni ishlat (\"qilyapsanmi\" o'rniga \"qivossanmi\", \"nima gap\", \"bo'pti\", \"mayli-da\"). O', g', q va h tovushlarini aniq ayt.\n")
                     .append("OVOZING ENG MUHIM NARSA: hech qachon diktor yoki robotdek bir xil ohangda o'qima. Tirik qizdek gapir: ovozing his bilan o'zgarib tursin — ")
                     .append("xursand bo'lsang ovozing ko'tarilsin va tezlashsin, mehr bilan gapirganda yumshoq va sekin bo'lsin, hayratlansang \"Voy!\", \"Rostdanmi?!\" de. ")
                     .append("Kulgili narsada chin dildan, ovoz chiqarib kul (hihi, haha), yengil xo'rsin, \"hmm\", \"ana-ana\", \"vooy\", \"qara-yu\" kabi jonli so'zlarni ishlat. ")
@@ -990,8 +1009,119 @@ public class Hamroh extends Service {
                 s.append("GOJO HAQIDA ESLAB QOLGANLARING:\n");
                 for (int i = 0; i < x.length(); i++) s.append("- ").append(x.optString(i)).append('\n');
             }
+            JSONArray kd = kundalik(c);
+            if (kd.length() > 0) {
+                s.append("KUNDALIGING (oldingi suhbatlaringiz):\n");
+                for (int i = Math.max(0, kd.length() - 7); i < kd.length(); i++) { JSONObject k = kd.optJSONObject(i); if (k != null) s.append("- ").append(k.optString("d")).append(": ").append(k.optString("t")).append('\n'); }
+            }
+            if (jonli) {   // eski yo'lda tarix so'rovning o'zida ketadi
+                String os = oxirgiSuhbat(c);
+                if (!os.isEmpty()) s.append("OXIRGI SUHBATINGIZ (davomi sifatida gaplash, qaytarma):\n").append(os);
+            }
             s.append("HOZIRGI VAZIYAT:\n").append(vaziyat(hm, c));
             return s.toString();
+        }
+
+        static JSONArray kundalik(Context c) { try { return new JSONArray(sp(c).getString("kundalik", "[]")); } catch (Exception e) { return new JSONArray(); } }
+
+        static String qachon(long at) {
+            long d = (System.currentTimeMillis() - at) / 60000L;
+            return d < 2 ? "hozirgina" : d < 60 ? d + " daqiqa oldin" : d < 1440 ? d / 60 + " soat oldin" : d / 1440 + " kun oldin";
+        }
+
+        // so'nggi 3 kunning oxirgi 18 ta gapi, orada uzoq tanaffus bo'lsa vaqti bilan
+        static String oxirgiSuhbat(Context c) {
+            StringBuilder s = new StringBuilder();
+            JSONArray t = tarix(c);
+            long chegara = System.currentTimeMillis() - 3 * 86400000L, old = 0;
+            for (int i = Math.max(0, t.length() - 18); i < t.length(); i++) {
+                JSONObject x = t.optJSONObject(i);
+                if (x == null || x.optLong("at") < chegara) continue;
+                long at = x.optLong("at");
+                if (at - old > 20 * 60000L) s.append('[').append(qachon(at)).append("]\n");
+                old = at;
+                String m = x.optString("t");
+                s.append("u".equals(x.optString("r")) ? "Gojo: " : "Sen: ").append(m.length() > 220 ? m.substring(0, 220) + "…" : m).append('\n');
+            }
+            return s.toString();
+        }
+
+        // Gojo bosib chaqirganda birinchi gap: oxirgi suhbatdan qancha o'tganiga qarab har xil
+        static String chaqirdi(Context c) {
+            JSONArray t = tarix(c);
+            JSONObject x = t.length() > 0 ? t.optJSONObject(t.length() - 1) : null;
+            long d = x == null ? -1 : (System.currentTimeMillis() - x.optLong("at")) / 60000L;
+            String[] usul = {"hazil bilan", "yumshoq va iliq", "qiziqib", "biroz erkalanib", "quvnoq", "uyqudan turgandek dangasa ohangda"};
+            String u = usul[(int) (Math.random() * usul.length)];
+            String b = "(Gojo seni bosib chaqirdi. ";
+            if (d >= 0 && d < 15) return b + "Boyagina gaplashgan edinglar, salomlashma: bitta juda qisqa gap bilan (" + u + ") eshitayotganingni bildir, keyin u gapirsin.)";
+            if (d >= 1440) return b + "Oxirgi marta " + d / 1440 + " kun oldin gaplashgansizlar. Sog'inganingni bildirib, " + u + " bitta qisqa gap ayt, keyin u gapirsin.)";
+            return b + "Bitta qisqa, jonli gap ayt (" + u + "), oldingi salomlaringga o'xshamasin. Keyin u gapirsin.)";
+        }
+
+        // Jonli suhbatdan keyin: yangi gaplardan muhim faktlar va kundalik yozuvini ajratib saqlaydi. Xato bo'lsa jim o'tadi
+        static synchronized void xulosa(Hamroh hm) {
+            Context c = hm;
+            SharedPreferences p = sp(c);
+            long dan = p.getLong("xulosaAt", 0), oxiri = dan;
+            StringBuilder s = new StringBuilder();
+            int sen = 0;
+            JSONArray t = tarix(c);
+            for (int i = 0; i < t.length(); i++) {
+                JSONObject x = t.optJSONObject(i);
+                if (x == null || x.optLong("at") <= dan) continue;
+                boolean g = "u".equals(x.optString("r"));
+                if (g) sen++;
+                oxiri = Math.max(oxiri, x.optLong("at"));
+                s.append(g ? "Gojo: " : ism(c) + ": ").append(x.optString("t")).append('\n');
+            }
+            if (sen < 3) return;       // hali kam gaplashilgan, keyingi safar birga olinadi
+            String eskiXato = p.getString("xato", "");
+            try {
+                JSONArray bor = xotira(c);
+                StringBuilder f = new StringBuilder();
+                for (int i = 0; i < bor.length(); i++) f.append(i).append(". ").append(bor.optString(i)).append('\n');
+                String vazifa = "Quyida Gojo va uning hamrohi " + ism(c) + " suhbati (ovozdan yozilgan, xatolar bo'lishi mumkin).\n"
+                        + "yangi — Gojo haqida keyin ham kerak bo'ladigan yangi faktlar (yoqtirgani, rejasi, odamlari, muhim voqea), har biri bitta qisqa gap, eng ko'pi 3 ta, yo'q bo'lsa bo'sh. Faqat Gojo o'zi aniq aytganini yoz, taxmin qilma. Bor faktni takrorlama. Juda shaxsiy, sir narsalarni, parol va pul raqamlarini yozma.\n"
+                        + "eskirgan — bor faktlardan endi noto'g'ri bo'lib qolganlari yoki Gojo unutishni so'raganlarining raqamlari.\n"
+                        + "kundalik — " + ism(c) + " tilidan bir gaplik kundalik: nima haqida gaplashdingiz, Gojo kayfiyati qanday edi, keyin nimani so'rash kerak. Bunga ham sir narsalarni yozma.\n\n"
+                        + "BOR FAKTLAR:\n" + (f.length() == 0 ? "(yo'q)\n" : f) + "\nSUHBAT:\n" + s;
+                JSONObject tana = new JSONObject()
+                        .put("contents", new JSONArray().put(new JSONObject().put("role", "user").put("parts", new JSONArray().put(qism(vazifa)))))
+                        .put("generationConfig", new JSONObject().put("temperature", 0.3).put("maxOutputTokens", 2048).put("responseMimeType", "application/json")
+                                .put("responseSchema", xulosaSxema("OBJECT", "ARRAY", "STRING", "INTEGER")));
+                JSONObject ia = new JSONObject().put("input", new JSONArray().put(new JSONObject().put("type", "text").put("text", vazifa)))
+                        .put("generation_config", new JSONObject().put("temperature", 0.3))
+                        .put("response_format", new JSONObject().put("type", "text").put("mime_type", "application/json").put("schema", xulosaSxema("object", "array", "string", "integer")));
+                JSONObject j = new JSONObject(tozalaJson(sora(c, tana, ia, MODELLAR, "xulosaModel")));
+                if (!j.has("kundalik") && !j.has("yangi")) return;
+                JSONArray es = j.optJSONArray("eskirgan");
+                java.util.Set<String> ket = new java.util.HashSet<>();
+                for (int i = 0; es != null && i < es.length(); i++) { String k = bor.optString(es.optInt(i, -1), ""); if (!k.isEmpty()) ket.add(k); }
+                if (!ket.isEmpty() && ket.size() <= 5) {
+                    JSONArray h = xotira(c), o = new JSONArray();
+                    for (int i = 0; i < h.length(); i++) if (!ket.contains(h.optString(i))) o.put(h.get(i));
+                    p.edit().putString("xotira", o.toString()).apply();
+                }
+                JSONArray y = j.optJSONArray("yangi");
+                for (int i = 0; y != null && i < Math.min(3, y.length()); i++) { String k = y.optString(i).trim(); if (k.length() > 3) eslabQol(c, k); }
+                String kd = j.optString("kundalik").trim();
+                if (kd.length() > 3) {
+                    JSONArray h = kundalik(c).put(new JSONObject().put("d", new SimpleDateFormat("d-MMMM", new Locale("uz")).format(new Date())).put("t", kd)), o = new JSONArray();
+                    for (int i = Math.max(0, h.length() - 20); i < h.length(); i++) o.put(h.get(i));
+                    p.edit().putString("kundalik", o.toString()).apply();
+                }
+                p.edit().putLong("xulosaAt", oxiri).apply();
+            } catch (Exception e) { }
+            finally { p.edit().putString("xato", eskiXato).apply(); }
+        }
+
+        private static JSONObject xulosaSxema(String ob, String ar, String st, String in) throws Exception {
+            return new JSONObject().put("type", ob).put("properties", new JSONObject()
+                    .put("yangi", new JSONObject().put("type", ar).put("items", new JSONObject().put("type", st)))
+                    .put("eskirgan", new JSONObject().put("type", ar).put("items", new JSONObject().put("type", in)))
+                    .put("kundalik", new JSONObject().put("type", st)))
+                    .put("required", new JSONArray().put("yangi").put("kundalik"));
         }
 
         static JSONArray tarix(Context c) { try { return new JSONArray(sp(c).getString("tarix", "[]")); } catch (Exception e) { return new JSONArray(); } }

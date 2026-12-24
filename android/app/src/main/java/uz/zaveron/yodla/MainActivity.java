@@ -320,7 +320,7 @@ public class MainActivity extends Activity {
                         .put("ustga", Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(MainActivity.this))
                         .put("mik", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
                         .put("model", p.getString("model", "")).put("xato", p.getString("xato", "")).put("holat", Hamroh.men != null ? Hamroh.men.holat : 0)
-                        .put("tarix", Hamroh.Aql.tarix(MainActivity.this)).put("xotira", Hamroh.Aql.xotira(MainActivity.this));
+                        .put("tarix", Hamroh.Aql.tarix(MainActivity.this)).put("xotira", Hamroh.Aql.xotira(MainActivity.this)).put("kundalik", Hamroh.Aql.kundalik(MainActivity.this));
                 return o.toString();
             } catch (Exception e) { return "{}"; }
         }
@@ -329,6 +329,26 @@ public class MainActivity extends Activity {
             new Thread(() -> {
                 String r = NeuronOvoz.ovozlar(MainActivity.this);
                 runOnUiThread(() -> js("window.rexNeuronOvozlar&&window.rexNeuronOvozlar(" + org.json.JSONObject.quote(r) + ")"));
+            }).start();
+        }
+        // Aniq talaffuzli Gemini ovozidan namuna
+        @JavascriptInterface
+        public void geminiSinov(String ovoz) {
+            new Thread(() -> {
+                android.media.AudioTrack t = null;
+                try {
+                    final android.media.AudioTrack a = t = new android.media.AudioTrack(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ASSISTANT).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+                            new android.media.AudioFormat.Builder().setSampleRate(24000).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build(),
+                            48000, android.media.AudioTrack.MODE_STREAM, android.media.AudioManager.AUDIO_SESSION_ID_GENERATE);
+                    a.play();
+                    final long[] jami = {0};
+                    long bosh = System.currentTimeMillis();
+                    boolean ok = GeminiOvoz.ayt(MainActivity.this, "Voy, Gojo, keldingmi? Haha, men seni kutib o'tirgandim! Qani, bugun ishda nimalar bo'ldi, gapirib ber.", ovoz, b -> { jami[0] += b.length; a.write(b, 0, b.length); return true; });
+                    if (!ok) { String x = GeminiOvoz.oxirgiXato; runOnUiThread(() -> js("window.rexXabar&&window.rexXabar(" + org.json.JSONObject.quote(x.isEmpty() ? "Ovoz kelmadi" : x) + ")")); return; }
+                    a.stop();     // qolgan ovozni oxirigacha chaladi
+                    while (a.getPlaybackHeadPosition() < jami[0] / 2 && System.currentTimeMillis() - bosh < 40000) Thread.sleep(100);
+                } catch (Exception e) { }
+                finally { if (t != null) try { t.release(); } catch (Exception e) { } }
             }).start();
         }
         @JavascriptInterface
@@ -443,7 +463,7 @@ public class MainActivity extends Activity {
             Hamroh.sp(MainActivity.this).edit().putString("xotira", o.toString()).apply();
         }
         @JavascriptInterface
-        public void hamrohTozala() { Hamroh.sp(MainActivity.this).edit().putString("tarix", "[]").apply(); }
+        public void hamrohTozala() { Hamroh.sp(MainActivity.this).edit().putString("tarix", "[]").putString("kundalik", "[]").apply(); }
         @JavascriptInterface
         public void hamrohYodla(String json) { Hamroh.sp(MainActivity.this).edit().putString("yodla", json).apply(); }
         @JavascriptInterface
