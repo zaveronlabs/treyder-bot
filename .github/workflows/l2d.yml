@@ -36,7 +36,7 @@ jobs:
         run: |
           (cd web && python3 -m http.server 8777 >/dev/null 2>&1 &)
           sleep 1
-          mkdir -p web/kei/lib web/kei/model && cp kei.html kei.js web/kei/ && cp web/lib/* web/kei/lib/ && cp -r web/models/Kei_basic/. web/kei/model/
+          mkdir -p web/kei/lib web/kei/model && cp kei.html kei.js kei_eski.html kei_eski.js web/kei/ && cp web/lib/* web/kei/lib/ && cp -r web/models/Kei_basic/. web/kei/model/
           node kp.js
       - name: Saqlash
         if: always()
