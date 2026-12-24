@@ -1,0 +1,4618 @@
+{
+ "mygov": {
+  "term": "MyGov",
+  "reading": "MayGov"
+ },
+ "oneid": {
+  "term": "OneID",
+  "reading": "Van Ay-Di"
+ },
+ "google photos": {
+  "term": "Google Photos",
+  "reading": "Gugl Fotos"
+ },
+ "gb": {
+  "term": "GB",
+  "reading": "gigabayt"
+ },
+ "auto-sync": {
+  "term": "auto-sync",
+  "reading": "avto-sink"
+ },
+ "uzbekistan airways": {
+  "term": "Uzbekistan Airways",
+  "reading": "O'zbekiston Eyrveys"
+ },
+ "flydubai": {
+  "term": "Flydubai",
+  "reading": "Flaydubay"
+ },
+ "kg": {
+  "term": "kg",
+  "reading": "kilogramm"
+ },
+ "online": {
+  "term": "Online",
+  "reading": "Onlayn"
+ },
+ "check-in": {
+  "term": "Check-in",
+  "reading": "Chek-in"
+ },
+ "cache": {
+  "term": "cache",
+  "reading": "kesh"
+ },
+ "speaking": {
+  "term": "Speaking",
+  "reading": "Spiking"
+ },
+ "mock": {
+  "term": "Mock",
+  "reading": "Mok"
+ },
+ "podcast": {
+  "term": "Podcast",
+  "reading": "Podkast"
+ },
+ "calendar": {
+  "term": "Calendar",
+  "reading": "Kalendar"
+ },
+ "id-card": {
+  "term": "ID-card",
+  "reading": "ay-di-karta"
+ },
+ "my.gov.uz": {
+  "term": "my.gov.uz",
+  "reading": "may-gov-uz"
+ },
+ "face-id": {
+  "term": "Face-ID",
+  "reading": "feys-ay-di"
+ },
+ "claude": {
+  "term": "Claude",
+  "reading": "Klod"
+ },
+ "gpt-4o": {
+  "term": "GPT-4o",
+  "reading": "Ji-pi-ti-to'rt-o"
+ },
+ "prompt": {
+  "term": "prompt",
+  "reading": "promt"
+ },
+ "notion": {
+  "term": "Notion",
+  "reading": "Noushn"
+ },
+ "copilot": {
+  "term": "Copilot",
+  "reading": "Kopaylot"
+ },
+ "microsoft edge": {
+  "term": "Microsoft Edge",
+  "reading": "Maykrosoft Ej"
+ },
+ "google docs": {
+  "term": "Google Docs",
+  "reading": "Gugl Doks"
+ },
+ "login": {
+  "term": "login",
+  "reading": "login"
+ },
+ "requests": {
+  "term": "requests",
+  "reading": "rekvests"
+ },
+ "json": {
+  "term": "JSON",
+  "reading": "Jeyson"
+ },
+ "vs code": {
+  "term": "VS Code",
+  "reading": "Vi-Es Kod"
+ },
+ "flask": {
+  "term": "Flask",
+  "reading": "Flask"
+ },
+ "css": {
+  "term": "CSS",
+  "reading": "Si-Es-Es"
+ },
+ "face id": {
+  "term": "Face ID",
+  "reading": "Feys Ay-Di"
+ },
+ "aviasales": {
+  "term": "Aviasales",
+  "reading": "Aviaseyls"
+ },
+ "apple pay": {
+  "term": "Apple Pay",
+  "reading": "Epl Pey"
+ },
+ "booking.com": {
+  "term": "Booking.com",
+  "reading": "Buking-kom"
+ },
+ "smartphone": {
+  "term": "smartphone",
+  "reading": "smartfon"
+ },
+ "backup": {
+  "term": "backup",
+  "reading": "bekap"
+ },
+ "play store": {
+  "term": "Play Store",
+  "reading": "Pley Stor"
+ },
+ "click up": {
+  "term": "Click Up",
+  "reading": "Klik Ap"
+ },
+ "mic": {
+  "term": "Mic",
+  "reading": "Mayk"
+ },
+ "audio": {
+  "term": "Audio",
+  "reading": "Audio"
+ },
+ "router": {
+  "term": "router",
+  "reading": "rauter"
+ },
+ "tp-link": {
+  "term": "TP-Link",
+  "reading": "ti-pi-link"
+ },
+ "admin": {
+  "term": "admin",
+  "reading": "admin"
+ },
+ "wireless": {
+  "term": "Wireless",
+  "reading": "vayrles"
+ },
+ "location": {
+  "term": "Location",
+  "reading": "Lokeyshn"
+ },
+ "comfort": {
+  "term": "Comfort",
+  "reading": "Komfort"
+ },
+ "lacetti": {
+  "term": "Lacetti",
+  "reading": "Lasetti"
+ },
+ "xlsx": {
+  "term": "XLSX",
+  "reading": "iks-el-es-iks"
+ },
+ "economy": {
+  "term": "Economy",
+  "reading": "Ekonom"
+ },
+ "update": {
+  "term": "update",
+  "reading": "apdeyt"
+ },
+ "frontend": {
+  "term": "frontend",
+  "reading": "front-end"
+ },
+ "backend": {
+  "term": "backend",
+  "reading": "bek-end"
+ },
+ "get": {
+  "term": "GET",
+  "reading": "get"
+ },
+ "pip": {
+  "term": "pip",
+  "reading": "pip"
+ },
+ "analytics": {
+  "term": "Analytics",
+  "reading": "Analitiks"
+ },
+ "export": {
+  "term": "Export",
+  "reading": "Eksport"
+ },
+ "alt": {
+  "term": "Alt",
+  "reading": "Alt"
+ },
+ "f1": {
+  "term": "F1",
+  "reading": "ef-bir"
+ },
+ "uzum market": {
+  "term": "Uzum Market",
+  "reading": "Uzum Market"
+ },
+ "nfc": {
+  "term": "NFC",
+  "reading": "en-ef-si"
+ },
+ "data and storage": {
+  "term": "Data and Storage",
+  "reading": "Deyta end storej"
+ },
+ "storage usage": {
+  "term": "Storage Usage",
+  "reading": "Storej yusedj"
+ },
+ "clear cache": {
+  "term": "Clear Cache",
+  "reading": "Klir kesh"
+ },
+ "manage storage": {
+  "term": "Manage Storage",
+  "reading": "Menedj storej"
+ },
+ "app": {
+  "term": "app",
+  "reading": "ep"
+ },
+ "google lens": {
+  "term": "Google Lens",
+  "reading": "Gugl Lenz"
+ },
+ "p2p": {
+  "term": "P2P",
+  "reading": "pi-tu-pi"
+ },
+ "span": {
+  "term": "span",
+  "reading": "span"
+ },
+ "source": {
+  "term": "Source",
+  "reading": "sors"
+ },
+ "midjourney": {
+  "term": "Midjourney",
+  "reading": "Midjorni"
+ },
+ "apple wallet": {
+  "term": "Apple Wallet",
+  "reading": "Eppl Vollet"
+ },
+ "apple id": {
+  "term": "Apple ID",
+  "reading": "Eppl Ay-Di"
+ },
+ "hd": {
+  "term": "HD",
+  "reading": "eych-di"
+ },
+ "joystick": {
+  "term": "joystick",
+  "reading": "Joystik"
+ },
+ "smartthings": {
+  "term": "SmartThings",
+  "reading": "Smart-Tings"
+ },
+ "home": {
+  "term": "Home",
+  "reading": "Xoum"
+ },
+ "cast": {
+  "term": "Cast",
+  "reading": "Kast"
+ },
+ "google authenticator": {
+  "term": "Google Authenticator",
+  "reading": "Gugl Autentifikator"
+ },
+ "speedtest": {
+  "term": "Speedtest",
+  "reading": "Spidtest"
+ },
+ "mbps": {
+  "term": "Mbps",
+  "reading": "megabit"
+ },
+ "premium": {
+  "term": "Premium",
+  "reading": "Premium"
+ },
+ "account": {
+  "term": "account",
+  "reading": "akkaunt"
+ },
+ "ghz": {
+  "term": "GHz",
+  "reading": "gigagers"
+ },
+ "ssid": {
+  "term": "SSID",
+  "reading": "es-es-ay-di"
+ },
+ "4k": {
+  "term": "4K",
+  "reading": "to'rt ka"
+ },
+ "yandex maps": {
+  "term": "Yandex Maps",
+  "reading": "Yandeks Meps"
+ },
+ "carpark": {
+  "term": "CarPark",
+  "reading": "Karpark"
+ },
+ "led": {
+  "term": "LED",
+  "reading": "led"
+ },
+ "marketplace": {
+  "term": "marketplace",
+  "reading": "marketpleys"
+ },
+ "tracking": {
+  "term": "tracking",
+  "reading": "treking"
+ },
+ "usd": {
+  "term": "USD",
+  "reading": "dollar"
+ },
+ "enter": {
+  "term": "Enter",
+  "reading": "Enter"
+ },
+ "cashback": {
+  "term": "Cashback",
+  "reading": "Keshbek"
+ },
+ "plus": {
+  "term": "Plus",
+  "reading": "Plas"
+ },
+ "gemini": {
+  "term": "Gemini",
+  "reading": "Jemini"
+ },
+ "microsoft": {
+  "term": "Microsoft",
+  "reading": "Maykrosoft"
+ },
+ "csv": {
+  "term": "CSV",
+  "reading": "si-es-vi"
+ },
+ "webcam": {
+  "term": "webcam",
+  "reading": "vebkam"
+ },
+ "cloud": {
+  "term": "cloud",
+  "reading": "klaud"
+ },
+ "link": {
+  "term": "link",
+  "reading": "link"
+ },
+ "carplay": {
+  "term": "CarPlay",
+  "reading": "Karpley"
+ },
+ "parking": {
+  "term": "parking",
+  "reading": "parking"
+ },
+ "grammar": {
+  "term": "grammar",
+  "reading": "gremmar"
+ },
+ "lan": {
+  "term": "LAN",
+  "reading": "lan"
+ },
+ "start": {
+  "term": "Start",
+  "reading": "Start"
+ },
+ "push": {
+  "term": "push",
+  "reading": "push"
+ },
+ "sony": {
+  "term": "Sony",
+  "reading": "Soni"
+ },
+ "2.4 ghz": {
+  "term": "2.4 GHz",
+  "reading": "ikki butun to'rt gigagers"
+ },
+ "5 ghz": {
+  "term": "5 GHz",
+  "reading": "besh gigagers"
+ },
+ "speaking club": {
+  "term": "speaking club",
+  "reading": "spiking klab"
+ },
+ "mock test": {
+  "term": "mock test",
+  "reading": "mok test"
+ },
+ "laptop": {
+  "term": "laptop",
+  "reading": "leptop"
+ },
+ "google play": {
+  "term": "Google Play",
+  "reading": "Gugl Pley"
+ },
+ "pos": {
+  "term": "POS",
+  "reading": "pos"
+ },
+ "android auto": {
+  "term": "Android Auto",
+  "reading": "Android Avto"
+ },
+ "parkomat": {
+  "term": "Parkomat",
+  "reading": "Parkomat"
+ },
+ "writing": {
+  "term": "writing",
+  "reading": "rayting"
+ },
+ "smartfon": {
+  "term": "smartfon",
+  "reading": "smartfon"
+ },
+ "webinar": {
+  "term": "webinar",
+  "reading": "vebinar"
+ },
+ "fastapi": {
+  "term": "FastAPI",
+  "reading": "Fast-ey-pi-ay"
+ },
+ "postman": {
+  "term": "Postman",
+  "reading": "Postman"
+ },
+ "vocabulary": {
+  "term": "vocabulary",
+  "reading": "vokabyulari"
+ },
+ "notification": {
+  "term": "notification",
+  "reading": "notifikeyshn"
+ },
+ "document": {
+  "term": "Document",
+  "reading": "Dokyument"
+ },
+ "reels": {
+  "term": "Reels",
+  "reading": "Rils"
+ },
+ "full hd": {
+  "term": "Full HD",
+  "reading": "Ful eych-di"
+ },
+ "los": {
+  "term": "LOS",
+  "reading": "el-o-es"
+ },
+ "log in": {
+  "term": "Log in",
+  "reading": "Log-in"
+ },
+ "copy": {
+  "term": "Copy",
+  "reading": "Kopi"
+ },
+ "remote": {
+  "term": "remote",
+  "reading": "Rimout"
+ },
+ "input": {
+  "term": "Input",
+  "reading": "Input"
+ },
+ "apple carplay": {
+  "term": "Apple CarPlay",
+  "reading": "Epl Karpley"
+ },
+ "google slides": {
+  "term": "Google Slides",
+  "reading": "Gugl Slayds"
+ },
+ "powerbank": {
+  "term": "powerbank",
+  "reading": "pauerbank"
+ },
+ "smartparking": {
+  "term": "SmartParking",
+  "reading": "Smartparking"
+ },
+ "pinfl": {
+  "term": "PINFL",
+  "reading": "pinfl"
+ },
+ "jinja2": {
+  "term": "Jinja2",
+  "reading": "Jinja-ikki"
+ },
+ "app store": {
+  "term": "App Store",
+  "reading": "Ep Stor"
+ },
+ "safari": {
+  "term": "Safari",
+  "reading": "Safari"
+ },
+ "google chrome": {
+  "term": "Google Chrome",
+  "reading": "Gugl Xrom"
+ },
+ "test": {
+  "term": "test",
+  "reading": "test"
+ },
+ "streak": {
+  "term": "streak",
+  "reading": "strik"
+ },
+ "google one": {
+  "term": "Google One",
+  "reading": "Gugl Van"
+ },
+ "icloud plus": {
+  "term": "iCloud Plus",
+  "reading": "Ayklaud Plas"
+ },
+ "smartart": {
+  "term": "SmartArt",
+  "reading": "Smart-art"
+ },
+ "script": {
+  "term": "script",
+  "reading": "skript"
+ },
+ "terminal": {
+  "term": "terminal",
+  "reading": "terminal"
+ },
+ "error": {
+  "term": "error",
+  "reading": "error"
+ },
+ "ssl": {
+  "term": "SSL",
+  "reading": "es-es-el"
+ },
+ "render_template": {
+  "term": "render_template",
+  "reading": "render templeyt"
+ },
+ "jinja": {
+  "term": "Jinja",
+  "reading": "Jinja"
+ },
+ "sum": {
+  "term": "SUM",
+  "reading": "Sam"
+ },
+ "ctrl": {
+  "term": "Ctrl",
+  "reading": "Kontrol"
+ },
+ "v": {
+  "term": "V",
+  "reading": "Vi"
+ },
+ "design": {
+  "term": "Design",
+  "reading": "Dizayn"
+ },
+ "2fa": {
+  "term": "2FA",
+  "reading": "tu-ef-ey"
+ },
+ "tashkent city mall": {
+  "term": "Tashkent City Mall",
+  "reading": "Toshkent Siti Mol"
+ },
+ "parko": {
+  "term": "Parko",
+  "reading": "Parko"
+ },
+ "bitrix24": {
+  "term": "Bitrix24",
+  "reading": "Bitriks yigirma to'rt"
+ },
+ "pptx": {
+  "term": "PPTX",
+  "reading": "pi-pi-ti-iks"
+ },
+ "smart switch": {
+  "term": "Smart Switch",
+  "reading": "Smart svich"
+ },
+ "nordvpn": {
+  "term": "NordVPN",
+  "reading": "Nord-vi-pi-en"
+ },
+ "proxy": {
+  "term": "proxy",
+  "reading": "proksi"
+ },
+ "server": {
+  "term": "server",
+  "reading": "server"
+ },
+ "ping": {
+  "term": "ping",
+  "reading": "ping"
+ },
+ "chrome": {
+  "term": "Chrome",
+  "reading": "Xrom"
+ },
+ "settings": {
+  "term": "Settings",
+  "reading": "Setingz"
+ },
+ "microphone": {
+  "term": "Microphone",
+  "reading": "Maykrofon"
+ },
+ "gamma": {
+  "term": "Gamma",
+  "reading": "Gamma"
+ },
+ "file": {
+  "term": "file",
+  "reading": "fayl"
+ },
+ "browser": {
+  "term": "browser",
+  "reading": "brauzer"
+ },
+ "cobalt": {
+  "term": "Cobalt",
+  "reading": "Kobalt"
+ },
+ "bot": {
+  "term": "bot",
+  "reading": "bot"
+ },
+ "hacker": {
+  "term": "hacker",
+  "reading": "xaker"
+ },
+ "google flights": {
+  "term": "Google Flights",
+  "reading": "Gugl Flayts"
+ },
+ "chat": {
+  "term": "chat",
+  "reading": "chat"
+ },
+ "pin-code": {
+  "term": "PIN-code",
+  "reading": "Pin-kod"
+ },
+ "scanner": {
+  "term": "scanner",
+  "reading": "skaner"
+ },
+ "parkme": {
+  "term": "Parkme",
+  "reading": "Parkmi"
+ },
+ "internet": {
+  "term": "Internet",
+  "reading": "Internet"
+ },
+ "dashboard": {
+  "term": "Dashboard",
+  "reading": "Deshbord"
+ },
+ "uzairways": {
+  "term": "UzAirways",
+  "reading": "Uz-Eyrveys"
+ },
+ "ipad": {
+  "term": "iPad",
+  "reading": "aypad"
+ },
+ "id-karta": {
+  "term": "ID-karta",
+  "reading": "ay-di-karta"
+ },
+ "dns": {
+  "term": "DNS",
+  "reading": "di-en-es"
+ },
+ "usa": {
+  "term": "USA",
+  "reading": "yu-es-ey"
+ },
+ "smartwatch": {
+  "term": "smartwatch",
+  "reading": "smartvoch"
+ },
+ "academic": {
+  "term": "Academic",
+  "reading": "Akademik"
+ },
+ "uzum bank": {
+  "term": "Uzum Bank",
+  "reading": "Uzum Bank"
+ },
+ "express": {
+  "term": "Express",
+  "reading": "Ekspress"
+ },
+ "apteka.uz": {
+  "term": "Apteka.uz",
+  "reading": "Apteka-uz"
+ },
+ "windows 11": {
+  "term": "Windows 11",
+  "reading": "Vindovs o'n bir"
+ },
+ "outlook": {
+  "term": "Outlook",
+  "reading": "Autluk"
+ },
+ "story": {
+  "term": "story",
+  "reading": "stori"
+ },
+ "chevrolet lacetti": {
+  "term": "Chevrolet Lacetti",
+  "reading": "Shevrole Lasetti"
+ },
+ "mb/s": {
+  "term": "Mb/s",
+  "reading": "megabit"
+ },
+ "limit": {
+  "term": "limit",
+  "reading": "limit"
+ },
+ "security": {
+  "term": "Security",
+  "reading": "Sekyuriti"
+ },
+ "2-step verification": {
+  "term": "2-Step Verification",
+  "reading": "Tu-step verifikeyshn"
+ },
+ "smart parking": {
+  "term": "Smart Parking",
+  "reading": "Smart Parking"
+ },
+ "openai": {
+  "term": "OpenAI",
+  "reading": "Oupen-ey-ay"
+ },
+ "british council": {
+  "term": "British Council",
+  "reading": "British Kaunsil"
+ },
+ "ok": {
+  "term": "OK",
+  "reading": "okey"
+ },
+ "hotspot": {
+  "term": "hotspot",
+  "reading": "xot-spot"
+ },
+ "e-jarima": {
+  "term": "E-jarima",
+  "reading": "e-jarima"
+ },
+ "export to excel": {
+  "term": "Export to Excel",
+  "reading": "Eksport tu Eksel"
+ },
+ "paste special": {
+  "term": "Paste Special",
+  "reading": "Peyst Speshl"
+ },
+ "linked data": {
+  "term": "Linked Data",
+  "reading": "Linkd Deyta"
+ },
+ "z": {
+  "term": "Z",
+  "reading": "Zet"
+ },
+ "paste as picture": {
+  "term": "Paste as Picture",
+  "reading": "Peyst ez Pikcher"
+ },
+ "hyperlink": {
+  "term": "Hyperlink",
+  "reading": "Xayperlink"
+ },
+ "monitoring": {
+  "term": "Monitoring",
+  "reading": "monitoring"
+ },
+ "3d secure": {
+  "term": "3D Secure",
+  "reading": "tri-di sekyur"
+ },
+ "mb": {
+  "term": "MB",
+  "reading": "megabayt"
+ },
+ "direct": {
+  "term": "Direct",
+  "reading": "Dayrekt"
+ },
+ "presentation": {
+  "term": "presentation",
+  "reading": "prezentatsiya"
+ },
+ "power": {
+  "term": "Power",
+  "reading": "Pauer"
+ },
+ "android tv": {
+  "term": "Android TV",
+  "reading": "Android Ti-Vi"
+ },
+ "call center": {
+  "term": "call center",
+  "reading": "kol sentr"
+ },
+ "listening": {
+  "term": "Listening",
+  "reading": "lisning"
+ },
+ "reading": {
+  "term": "Reading",
+  "reading": "riding"
+ },
+ "google calendar": {
+  "term": "Google Calendar",
+  "reading": "gugl kalendar"
+ },
+ "post": {
+  "term": "POST",
+  "reading": "post"
+ },
+ "fetch": {
+  "term": "fetch",
+  "reading": "fech"
+ },
+ "request": {
+  "term": "request",
+  "reading": "rekvest"
+ },
+ "turkish airlines": {
+  "term": "Turkish Airlines",
+  "reading": "Tyorkish Eyrlayns"
+ },
+ "easypark": {
+  "term": "EasyPark",
+  "reading": "Izi Park"
+ },
+ "drive": {
+  "term": "Drive",
+  "reading": "Drayv"
+ },
+ "gpt-4": {
+  "term": "GPT-4",
+  "reading": "ji-pi-ti-to'rt"
+ },
+ "software": {
+  "term": "software",
+  "reading": "softver"
+ },
+ "vlookup": {
+  "term": "VLOOKUP",
+  "reading": "vi-lukap"
+ },
+ "xlookup": {
+  "term": "XLOOKUP",
+  "reading": "eks-lukap"
+ },
+ "endpoint": {
+  "term": "endpoint",
+  "reading": "endpoynt"
+ },
+ "table": {
+  "term": "table",
+  "reading": "teybl"
+ },
+ "for": {
+  "term": "for",
+  "reading": "for"
+ },
+ "tr": {
+  "term": "tr",
+  "reading": "ti-ar"
+ },
+ "td": {
+  "term": "td",
+  "reading": "ti-di"
+ },
+ "status": {
+  "term": "status",
+  "reading": "status"
+ },
+ "delete": {
+  "term": "Delete",
+  "reading": "dilit"
+ },
+ "chevrolet cobalt": {
+  "term": "Chevrolet Cobalt",
+  "reading": "Shevrole Kobalt"
+ },
+ "myparking": {
+  "term": "MyParking",
+  "reading": "Mayparking"
+ },
+ "video": {
+  "term": "video",
+  "reading": "video"
+ },
+ "draft": {
+  "term": "draft",
+  "reading": "draft"
+ },
+ "drafts": {
+  "term": "Drafts",
+  "reading": "Drafts"
+ },
+ "apteka": {
+  "term": "Apteka",
+  "reading": "Apteka"
+ },
+ "headset": {
+  "term": "headset",
+  "reading": "xedset"
+ },
+ "speaker": {
+  "term": "speaker",
+  "reading": "spiker"
+ },
+ "test audio": {
+  "term": "test audio",
+  "reading": "test audio"
+ },
+ "token": {
+  "term": "token",
+  "reading": "token"
+ },
+ "ms": {
+  "term": "ms",
+  "reading": "millisekund"
+ },
+ "f5": {
+  "term": "F5",
+  "reading": "ef-besh"
+ },
+ "cookies": {
+  "term": "cookies",
+  "reading": "kukis"
+ },
+ "task manager": {
+  "term": "Task Manager",
+  "reading": "Task Menejer"
+ },
+ "status code": {
+  "term": "status code",
+  "reading": "status kod"
+ },
+ "mute": {
+  "term": "Mute",
+  "reading": "Myut"
+ },
+ "google cloud": {
+  "term": "Google Cloud",
+  "reading": "Gugl Klaud"
+ },
+ "advanced data analysis": {
+  "term": "Advanced Data Analysis",
+  "reading": "Edvansd Deyta Enalisis"
+ },
+ "authenticator": {
+  "term": "Authenticator",
+  "reading": "Otentikeytor"
+ },
+ "offline": {
+  "term": "offline",
+  "reading": "offlayn"
+ },
+ "airdrop": {
+  "term": "AirDrop",
+  "reading": "Eyr-drop"
+ },
+ "two-step verification": {
+  "term": "two-step verification",
+  "reading": "tu-step verifikeyshn"
+ },
+ "spam": {
+  "term": "spam",
+  "reading": "spam"
+ },
+ "navigator": {
+  "term": "Navigator",
+  "reading": "Navigator"
+ },
+ "deepl": {
+  "term": "DeepL",
+  "reading": "Dip-el"
+ },
+ "photos": {
+  "term": "Photos",
+  "reading": "Fotos"
+ },
+ "optimize iphone storage": {
+  "term": "Optimize iPhone Storage",
+  "reading": "Optimayz Ayfon Storij"
+ },
+ "framework": {
+  "term": "framework",
+  "reading": "freymvork"
+ },
+ "div": {
+  "term": "div",
+  "reading": "div"
+ },
+ "hubspot": {
+  "term": "HubSpot",
+  "reading": "Xabspot"
+ },
+ "ctrl+c": {
+  "term": "Ctrl+C",
+  "reading": "kontrol-si"
+ },
+ "stories": {
+  "term": "Stories",
+  "reading": "Storis"
+ },
+ "slide": {
+  "term": "slide",
+  "reading": "slayd"
+ },
+ "template": {
+  "term": "template",
+  "reading": "templet"
+ },
+ "paste": {
+  "term": "Paste",
+  "reading": "Peyst"
+ },
+ "flash": {
+  "term": "Flash",
+  "reading": "Flesh"
+ },
+ "track id": {
+  "term": "Track ID",
+  "reading": "Trek ay-di"
+ },
+ "3ds": {
+  "term": "3DS",
+  "reading": "tri-di-es"
+ },
+ "headers": {
+  "term": "headers",
+  "reading": "heders"
+ },
+ "f12": {
+  "term": "F12",
+  "reading": "ef-o'n ikki"
+ },
+ "arc": {
+  "term": "ARC",
+  "reading": "Ey-Ar-Si"
+ },
+ "multitasking": {
+  "term": "multitasking",
+  "reading": "maltitasking"
+ },
+ "acrobat reader": {
+  "term": "Acrobat Reader",
+  "reading": "Akrobat Rider"
+ },
+ "chatpdf": {
+  "term": "ChatPDF",
+  "reading": "Chat-pe-de-ef"
+ },
+ "vba": {
+  "term": "VBA",
+  "reading": "vi-bi-ey"
+ },
+ "notion ai": {
+  "term": "Notion AI",
+  "reading": "Noushn ey-ay"
+ },
+ "pivottable": {
+  "term": "PivotTable",
+  "reading": "Pivot Teybl"
+ },
+ "up": {
+  "term": "Up",
+  "reading": "Ap"
+ },
+ "google meet": {
+  "term": "Google Meet",
+  "reading": "Gugl Mit"
+ },
+ "mp4": {
+  "term": "MP4",
+  "reading": "em-pi-to'rt"
+ },
+ "password": {
+  "term": "password",
+  "reading": "pasvord"
+ },
+ "aliexpress": {
+  "term": "AliExpress",
+  "reading": "Aliekspres"
+ },
+ "storage": {
+  "term": "storage",
+  "reading": "storej"
+ },
+ "sync": {
+  "term": "sync",
+  "reading": "sink"
+ },
+ "play market": {
+  "term": "Play Market",
+  "reading": "Pley Market"
+ },
+ "join audio": {
+  "term": "Join Audio",
+  "reading": "Joyn Audio"
+ },
+ "wi-fi or cellular data": {
+  "term": "Wi-Fi or Cellular Data",
+  "reading": "Vay-fay or Sellyular Deyta"
+ },
+ "call over internet": {
+  "term": "Call over Internet",
+  "reading": "Kol over Internet"
+ },
+ "localhost": {
+  "term": "localhost",
+  "reading": "lokalxost"
+ },
+ "pycharm": {
+  "term": "PyCharm",
+  "reading": "Paycharm"
+ },
+ "wpa2": {
+  "term": "WPA2",
+  "reading": "dabl-yu-pi-ey-ikki"
+ },
+ "jsondecodeerror": {
+  "term": "JSONDecodeError",
+  "reading": "Jeyson dikod error"
+ },
+ "status_code": {
+  "term": "status_code",
+  "reading": "status-kod"
+ },
+ "response": {
+  "term": "response",
+  "reading": "respons"
+ },
+ "print": {
+  "term": "print",
+  "reading": "print"
+ },
+ "gallery": {
+  "term": "Gallery",
+  "reading": "Galereya"
+ },
+ "free up space": {
+  "term": "Free up space",
+  "reading": "Fri ap speys"
+ },
+ "media quality": {
+  "term": "Media quality",
+  "reading": "Media kvoliti"
+ },
+ "upload at highest quality": {
+  "term": "Upload at highest quality",
+  "reading": "Apload et hayest kvoliti"
+ },
+ "cambridge": {
+  "term": "Cambridge",
+  "reading": "Kembrij"
+ },
+ "onedrive": {
+  "term": "OneDrive",
+  "reading": "VanDrayv"
+ },
+ "otg": {
+  "term": "OTG",
+  "reading": "o-ti-ji"
+ },
+ "parktashkent": {
+  "term": "ParkTashkent",
+  "reading": "Park Tashkent"
+ },
+ "reset": {
+  "term": "Reset",
+  "reading": "reset"
+ },
+ "hub": {
+  "term": "hub",
+  "reading": "xab"
+ },
+ "leads": {
+  "term": "Leads",
+  "reading": "Lids"
+ },
+ "percentage": {
+  "term": "Percentage",
+  "reading": "Persentij"
+ },
+ "countif": {
+  "term": "COUNTIF",
+  "reading": "Kauntif"
+ },
+ "number": {
+  "term": "Number",
+  "reading": "Namber"
+ },
+ "link data": {
+  "term": "Link Data",
+  "reading": "Link Deyta"
+ },
+ "cvv": {
+  "term": "CVV",
+  "reading": "si-vi-vi"
+ },
+ "cityparking": {
+  "term": "CityParking",
+  "reading": "Siti Parking"
+ },
+ "join": {
+  "term": "Join",
+  "reading": "Joyn"
+ },
+ "download": {
+  "term": "download",
+  "reading": "daunlod"
+ },
+ "wps office": {
+  "term": "WPS Office",
+  "reading": "dabl-yu-pi-es Offis"
+ },
+ "sonnet": {
+  "term": "Sonnet",
+  "reading": "Sonnet"
+ },
+ "perplexity": {
+  "term": "Perplexity",
+  "reading": "Perpleksiti"
+ },
+ "return": {
+  "term": "Return",
+  "reading": "Ritern"
+ },
+ "play": {
+  "term": "Play",
+  "reading": "Pley"
+ },
+ "business": {
+  "term": "Business",
+  "reading": "Biznes"
+ },
+ "microsoft copilot": {
+  "term": "Microsoft Copilot",
+  "reading": "Maykrosoft Kopaylot"
+ },
+ "google play store": {
+  "term": "Google Play Store",
+  "reading": "Gugl Pley Stor"
+ },
+ "tashkent city": {
+  "term": "Tashkent City",
+  "reading": "Toshkent Siti"
+ },
+ "parkapp": {
+  "term": "ParkApp",
+  "reading": "Park-Ap"
+ },
+ "header": {
+  "term": "header",
+  "reading": "heder"
+ },
+ "dom": {
+  "term": "DOM",
+  "reading": "dom"
+ },
+ "chatgpt plus": {
+  "term": "ChatGPT Plus",
+  "reading": "Chat-ji-pi-ti Plas"
+ },
+ "hallucination": {
+  "term": "hallucination",
+  "reading": "xalyusineyshn"
+ },
+ "install": {
+  "term": "install",
+  "reading": "instol"
+ },
+ "wireless password": {
+  "term": "Wireless Password",
+  "reading": "vayrles pasvord"
+ },
+ "dual-band": {
+  "term": "dual-band",
+  "reading": "dyual-bend"
+ },
+ "sticker": {
+  "term": "sticker",
+  "reading": "stiker"
+ },
+ "admin panel": {
+  "term": "admin panel",
+  "reading": "admin panel"
+ },
+ "tab": {
+  "term": "tab",
+  "reading": "tab"
+ },
+ "remote control": {
+  "term": "Remote Control",
+  "reading": "Rimout Kontrol"
+ },
+ "playstation": {
+  "term": "PlayStation",
+  "reading": "Pleysteyshn"
+ },
+ "cors": {
+  "term": "CORS",
+  "reading": "kors"
+ },
+ "flask-cors": {
+  "term": "flask-cors",
+  "reading": "flask-kors"
+ },
+ "devtools": {
+  "term": "DevTools",
+  "reading": "Dev-tuls"
+ },
+ "console": {
+  "term": "Console",
+  "reading": "Konsol"
+ },
+ "network": {
+  "term": "Network",
+  "reading": "Netvork"
+ },
+ "huawei": {
+  "term": "Huawei",
+  "reading": "Xuavey"
+ },
+ "medcheck": {
+  "term": "MedCheck",
+  "reading": "Med-Chek"
+ },
+ "arzonapteka": {
+  "term": "ArzonApteka",
+  "reading": "Arzon-Apteka"
+ },
+ "insert": {
+  "term": "Insert",
+  "reading": "Insert"
+ },
+ "png": {
+  "term": "PNG",
+  "reading": "pi-en-ji"
+ },
+ "tether": {
+  "term": "Tether",
+  "reading": "tezer"
+ },
+ "wps": {
+  "term": "WPS",
+  "reading": "dabl-yu-pi-es"
+ },
+ "google gemini": {
+  "term": "Google Gemini",
+  "reading": "Gugl Jemini"
+ },
+ "index.html": {
+  "term": "index.html",
+  "reading": "indeks nuqta eych-ti-em-el"
+ },
+ "lead": {
+  "term": "lead",
+  "reading": "lid"
+ },
+ "touch id": {
+  "term": "Touch ID",
+  "reading": "Tach Ay-Di"
+ },
+ "data": {
+  "term": "Data",
+  "reading": "Deyta"
+ },
+ "filter": {
+  "term": "Filter",
+  "reading": "Filtr"
+ },
+ "ctrl+v": {
+  "term": "Ctrl+V",
+  "reading": "kontrol-vi"
+ },
+ "markdown": {
+  "term": "Markdown",
+  "reading": "Markdaun"
+ },
+ "hdmi-cec": {
+  "term": "HDMI-CEC",
+  "reading": "eych-di-em-ay-si-i-si"
+ },
+ "pnr": {
+  "term": "PNR",
+  "reading": "pi-en-ar"
+ },
+ "iata": {
+  "term": "IATA",
+  "reading": "Iata"
+ },
+ "chevrolet onix": {
+  "term": "Chevrolet Onix",
+  "reading": "Shevrole Oniks"
+ },
+ "cloudflare": {
+  "term": "Cloudflare",
+  "reading": "Klaudfleyr"
+ },
+ "library": {
+  "term": "library",
+  "reading": "laybrari"
+ },
+ "rest": {
+  "term": "REST",
+  "reading": "rest"
+ },
+ "django": {
+  "term": "Django",
+  "reading": "Jango"
+ },
+ "mbit/s": {
+  "term": "Mbit/s",
+  "reading": "megabit"
+ },
+ "apps": {
+  "term": "Apps",
+  "reading": "Epps"
+ },
+ "nike": {
+  "term": "Nike",
+  "reading": "Nayk"
+ },
+ "germany": {
+  "term": "Germany",
+  "reading": "Jermani"
+ },
+ "disconnect": {
+  "term": "Disconnect",
+  "reading": "Diskonekt"
+ },
+ "reload": {
+  "term": "Reload",
+  "reading": "Riloud"
+ },
+ "incognito": {
+  "term": "incognito",
+  "reading": "inkognito"
+ },
+ "pivot table": {
+  "term": "Pivot Table",
+  "reading": "Pivot Teybl"
+ },
+ "utf-8": {
+  "term": "UTF-8",
+  "reading": "yu-ti-ef sakkiz"
+ },
+ "keynote": {
+  "term": "Keynote",
+  "reading": "Kiynout"
+ },
+ "beginner": {
+  "term": "Beginner",
+  "reading": "biginner"
+ },
+ "back up & sync": {
+  "term": "Back up & sync",
+  "reading": "Bek ap end sink"
+ },
+ "ookla": {
+  "term": "Ookla",
+  "reading": "Ukla"
+ },
+ "hdmi 1": {
+  "term": "HDMI 1",
+  "reading": "Eych-di-em-ay bir"
+ },
+ "call-center": {
+  "term": "Call-center",
+  "reading": "kol-sentr"
+ },
+ "3d-secure": {
+  "term": "3D-Secure",
+  "reading": "tri-di-sekyur"
+ },
+ "low-cost": {
+  "term": "low-cost",
+  "reading": "lou-kost"
+ },
+ "economy class": {
+  "term": "economy class",
+  "reading": "ekonomi klass"
+ },
+ "google scholar": {
+  "term": "Google Scholar",
+  "reading": "Gugl Skolar"
+ },
+ "voice mode": {
+  "term": "Voice Mode",
+  "reading": "Voys Mod"
+ },
+ "slash": {
+  "term": "slash",
+  "reading": "slesh"
+ },
+ "wallet": {
+  "term": "Wallet",
+  "reading": "Vollet"
+ },
+ "notebooklm": {
+  "term": "NotebookLM",
+  "reading": "noutbuk-el-em"
+ },
+ "anki": {
+  "term": "Anki",
+  "reading": "Anki"
+ },
+ "quizlet": {
+  "term": "Quizlet",
+  "reading": "Kvizlet"
+ },
+ "tv box": {
+  "term": "TV Box",
+  "reading": "Ti-Vi Boks"
+ },
+ "apple tv": {
+  "term": "Apple TV",
+  "reading": "Epl Ti-Vi"
+ },
+ "hdcp": {
+  "term": "HDCP",
+  "reading": "eych-di-si-pi"
+ },
+ "share": {
+  "term": "Share",
+  "reading": "Sher"
+ },
+ "smart watch": {
+  "term": "smart watch",
+  "reading": "smart voch"
+ },
+ "uz": {
+  "term": "UZ",
+  "reading": "uz"
+ },
+ "screenshot": {
+  "term": "screenshot",
+  "reading": "skrinshot"
+ },
+ "lightning": {
+  "term": "Lightning",
+  "reading": "Laytning"
+ },
+ "type-c": {
+  "term": "Type-C",
+  "reading": "Tayp-si"
+ },
+ "files": {
+  "term": "Files",
+  "reading": "Fayls"
+ },
+ "http": {
+  "term": "HTTP",
+  "reading": "eych-ti-ti-pi"
+ },
+ "bbc": {
+  "term": "BBC",
+  "reading": "bi-bi-si"
+ },
+ "gentra": {
+  "term": "Gentra",
+  "reading": "Jentra"
+ },
+ "idle": {
+  "term": "IDLE",
+  "reading": "Aydil"
+ },
+ "flash drive": {
+  "term": "flash drive",
+  "reading": "flesh drayv"
+ },
+ "fayl": {
+  "term": "Fayl",
+  "reading": "Fayl"
+ },
+ "eksport": {
+  "term": "Eksport",
+  "reading": "Eksport"
+ },
+ "yuborish": {
+  "term": "Yuborish",
+  "reading": "Yuborish"
+ },
+ "waze": {
+  "term": "Waze",
+  "reading": "Veyz"
+ },
+ "intermediate": {
+  "term": "Intermediate",
+  "reading": "intermidiet"
+ },
+ "ultra hd": {
+  "term": "Ultra HD",
+  "reading": "Ultra Eych-Di"
+ },
+ "corsmiddleware": {
+  "term": "CORSMiddleware",
+  "reading": "kors-midlver"
+ },
+ "tag": {
+  "term": "tag",
+  "reading": "teg"
+ },
+ "code": {
+  "term": "code",
+  "reading": "kod"
+ },
+ "telegram premium": {
+  "term": "Telegram Premium",
+  "reading": "Telegram Premiyum"
+ },
+ "creator": {
+  "term": "Creator",
+  "reading": "Krieytor"
+ },
+ "quick replies": {
+  "term": "Quick Replies",
+  "reading": "Kvik Riplays"
+ },
+ "smartpark": {
+  "term": "SmartPark",
+  "reading": "Smartpark"
+ },
+ "megabit": {
+  "term": "megabit",
+  "reading": "megabit"
+ },
+ "kpi": {
+  "term": "KPI",
+  "reading": "key-pi-ay"
+ },
+ "space": {
+  "term": "space",
+  "reading": "speys"
+ },
+ "germaniya": {
+  "term": "Germaniya",
+  "reading": "Germaniya"
+ },
+ "frankfurt": {
+  "term": "Frankfurt",
+  "reading": "Frankfurt"
+ },
+ "carpay": {
+  "term": "CarPay",
+  "reading": "Karpay"
+ },
+ "form": {
+  "term": "Form",
+  "reading": "Form"
+ },
+ "roaming": {
+  "term": "Roaming",
+  "reading": "Rouming"
+ },
+ "yandex navigator": {
+  "term": "Yandex Navigator",
+  "reading": "Yandeks Navigator"
+ },
+ "key": {
+  "term": "key",
+  "reading": "kiy"
+ },
+ "shift": {
+  "term": "Shift",
+  "reading": "Shift"
+ },
+ "l": {
+  "term": "L",
+  "reading": "El"
+ },
+ "keep source formatting": {
+  "term": "Keep Source Formatting",
+  "reading": "Kip Sors Formetting"
+ },
+ "city mall": {
+  "term": "City Mall",
+  "reading": "Siti Mol"
+ },
+ "ekonom": {
+  "term": "Ekonom",
+  "reading": "Ekonom"
+ },
+ "coursera": {
+  "term": "Coursera",
+  "reading": "Kursera"
+ },
+ "edx": {
+  "term": "edX",
+  "reading": "ed-eks"
+ },
+ "econom": {
+  "term": "Econom",
+  "reading": "Ekonom"
+ },
+ "bullet point": {
+  "term": "bullet point",
+  "reading": "bullet-poynt"
+ },
+ "forbidden": {
+  "term": "Forbidden",
+  "reading": "forbidden"
+ },
+ "meeting id": {
+  "term": "Meeting ID",
+  "reading": "Miting Ay-Di"
+ },
+ "passcode": {
+  "term": "passcode",
+  "reading": "paskod"
+ },
+ "chart": {
+  "term": "Chart",
+  "reading": "Chart"
+ },
+ "palette": {
+  "term": "Palette",
+  "reading": "Palet"
+ },
+ "sumif": {
+  "term": "SUMIF",
+  "reading": "sam-if"
+ },
+ "google prompt": {
+  "term": "Google Prompt",
+  "reading": "Gugl Promt"
+ },
+ "defender": {
+  "term": "Defender",
+  "reading": "Defender"
+ },
+ "privacy": {
+  "term": "Privacy",
+  "reading": "Prayvasi"
+ },
+ "chatgpt-4o": {
+  "term": "ChatGPT-4o",
+  "reading": "Chet-ji-pi-ti to'rt-o"
+ },
+ "mock ielts": {
+  "term": "Mock IELTS",
+  "reading": "Mok ayelts"
+ },
+ "restart": {
+  "term": "restart",
+  "reading": "restart"
+ },
+ "text to columns": {
+  "term": "Text to Columns",
+  "reading": "Tekst tu kolums"
+ },
+ "native speaker": {
+  "term": "native speaker",
+  "reading": "neytiv spiker"
+ },
+ "microsoft 365 copilot": {
+  "term": "Microsoft 365 Copilot",
+  "reading": "Maykrosoft uch yuz oltmish besh Kopaylot"
+ },
+ "live tracking": {
+  "term": "Live Tracking",
+  "reading": "Layv Treking"
+ },
+ "screen time": {
+  "term": "Screen Time",
+  "reading": "Skrin Taym"
+ },
+ "go": {
+  "term": "Go",
+  "reading": "Gou"
+ },
+ "hdr": {
+  "term": "HDR",
+  "reading": "Eych-Di-Ar"
+ },
+ "pvz": {
+  "term": "PVZ",
+  "reading": "pe-ve-ze"
+ },
+ "web": {
+  "term": "web",
+  "reading": "veb"
+ },
+ "api key": {
+  "term": "API key",
+  "reading": "ey-pi-ay kiy"
+ },
+ "medplus": {
+  "term": "MedPlus",
+  "reading": "Medplyus"
+ },
+ "smart cleaner": {
+  "term": "Smart Cleaner",
+  "reading": "Smart Kliner"
+ },
+ "expressvpn": {
+  "term": "ExpressVPN",
+  "reading": "Ekspress-vi-pi-en"
+ },
+ "openweathermap": {
+  "term": "OpenWeatherMap",
+  "reading": "Openvezermep"
+ },
+ "memrise": {
+  "term": "Memrise",
+  "reading": "Memrayz"
+ },
+ "online course": {
+  "term": "online course",
+  "reading": "onlayn kurs"
+ },
+ "preply": {
+  "term": "Preply",
+  "reading": "Prepli"
+ },
+ "cambly": {
+  "term": "Cambly",
+  "reading": "Kembli"
+ },
+ "chats": {
+  "term": "Chats",
+  "reading": "Chats"
+ },
+ "media visibility": {
+  "term": "Media visibility",
+  "reading": "Media vizibiliti"
+ },
+ "media": {
+  "term": "media",
+  "reading": "media"
+ },
+ "openweather": {
+  "term": "OpenWeather",
+  "reading": "Openvezer"
+ },
+ "plugin": {
+  "term": "plugin",
+  "reading": "plagin"
+ },
+ "updates": {
+  "term": "updates",
+  "reading": "apdeyts"
+ },
+ "atm": {
+  "term": "ATM",
+  "reading": "ey-ti-em"
+ },
+ "google tv": {
+  "term": "Google TV",
+  "reading": "Gugl ti-vi"
+ },
+ "whoer.net": {
+  "term": "whoer.net",
+  "reading": "xuer nuqta net"
+ },
+ "dall-e": {
+  "term": "DALL-E",
+  "reading": "Dal-i"
+ },
+ "run": {
+  "term": "Run",
+  "reading": "Ran"
+ },
+ "google sheets": {
+  "term": "Google Sheets",
+  "reading": "Gugl Shits"
+ },
+ "warp": {
+  "term": "WARP",
+  "reading": "Varp"
+ },
+ "paynet": {
+  "term": "Paynet",
+  "reading": "Paynet"
+ },
+ "flashcard": {
+  "term": "flashcard",
+  "reading": "fleshkard"
+ },
+ "esc": {
+  "term": "Esc",
+  "reading": "Eskeyp"
+ },
+ "exit": {
+  "term": "Exit",
+  "reading": "Eksit"
+ },
+ "mobile banking": {
+  "term": "Mobile banking",
+  "reading": "Mobayl banking"
+ },
+ "google account": {
+  "term": "Google Account",
+  "reading": "Gugl Akkaunt"
+ },
+ "radar": {
+  "term": "radar",
+  "reading": "radar"
+ },
+ "egov": {
+  "term": "eGov",
+  "reading": "ye-gov"
+ },
+ "km/h": {
+  "term": "km/h",
+  "reading": "kilometr-soat"
+ },
+ "google pay": {
+  "term": "Google Pay",
+  "reading": "Gugl Pey"
+ },
+ "xps": {
+  "term": "XPS",
+  "reading": "eks-pi-es"
+ },
+ "shadowing": {
+  "term": "shadowing",
+  "reading": "shedouing"
+ },
+ "trim": {
+  "term": "TRIM",
+  "reading": "trim"
+ },
+ "microsoft office": {
+  "term": "Microsoft Office",
+  "reading": "Maykrosoft Ofis"
+ },
+ "paste options": {
+  "term": "Paste Options",
+  "reading": "Peyst Opshnz"
+ },
+ "create pdf": {
+  "term": "Create PDF",
+  "reading": "Krieyt pe-de-ef"
+ },
+ "air samarkand": {
+  "term": "Air Samarkand",
+  "reading": "Eyr Samarqand"
+ },
+ "p": {
+  "term": "P",
+  "reading": "pi"
+ },
+ "duplicate": {
+  "term": "Duplicate",
+  "reading": "Dyuplikeyt"
+ },
+ "e-gov": {
+  "term": "e-Gov",
+  "reading": "e-gov"
+ },
+ "syntax error": {
+  "term": "syntax error",
+  "reading": "sintaks error"
+ },
+ "e-commerce": {
+  "term": "e-commerce",
+  "reading": "i-kommers"
+ },
+ "parkona": {
+  "term": "Parkona",
+  "reading": "Parkona"
+ },
+ "notepad": {
+  "term": "Notepad",
+  "reading": "Noutpad"
+ },
+ "parking app": {
+  "term": "parking app",
+  "reading": "parking ep"
+ },
+ "philips": {
+  "term": "Philips",
+  "reading": "Filips"
+ },
+ "requests.get": {
+  "term": "requests.get",
+  "reading": "rekvests dot get"
+ },
+ "cvc": {
+  "term": "CVC",
+  "reading": "si-vi-si"
+ },
+ "yhxbb": {
+  "term": "YHXBB",
+  "reading": "ye-ha-xa-be-be"
+ },
+ "s": {
+  "term": "S",
+  "reading": "es"
+ },
+ "back": {
+  "term": "Back",
+  "reading": "Bek"
+ },
+ "grammarly": {
+  "term": "Grammarly",
+  "reading": "Grammarli"
+ },
+ "storage and data": {
+  "term": "Storage and Data",
+  "reading": "Storij end Deyta"
+ },
+ "comfort plus": {
+  "term": "Comfort Plus",
+  "reading": "Komfort Plyus"
+ },
+ "pre-ielts": {
+  "term": "pre-IELTS",
+  "reading": "pri-ayelts"
+ },
+ "windows update": {
+  "term": "Windows Update",
+  "reading": "Vindovs Apdeyt"
+ },
+ "push notification": {
+  "term": "push notification",
+  "reading": "push notifikeyshn"
+ },
+ "chat backup": {
+  "term": "Chat Backup",
+  "reading": "Chat Bekap"
+ },
+ "magic": {
+  "term": "Magic",
+  "reading": "mejik"
+ },
+ "dicom": {
+  "term": "DICOM",
+  "reading": "daykom"
+ },
+ "widget": {
+  "term": "widget",
+  "reading": "vidjet"
+ },
+ "menu": {
+  "term": "Menu",
+  "reading": "Menyu"
+ },
+ "import": {
+  "term": "Import",
+  "reading": "Import"
+ },
+ "timeout": {
+  "term": "timeout",
+  "reading": "taymaut"
+ },
+ "yandex plus": {
+  "term": "Yandex Plus",
+  "reading": "Yandeks Plyus"
+ },
+ "flights": {
+  "term": "Flights",
+  "reading": "Flayts"
+ },
+ "booking": {
+  "term": "Booking",
+  "reading": "Buking"
+ },
+ "hdmi 2": {
+  "term": "HDMI 2",
+  "reading": "eych-di-em-ay ikki"
+ },
+ "fintech": {
+  "term": "Fintech",
+  "reading": "Fintex"
+ },
+ "consensus": {
+  "term": "Consensus",
+  "reading": "Konsensus"
+ },
+ "doi": {
+  "term": "DOI",
+  "reading": "di-o-ay"
+ },
+ "profile": {
+  "term": "Profile",
+  "reading": "profayl"
+ },
+ "mock exam": {
+  "term": "Mock exam",
+  "reading": "mok ekzam"
+ },
+ "google classroom": {
+  "term": "Google Classroom",
+  "reading": "gugl klasrum"
+ },
+ "ypx": {
+  "term": "YPX",
+  "reading": "ye-pe-xa"
+ },
+ "docs": {
+  "term": "Docs",
+  "reading": "Doks"
+ },
+ "mib": {
+  "term": "MIB",
+  "reading": "Mib"
+ },
+ "click-premium": {
+  "term": "Click-Premium",
+  "reading": "Klik-Premiyum"
+ },
+ "card to card": {
+  "term": "Card to Card",
+  "reading": "kard tu kard"
+ },
+ "site": {
+  "term": "site",
+  "reading": "sayt"
+ },
+ "eco": {
+  "term": "Eco",
+  "reading": "Eko"
+ },
+ "push-notification": {
+  "term": "Push-notification",
+  "reading": "push-notifikeyshn"
+ },
+ "unauthorized": {
+  "term": "Unauthorized",
+  "reading": "anotorayzd"
+ },
+ "google assistant": {
+  "term": "Google Assistant",
+  "reading": "Gugl Asistent"
+ },
+ "connect": {
+  "term": "Connect",
+  "reading": "Konnekt"
+ },
+ "hz": {
+  "term": "Hz",
+  "reading": "gers"
+ },
+ "clear entire cache": {
+  "term": "Clear Entire Cache",
+  "reading": "Klier Intayer Kesh"
+ },
+ "gigabayt": {
+  "term": "gigabayt",
+  "reading": "gigabayt"
+ },
+ "bitrix": {
+  "term": "Bitrix",
+  "reading": "Bitriks"
+ },
+ "clear telegram cache": {
+  "term": "Clear Telegram Cache",
+  "reading": "Klir Telegram Kesh"
+ },
+ "tws": {
+  "term": "TWS",
+  "reading": "ti-dabl-yu-es"
+ },
+ "file transfer": {
+  "term": "File Transfer",
+  "reading": "Fayl Transfer"
+ },
+ "recently deleted": {
+  "term": "Recently Deleted",
+  "reading": "Risntli Dilitid"
+ },
+ "google play services": {
+  "term": "Google Play Services",
+  "reading": "Gugl Pley Servisiz"
+ },
+ "qr-scanner": {
+  "term": "QR-scanner",
+  "reading": "kyu-ar skaner"
+ },
+ "dolby atmos": {
+  "term": "Dolby Atmos",
+  "reading": "Dolbi Atmos"
+ },
+ "2.4ghz": {
+  "term": "2.4GHz",
+  "reading": "ikki butun to'rt gigagers"
+ },
+ "5ghz": {
+  "term": "5GHz",
+  "reading": "besh gigagers"
+ },
+ "icloud photos": {
+  "term": "iCloud Photos",
+  "reading": "Ayklaud Fotos"
+ },
+ "adobe": {
+  "term": "Adobe",
+  "reading": "Edobi"
+ },
+ "zip": {
+  "term": "ZIP",
+  "reading": "zip"
+ },
+ "data saver": {
+  "term": "Data Saver",
+  "reading": "Deyta seyver"
+ },
+ "cellular data": {
+  "term": "Cellular Data",
+  "reading": "Selyular deyta"
+ },
+ "a": {
+  "term": "A",
+  "reading": "a"
+ },
+ "b": {
+  "term": "B",
+  "reading": "be"
+ },
+ "smart remote": {
+  "term": "Smart Remote",
+  "reading": "smart rimout"
+ },
+ "cdn": {
+  "term": "CDN",
+  "reading": "si-di-en"
+ },
+ "server error": {
+  "term": "Server Error",
+  "reading": "server eror"
+ },
+ "deals": {
+  "term": "Deals",
+  "reading": "Dils"
+ },
+ "paste link": {
+  "term": "Paste Link",
+  "reading": "Peyst Link"
+ },
+ "flex": {
+  "term": "Flex",
+  "reading": "Fleks"
+ },
+ "parknav": {
+  "term": "Parknav",
+  "reading": "Parknav"
+ },
+ "galereya": {
+  "term": "galereya",
+  "reading": "galereya"
+ },
+ "megabayt": {
+  "term": "megabayt",
+  "reading": "megabayt"
+ },
+ "yhq": {
+  "term": "YHQ",
+  "reading": "ye-ha-qa"
+ },
+ "skyscanner": {
+  "term": "Skyscanner",
+  "reading": "Skayskanner"
+ },
+ "channel": {
+  "term": "channel",
+  "reading": "chennel"
+ },
+ "courier": {
+  "term": "courier",
+  "reading": "kuryer"
+ },
+ "breakout room": {
+  "term": "breakout room",
+  "reading": "breykaut rum"
+ },
+ "optimize storage": {
+  "term": "Optimize Storage",
+  "reading": "Optimayz Storej"
+ },
+ "enterprise": {
+  "term": "Enterprise",
+  "reading": "Enterprayz"
+ },
+ "adobe acrobat": {
+  "term": "Adobe Acrobat",
+  "reading": "Edobi Akrobat"
+ },
+ "audiobook": {
+  "term": "audiobook",
+  "reading": "audiobuk"
+ },
+ "turnitin": {
+  "term": "Turnitin",
+  "reading": "Tyornitin"
+ },
+ "index": {
+  "term": "INDEX",
+  "reading": "indeks"
+ },
+ "b1": {
+  "term": "B1",
+  "reading": "bi-bir"
+ },
+ "scholar": {
+  "term": "Scholar",
+  "reading": "Skolar"
+ },
+ "wan": {
+  "term": "WAN",
+  "reading": "van"
+ },
+ "location services": {
+  "term": "Location Services",
+  "reading": "Lokeyshn Servisez"
+ },
+ "parksmart": {
+  "term": "Parksmart",
+  "reading": "Parksmart"
+ },
+ "ftth": {
+  "term": "FTTH",
+  "reading": "ef-ti-ti-eych"
+ },
+ "office": {
+  "term": "Office",
+  "reading": "Ofis"
+ },
+ "pie chart": {
+  "term": "pie chart",
+  "reading": "pay chart"
+ },
+ "trash": {
+  "term": "Trash",
+  "reading": "Tresh"
+ },
+ "trend": {
+  "term": "trend",
+  "reading": "trend"
+ },
+ "pair": {
+  "term": "pair",
+  "reading": "peyr"
+ },
+ "magic design": {
+  "term": "Magic Design",
+  "reading": "Mejik Dizayn"
+ },
+ "call": {
+  "term": "Call",
+  "reading": "Kol"
+ },
+ "support": {
+  "term": "Support",
+  "reading": "Sapport"
+ },
+ "tashkent parking": {
+  "term": "Tashkent Parking",
+  "reading": "Toshkent Parking"
+ },
+ "forward": {
+  "term": "Forward",
+  "reading": "Forvard"
+ },
+ "quick share": {
+  "term": "Quick Share",
+  "reading": "Kvik Sher"
+ },
+ "send": {
+  "term": "Send",
+  "reading": "Send"
+ },
+ "flash-disk": {
+  "term": "flash-disk",
+  "reading": "flesh-disk"
+ },
+ "mac": {
+  "term": "Mac",
+  "reading": "Mak"
+ },
+ "dcim": {
+  "term": "DCIM",
+  "reading": "di-si-ay-em"
+ },
+ "route": {
+  "term": "route",
+  "reading": "raut"
+ },
+ "render": {
+  "term": "render",
+  "reading": "render"
+ },
+ "files by google": {
+  "term": "Files by Google",
+  "reading": "Fayls bay Gugl"
+ },
+ "ocr": {
+  "term": "OCR",
+  "reading": "o-si-ar"
+ },
+ "search": {
+  "term": "Search",
+  "reading": "Serch"
+ },
+ "wireguard": {
+  "term": "WireGuard",
+  "reading": "Vayergard"
+ },
+ "original quality": {
+  "term": "Original quality",
+  "reading": "Orijinal kvaliti"
+ },
+ "anker": {
+  "term": "Anker",
+  "reading": "Anker"
+ },
+ "k": {
+  "term": "K",
+  "reading": "ming"
+ },
+ "air fryer": {
+  "term": "air fryer",
+  "reading": "eyr frayer"
+ },
+ "copy link": {
+  "term": "Copy link",
+  "reading": "Kopi link"
+ },
+ "convert to number": {
+  "term": "Convert to Number",
+  "reading": "Konvert tu Namber"
+ },
+ "saved messages": {
+  "term": "Saved Messages",
+  "reading": "Seyvd Mesejiz"
+ },
+ "general english": {
+  "term": "General English",
+  "reading": "Jeneral Inglish"
+ },
+ "c": {
+  "term": "C",
+  "reading": "si"
+ },
+ "pop-up": {
+  "term": "pop-up",
+  "reading": "pop-ap"
+ },
+ "inbox": {
+  "term": "inbox",
+  "reading": "inboks"
+ },
+ "bootstrap": {
+  "term": "Bootstrap",
+  "reading": "Butstrap"
+ },
+ "babbel": {
+  "term": "Babbel",
+  "reading": "Babbel"
+ },
+ "baseus": {
+  "term": "Baseus",
+  "reading": "Bazeus"
+ },
+ "power bank": {
+  "term": "power bank",
+  "reading": "pauer bank"
+ },
+ "proton vpn": {
+  "term": "Proton VPN",
+  "reading": "Proton vi-pi-en"
+ },
+ "uzum tezkor": {
+  "term": "Uzum Tezkor",
+  "reading": "Uzum Tezkor"
+ },
+ "super": {
+  "term": "Super",
+  "reading": "Super"
+ },
+ "g": {
+  "term": "G",
+  "reading": "ji"
+ },
+ "traffic": {
+  "term": "traffic",
+  "reading": "trafik"
+ },
+ "format": {
+  "term": "Format",
+  "reading": "Format"
+ },
+ "noutbuk": {
+  "term": "noutbuk",
+  "reading": "noutbuk"
+ },
+ "smartmed": {
+  "term": "SmartMed",
+  "reading": "Smart-Med"
+ },
+ "parkmobile": {
+  "term": "ParkMobile",
+  "reading": "Parkmobayl"
+ },
+ "protonvpn": {
+  "term": "ProtonVPN",
+  "reading": "Proton vi-pi-en"
+ },
+ "cloud storage": {
+  "term": "cloud storage",
+  "reading": "klaud storij"
+ },
+ "refresh": {
+  "term": "Refresh",
+  "reading": "Rifresh"
+ },
+ "smart hub": {
+  "term": "Smart Hub",
+  "reading": "Smart Xab"
+ },
+ "uhd": {
+  "term": "UHD",
+  "reading": "Yu-Eych-Di"
+ },
+ "uzonline": {
+  "term": "Uzonline",
+  "reading": "Uzonlayn"
+ },
+ "whoer": {
+  "term": "Whoer",
+  "reading": "Xuer"
+ },
+ "comfort+": {
+  "term": "Comfort+",
+  "reading": "Komfort plyus"
+ },
+ "data usage and media quality": {
+  "term": "Data usage and media quality",
+  "reading": "Deyta yusij end media kvaliti"
+ },
+ "edge": {
+  "term": "Edge",
+  "reading": "Ej"
+ },
+ "billing": {
+  "term": "billing",
+  "reading": "billing"
+ },
+ "keenetic": {
+  "term": "Keenetic",
+  "reading": "Kinetik"
+ },
+ "dictionary": {
+  "term": "dictionary",
+  "reading": "dikshonari"
+ },
+ "personal hotspot": {
+  "term": "Personal Hotspot",
+  "reading": "personal xotspot"
+ },
+ "click-pass": {
+  "term": "Click-Pass",
+  "reading": "Klik-Pas"
+ },
+ "background": {
+  "term": "background",
+  "reading": "bekgraund"
+ },
+ "icloud+": {
+  "term": "iCloud+",
+  "reading": "Ayklaud plyus"
+ },
+ "f-string": {
+  "term": "f-string",
+  "reading": "ef-string"
+ },
+ "keyerror": {
+  "term": "KeyError",
+  "reading": "ki-error"
+ },
+ "two-factor authentication": {
+  "term": "two-factor authentication",
+  "reading": "tu-faktor otentikeyshn"
+ },
+ "gigabyte": {
+  "term": "gigabyte",
+  "reading": "gigabayt"
+ },
+ "hard drive": {
+  "term": "hard drive",
+  "reading": "xard drayv"
+ },
+ "microsoft 365": {
+  "term": "Microsoft 365",
+  "reading": "Maykrosoft uch yuz oltmish besh"
+ },
+ "save as": {
+  "term": "Save As",
+  "reading": "Seyv ez"
+ },
+ "pon": {
+  "term": "PON",
+  "reading": "pon"
+ },
+ "notes": {
+  "term": "Notes",
+  "reading": "Nouts"
+ },
+ "streak freeze": {
+  "term": "Streak Freeze",
+  "reading": "Strik Friz"
+ },
+ "gigagers": {
+  "term": "Gigagers",
+  "reading": "Gigagers"
+ },
+ "smart": {
+  "term": "Smart",
+  "reading": "Smart"
+ },
+ "hujjatlar": {
+  "term": "Hujjatlar",
+  "reading": "Hujjatlar"
+ },
+ "uteka": {
+  "term": "Uteka",
+  "reading": "Uteka"
+ },
+ "brauzer": {
+  "term": "brauzer",
+  "reading": "brauzer"
+ },
+ "gopharm": {
+  "term": "GoPharm",
+  "reading": "Gofarm"
+ },
+ "profil": {
+  "term": "profil",
+  "reading": "profil"
+ },
+ "bbc learning english": {
+  "term": "BBC Learning English",
+  "reading": "bi-bi-si Lerning Inglish"
+ },
+ "earbuds": {
+  "term": "earbuds",
+  "reading": "irbads"
+ },
+ "photo": {
+  "term": "photo",
+  "reading": "foto"
+ },
+ "wifi": {
+  "term": "WiFi",
+  "reading": "Vay-Fay"
+ },
+ "unmute": {
+  "term": "Unmute",
+  "reading": "Anmyut"
+ },
+ "off": {
+  "term": "off",
+  "reading": "of"
+ },
+ "placement test": {
+  "term": "Placement Test",
+  "reading": "Pleysment Test"
+ },
+ "promo code": {
+  "term": "promo code",
+  "reading": "promokod"
+ },
+ "tracker": {
+  "term": "tracker",
+  "reading": "trekker"
+ },
+ "click-hamyon": {
+  "term": "Click-hamyon",
+  "reading": "Klik-hamyon"
+ },
+ "stylus": {
+  "term": "stylus",
+  "reading": "stilus"
+ },
+ "modem": {
+  "term": "modem",
+  "reading": "modem"
+ },
+ "data controls": {
+  "term": "Data Controls",
+  "reading": "Deyta Kontrols"
+ },
+ "band": {
+  "term": "band",
+  "reading": "bend"
+ },
+ "usb-c": {
+  "term": "USB-C",
+  "reading": "yu-es-bi-si"
+ },
+ "captcha": {
+  "term": "CAPTCHA",
+  "reading": "kapcha"
+ },
+ "fps": {
+  "term": "fps",
+  "reading": "ef-pi-es"
+ },
+ "hashtag": {
+  "term": "hashtag",
+  "reading": "xeshteg"
+ },
+ "summary": {
+  "term": "summary",
+  "reading": "sammari"
+ },
+ "user-agent": {
+  "term": "User-Agent",
+  "reading": "yuzer-eyjent"
+ },
+ "wpa": {
+  "term": "WPA",
+  "reading": "dabl-yu-pi-ey"
+ },
+ "windows defender": {
+  "term": "Windows Defender",
+  "reading": "Vindovs Defender"
+ },
+ "fact-checking": {
+  "term": "fact-checking",
+  "reading": "fakt-cheking"
+ },
+ "deepseek": {
+  "term": "DeepSeek",
+  "reading": "Dip-sik"
+ },
+ "online tracking": {
+  "term": "Online tracking",
+  "reading": "Onlayn treking"
+ },
+ "fast": {
+  "term": "Fast",
+  "reading": "Fast"
+ },
+ "finish": {
+  "term": "Finish",
+  "reading": "Finish"
+ },
+ "skip": {
+  "term": "Skip",
+  "reading": "skip"
+ },
+ "swagger": {
+  "term": "Swagger",
+  "reading": "Svegger"
+ },
+ "llm": {
+  "term": "LLM",
+  "reading": "el-el-em"
+ },
+ "pydantic": {
+  "term": "Pydantic",
+  "reading": "paydantik"
+ },
+ "e-retsept": {
+  "term": "e-retsept",
+  "reading": "e-retsept"
+ },
+ "auto-delete": {
+  "term": "auto-delete",
+  "reading": "avto-dilit"
+ },
+ "e-ticket": {
+  "term": "e-ticket",
+  "reading": "i-tiket"
+ },
+ "parkradar": {
+  "term": "ParkRadar",
+  "reading": "Parkradar"
+ },
+ "1.1.1.1": {
+  "term": "1.1.1.1",
+  "reading": "bir bir bir bir"
+ },
+ "hdmi-1": {
+  "term": "HDMI-1",
+  "reading": "eych-di-em-ay bir"
+ },
+ "hdmi-2": {
+  "term": "HDMI-2",
+  "reading": "eych-di-em-ay ikki"
+ },
+ "hy": {
+  "term": "HY",
+  "reading": "eych-vay"
+ },
+ "h1": {
+  "term": "h1",
+  "reading": "eych-bir"
+ },
+ "medcard": {
+  "term": "MedCard",
+  "reading": "MedKard"
+ },
+ "watermark": {
+  "term": "watermark",
+  "reading": "votermark"
+ },
+ "mp3": {
+  "term": "MP3",
+  "reading": "em-pe-uch"
+ },
+ "google home": {
+  "term": "Google Home",
+  "reading": "Gugl Xoum"
+ },
+ "gpt-4o mini": {
+  "term": "GPT-4o mini",
+  "reading": "ji-pi-ti to'rt-o mini"
+ },
+ "google workspace": {
+  "term": "Google Workspace",
+  "reading": "Gugl Vorkspeys"
+ },
+ "slack": {
+  "term": "Slack",
+  "reading": "Slek"
+ },
+ "e-ma'muriy": {
+  "term": "E-ma'muriy",
+  "reading": "e-ma'muriy"
+ },
+ "a-gps": {
+  "term": "A-GPS",
+  "reading": "Ey-ji-pi-es"
+ },
+ "mobile data": {
+  "term": "mobile data",
+  "reading": "mobayl deyta"
+ },
+ "smarthome": {
+  "term": "SmartHome",
+  "reading": "SmartXoum"
+ },
+ "media auto-download": {
+  "term": "Media Auto-Download",
+  "reading": "Media Oto-Daunlod"
+ },
+ "reports": {
+  "term": "Reports",
+  "reading": "Riports"
+ },
+ "pc": {
+  "term": "PC",
+  "reading": "pi-si"
+ },
+ "starter": {
+  "term": "starter",
+  "reading": "starter"
+ },
+ "qr-skaner": {
+  "term": "QR-skaner",
+  "reading": "kyu-ar-skaner"
+ },
+ "dict": {
+  "term": "dict",
+  "reading": "dikt"
+ },
+ "payme plus": {
+  "term": "Payme Plus",
+  "reading": "Peyme Plas"
+ },
+ "online check-in": {
+  "term": "online check-in",
+  "reading": "onlayn chek-in"
+ },
+ "magic city": {
+  "term": "Magic City",
+  "reading": "Medjik Siti"
+ },
+ "het": {
+  "term": "HET",
+  "reading": "het"
+ },
+ "pickup": {
+  "term": "pickup",
+  "reading": "pik-ap"
+ },
+ "earc": {
+  "term": "eARC",
+  "reading": "i-Ark"
+ },
+ "live": {
+  "term": "live",
+  "reading": "layv"
+ },
+ "sumifs": {
+  "term": "SUMIFS",
+  "reading": "sam-ifs"
+ },
+ "smartbox": {
+  "term": "Smartbox",
+  "reading": "Smartboks"
+ },
+ "uvicorn": {
+  "term": "uvicorn",
+  "reading": "yuvikorn"
+ },
+ "capcut": {
+  "term": "CapCut",
+  "reading": "Kepkat"
+ },
+ "magsafe": {
+  "term": "MagSafe",
+  "reading": "Megseyf"
+ },
+ "ielts academic": {
+  "term": "IELTS Academic",
+  "reading": "ayelts akademik"
+ },
+ "market": {
+  "term": "Market",
+  "reading": "Market"
+ },
+ "g-code": {
+  "term": "G-code",
+  "reading": "ji-kod"
+ },
+ "chat-bot": {
+  "term": "chat-bot",
+  "reading": "chat-bot"
+ },
+ "zapier": {
+  "term": "Zapier",
+  "reading": "Zepier"
+ },
+ "make": {
+  "term": "Make",
+  "reading": "Meyk"
+ },
+ "yhxdb": {
+  "term": "YHXDB",
+  "reading": "ye-ha-xa-de-be"
+ },
+ "tetk": {
+  "term": "TETK",
+  "reading": "tetk"
+ },
+ "content-type": {
+  "term": "Content-Type",
+  "reading": "kontent-tayp"
+ },
+ "turkey": {
+  "term": "Turkey",
+  "reading": "To'rki"
+ },
+ "us": {
+  "term": "US",
+  "reading": "yu-es"
+ },
+ "ted": {
+  "term": "TED",
+  "reading": "Ted"
+ },
+ "slide master": {
+  "term": "Slide Master",
+  "reading": "Slayd master"
+ },
+ "microsoft word": {
+  "term": "Microsoft Word",
+  "reading": "Maykrosoft Vord"
+ },
+ "system settings": {
+  "term": "System Settings",
+  "reading": "sistem settings"
+ },
+ "privacy & security": {
+  "term": "Privacy & Security",
+  "reading": "prayvasi end sekyuriti"
+ },
+ "boarding pass": {
+  "term": "boarding pass",
+  "reading": "bording pas"
+ },
+ "google translate": {
+  "term": "Google Translate",
+  "reading": "Gugl Transleyt"
+ },
+ "headphone": {
+  "term": "headphone",
+  "reading": "hedfoun"
+ },
+ "main.py": {
+  "term": "main.py",
+  "reading": "meyn nuqta pay"
+ },
+ "track": {
+  "term": "track",
+  "reading": "trek"
+ },
+ "more": {
+  "term": "More",
+  "reading": "Mor"
+ },
+ "notebook": {
+  "term": "notebook",
+  "reading": "Noutbuk"
+ },
+ "gai": {
+  "term": "GAI",
+  "reading": "gai"
+ },
+ "cloud password": {
+  "term": "Cloud Password",
+  "reading": "Klaud Pasvord"
+ },
+ "openvpn": {
+  "term": "OpenVPN",
+  "reading": "Open-vi-pi-en"
+ },
+ "innerhtml": {
+  "term": "innerHTML",
+  "reading": "inner-eych-ti-em-el"
+ },
+ "innertext": {
+  "term": "innerText",
+  "reading": "inner-tekst"
+ },
+ "document.getelementbyid": {
+  "term": "document.getElementById",
+  "reading": "dokument-get-element-bay-ay-di"
+ },
+ "fastparking": {
+  "term": "FastParking",
+  "reading": "Fastparking"
+ },
+ "dyhxx": {
+  "term": "DYHXX",
+  "reading": "de-ye-ha-xa-xa"
+ },
+ "copywriting": {
+  "term": "copywriting",
+  "reading": "kopirayting"
+ },
+ "body": {
+  "term": "Body",
+  "reading": "Bodi"
+ },
+ "file explorer": {
+  "term": "File Explorer",
+  "reading": "Fayl Eksplorer"
+ },
+ "pivotchart": {
+  "term": "PivotChart",
+  "reading": "Pivot-chart"
+ },
+ "designer": {
+  "term": "Designer",
+  "reading": "Dizayner"
+ },
+ "desktop": {
+  "term": "Desktop",
+  "reading": "Desktop"
+ },
+ "parkopedia": {
+  "term": "Parkopedia",
+  "reading": "Parkopediya"
+ },
+ "setup": {
+  "term": "Setup",
+  "reading": "Setap"
+ },
+ "overall": {
+  "term": "overall",
+  "reading": "ouverol"
+ },
+ "database": {
+  "term": "database",
+  "reading": "deytabeys"
+ },
+ "ul": {
+  "term": "ul",
+  "reading": "yu-el"
+ },
+ "li": {
+  "term": "li",
+  "reading": "el-ay"
+ },
+ "turbo vpn": {
+  "term": "Turbo VPN",
+  "reading": "Turbo vi-pi-en"
+ },
+ "citypay": {
+  "term": "CityPay",
+  "reading": "Siti Pey"
+ },
+ "request.json": {
+  "term": "request.json",
+  "reading": "rekvest dot jeyson"
+ },
+ "request.form": {
+  "term": "request.form",
+  "reading": "rekvest dot form"
+ },
+ "dd": {
+  "term": "dd",
+  "reading": "di-di"
+ },
+ "ddinstagram": {
+  "term": "ddinstagram",
+  "reading": "di-di-instagram"
+ },
+ "iphone storage": {
+  "term": "iPhone Storage",
+  "reading": "Ayfon storej"
+ },
+ "postamat": {
+  "term": "postamat",
+  "reading": "postamat"
+ },
+ "antivirus": {
+  "term": "antivirus",
+  "reading": "antivirus"
+ },
+ "parkouz": {
+  "term": "ParkoUz",
+  "reading": "Parko-Uz"
+ },
+ "original": {
+  "term": "Original",
+  "reading": "Orijinal"
+ },
+ "storage saver": {
+  "term": "Storage saver",
+  "reading": "Storej seyver"
+ },
+ "pcm": {
+  "term": "PCM",
+  "reading": "pi-si-em"
+ },
+ "save": {
+  "term": "Save",
+  "reading": "Seyv"
+ },
+ "jshshir": {
+  "term": "JSHSHIR",
+  "reading": "jishshir"
+ },
+ "bio": {
+  "term": "bio",
+  "reading": "bio"
+ },
+ "sarkor telecom": {
+  "term": "Sarkor Telecom",
+  "reading": "Sarkor Telekom"
+ },
+ "click premium": {
+  "term": "Click Premium",
+  "reading": "Klik Premium"
+ },
+ "explorer": {
+  "term": "Explorer",
+  "reading": "Eksplorer"
+ },
+ "english": {
+  "term": "English",
+  "reading": "Inglish"
+ },
+ "jsonify": {
+  "term": "jsonify",
+  "reading": "jeysonifay"
+ },
+ "allow": {
+  "term": "Allow",
+  "reading": "Ellau"
+ },
+ "kontakt": {
+  "term": "kontakt",
+  "reading": "kontakt"
+ },
+ "tablet": {
+  "term": "tablet",
+  "reading": "tablet"
+ },
+ "mobile": {
+  "term": "mobile",
+  "reading": "mobayl"
+ },
+ "city parking": {
+  "term": "City Parking",
+  "reading": "Siti Parking"
+ },
+ "fast.com": {
+  "term": "fast.com",
+  "reading": "fast nuqta kom"
+ },
+ "ctrl+h": {
+  "term": "Ctrl+H",
+  "reading": "kontrol eych"
+ },
+ "google location accuracy": {
+  "term": "Google Location Accuracy",
+  "reading": "Gugl Lokeyshn Ekkyurasi"
+ },
+ "microsoft excel": {
+  "term": "Microsoft Excel",
+  "reading": "Maykrosoft Eksel"
+ },
+ "smart view": {
+  "term": "Smart View",
+  "reading": "Smart Vyu"
+ },
+ "parkovka": {
+  "term": "Parkovka",
+  "reading": "Parkovka"
+ },
+ "komfort": {
+  "term": "Komfort",
+  "reading": "Komfort"
+ },
+ "chevrolet gentra": {
+  "term": "Chevrolet Gentra",
+  "reading": "Shevrole Jentra"
+ },
+ "processing": {
+  "term": "processing",
+  "reading": "prosesing"
+ },
+ "cash": {
+  "term": "cash",
+  "reading": "kesh"
+ },
+ "blender": {
+  "term": "blender",
+  "reading": "blender"
+ },
+ "bullet points": {
+  "term": "bullet points",
+  "reading": "bulit poynts"
+ },
+ "albums": {
+  "term": "Albums",
+  "reading": "Albomz"
+ },
+ "duplicates": {
+  "term": "Duplicates",
+  "reading": "Dyuplikets"
+ },
+ "pharmclick": {
+  "term": "PharmClick",
+  "reading": "FarmKlik"
+ },
+ "wpa3": {
+  "term": "WPA3",
+  "reading": "dablyu-pi-ey-uch"
+ },
+ "session timeout": {
+  "term": "session timeout",
+  "reading": "seshn taymaut"
+ },
+ "mouse": {
+  "term": "mouse",
+  "reading": "maus"
+ },
+ "auto-backup": {
+  "term": "auto-backup",
+  "reading": "avto-bekap"
+ },
+ "skaner": {
+  "term": "skaner",
+  "reading": "skaner"
+ },
+ "discord": {
+  "term": "Discord",
+  "reading": "Diskord"
+ },
+ "card": {
+  "term": "Card",
+  "reading": "Kard"
+ },
+ "labo": {
+  "term": "Labo",
+  "reading": "Labo"
+ },
+ "try": {
+  "term": "try",
+  "reading": "tray"
+ },
+ "except": {
+  "term": "except",
+  "reading": "eksept"
+ },
+ "maps": {
+  "term": "Maps",
+  "reading": "Meps"
+ },
+ "message": {
+  "term": "Message",
+  "reading": "mesej"
+ },
+ "save video": {
+  "term": "Save video",
+  "reading": "Seyv video"
+ },
+ "invoys": {
+  "term": "invoys",
+  "reading": "invoys"
+ },
+ "advanced": {
+  "term": "Advanced",
+  "reading": "Edvansd"
+ },
+ "dall-e 3": {
+  "term": "DALL-E 3",
+  "reading": "Dal-i uch"
+ },
+ "microsoft designer": {
+  "term": "Microsoft Designer",
+  "reading": "Maykrosoft Dizayner"
+ },
+ "munis": {
+  "term": "Munis",
+  "reading": "Munis"
+ },
+ "fastpay": {
+  "term": "FastPay",
+  "reading": "FastPey"
+ },
+ "freeze": {
+  "term": "freeze",
+  "reading": "friz"
+ },
+ "cellular data use": {
+  "term": "Cellular Data Use",
+  "reading": "Selyular Deyta Yus"
+ },
+ "n/a": {
+  "term": "N/A",
+  "reading": "en-ey"
+ },
+ "skrepka": {
+  "term": "skrepka",
+  "reading": "skrepka"
+ },
+ "next": {
+  "term": "Next",
+  "reading": "Nekst"
+ },
+ "trust this device": {
+  "term": "Trust this device",
+  "reading": "Trast diz devays"
+ },
+ "autosum": {
+  "term": "AutoSum",
+  "reading": "Avtosam"
+ },
+ "id card": {
+  "term": "ID card",
+  "reading": "ay-di kard"
+ },
+ "istanbul": {
+  "term": "Istanbul",
+  "reading": "Istanbul"
+ },
+ "security & privacy": {
+  "term": "Security & Privacy",
+  "reading": "Sekyuriti end Prayvesi"
+ },
+ "parol": {
+  "term": "parol",
+  "reading": "parol"
+ },
+ "akkaunt": {
+  "term": "akkaunt",
+  "reading": "akkaunt"
+ },
+ "wi-fi password": {
+  "term": "Wi-Fi Password",
+  "reading": "vay-fay pasvord"
+ },
+ "tp-link tether": {
+  "term": "TP-Link Tether",
+  "reading": "ti-pi-link teter"
+ },
+ "doctorpro": {
+  "term": "DoctorPro",
+  "reading": "DoktorPro"
+ },
+ "citymed": {
+  "term": "CityMed",
+  "reading": "SitiMed"
+ },
+ "n": {
+  "term": "N",
+  "reading": "en"
+ },
+ "airplay": {
+  "term": "AirPlay",
+  "reading": "Eyrpley"
+ },
+ "trip.com": {
+  "term": "Trip.com",
+  "reading": "Trip-kom"
+ },
+ "hand luggage": {
+  "term": "hand luggage",
+  "reading": "xend lagij"
+ },
+ "transit": {
+  "term": "transit",
+  "reading": "tranzit"
+ },
+ "bank": {
+  "term": "Bank",
+  "reading": "Bank"
+ },
+ "barcode": {
+  "term": "barcode",
+  "reading": "barkod"
+ },
+ "ev": {
+  "term": "EV",
+  "reading": "i-vi"
+ },
+ "dc": {
+  "term": "DC",
+  "reading": "di-si"
+ },
+ "elsa speak": {
+  "term": "ELSA Speak",
+  "reading": "Elsa Spik"
+ },
+ "https": {
+  "term": "HTTPS",
+  "reading": "eych-ti-ti-pi-es"
+ },
+ "eta": {
+  "term": "ETA",
+  "reading": "i-ti-ey"
+ },
+ "end task": {
+  "term": "End Task",
+  "reading": "End Task"
+ },
+ "sqlite": {
+  "term": "SQLite",
+  "reading": "es-kyu-el-layt"
+ },
+ "compression": {
+  "term": "compression",
+  "reading": "kompreshn"
+ },
+ "copy-paste": {
+  "term": "copy-paste",
+  "reading": "kopi-peyst"
+ },
+ "3d": {
+  "term": "3D",
+  "reading": "tri-de"
+ },
+ "print to pdf": {
+  "term": "Print to PDF",
+  "reading": "Print tu pe-de-ef"
+ },
+ "av": {
+  "term": "AV",
+  "reading": "ey-vi"
+ },
+ "chexol": {
+  "term": "chexol",
+  "reading": "chexol"
+ },
+ "printer": {
+  "term": "printer",
+  "reading": "printer"
+ },
+ "resend": {
+  "term": "Resend",
+  "reading": "Risend"
+ },
+ "history": {
+  "term": "History",
+  "reading": "Histori"
+ },
+ "uztelecom": {
+  "term": "Uztelecom",
+  "reading": "Uztelekom"
+ },
+ "business class": {
+  "term": "business class",
+  "reading": "biznes klas"
+ },
+ "spa": {
+  "term": "spa",
+  "reading": "Spa"
+ },
+ "fitness": {
+  "term": "fitness",
+  "reading": "Fitnes"
+ },
+ "layout": {
+  "term": "layout",
+  "reading": "leyaut"
+ },
+ "save to photos": {
+  "term": "Save to Photos",
+  "reading": "Seyv tu Fotos"
+ },
+ "onlayn": {
+  "term": "onlayn",
+  "reading": "onlayn"
+ },
+ "gbps": {
+  "term": "Gbps",
+  "reading": "gigabit"
+ },
+ "swot": {
+  "term": "SWOT",
+  "reading": "svot"
+ },
+ "wi-fi direct": {
+  "term": "Wi-Fi Direct",
+  "reading": "vay-fay dayrekt"
+ },
+ "autosave": {
+  "term": "AutoSave",
+  "reading": "Avtoseyv"
+ },
+ "aa": {
+  "term": "AA",
+  "reading": "a-a"
+ },
+ "5 gb": {
+  "term": "5 GB",
+  "reading": "besh gigabayt"
+ },
+ "15 gb": {
+  "term": "15 GB",
+  "reading": "o'n besh gigabayt"
+ },
+ "nurofen": {
+  "term": "Nurofen",
+  "reading": "Nurofen"
+ },
+ "singapore": {
+  "term": "Singapore",
+  "reading": "Singapur"
+ },
+ "messenger": {
+  "term": "messenger",
+  "reading": "messenjer"
+ },
+ "power query": {
+  "term": "Power Query",
+  "reading": "Pauer Kveri"
+ },
+ "alt+=": {
+  "term": "Alt+=",
+  "reading": "alt-teng"
+ },
+ "weatherapi": {
+  "term": "WeatherAPI",
+  "reading": "Vezer-ey-pi-ay"
+ },
+ "win": {
+  "term": "Win",
+  "reading": "Vin"
+ },
+ "hilton": {
+  "term": "Hilton",
+  "reading": "Hilton"
+ },
+ "easyparking": {
+  "term": "EasyParking",
+  "reading": "Izi Parking"
+ },
+ "not found": {
+  "term": "Not Found",
+  "reading": "not faund"
+ },
+ "soundbar": {
+  "term": "Soundbar",
+  "reading": "Saundbar"
+ },
+ "airbus": {
+  "term": "Airbus",
+  "reading": "Erbus"
+ },
+ "try-except": {
+  "term": "try-except",
+  "reading": "tray-eksept"
+ },
+ "medclinic": {
+  "term": "MedClinic",
+  "reading": "MedKlinik"
+ },
+ "pharm": {
+  "term": "Pharm",
+  "reading": "Farm"
+ },
+ "idp": {
+  "term": "IDP",
+  "reading": "ay-di-pi"
+ },
+ "voice": {
+  "term": "Voice",
+  "reading": "Voys"
+ },
+ "onix": {
+  "term": "Onix",
+  "reading": "Oniks"
+ },
+ "low power mode": {
+  "term": "Low Power Mode",
+  "reading": "Lou Pauer Moud"
+ },
+ "hdmi arc": {
+  "term": "HDMI ARC",
+  "reading": "eych-di-em-ay ark"
+ },
+ "faceid": {
+  "term": "FaceID",
+  "reading": "feys-ay-di"
+ },
+ "azon": {
+  "term": "Azon",
+  "reading": "Azon"
+ },
+ "appstore": {
+  "term": "AppStore",
+  "reading": "Ep-Stor"
+ },
+ "microframework": {
+  "term": "microframework",
+  "reading": "mikrofreymvork"
+ },
+ "promocode": {
+  "term": "promocode",
+  "reading": "promokod"
+ },
+ "baggage": {
+  "term": "baggage",
+  "reading": "bagaj"
+ },
+ "apply": {
+  "term": "Apply",
+  "reading": "eplay"
+ },
+ "tabletka": {
+  "term": "Tabletka",
+  "reading": "Tabletka"
+ },
+ "arba": {
+  "term": "Arba",
+  "reading": "Arba"
+ },
+ "round-trip": {
+  "term": "round-trip",
+  "reading": "raund-trip"
+ },
+ "full-stack": {
+  "term": "full-stack",
+  "reading": "ful-stek"
+ },
+ "postomat": {
+  "term": "postomat",
+  "reading": "postomat"
+ },
+ "beautifulsoup": {
+  "term": "BeautifulSoup",
+  "reading": "ByutifulSup"
+ },
+ "find_all": {
+  "term": "find_all",
+  "reading": "faynd ol"
+ },
+ "rest api": {
+  "term": "REST API",
+  "reading": "rest ey-pi-ay"
+ },
+ "requests.post": {
+  "term": "requests.post",
+  "reading": "rekvests nuqta post"
+ },
+ "pivot": {
+  "term": "Pivot",
+  "reading": "Pivot"
+ },
+ "elementary": {
+  "term": "elementary",
+  "reading": "elementari"
+ },
+ "pre-intermediate": {
+  "term": "Pre-Intermediate",
+  "reading": "Pre-Intermediyet"
+ },
+ "macos": {
+  "term": "macOS",
+  "reading": "mak-o-es"
+ },
+ "virus": {
+  "term": "virus",
+  "reading": "virus"
+ },
+ "tracking id": {
+  "term": "tracking ID",
+  "reading": "treking ay-di"
+ },
+ "bulk create": {
+  "term": "Bulk Create",
+  "reading": "Balk Kriyeyt"
+ },
+ "live-tracking": {
+  "term": "live-tracking",
+  "reading": "layv-treking"
+ },
+ "bonus": {
+  "term": "bonus",
+  "reading": "bonus"
+ },
+ "open": {
+  "term": "open",
+  "reading": "oupen"
+ },
+ "backup codes": {
+  "term": "backup codes",
+  "reading": "bekap kods"
+ },
+ "phishing": {
+  "term": "phishing",
+  "reading": "fishing"
+ },
+ "wireless security": {
+  "term": "Wireless Security",
+  "reading": "vayrles sekuriti"
+ },
+ "air arabia": {
+  "term": "Air Arabia",
+  "reading": "Eyr Arabiya"
+ },
+ "outline": {
+  "term": "outline",
+  "reading": "autlayn"
+ },
+ "udp": {
+  "term": "UDP",
+  "reading": "yu-di-pi"
+ },
+ "gpts": {
+  "term": "GPTs",
+  "reading": "ji-pi-tis"
+ },
+ "data usage": {
+  "term": "Data usage",
+  "reading": "Deyta yusij"
+ },
+ "more options": {
+  "term": "More options",
+  "reading": "Mor opshins"
+ },
+ "allow high-quality uploads": {
+  "term": "Allow high-quality uploads",
+  "reading": "Ellou hay-kvaliti aploads"
+ },
+ "bankomat": {
+  "term": "bankomat",
+  "reading": "bankomat"
+ },
+ "audio output": {
+  "term": "Audio Output",
+  "reading": "Odio Autput"
+ },
+ "elicit": {
+  "term": "Elicit",
+  "reading": "Elisit"
+ },
+ "podcasts": {
+  "term": "podcasts",
+  "reading": "podkasts"
+ },
+ "pairing": {
+  "term": "pairing",
+  "reading": "peyring"
+ },
+ "downloads": {
+  "term": "Downloads",
+  "reading": "Daunlods"
+ },
+ "theme colors": {
+  "term": "Theme Colors",
+  "reading": "Tim Kolorz"
+ },
+ "yandexgo": {
+  "term": "YandexGo",
+  "reading": "YandeksGo"
+ },
+ "click pass": {
+  "term": "Click Pass",
+  "reading": "Klik Pas"
+ },
+ ".env": {
+  "term": ".env",
+  "reading": "dot-env"
+ },
+ "github": {
+  "term": "GitHub",
+  "reading": "Gitxab"
+ },
+ "passport": {
+  "term": "passport",
+  "reading": "pasport"
+ },
+ "general": {
+  "term": "General",
+  "reading": "Jeneral"
+ },
+ "services": {
+  "term": "Services",
+  "reading": "Servises"
+ },
+ "qr scanner": {
+  "term": "QR Scanner",
+  "reading": "kyu-ar Skaner"
+ },
+ "flight mode": {
+  "term": "Flight mode",
+  "reading": "flayt mod"
+ },
+ "ipv4": {
+  "term": "IPv4",
+  "reading": "ay-pi-vi-to'rt"
+ },
+ "mri": {
+  "term": "MRI",
+  "reading": "em-ar-ay"
+ },
+ "medical card": {
+  "term": "Medical Card",
+  "reading": "Medikal Kard"
+ },
+ "toshkent city": {
+  "term": "Toshkent City",
+  "reading": "Toshkent Siti"
+ },
+ "tariff": {
+  "term": "tariff",
+  "reading": "tarif"
+ },
+ "accounts": {
+  "term": "Accounts",
+  "reading": "Akkaunts"
+ },
+ "airplane mode": {
+  "term": "Airplane Mode",
+  "reading": "Eyrpleyn Mod"
+ },
+ "card-to-card": {
+  "term": "Card-to-card",
+  "reading": "kard-tu-kard"
+ },
+ "resolution": {
+  "term": "resolution",
+  "reading": "rezolyushn"
+ },
+ "parkly": {
+  "term": "Parkly",
+  "reading": "Parkli"
+ },
+ "digital wellbeing": {
+  "term": "digital wellbeing",
+  "reading": "dijital velbiing"
+ },
+ "sound output": {
+  "term": "Sound Output",
+  "reading": "saund autput"
+ },
+ "park radar": {
+  "term": "Park Radar",
+  "reading": "Park Radar"
+ },
+ "py": {
+  "term": "py",
+  "reading": "pi-vay"
+ },
+ "tripadvisor": {
+  "term": "Tripadvisor",
+  "reading": "Tripadvayzer"
+ },
+ "breakout rooms": {
+  "term": "Breakout Rooms",
+  "reading": "Breykaut Rums"
+ },
+ "yandex taxi": {
+  "term": "Yandex Taxi",
+  "reading": "Yandeks Taksi"
+ },
+ "claude 3.5 sonnet": {
+  "term": "Claude 3.5 Sonnet",
+  "reading": "Klod uch butun besh Sonnet"
+ },
+ "band 7": {
+  "term": "Band 7",
+  "reading": "bend yetti"
+ },
+ "cambridge ielts": {
+  "term": "Cambridge IELTS",
+  "reading": "Kembrij ayelts"
+ },
+ "embed": {
+  "term": "Embed",
+  "reading": "Embed"
+ },
+ "uzparking": {
+  "term": "UzParking",
+  "reading": "Uzparking"
+ },
+ "parkomobile": {
+  "term": "ParkoMobile",
+  "reading": "Parkomobil"
+ },
+ "band score": {
+  "term": "band score",
+  "reading": "bend skor"
+ },
+ "apple books": {
+  "term": "Apple Books",
+  "reading": "Eppl Buks"
+ },
+ "pdf reader": {
+  "term": "PDF reader",
+  "reading": "pe-de-ef rider"
+ },
+ "2.4g": {
+  "term": "2.4G",
+  "reading": "ikki butun to'rt ji"
+ },
+ "economy lite": {
+  "term": "Economy Lite",
+  "reading": "Ekonom Layt"
+ },
+ "economy standard": {
+  "term": "Economy Standard",
+  "reading": "Ekonom Standart"
+ },
+ "visual studio code": {
+  "term": "Visual Studio Code",
+  "reading": "Vizual Studio Kod"
+ },
+ "wifi or cellular data": {
+  "term": "WiFi or Cellular Data",
+  "reading": "Vayfay or Selyular Deyta"
+ },
+ "acrobat": {
+  "term": "Acrobat",
+  "reading": "Akrobat"
+ },
+ "cefr": {
+  "term": "CEFR",
+  "reading": "sefr"
+ },
+ "b2": {
+  "term": "B2",
+  "reading": "bi-ikki"
+ },
+ "wlan": {
+  "term": "WLAN",
+  "reading": "dablyu-lan"
+ },
+ "docx": {
+  "term": "DOCX",
+  "reading": "dok-iks"
+ },
+ "network error": {
+  "term": "network error",
+  "reading": "netvork error"
+ },
+ "autofit": {
+  "term": "AutoFit",
+  "reading": "avtofit"
+ },
+ "qr-online": {
+  "term": "QR-Online",
+  "reading": "kyu-ar onlayn"
+ },
+ "block": {
+  "term": "block",
+  "reading": "blok"
+ },
+ "connections": {
+  "term": "Connections",
+  "reading": "Konnekshens"
+ },
+ "yandex parking": {
+  "term": "Yandex Parking",
+  "reading": "Yandeks Parking"
+ },
+ "from text/csv": {
+  "term": "From Text/CSV",
+  "reading": "From tekst si-es-vi"
+ },
+ "passkey": {
+  "term": "Passkey",
+  "reading": "Paskiy"
+ },
+ "camera": {
+  "term": "camera",
+  "reading": "kamera"
+ },
+ "promo": {
+  "term": "promo",
+  "reading": "promo"
+ },
+ "bearer": {
+  "term": "Bearer",
+  "reading": "berer"
+ },
+ "boeing": {
+  "term": "Boeing",
+  "reading": "Boying"
+ },
+ "med24": {
+  "term": "Med24",
+  "reading": "Med yigirma to'rt"
+ },
+ "alt+f1": {
+  "term": "Alt+F1",
+  "reading": "alt-ef-bir"
+ },
+ "d3": {
+  "term": "D3",
+  "reading": "de-uch"
+ },
+ "promo-kod": {
+  "term": "promo-kod",
+  "reading": "promo-kod"
+ },
+ "online-chat": {
+  "term": "online-chat",
+  "reading": "onlayn-chat"
+ },
+ "modify": {
+  "term": "Modify",
+  "reading": "Modifay"
+ },
+ "quick repair": {
+  "term": "Quick Repair",
+  "reading": "Kvik Ripeyr"
+ },
+ "credit": {
+  "term": "credit",
+  "reading": "kredit"
+ },
+ "deadline": {
+  "term": "deadline",
+  "reading": "dedlayn"
+ },
+ "object": {
+  "term": "Object",
+  "reading": "Objekt"
+ },
+ "chevrolet nexia": {
+  "term": "Chevrolet Nexia",
+  "reading": "Shevrole Neksiya"
+ },
+ "save to camera roll": {
+  "term": "Save to Camera Roll",
+  "reading": "Seyv tu Kamera Rol"
+ },
+ "yandex pro": {
+  "term": "Yandex Pro",
+  "reading": "Yandeks Pro"
+ },
+ "a4": {
+  "term": "A4",
+  "reading": "a-to'rt"
+ },
+ "noise suppression": {
+  "term": "Noise Suppression",
+  "reading": "noyz sappreshn"
+ },
+ "auto": {
+  "term": "Auto",
+  "reading": "avto"
+ },
+ "encryption": {
+  "term": "encryption",
+  "reading": "enkripshn"
+ },
+ "fleshka": {
+  "term": "fleshka",
+  "reading": "fleshka"
+ },
+ "ussd": {
+  "term": "USSD",
+  "reading": "yu-es-es-di"
+ },
+ "sim card": {
+  "term": "SIM card",
+  "reading": "sim-kard"
+ },
+ ".xlsx": {
+  "term": ".xlsx",
+  "reading": "nuqta iks-el-es-iks"
+ },
+ "funnel": {
+  "term": "funnel",
+  "reading": "fannel"
+ },
+ "fat32": {
+  "term": "FAT32",
+  "reading": "fat-o'ttiz ikki"
+ },
+ "europe": {
+  "term": "Europe",
+  "reading": "Yevropa"
+ },
+ "max": {
+  "term": "Max",
+  "reading": "Maks"
+ },
+ "end-to-end encryption": {
+  "term": "end-to-end encryption",
+  "reading": "end-tu-end enkripshn"
+ },
+ "amanat": {
+  "term": "Amanat",
+  "reading": "Amanat"
+ },
+ "provayder": {
+  "term": "provayder",
+  "reading": "provayder"
+ },
+ "no signal": {
+  "term": "No Signal",
+  "reading": "Nou Signal"
+ },
+ "messages": {
+  "term": "Messages",
+  "reading": "Messijes"
+ },
+ "ted talks": {
+  "term": "TED Talks",
+  "reading": "Ted Toks"
+ },
+ "sound": {
+  "term": "Sound",
+  "reading": "Saund"
+ },
+ "dhcp": {
+  "term": "DHCP",
+  "reading": "di-eych-si-pi"
+ },
+ "latency": {
+  "term": "latency",
+  "reading": "leytensi"
+ },
+ "bandwidth": {
+  "term": "bandwidth",
+  "reading": "bendvit"
+ },
+ "km": {
+  "term": "km",
+  "reading": "kilometr"
+ },
+ "standard": {
+  "term": "Standard",
+  "reading": "Standart"
+ },
+ "subscription": {
+  "term": "subscription",
+  "reading": "sabskripshn"
+ },
+ "recommended charts": {
+  "term": "Recommended Charts",
+  "reading": "Rekomendid Charts"
+ },
+ "pin-fl": {
+  "term": "PIN-FL",
+  "reading": "pin-ef-el"
+ },
+ "messencer": {
+  "term": "messencer",
+  "reading": "messenjer"
+ },
+ "doctor.uz": {
+  "term": "Doctor.uz",
+  "reading": "doktor nuqta uz"
+ },
+ "inputs": {
+  "term": "Inputs",
+  "reading": "Inputs"
+ },
+ "control center": {
+  "term": "control center",
+  "reading": "kontrol sentr"
+ },
+ "context": {
+  "term": "context",
+  "reading": "kontekst"
+ },
+ "google forms": {
+  "term": "Google Forms",
+  "reading": "gugl forms"
+ },
+ "json.loads": {
+  "term": "json.loads",
+  "reading": "jeyson-louds"
+ },
+ "online chat": {
+  "term": "online chat",
+  "reading": "onlayn chat"
+ },
+ "basemodel": {
+  "term": "BaseModel",
+  "reading": "BeysModel"
+ },
+ "authorization": {
+  "term": "Authorization",
+  "reading": "avtorizatsiya"
+ },
+ "private dns": {
+  "term": "Private DNS",
+  "reading": "Prayvet di-en-es"
+ },
+ "economy basic": {
+  "term": "Economy Basic",
+  "reading": "Ekonomi Beysik"
+ },
+ "economy flex": {
+  "term": "Economy Flex",
+  "reading": "Ekonomi Fleks"
+ },
+ "lite": {
+  "term": "Lite",
+  "reading": "Layt"
+ },
+ ".html": {
+  "term": ".html",
+  "reading": "nuqta eych-ti-em-el"
+ },
+ "megabyte": {
+  "term": "megabyte",
+  "reading": "megabayt"
+ },
+ "payme go": {
+  "term": "Payme GO",
+  "reading": "Peymi Go"
+ },
+ "driver": {
+  "term": "driver",
+  "reading": "drayver"
+ },
+ "pos-terminal": {
+  "term": "POS-terminal",
+  "reading": "pos-terminal"
+ },
+ "volume": {
+  "term": "Volume",
+  "reading": "Volyum"
+ },
+ "aaf": {
+  "term": "AAF",
+  "reading": "a-a-ef"
+ },
+ "unicode": {
+  "term": "Unicode",
+  "reading": "Yunikod"
+ },
+ "meta": {
+  "term": "meta",
+  "reading": "meta"
+ },
+ "get data": {
+  "term": "Get Data",
+  "reading": "Get Deyta"
+ },
+ "head": {
+  "term": "head",
+  "reading": "hed"
+ },
+ "style": {
+  "term": "style",
+  "reading": "stayl"
+ },
+ "audio test": {
+  "term": "audio test",
+  "reading": "audio test"
+ },
+ "text": {
+  "term": "Text",
+  "reading": "Tekst"
+ },
+ "excel chart object": {
+  "term": "Excel Chart Object",
+  "reading": "Eksel Chart Objekt"
+ },
+ "inshot": {
+  "term": "InShot",
+  "reading": "Inshot"
+ },
+ "404 not found": {
+  "term": "404 Not Found",
+  "reading": "to'rt yuz to'rt not faund"
+ },
+ "parameter": {
+  "term": "parameter",
+  "reading": "parametr"
+ },
+ "web app": {
+  "term": "web app",
+  "reading": "veb ep"
+ },
+ "cd": {
+  "term": "CD",
+  "reading": "si-di"
+ },
+ "tool": {
+  "term": "tool",
+  "reading": "tul"
+ },
+ "otter": {
+  "term": "Otter",
+  "reading": "Otter"
+ },
+ "fasttrack": {
+  "term": "FastTrack",
+  "reading": "Fast Trek"
+ },
+ "multimedia": {
+  "term": "multimedia",
+  "reading": "multimediya"
+ },
+ "play protect": {
+  "term": "Play Protect",
+  "reading": "Pley Protekt"
+ },
+ "gamma ai": {
+  "term": "Gamma AI",
+  "reading": "Gamma ey-ay"
+ },
+ "park mobile": {
+  "term": "Park Mobile",
+  "reading": "Park Mobayl"
+ },
+ "parknet": {
+  "term": "ParkNet",
+  "reading": "Parknet"
+ },
+ "cec": {
+  "term": "CEC",
+  "reading": "si-i-si"
+ },
+ "amazon": {
+  "term": "Amazon",
+  "reading": "Amazon"
+ },
+ "dot": {
+  "term": "dot",
+  "reading": "dot"
+ },
+ "silicon case": {
+  "term": "silicon case",
+  "reading": "silikon keys"
+ },
+ "mobile-id": {
+  "term": "Mobile-ID",
+  "reading": "Mobil-Ay-Di"
+ },
+ "demo": {
+  "term": "demo",
+  "reading": "demo"
+ },
+ "audio settings": {
+  "term": "Audio Settings",
+  "reading": "Audio settings"
+ },
+ "marketing": {
+  "term": "marketing",
+  "reading": "marketing"
+ },
+ "flashka": {
+  "term": "flashka",
+  "reading": "fleshka"
+ },
+ "treking": {
+  "term": "treking",
+  "reading": "treking"
+ },
+ "value": {
+  "term": "VALUE",
+  "reading": "velyu"
+ },
+ "pause": {
+  "term": "Pause",
+  "reading": "Poz"
+ },
+ "eject": {
+  "term": "Eject",
+  "reading": "Ijekt"
+ },
+ "pickup point": {
+  "term": "pickup point",
+  "reading": "pik-ap poynt"
+ },
+ "marketpleys": {
+  "term": "marketpleys",
+  "reading": "marketpleys"
+ },
+ "ip-telefoniya": {
+  "term": "IP-telefoniya",
+  "reading": "ay-pi-telefoniya"
+ },
+ "promo-code": {
+  "term": "promo-code",
+  "reading": "promo-kod"
+ },
+ "jpeg": {
+  "term": "JPEG",
+  "reading": "jey-peg"
+ },
+ "yandex pay": {
+  "term": "Yandex Pay",
+  "reading": "Yandeks Pey"
+ },
+ "akkount": {
+  "term": "akkount",
+  "reading": "akkaunt"
+ },
+ "trafik": {
+  "term": "trafik",
+  "reading": "trafik"
+ },
+ "mbit": {
+  "term": "Mbit",
+  "reading": "megabit"
+ },
+ "yidxp": {
+  "term": "YIDXP",
+  "reading": "ye-i-de-iks-pe"
+ },
+ "payme card": {
+  "term": "Payme Card",
+  "reading": "Peyme Kard"
+ },
+ "promt": {
+  "term": "promt",
+  "reading": "promt"
+ },
+ "low data mode": {
+  "term": "Low Data Mode",
+  "reading": "lou deyta mod"
+ },
+ "sales": {
+  "term": "Sales",
+  "reading": "Seyls"
+ },
+ "t": {
+  "term": "T",
+  "reading": "ti"
+ },
+ "back up": {
+  "term": "Back up",
+  "reading": "Bek ap"
+ },
+ "podkast": {
+  "term": "podkast",
+  "reading": "podkast"
+ },
+ "ielts prep": {
+  "term": "IELTS Prep",
+  "reading": "ayelts prep"
+ },
+ "average": {
+  "term": "AVERAGE",
+  "reading": "everij"
+ },
+ "singapur": {
+  "term": "Singapur",
+  "reading": "Singapur"
+ },
+ "safely remove hardware": {
+  "term": "Safely Remove Hardware",
+  "reading": "Seyfli Rimuv Hardver"
+ },
+ "f4": {
+  "term": "F4",
+  "reading": "ef-to'rt"
+ },
+ "device manager": {
+  "term": "Device Manager",
+  "reading": "Devays Menejer"
+ },
+ "idoctor": {
+  "term": "iDoctor",
+  "reading": "Ay-doktor"
+ },
+ "video call": {
+  "term": "video call",
+  "reading": "videokoll"
+ },
+ "archiving and downloading": {
+  "term": "Archiving and downloading",
+  "reading": "Arkayving end daunlouding"
+ },
+ "gigagerts": {
+  "term": "Gigagerts",
+  "reading": "gigagers"
+ },
+ "lock": {
+  "term": "Lock",
+  "reading": "lok"
+ },
+ "anthropic": {
+  "term": "Anthropic",
+  "reading": "Antropik"
+ },
+ "adapter": {
+  "term": "adapter",
+  "reading": "adapter"
+ },
+ "tome": {
+  "term": "Tome",
+  "reading": "Toum"
+ },
+ "chart design": {
+  "term": "Chart Design",
+  "reading": "Chart dizayn"
+ },
+ "change colors": {
+  "term": "Change Colors",
+  "reading": "Cheynj kolorz"
+ },
+ "properties": {
+  "term": "Properties",
+  "reading": "Propertiz"
+ },
+ "button": {
+  "term": "button",
+  "reading": "batn"
+ }
+}

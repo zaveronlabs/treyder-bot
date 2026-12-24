@@ -1,0 +1,4 @@
+numpy
+onnxruntime>=1.23
+tokenizers
+soundfile
