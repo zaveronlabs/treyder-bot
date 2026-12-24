@@ -10,34 +10,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Model va kutubxonalar
+      - name: Ovozni qayta matnga o'girib tekshirish
         run: |
-          B=https://huggingface.co/islomov/gapi-uz-gapiring-v2
-          curl -sf https://huggingface.co/api/models/islomov/gapi-uz-gapiring-v2 | jq -r .sha | tee olindi/versiya.txt
-          mkdir -p m lib natija
-          for f in bundle.json tokenizer.json text_conditioner_int8.onnx flow_lm_main_int8.onnx flow_lm_flow_int8.onnx mimi_decoder_int8.onnx voices/f1.bin; do curl -sfL "$B/resolve/main/edge/$f" -o "m/$(basename $f)" & done; wait
-          sha256sum m/*
-          curl -sfL "$B/resolve/main/android/maven/uz/gapi/gapiring/0.2.0/gapiring-0.2.0-sources.jar" -o s.jar && mkdir -p olindi/kotlin && unzip -qo s.jar -d olindi/kotlin
-          curl -sfL $B/resolve/main/examples/edge/english_words.mp3 -o natija/asl_namuna.mp3
-          (cd lib && curl -sfLO https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime/1.23.2/onnxruntime-1.23.2.jar && curl -sfLO https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar)
-      - name: Sinash
-        run: |
-          set -o pipefail
-          javac -encoding UTF-8 -cp "lib/*" -d out sinov/*.java
-          java -cp "out:lib/*" uz.zaveron.yodla.Sinov m 2 natija | tee natija/log.txt
-          pip install -q tokenizers
-          python3 - <<'P' | tee -a natija/log.txt
-          import re,ast
-          from tokenizers import Tokenizer
-          t=Tokenizer.from_file('m/tokenizer.json')
-          src=open('sinov/Sinov.java').read(); L=dict(re.findall(r'IDS (\w+) (\[.*?\])\n',open('natija/log.txt').read()))
-          U={'ILIQ':'\u2462\u2473','QUVNOQ':'\u2462\u2474','HAMDARD':'\u2462\u2475','HAZIL':'\u2461\u2466','DOST':'\u2461\u2465','QIZIQ':'\u2461\u2468'}
-          for n,u,s in re.findall(r'\{"(\w+)", UzMiya\.(\w+), "(.*?)"\}',src):
-              s=re.sub(r'\s*\[laugh\]\s*','§',s); s=re.sub(r'\s*\[sigh\]\s*','¤',s)
-              print('TOKEN',n,t.encode(U[u]+s).ids==ast.literal_eval(L[n]))
+          pip install -q faster-whisper
+          python3 - <<'P' | tee natija/eshitildi.txt
+          import glob
+          from faster_whisper import WhisperModel
+          m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8')
+          for f in sorted(glob.glob('natija/*.wav'))+['natija/asl_namuna.mp3']:
+              s,_=m.transcribe(f,language='uz',beam_size=1); print(f.split('/')[-1],'|',' '.join(x.text for x in s),flush=True)
           P
-          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true
-          for w in natija/*.wav; do ffmpeg -v error -y -i $w -b:a 96k ${w%.wav}.mp3 && rm $w; done; ls -la natija
       - name: Saqlash
         if: always()
         run: |
