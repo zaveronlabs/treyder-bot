@@ -313,7 +313,7 @@ public class MainActivity extends Activity {
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
                         .put("uzXizmat", p.getString("uzXizmat", "")).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
-                        .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25))
+                        .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25)).put("musiqada", p.getBoolean("musiqada", false))
                         .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
                         .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
                         .put("pufak", p.getBoolean("pufak", true)).put("yashirin", p.getBoolean("yashirin", false)).put("ozi", p.getBoolean("ozi", true)).put("kei", p.getBoolean("kei", true)).put("modelYol", p.getString("modelYol", "")).put("poz", p.getString("poz", ""))
@@ -369,6 +369,7 @@ public class MainActivity extends Activity {
                 if (j.has("jonliOvoz")) e.putString("jonliOvoz", j.getString("jonliOvoz"));
                 if (j.has("jonliTanlov")) e.putString("jonliTanlov", j.getString("jonliTanlov"));
                 if (j.has("uzXizmat")) e.putString("uzXizmat", j.getString("uzXizmat"));
+                if (j.has("musiqada")) e.putBoolean("musiqada", j.getBoolean("musiqada"));
                 if (j.has("ozTez")) e.putInt("ozTez", j.getInt("ozTez"));
                 if (j.has("neuronKalit")) e.putString("neuronKalit", j.getString("neuronKalit").trim());
                 if (j.has("neuronOvoz")) e.putString("neuronOvoz", j.getString("neuronOvoz"));

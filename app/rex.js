@@ -152,8 +152,9 @@ function rexView() {
       <label class="muted small">O'zbekcha ovozi (inglizchasi: Andrew)</label>
       <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_OVOZ).map((k) => `<button class="opt ${k === h.ovozUz ? "sel" : ""}" data-rv="${k}" type="button">${REX_OVOZ[k]}</button>`).join("")}</div>
       ${tg("pufak", h.pufak && !h.yashirin, "Ekrandagi pufakcha", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}
-      ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Musiqa yoki video ko'rayotganingda gapga soladi, ertalab salom, dars vaqti va kechki suhbat.")}
-      ${h.ozi ? `<label class="muted small">Qanchalik tez-tez o'zi gap qo'shsin</label><div class="grid3">${[[45, "Kamroq"], [25, "O'rtacha"], [12, "Ko'proq"]].map(([v, t]) => `<button class="opt ${v === (h.ozTez || 25) ? "sel" : ""}" data-rt="${v}" type="button">${t}</button>`).join("")}</div>` : ""}
+      ${tg("ozi", h.ozi, "O'zi gap boshlasin", "Ertalab salom, dars vaqti, uzoq o'yin va kechki suhbat.")}
+      ${h.ozi ? `<label class="muted small">Qanchalik tez-tez o'zi gap qo'shsin</label><div class="grid3">${[[45, "Kamroq"], [25, "O'rtacha"], [12, "Ko'proq"]].map(([v, t]) => `<button class="opt ${v === (h.ozTez || 25) ? "sel" : ""}" data-rt="${v}" type="button">${t}</button>`).join("")}</div>
+      ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, qo'shiq yoki video o'ynayotganda o'zi gap boshlamaydi.")}` : ""}
       ${tg("jonli", h.jonli !== false, "Jonli suhbat", "Tez javob va tabiiy, his-tuyg'uli ovoz. Bosib gaplashasan, u ham darhol javob beradi.")}
       ${h.jonli !== false ? `<label class="muted small">Jonli ovozi</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JONLI).map((k) => `<button class="opt ${k === h.jonliOvoz ? "sel" : ""}" data-rj="${k}" type="button">${REX_JONLI[k]}</button>`).join("")}</div>
       <label class="muted small">Ovoz modeli${h.jonliModel ? ` (hozir: ${esc(h.jonliModel)})` : ""}</label><div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.keys(REX_JMODEL).map((k) => `<button class="opt ${k === (h.jonliTanlov || "") ? "sel" : ""}" data-rm="${k}" type="button">${REX_JMODEL[k]}</button>`).join("")}</div>` : ""}
@@ -225,6 +226,7 @@ function rexView() {
     if (k === "jonli") { NATIVE.hamrohSozla(JSON.stringify({ jonli: !(h.jonli !== false) })); return rexView(); }
     if (k === "quloq") { NATIVE.quloqRuxsat && NATIVE.quloqRuxsat(); return; }
     if (k === "batareya" || k === "xiaomi") { NATIVE.ustozRuxsat && NATIVE.ustozRuxsat(k); return; }
+    if (k === "musiqada") { NATIVE.hamrohSozla(JSON.stringify({ musiqada: !h.musiqada })); return rexView(); }
     if (k === "uzx") { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: h.uzXizmat === "neuron" ? "" : "neuron" })); return rexView(); }
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);

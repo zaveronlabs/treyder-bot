@@ -71,10 +71,12 @@
 
   async function boshla() {
     korinish();
-    app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 2.5), autoDensity: true });
+    app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 3), autoDensity: true });
     app.ticker.maxFPS = num('fps', 30);
     m = await PIXI.live2d.Live2DModel.from(MODEL, { autoInteract: false });
     cm = m.internalModel.coreModel;
+    // ko'z va soch chetlari tiniqroq chiqishi uchun niqob o'lchami (kutubxonada 256)
+    try { if (cm.isUsingMasking()) m.internalModel.renderer.setClippingMaskBufferSize(1024); } catch (e) { console.log('KEI NIQOB ' + e.message); }
     // ko'z pirpiratish va nafas kutubxonada; boshni biz boshqaramiz
     m.internalModel.on('beforeModelUpdate', kadr);
     try { m.internalModel.motionManager.stopAllMotions(); m.internalModel.motionManager.state.shouldRequestIdleMotion = () => false; } catch (e) {}

@@ -854,6 +854,11 @@ public class Hamroh extends Service {
         if (ora < 8 * 60000L) return;
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
         if (am != null && am.getMode() != AudioManager.MODE_NORMAL) return;   // qo'ng'iroqda
+        String[] il = joriyIlova();
+        String qosh = Quloq.hozir == null ? "" : Quloq.hozir;
+        // musiqa yoki video o'ynayotganda o'zi gap qo'shmaydi (Gojo so'ragan); o'yin tovushi bunga kirmaydi
+        boolean media = !qosh.isEmpty() || am != null && am.isMusicActive() && !(il != null && "1".equals(il[2]));
+        if (media && !p.getBoolean("musiqada", false)) return;
         Calendar c = Calendar.getInstance();
         int daq = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
         if (daq < 6 * 60 + 30 || daq > 23 * 60 + 15) return;
@@ -865,8 +870,6 @@ public class Hamroh extends Service {
             belgi = "kechqurun"; vaz = "Kun oxiri. Bugun qanday o'tganini so'ra; dars qilingan bo'lsa maqta, qilinmagan bo'lsa jiddiy, lekin do'stona gapir. Uxlash vaqti yaqinligini ayt.";
         } else {
             String dars = Aql.darsKutyapti(this);
-            String[] il = joriyIlova();
-            String qosh = Quloq.hozir == null ? "" : Quloq.hozir;
             if (dars != null && now - p.getLong("darsEslat", 0) > 50 * 60000L) {
                 belgi = "dars"; vaz = "Dars vaqti keldi, lekin hali qilinmagan: " + dars + (il != null ? ". Gojo hozir " + il[0] + " ilovasida." : ".") + " Uni darsga chaqir: qisqa, qat'iy, do'stona; bahonaga ko'nma.";
             } else if (il != null && "1".equals(il[2]) && Long.parseLong(il[1]) >= 60 && ora >= tez * 60000L) {
