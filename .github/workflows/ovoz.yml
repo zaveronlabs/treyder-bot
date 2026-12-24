@@ -1,0 +1,28 @@
+name: Ovoz sinovi
+on:
+  push:
+    branches: [ovoz-sinov]
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fayllar (faqat yuklab olinadi, ishga tushirilmaydi)
+        run: |
+          mkdir -p olindi && cd olindi
+          B=https://huggingface.co/islomov/gapi-uz-gapiring-v2
+          curl -sfL "https://huggingface.co/api/models/islomov/gapi-uz-gapiring-v2/tree/main?recursive=true" -o tree.json
+          jq -r '.[]|select(.type=="file")|"\(.size) \(.path)"' tree.json | tee tree.txt
+          grep -E " (runtime/|LICENSE|README.md|edge/bundle.json|edge/tokenizer.json|android/.*\.pom)" tree.txt | while read n p; do
+            [ "$n" -lt 3000000 ] || continue
+            mkdir -p "$(dirname "$p")"; curl -sfL "$B/resolve/main/$p" -o "$p" || echo "yo'q $p"
+          done
+          du -sh .
+      - name: Saqlash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898325+github-actions[bot]@users.noreply.github.com"
+          git add olindi && git commit -qm "fayllar [skip ci]" && git push
