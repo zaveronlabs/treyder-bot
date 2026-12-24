@@ -12,13 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ovozni qayta matnga o'girib tekshirish
         run: |
-          pip install -q faster-whisper "av==12.3.0"
+          pip install -q faster-whisper numpy
           python3 - <<'P' | tee natija/eshitildi.txt
-          import glob
+          import glob,wave,numpy as np
           from faster_whisper import WhisperModel
           m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8')
-          for f in sorted(glob.glob('natija/*.wav'))+['natija/asl_namuna.mp3']:
-              s,_=m.transcribe(f,language='uz',beam_size=1); print(f.split('/')[-1],'|',' '.join(x.text for x in s),flush=True)
+          for f in sorted(glob.glob('natija/*.wav')):
+              w=wave.open(f); r=w.getframerate(); x=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768
+              x=np.interp(np.arange(0,len(x),r/16000),np.arange(len(x)),x).astype(np.float32)
+              s,_=m.transcribe(x,language='uz',beam_size=1); print(f.split('/')[-1],'|',' '.join(y.text for y in s),flush=True)
           P
       - name: Saqlash
         if: always()
