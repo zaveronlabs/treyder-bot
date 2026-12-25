@@ -163,7 +163,7 @@ function rexEkranCard(h, tg, r) {
     ${h.ekran && x === "qayta" ? r("ekranx", false, "Xizmatni bir marta o'chirib yoqish", "Yangi ruxsat kuchga kirishi uchun: «Yodla qulfi»ni o'chir, keyin qayta yoq.") : ""}
     ${h.ekran && !x ? `<button class="btn ghost" id="rexek" type="button">Sinab ko'rish</button><div id="rexeko" style="display:flex;gap:12px;align-items:center"></div>` : ""}
     ${h.ekran && !x && h.ekranXotira !== undefined ? tg("ekranXotira", !!h.ekranXotira, "🧠 Eslab qolsin", "«5 daqiqa oldin nima qildim?» desang, aytib beradi.") + (h.ekranXotira ? rexIz() : "") : ""}
-    <span class="muted small">Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi. Bank ilovalari, SMS va parol yozayotgan paytingda yuborilmaydi.${h.ekranXotira ? " Xotira telefoningda 24 soat turadi va faqat o'zing so'raganingda ishlatiladi. Yozishmalarning matni yozilmaydi." : ""}</span>`}</section>`;
+    <span class="muted small">${h.ekranXotira ? "Suhbat paytida ekran rasmi javob uchun Google'ga yuboriladi. Xotira uchun har 20 soniyada qaraydi: rasmlar 20 daqiqa, yozuvlar 24 soat faqat telefoningda turadi. Oldingi narsani so'rasang, kerakli qismi Google'ga ketadi. Yozishmalarning matni yozilmaydi." : "Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi."} Bank ilovalari, SMS va parol yozayotgan payting olinmaydi.</span>`}</section>`;
 }
 
 let REX_TAB = "suhbat";
