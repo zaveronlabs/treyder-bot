@@ -147,7 +147,7 @@ final class Jonli {
         if (shakl0 == 4 || shakl0 == 5) {
             JSONArray t = new JSONArray();
             if (shakl0 == 4) t.put(new JSONObject().put("googleSearch", new JSONObject()));
-            s.put("tools", t.put(new JSONObject().put("functionDeclarations", Asbob.elonlar(hm))));
+            s.put("tools", t.put(new JSONObject().put("functionDeclarations", Asbob.elonlar(hm, dars))));
         }
         return new JSONObject().put("setup", s);
     }
@@ -197,7 +197,7 @@ final class Jonli {
             JSONObject sc = j.optJSONObject("serverContent");
             if (sc == null) return;
             JSONObject it = sc.optJSONObject("inputTranscription");
-            if (it != null) { synchronized (senM) { senM.append(it.optString("text")); } oxirgiFaol = System.currentTimeMillis(); }
+            if (it != null) { Boshqar.eshitdim(it.optString("text")); synchronized (senM) { senM.append(it.optString("text")); } oxirgiFaol = System.currentTimeMillis(); }
             if (tashla && System.currentTimeMillis() - tashlaVaqt > 2500) tashla = false;
             if (gapOxiri > 0 && modelBosh == 0 && !tashla && (sc.has("outputTranscription") || sc.has("modelTurn"))) modelBosh = System.currentTimeMillis();
             JSONObject ot = sc.optJSONObject("outputTranscription");
@@ -258,19 +258,25 @@ final class Jonli {
                 JSONArray o = new JSONArray();
                 for (int i = 0; i < f.length(); i++) {
                     JSONObject x = f.getJSONObject(i);
-                    String nom = x.optString("name"), n = Asbob.bajar(hm, nom, x.optJSONObject("args"));
+                    String nom = x.optString("name"), n;
+                    boolean ekranda = Boshqar.bormi(nom);
+                    if (!tirik) return;
+                    if (ekranda || "ilova_och".equals(nom)) yakun = 0;       // ish hali davom etyapti
+                    n = ekranda ? (dars ? "xato: darsda ekranni boshqarib bo'lmaydi" : Boshqar.bajar(hm, nom, x.optJSONObject("args"))) : Asbob.bajar(hm, nom, x.optJSONObject("args"));
+                    Asbob.yozib(hm, nom, n);
+                    if (ekranda && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.yoniq(hm)) {      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
+                        byte[] r = Ekran.ol(1024, 60);
+                        if (r != null) { rasmYubor(r); n += "\nEkran rasmi ham yuborildi: ro'yxatda yo'q narsani x, y bilan bos."; }
+                    }
                     if ("dars_tugat".equals(nom) || "anime_boshla".equals(nom) && !n.startsWith("xato")) yakun = System.currentTimeMillis();
                     if ("ekran_xotira".equals(nom) && !n.startsWith("xato")) {
                         byte[] r = Iz.rasm(x.optJSONObject("args") == null ? 5 : x.optJSONObject("args").optInt("daqiqa_oldin", 5));
-                        WebSocket w0 = ws;
-                        if (r != null && w0 != null) {
-                            w0.send(new JSONObject().put("realtimeInput", new JSONObject().put("video", new JSONObject()
-                                    .put("data", Base64.encodeToString(r, Base64.NO_WRAP)).put("mimeType", "image/jpeg"))).toString());
+                        if (r != null && rasmYubor(r)) {
                             Ekran.unut();        // keyingi gapda hozirgi ekran qaytadan yuborilsin
                             n = "Hozirgina kelgan rasm o'sha paytdagi ekran (hozirgi ekran emas).\n" + n;
                         }
                     }
-                    if (Asbob.oynaOchadi(nom) && !n.startsWith("xato")) yakun = System.currentTimeMillis();
+                    if (Asbob.oynaOchadi(hm, nom) && !n.startsWith("xato")) yakun = System.currentTimeMillis();
                     o.put(new JSONObject().put("id", x.optString("id")).put("name", nom).put("response", new JSONObject().put("result", n)));
                 }
                 WebSocket w = ws;
@@ -278,6 +284,12 @@ final class Jonli {
                 oxirgiFaol = System.currentTimeMillis();
             } catch (Exception e) { }
         }, "kei-asbob").start();
+    }
+
+    private boolean rasmYubor(byte[] r) throws Exception {
+        WebSocket w = ws;
+        return w != null && w.send(new JSONObject().put("realtimeInput", new JSONObject().put("video", new JSONObject()
+                .put("data", Base64.encodeToString(r, Base64.NO_WRAP)).put("mimeType", "image/jpeg"))).toString());
     }
 
     // "<noise>", "[laughter]" kabi belgilar yozuvga tushmasin
@@ -466,6 +478,7 @@ final class Jonli {
         uz = UzOvoz.yoniq(hm);
         nr = gem || uz || NeuronOvoz.yoniq(hm);
         boshi = oxirgiFaol = System.currentTimeMillis();
+        Boshqar.yangiSuhbat();
         Ekran.unut();       // salomlashishda rasm yo'q: birinchi rasm Gojo gapira boshlaganda ketadi
         try {
             int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);

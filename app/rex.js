@@ -185,6 +185,19 @@ function rexEkranCard(h, tg, r) {
     <span class="muted small">${h.oyin ? "O'yin paytida bir necha daqiqada bitta rasm Google'ga ketadi. " : ""}${h.ekranXotira ? "Suhbat paytida ekran rasmi javob uchun Google'ga yuboriladi. Xotira uchun har 20 soniyada qaraydi: rasmlar 20 daqiqa, yozuvlar 24 soat faqat telefoningda turadi. Oldingi narsani so'rasang, kerakli qismi Google'ga ketadi. Yozishmalarning matni yozilmaydi." : "Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi."} Bank ilovalari, SMS va parol yozayotgan payting olinmaydi.</span>`}</section>`;
 }
 
+// Kei telefonni boshqarishi: ovozda so'ralganda bosadi, yozadi, suradi
+function rexBoshqarCard(h, tg, r) {
+  if (h.boshqarHolat === undefined) return "";
+  const x = h.boshqarHolat, l = (h.amallar || []).slice().reverse();
+  return `<section class="card"><b>Telefon</b>
+    ${tg("boshqar", !!h.boshqar, "👆 Telefonimni boshqarsin", "«Telegramni och», «pastga sur», «qidiruvga lofi deb yoz» desang, o'zi qiladi.")}
+    ${h.boshqar && x === "xizmat" ? r("ekranx", false, "Yodla qulfi xizmatini yoqish", "Ro'yxatdan «Yodla qulfi»ni top va yoq.") : ""}
+    ${h.boshqar && x === "qayta" ? r("ekranx", false, "Xizmatni bir marta o'chirib yoqish", "Yangi ruxsat kuchga kirishi uchun: «Yodla qulfi»ni o'chir, keyin qayta yoq.") : ""}
+    ${h.fonda === false ? r("fonda", false, "«Fonda oynalarni ochish» ruxsati", "Busiz Xiaomi musiqa va ilovalarni ochishga qo'ymaydi.") : ""}
+    <span class="muted small">Yuborish, o'chirish, sotib olish va qo'ng'iroqdan oldin har safar «ha» deyishingni kutadi. Bank, SMS, parol va ruxsat oynalariga tegmaydi, dars va uyqu qulfi paytida ishlamaydi. Boshqarayotganda ekrandagi yozuvlar Google'ga yuboriladi. To'xtatish uchun Kei'ni bos.</span>
+    ${l.length ? `<details><summary>Oxirgi ishlari</summary>${l.map((a) => `<div class="rexfakt"><span><small class="muted">${esc(rexVaqtMatn(a.at))}</small><br>${/^xato/.test(a.t) ? "⚠️ " : ""}${esc(a.t.replace(/^xato: /, ""))}</span></div>`).join("")}</details>` : ""}</section>`;
+}
+
 // birga anime ko'rish: Kei jim qarab turadi, tugagach muhokama qiladi va 3 ta so'z o'rgatadi
 function rexAnime(h) {
   if (h.ekranHolat === "eski") return "";
@@ -263,7 +276,7 @@ function rexView() {
         ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, xalaqit bermaydi.")}` : ""}
         ${tg("pufak", h.pufak && !h.yashirin, "Ekranda ko'rinib tursin", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}</section>
       ${rexHeyCard(h, tg, grid)}
-      ${rexEkranCard(h, tg, r)}
+      ${rexEkranCard(h, tg, r)}${rexBoshqarCard(h, tg, r)}
       <section class="card"><b>Ismi</b><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div></section>
       ${ruxCard}
       <details class="card"><summary><b>${kam.length ? "Boshqa ruxsatlar" : "✓ Ruxsatlar joyida"}</b></summary>
@@ -355,6 +368,8 @@ function rexView() {
     if (k === "musiqada") { NATIVE.hamrohSozla(JSON.stringify({ musiqada: !h.musiqada })); return rexView(); }
     if (k === "ekran") { NATIVE.hamrohSozla(JSON.stringify({ ekran: !h.ekran })); return rexView(); }
     if (k === "heyKei" || k === "heyDoim") { if (k === "heyKei" && !h.heyKei && !h.mik) return NATIVE.hamrohRuxsat("mik"); NATIVE.hamrohSozla(JSON.stringify({ [k]: !h[k] })); return rexView(); }
+    if (k === "boshqar") { NATIVE.hamrohSozla(JSON.stringify({ boshqar: !h.boshqar })); return rexView(); }
+    if (k === "fonda") { NATIVE.qulfRuxsat && NATIVE.qulfRuxsat("popup"); return; }
     if (k === "oyin") { NATIVE.hamrohSozla(JSON.stringify({ oyin: !h.oyin })); return rexView(); }
     if (k === "ekranXotira") { NATIVE.hamrohSozla(JSON.stringify({ ekranXotira: !h.ekranXotira })); return rexView(); }
     if (k === "ekranx") { NATIVE.qulfRuxsat && NATIVE.qulfRuxsat("xizmat"); return; }

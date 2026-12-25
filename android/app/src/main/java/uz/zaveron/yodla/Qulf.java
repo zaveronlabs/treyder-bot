@@ -184,6 +184,9 @@ public class Qulf extends AccessibilityService {
         }
     }
 
+    // hozir dars yoki uyqu qulfi kuchdami (Kei bu paytda telefonni boshqarmaydi)
+    boolean qulfda() { return faol; }
+
     // ilovadan: jadval yoki bajarilganlar o'zgardi
     static void yangila() {
         Qulf q = men;

@@ -337,6 +337,26 @@ public class Hamroh extends Service {
         if (x != null) x.h.post(x::sahifaJoyi);
     }
 
+    // Kei ekranni bosayotganda o'z oynasi barmoqni to'sib qolmasin
+    static void otkaz(int ms) {
+        final Hamroh x = men;
+        if (x == null) return;
+        x.h.post(() -> {
+            x.tegma(true);
+            x.h.removeCallbacks(x.tegR);
+            x.h.postDelayed(x.tegR, ms);
+        });
+    }
+    private final Runnable tegR = () -> tegma(false);
+
+    private void tegma(boolean on) {
+        int f = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+        try {
+            if (pufak != null && lp != null) { if (on || sahifada || darsPast > 0) lp.flags |= f; else lp.flags &= ~f; wm.updateViewLayout(pufak, lp); }
+            if (izoh != null && lpIzoh != null) { if (on) lpIzoh.flags |= f; else lpIzoh.flags &= ~f; wm.updateViewLayout(izoh, lpIzoh); }
+        } catch (Exception e) { }
+    }
+
     private void sahifaJoyi() {
         if (pufak == null || lp == null || kei == null) return;
         SharedPreferences p = sp(this);
@@ -1314,6 +1334,7 @@ public class Hamroh extends Service {
             if (Ekran.yoniq(c)) s.append(Ekran.QOIDA);
             if (jonli && Iz.yoniq(c)) s.append(Iz.QOIDA);
             s.append(Asbob.qoida(c));
+            if (jonli && !darsRejim && Boshqar.yoniq(c)) s.append(Boshqar.QOIDA);
             if (jonli) {
                 s.append("INTERNET: yangilik, ob-havo, narx, sana, Seul, anime, k-pop kabi o'zgarib turadigan narsa so'ralsa, googleSearch bilan qidirib, topganingni 1-2 gapda ayt. Topolmasang, to'qib chiqarma.\n");
                 if (hm != null && hm.inglizRejim) s.append(Asbob.ingliz(c));

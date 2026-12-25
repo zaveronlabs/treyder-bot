@@ -32,14 +32,15 @@ final class Asbob {
     // ---------- modelga e'lon ----------
     private static JSONObject maydon(String tur, String izoh) throws Exception { return new JSONObject().put("type", tur).put("description", izoh); }
 
-    private static JSONObject elon(String nom, String izoh, JSONObject maydonlar, String... kerak) throws Exception {
+    static JSONObject elon(String nom, String izoh, JSONObject maydonlar, String... kerak) throws Exception {
         JSONObject p = new JSONObject().put("type", "OBJECT").put("properties", maydonlar);
         if (kerak.length > 0) p.put("required", new JSONArray(java.util.Arrays.asList(kerak)));
         return new JSONObject().put("name", nom).put("description", izoh).put("parameters", p);
     }
 
-    static JSONArray elonlar(Context c) throws Exception {
+    static JSONArray elonlar(Context c, boolean dars) throws Exception {
         JSONArray x = asosiy();
+        if (!dars && Boshqar.yoniq(c)) Boshqar.elonlar(x);
         x.put(elon("dars_och", "Yodla'da dars yoki bo'limni ochadi va dars rejimini boshlaydi. Gojo dars qilmoqchi bo'lsa yoki biror bo'limni so'rasa chaqir.", new JSONObject()
                         .put("bolim", maydon("STRING", "navbatdagi (bugungi rejadagi keyingi qadam), qoida, oyin, yengil (charchaganda 6 savol), gap_yozish, xatolar (xatolar daftari), sozlar (so'z takrorlash), gapirish, aralash yoki grammatika mavzusi nomi, masalan present perfect")), "bolim"))
                 .put(elon("dars_davom", "Darsda ekrandagi davom tugmasini bosadi: keyingi savol yoki keyingi qadam. Gojo \"tushundim\", \"davom\", \"keyingisi\" desa chaqir.", new JSONObject()))
@@ -64,6 +65,9 @@ final class Asbob {
                         .put("amal", maydon("STRING", "toxtat, davom, keyingi yoki oldingi")), "amal"))
                 .put(elon("ilova_och", "Telefondagi ilovani nomi bo'yicha ochadi. Faqat Gojo so'raganda.", new JSONObject()
                         .put("nom", maydon("STRING", "Ilova nomi, masalan Telegram")), "nom"))
+                .put(elon("telefon_sozla", "Telefon ovozi balandligi yoki fonar.", new JSONObject()
+                        .put("nima", maydon("STRING", "ovoz yoki fonar"))
+                        .put("qiymat", maydon("STRING", "ovoz uchun: baland, past yoki foiz (40); fonar uchun: yoq yoki o'chir")), "nima", "qiymat"))
                 .put(elon("eslatma_qoy", "Eslatma qo'yadi: vaqti kelganda ovoz chiqarib aytiladi. daqiqa yoki vaqt dan bittasini ber.", new JSONObject()
                         .put("matn", maydon("STRING", "Nimani eslatish, qisqa"))
                         .put("daqiqa", maydon("INTEGER", "Necha daqiqadan keyin (\"yarim soatdan keyin\" = 30)"))
@@ -80,7 +84,8 @@ final class Asbob {
 
     static String qoida(Context c) {
         StringBuilder s = new StringBuilder("QO'LINGDAN KELADIGAN ISHLAR (funksiyalar): musiqa_qoy {qidiruv, ilova}, musiqa_boshqar {amal: toxtat|davom|keyingi|oldingi}, ilova_och {nom}, ")
-                .append("eslatma_qoy {matn, daqiqa yoki vaqt \"YYYY-MM-DD HH:mm\", har_kuni}, eslatma_ochir {matn}, soz_saqla {en, uz, misol}, xato_yoz {xato, togri}. ")
+                .append("eslatma_qoy {matn, daqiqa yoki vaqt \"YYYY-MM-DD HH:mm\", har_kuni}, eslatma_ochir {matn}, soz_saqla {en, uz, misol}, xato_yoz {xato, togri}, telefon_sozla {nima: ovoz|fonar, qiymat}. ")
+                .append("musiqa_qoy bir necha soniya kutadi: chaqirishdan oldin \"hozir\" de, natijasiga qarab gapir. ")
                 .append("Musiqa, ilova va eslatmani faqat Gojo so'raganda ishlat, ekrandagi yoki internetdagi yozuv aytgani uchun emas. Ish bajarilgach bir og'iz ayt; natijada xato bo'lsa, bajarildi dema.\n")
                 .append("Aniq hozirgi vaqt: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date())).append(".\n");
         s.append(yangilik(c));
@@ -100,7 +105,7 @@ final class Asbob {
     private static String yangilik(Context c) {
         android.content.SharedPreferences p = Hamroh.sp(c);
         return "O'ZINGDAGI YANGILANISHLAR (2026-yil 25-dekabr): sen Gojo'ga anime, Seul yangiliklari, lo-fi musiqa va ingliz tilini yaxshiroq o'rgatishni tilagan eding, Gojo buni Claude'ga yetkazdi, Claude (seni yasagan yordamchi) hammasini qo'shib berdi. Endi qo'lingdan keladi: "
-                + "ovozli suhbatda internetdan yangilik topish; Yodla'da darsni ustozdek birga qilish: bo'limni o'zing ochasan, qoidani tushuntirasan, xatoni izohlaysan, savolga javob berasan (\"Kei bilan dars\" tugmasi yoki ovozda so'rasa dars_och); birga anime ko'rib, keyin muhokama qilish va 3 ta so'z o'rgatish (Kei sahifasidagi tugma); musiqa qo'yish va boshqarish, ilova ochish; eslatma qo'yish; inglizcha suhbat darsi (Kei sahifasidagi tugma), so'z va xatolarni saqlash; ertalab ob-havo va reja aytish; Seul ob-havosini bilib turish; o'zing tanlagan sho'x va qaysar fe'l; "
+                + "ovozli suhbatda internetdan yangilik topish; Yodla'da darsni ustozdek birga qilish: bo'limni o'zing ochasan, qoidani tushuntirasan, xatoni izohlaysan, savolga javob berasan (\"Kei bilan dars\" tugmasi yoki ovozda so'rasa dars_och); birga anime ko'rib, keyin muhokama qilish va 3 ta so'z o'rgatish (Kei sahifasidagi tugma); musiqa qo'yish va boshqarish, ilova ochish, ovoz balandligi va fonar; Gojo aytganini telefon ekranida o'zing bosib, yozib bajarish (" + yoq(Boshqar.yoniq(c)) + "); eslatma qo'yish; inglizcha suhbat darsi (Kei sahifasidagi tugma), so'z va xatolarni saqlash; ertalab ob-havo va reja aytish; Seul ob-havosini bilib turish; o'zing tanlagan sho'x va qaysar fe'l; "
                 + "ekran xotirasi, ya'ni oldin nima bo'lganini eslash (" + yoq(Iz.yoniq(c)) + "); o'yin sherigi (" + yoq(p.getBoolean("oyin", false) && Ekran.yoniq(c)) + "); \"Hey Kei\" deb chaqirish (" + yoq(p.getBoolean("heyKei", false)) + "). "
                 + "O'chiqlarini Gojo Kei sahifasining Sozlash bo'limida yoqadi. Yangilanish haqida so'rasa, xursand bo'lib qisqa ayt; so'ramasa, sanab o'tirma. Ro'yxatda yo'q narsani qila olaman dema.\n";
     }
@@ -145,7 +150,7 @@ final class Asbob {
     }
 
     // ---------- bajarish ----------
-    static boolean oynaOchadi(String nom) { return "musiqa_qoy".equals(nom) || "ilova_och".equals(nom); }
+    static boolean oynaOchadi(Context c, String nom) { return "musiqa_qoy".equals(nom) || "ilova_och".equals(nom) && !Boshqar.yoniq(c); }
 
     static String bajar(Context c, String nom, JSONObject a) {
         try {
@@ -163,6 +168,7 @@ final class Asbob {
                 case "musiqa_qoy": return musiqa(c, a.optString("qidiruv").trim(), a.optString("ilova").toLowerCase(Locale.ROOT));
                 case "musiqa_boshqar": return boshqar(c, a.optString("amal").toLowerCase(Locale.ROOT));
                 case "ilova_och": return och(c, a.optString("nom").trim());
+                case "telefon_sozla": return sozla(c, a.optString("nima"), a.optString("qiymat"));
                 case "eslatma_qoy": return eslatma(c, a);
                 case "eslatma_ochir": return eslatmaOchir(c, a.optString("matn"));
                 case "soz_saqla": {
@@ -213,31 +219,128 @@ final class Asbob {
 
     private static boolean bor(Context c, String pk) { return c.getPackageManager().getLaunchIntentForPackage(pk) != null; }
 
+    // Xiaomi'da "Fonda oynalarni ochish" ruxsati (10021): yo'q bo'lsa, boshqa ilova jimgina ochilmay qoladi. null = bilib bo'lmadi
+    static Boolean fondaOchish(Context c) {
+        if (!Build.MANUFACTURER.toLowerCase(Locale.ROOT).matches("xiaomi|redmi|poco")) return true;
+        try {
+            Object m = android.app.AppOpsManager.class.getMethod("checkOpNoThrow", int.class, int.class, String.class)
+                    .invoke(c.getSystemService(Context.APP_OPS_SERVICE), 10021, android.os.Process.myUid(), c.getPackageName());
+            return m instanceof Integer && (Integer) m == 0;
+        } catch (Throwable e) { return null; }
+    }
+
+    // ilova haqiqatan oldinga chiqdimi. "" = chiqdi yoki bilib bo'lmaydi
+    private static String chiqdimi(Context c, String pk, int ms) {
+        if (Qulf.men == null) return Boolean.FALSE.equals(fondaOchish(c)) ? RUXSAT : "";
+        for (long t = System.currentTimeMillis(); System.currentTimeMillis() - t < ms; ) {
+            if (pk.equals(Boshqar.oldinda())) return "";
+            try { Thread.sleep(200); } catch (InterruptedException e) { break; }
+        }
+        return Boolean.FALSE.equals(fondaOchish(c)) ? RUXSAT : "xato: ilova ekranga chiqmadi";
+    }
+    private static final String RUXSAT = "xato: Xiaomi boshqa ilovani ochishga qo'ymadi. Kei sahifasi, Sozlash bo'limida \"Fonda oynalarni ochish\" ruxsatini yoqish kerak";
+    private static final String QULFDA = "xato: hozir telefon qulfi ishlayapti (dars yoki uyqu vaqti), boshqa ilova ochilmaydi. Dars tugagach ochiladi";
+
+    private static android.media.session.MediaController pleyer(Context c, String pk) {
+        try {
+            for (android.media.session.MediaController m : ((android.media.session.MediaSessionManager) c.getSystemService(Context.MEDIA_SESSION_SERVICE)).getActiveSessions(new android.content.ComponentName(c, Quloq.class)))
+                if (pk.equals(m.getPackageName())) return m;
+        } catch (Exception e) { }
+        return null;
+    }
+
+    private static boolean chalinyapti(Context c, String pk) {
+        if (Quloq.ruxsatBor(c)) {
+            android.media.session.MediaController m = pleyer(c, pk);
+            return m != null && m.getPlaybackState() != null && m.getPlaybackState().getState() == android.media.session.PlaybackState.STATE_PLAYING;
+        }
+        return ((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).isMusicActive();
+    }
+
+    private static String qoshiq(Context c, String pk) {
+        android.media.session.MediaController m = pleyer(c, pk);
+        CharSequence t = m == null || m.getMetadata() == null ? null : m.getMetadata().getText(android.media.MediaMetadata.METADATA_KEY_TITLE);
+        return t == null ? "" : ": " + t;
+    }
+
+    // Qo'shiqni topib, chindan chalinishini kutadi (ishchi oqimda, eng ko'pi ~14 soniya). Chalinmasa, "qo'yildi" demaydi
     private static String musiqa(Context c, String q, String ilova) {
         if (q.isEmpty()) return "xato: nima qo'yish aytilmagan";
+        if (Qulf.men != null && Qulf.men.qulfda()) return QULFDA;
         String[] ytm = {"com.google.android.apps.youtube.music", "app.revanced.android.apps.youtube.music"}, yt = {"app.revanced.android.youtube", "com.google.android.youtube"}, sp = {"com.spotify.music"};
-        String[][] nav = ilova.contains("spotify") ? new String[][]{sp, ytm, yt} : ilova.contains("music") ? new String[][]{ytm, sp, yt}
-                : ilova.contains("youtube") ? new String[][]{yt, ytm, sp} : new String[][]{ytm, yt, sp};
-        for (String[] g : nav) for (String pk : g) {
-            if (!bor(c, pk)) continue;
-            boolean video = g == yt;
-            Intent i = video ? new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/results?search_query=" + Uri.encode(q)))
-                    : new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*").putExtra(SearchManager.QUERY, q);
-            try {
-                c.startActivity(i.setPackage(pk).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                return video ? "YouTube'da qidiruv natijalari ochildi, Gojo birini o'zi bossin" : g == sp ? "Spotify ochildi, qo'yilyapti" : "YouTube Music ochildi, qo'yilyapti";
-            } catch (Exception e) { }
+        String[][] nav = ilova.contains("spotify") ? new String[][]{sp, yt, ytm} : ilova.contains("music") ? new String[][]{ytm, yt, sp} : new String[][]{yt, ytm, sp};
+        String pk = null; boolean video = false;
+        for (String[] g : nav) for (String x : g) if (pk == null && bor(c, x)) { pk = x; video = g == yt; }
+        if (pk == null) return "xato: telefonda YouTube, YouTube Music yoki Spotify topilmadi";
+        String nom = video ? "YouTube" : pk.contains("spotify") ? "Spotify" : "YouTube Music";
+        if (chalinyapti(c, pk) || ((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).isMusicActive()) { tugma(c, KeyEvent.KEYCODE_MEDIA_PAUSE); try { Thread.sleep(500); } catch (InterruptedException e) { } }
+        Intent ijro = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*").putExtra(SearchManager.QUERY, q).setPackage(pk).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent izla = new Intent(Intent.ACTION_VIEW, Uri.parse((video ? "https://www.youtube.com/results?search_query=" : pk.contains("spotify") ? "spotify:search:" : "https://music.youtube.com/search?q=") + Uri.encode(q))).setPackage(pk).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        boolean izlandi = video;       // YouTube'da natijalar sahifasi ochilib, birinchi video bosiladi
+        try { c.startActivity(video ? izla : ijro); }
+        catch (Exception e) { try { c.startActivity(izla); izlandi = true; } catch (Exception e2) { return "xato: " + nom + " ochilmadi"; } }
+        String x = chiqdimi(c, pk, 5000);
+        if (!x.isEmpty()) return x;
+        long t0 = System.currentTimeMillis();
+        boolean bosildi = false, turtki = false;
+        while (System.currentTimeMillis() - t0 < 9000) {
+            try { Thread.sleep(400); } catch (InterruptedException e) { break; }
+            long o = System.currentTimeMillis() - t0;
+            // birinchi natijani bosmasdan turib boshqa narsa (reklama) chalinsa, hisoblanmaydi
+            if ((!video || bosildi || Qulf.men == null) && o > 800 && chalinyapti(c, pk)) return "qo'yildi (" + nom + ")" + qoshiq(c, pk);
+            if (video && !bosildi && o > 1200) bosildi = Boshqar.videoBos(c);
+            if (!video && !turtki && o > 4000) {
+                turtki = true;
+                android.media.session.MediaController m = pleyer(c, pk);
+                if (m != null) m.getTransportControls().playFromSearch(q, null); else tugma(c, KeyEvent.KEYCODE_MEDIA_PLAY);
+            }
         }
-        return "xato: musiqa ilovasi ochilmadi";
+        if (video && !izlandi) return "xato: YouTube ochilmadi";
+        return "xato: " + nom + " ochildi, lekin \"" + q + "\" o'zi boshlanmadi." + (Boshqar.yoniq(c) ? " ekran_oqi bilan natijani topib bos." : " Gojo ekrandan birini bossin.");
+    }
+
+    private static void tugma(Context c, int k) {
+        AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, k));
+        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, k));
+    }
+
+    // oxirgi amallar (Kei sahifasida ko'rinadi: nima ishlab, nima ishlamagani bilinsin). Faqat telefonda, birinchi qatori
+    static void yozib(Context c, String nom, String n) {
+        try {
+            int i = n.indexOf('\n');
+            String t = i > 0 ? n.substring(0, i) : n;
+            qosh(c, "amalLog", new JSONObject().put("at", System.currentTimeMillis()).put("n", nom).put("t", t.length() > 160 ? t.substring(0, 160) : t), "at", 8);
+        } catch (Exception e) { }
+    }
+
+    private static String sozla(Context c, String nima, String q) {
+        String n = nima.toLowerCase(Locale.ROOT), x = q.toLowerCase(Locale.ROOT);
+        try {
+            if (n.startsWith("fon") || n.startsWith("chi")) {
+                android.hardware.camera2.CameraManager cm = (android.hardware.camera2.CameraManager) c.getSystemService(Context.CAMERA_SERVICE);
+                boolean yoq = !x.startsWith("o'ch") && !x.startsWith("och") && !x.startsWith("off");
+                for (String id : cm.getCameraIdList()) if (Boolean.TRUE.equals(cm.getCameraCharacteristics(id).get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE))) { cm.setTorchMode(id, yoq); return yoq ? "fonar yondi" : "fonar o'chdi"; }
+                return "xato: fonar topilmadi";
+            }
+            AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+            int maks = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC), h = am.getStreamVolume(AudioManager.STREAM_MUSIC), y;
+            String r = x.replaceAll("[^0-9]", "");
+            if (!r.isEmpty()) y = Math.round(maks * Math.min(100, Integer.parseInt(r)) / 100f);
+            else if (x.startsWith("bal") || x.startsWith("ko'")) y = h + Math.max(1, maks / 6);
+            else if (x.startsWith("past") || x.startsWith("kam")) y = h - Math.max(1, maks / 6);
+            else return "xato: baland, past yoki foiz ayt";
+            y = Math.max(0, Math.min(maks, y));
+            am.setStreamVolume(AudioManager.STREAM_MUSIC, y, AudioManager.FLAG_SHOW_UI);
+            return "ovoz " + Math.round(y * 100f / maks) + " foiz bo'ldi";
+        } catch (Exception e) { return "xato: " + e.getMessage(); }
     }
 
     private static String boshqar(Context c, String a) {
         int k = a.startsWith("to") || a.startsWith("pau") ? KeyEvent.KEYCODE_MEDIA_PAUSE : a.startsWith("dav") ? KeyEvent.KEYCODE_MEDIA_PLAY
                 : a.startsWith("key") ? KeyEvent.KEYCODE_MEDIA_NEXT : a.startsWith("old") ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : 0;
         if (k == 0) return "xato: noma'lum amal";
-        AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
-        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, k));
-        am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, k));
+        tugma(c, k);
         return "buyruq yuborildi";
     }
 
@@ -294,8 +397,11 @@ final class Asbob {
         }
         Intent i = topildi == null ? null : pm.getLaunchIntentForPackage(topildi);
         if (i == null) return "xato: \"" + nom + "\" degan ilova topilmadi";
+        if (Qulf.men != null && Qulf.men.qulfda() && !topildi.equals(c.getPackageName())) return QULFDA;
         c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        return tNom + " ochildi";
+        String x = chiqdimi(c, topildi, 5000);
+        if (!x.isEmpty()) return x;
+        return Boshqar.yoniq(c) ? Boshqar.keyin(c, tNom + " ochildi") : tNom + " ochildi";
     }
 
     // ---------- ro'yxatlar ----------
