@@ -7,8 +7,9 @@ if len(sys.argv)>4:
     from onnxruntime.quantization import quantize_dynamic,QuantType
     quantize_dynamic(sys.argv[2],'/tmp/q.onnx',weight_type=QuantType.QUInt8); b=onnx.load('/tmp/q.onnx')
 v=max(x.version for x in b.opset_import if x.domain in('','ai.onnx'))
-if v<13: b=version_converter.convert_version(b,17)
-else: a=version_converter.convert_version(a,v)
+if v<13: b=version_converter.convert_version(b,17); v=17
+assert v<18
+for x in a.opset_import: x.version=v       # old qismdagi amallar 13..17 da bir xil
 b.ir_version=a.ir_version=9
 ini={i.name for i in b.graph.initializer}; inp=[i.name for i in b.graph.input if i.name not in ini][0]
 m=compose.merge_models(compose.add_prefix(a,'o_'),b,io_map=[('o_f',inp)])

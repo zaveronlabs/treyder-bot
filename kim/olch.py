@@ -28,7 +28,7 @@ if __name__=='__main__':
     t0=time.time(); fs=collections.defaultdict(list)
     for f in sorted(glob.glob(sys.argv[1]+'/**/*.mp3',recursive=True)): fs['_'.join(os.path.basename(f)[:-4].split('_')[2:])].append(f)
     rr=random.Random(1); ish=[]
-    for v in sorted(fs): rr.shuffle(fs[v]); ish+=[(v,f) for f in fs[v][:32]]
+    for v in sorted(fs): rr.shuffle(fs[v]); ish+=[(v,f) for f in fs[v][:26]]
     P=Pool(4,och); V=collections.defaultdict(list)
     for (v,_),x in zip(ish,P.map(oqi,[f for _,f in ish],8)): V[v].append(x)
     V={v:np.concatenate(x) for v,x in V.items()}
@@ -43,7 +43,7 @@ if __name__=='__main__':
     for v in egalar:
         for t in(0,1):
             q=np.mean([e for e,k in zip(E,K) if k==(v,t)],0); T[v].append(q/np.linalg.norm(q))
-    for shart,snr in(('toza',None),('shovqin 10 dB+xona',10),('shovqin 3 dB+xona',3)):
+    for shart,snr in(('toza',None),('shovqin 10 dB+xona',10)):
         for d in(0.6,1.0,1.6,2.5):
             L=int(d*SR); J=[];K=[]
             for v in egalar+qol:
@@ -59,5 +59,6 @@ if __name__=='__main__':
                     men+=list(b[K==v]); yot+=list(b[K!=v])
                 men,yot=np.array(men),np.array(yot)
                 out.append(f'{shart} {d}s {nom}: '+' | '.join(f'men{p}% ch {np.percentile(men,100-p):.2f} begona {100*(yot>=np.percentile(men,100-p)).mean():.1f}%' for p in(99,97,95,90)))
-    out.append(f'{time.time()-t0:.0f} s')
+    och(); x=np.random.randn(40000).astype('f')*.05; emb(x); t=time.time(); [emb(x) for _ in range(5)]
+    out.append(f'2,5 s gap bitta oqimda {(time.time()-t)*200:.0f} ms; jami {time.time()-t0:.0f} s')
     os.makedirs('natija',exist_ok=True); open(f'natija/kim_{sys.argv[3]}.txt','w').write('\n'.join(out)); print('\n'.join(out))

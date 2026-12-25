@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        m: [kichik, 3dspeaker_speech_campplus_sv_en_voxceleb_16k, 3dspeaker_speech_campplus_sv_en_voxceleb_16k@int8, wespeaker_en_voxceleb_CAM++, wespeaker_en_voxceleb_resnet34_LM, wespeaker_en_voxceleb_resnet34_LM@int8, 3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k]
+        m: [3dspeaker_speech_campplus_sv_en_voxceleb_16k, 3dspeaker_speech_campplus_sv_en_voxceleb_16k@int8, wespeaker_en_voxceleb_CAM++, wespeaker_en_voxceleb_resnet34_LM@int8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
