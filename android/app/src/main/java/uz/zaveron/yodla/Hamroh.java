@@ -1193,7 +1193,7 @@ public class Hamroh extends Service {
             }
             final byte[] rasm = wav != null && Ekran.yoniq(c) ? Ekran.ol(1280, 65) : null;
             if (rasm != null) {
-                hozir.put(qism("(Hozir telefon ekrani:)"));
+                hozir.put(qism("(Telefon ekrani, faqat Gojo so'rasa qara:)"));
                 hozir.put(new JSONObject().put("inline_data", new JSONObject().put("mime_type", "image/jpeg").put("data", Base64.encodeToString(rasm, Base64.NO_WRAP))));
             }
             if ("user".equals(oldingiRol) && parts != null) for (int i = 0; i < hozir.length(); i++) parts.put(hozir.get(i));

@@ -385,8 +385,7 @@ final class Jonli {
         uz = UzOvoz.yoniq(hm);
         nr = gem || uz || NeuronOvoz.yoniq(hm);
         boshi = oxirgiFaol = System.currentTimeMillis();
-        Ekran.unut();
-        ekranYubor();
+        Ekran.unut();       // salomlashishda rasm yo'q: birinchi rasm Gojo gapira boshlaganda ketadi
         try {
             int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
             at = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
