@@ -7,24 +7,24 @@ permissions:
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Ovozni qayta matnga o'girib tekshirish
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Hey Kei sinovi
         run: |
-          pip install -q faster-whisper numpy
-          python3 - <<'P' | tee natija/eshitildi.txt
-          import glob,wave,numpy as np
-          from faster_whisper import WhisperModel
-          m=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8')
-          for f in sorted(glob.glob('natija/*.wav')):
-              w=wave.open(f); r=w.getframerate(); x=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768
-              x=np.interp(np.arange(0,len(x),r/16000),np.arange(len(x)),x).astype(np.float32)
-              s,_=m.transcribe(x,language='uz',beam_size=1); print(f.split('/')[-1],'|',' '.join(y.text for y in s),flush=True)
-          P
+          pip install -q sherpa-onnx edge-tts numpy sentencepiece pypinyin click
+          (sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true)
+          mkdir -p m && curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01.tar.bz2 | tar xj -C m
+          curl -sSL -o uzun.mp3 https://raw.githubusercontent.com/${{ github.repository }}/yodla/app/ovozlar.mp3 || true
+          gh api repos/k2-fsa/sherpa-onnx/releases/latest --jq '.tag_name, (.assets[]|select(.name|test("aar$"))|"\(.name) \(.size) \(.digest)")' | tee natija/aar.txt
+          sha256sum m/*/* | tee -a natija/aar.txt
+          python3 hey/sinov.py 2>&1 | tee natija/hey.txt
+        env: { GH_TOKEN: '${{ github.token }}' }
       - name: Saqlash
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898325+github-actions[bot]@users.noreply.github.com"
-          git add olindi natija && git commit -qm "natija [skip ci]" && git push
+          git add natija && git commit -qm "natija [skip ci]" && git push
