@@ -1,17 +1,11 @@
-12-25 17:52:19.204   526  2557 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-25 17:52:19.220  1756  1756 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
-12-25 17:52:19.225   839   839 W DepthController: Invalid qs expansion
-12-25 17:52:19.226   839   839 W DepthController: Invalid qs expansion
-12-25 17:52:19.258  4772  4894 W .apps.messaging: Long monitor contention with owner Blocking Thread #6 (4911) at android.content.SharedPreferences android.app.ContextImpl.getSharedPreferences(java.io
+12-25 17:58:56.815   516   964 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-25 17:58:56.877  5180  5233 I NearbySharing: Stopping scanning because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
+12-25 17:58:56.877  5180  5233 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
+12-25 17:58:56.886  5180  5233 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
+12-25 17:58:56.886  5180  5233 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
 --
-12-25 17:52:21.279  3785  3820 V MediaProjection: Dispatch stop to 1 callbacks.
-12-25 17:52:21.289  1470  3264 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
-12-25 17:52:21.305  1470  3264 I Icing   : Indexing done com.google.android.gms-apps
-12-25 17:52:21.314  4624  4634 I gs.intelligence: Background concurrent copying GC freed 108770(13MB) AllocSpace objects, 82(1400KB) LOS objects, 48% free, 25MB/49MB, paused 603us,14us total 378.008ms
-12-25 17:52:21.314  1756  1756 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
---
-12-25 17:52:23.484   526  2483 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
-12-25 17:52:23.497  4969  5003 I BugleRcsEngine: [52] RcsEngineImpl.init: RcsEngineImpl[DUAL_REG]:[2b38b54e-81aa]: Initializing RcsEngine.
-12-25 17:52:23.498   526   901 D ConnectivityService: requestNetwork for uid/pid:10129/4969 activeRequest: null callbackRequest: 129 [NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_REST
-12-25 17:52:23.499  4969  5019 I BugleRcsEngine: [62] EventHubProxy.subscribe: Adding event listener brml@e93f6f2 for category 8 with key 244578034 for hub ENGINE
-12-25 17:52:23.500   526   762 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10129 RequestorUid: 10129 Request
+12-25 18:00:35.110  3316  3338 V MediaProjection: Dispatch stop to 1 callbacks.
+12-25 18:00:35.119   516  2806 D CoreBackPreview: Window{44f808d u0 uz.zaveron.yodla}: Setting back callback null
+12-25 18:00:35.130   516  2741 W InputManager-JNI: Input channel object '44f808d uz.zaveron.yodla (client)' was disposed without first being removed with the input manager!
+12-25 18:00:35.155  5180  6291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-25 18:00:35.156  5180  6291 I NamespaceManager: Package com.google.oslo name not found! Using module version.

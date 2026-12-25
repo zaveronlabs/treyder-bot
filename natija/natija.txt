@@ -8,30 +8,37 @@ package:com.android.musicfx
 package:com.google.android.apps.messaging
 package:com.android.vending
 package:com.google.android.youtube
+Physical size: 320x640
+Override size: 1080x1920
 === 01 yoq x
 imo=true
 TAMOM
+Physical size: 320x640
+Override size: 1080x1920
+    init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=1080x1920 420dpi cur=1080x1920 app=1080x1920 rng=1080x1017-1920x1857
 === 02 oyin boshla
 boshla: 
 TAMOM
 === 03 oyin holat
-oynayapti=false men=false joriy=uz.zaveron.yodla
+oynayapti=true men=true joriy=uz.zaveron.yodla
 
 TAMOM
 === 04 oyin holat
-oynayapti=false men=false joriy=uz.zaveron.yodla
-
+oynayapti=false men=true joriy=uz.zaveron.yodla
+2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 104 ms, kechikish 133 ms, uzilish 0.
 TAMOM
 === 05 oyin holat
-oynayapti=false men=false joriy=uz.zaveron.yodla
-
+oynayapti=false men=true joriy=uz.zaveron.yodla
+2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 104 ms, kechikish 133 ms, uzilish 0.
 TAMOM
 === 06 oyin holat
-oynayapti=false men=false joriy=uz.zaveron.yodla
-
+oynayapti=true men=true joriy=uz.zaveron.yodla
+2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 104 ms, kechikish 133 ms, uzilish 0.
 TAMOM
 === 07 oyin toxta
-ISTISNO java.nio.file.NoSuchFileException: /data/user/0/uz.zaveron.yodla/files/oyin.txt
+1 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 85 ms, kechikish 104 ms, uzilish 0.
+1 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 85 ms, kechikish 104 ms, uzilish 0.
+
 TAMOM
-12-25 17:53:19.021  3785  3785 I SINOVOYIN: kadr 1200 vaqt 67 o'lcham 1920x1080
-12-25 17:53:36.816  3785  3785 I SINOVOYIN: kadr 1500 vaqt 85 o'lcham 1920x1080
+12-25 18:00:11.767  3316  3316 I SINOVOYIN: kadr 1800 vaqt 84 o'lcham 1920x1080
+12-25 18:00:25.635  3316  3316 I SINOVOYIN: kadr 2100 vaqt 98 o'lcham 1920x1080
