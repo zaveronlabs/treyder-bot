@@ -20,6 +20,7 @@ adb shell appops set $P PROJECT_MEDIA allow
 adb shell wm size 864x1920; sleep 2; adb shell wm size >> $F; adb shell dumpsys window displays | grep -m3 -E 'init=|cur=' >> $F
 adb logcat -c
 adb shell am start -n $P/.SinovOyin >/dev/null; sleep 5
+k barmoq x 60
 k oyin boshla; sleep 12; s oyin1; k oyin holat
 sleep 45; s oyin2; k oyin holat
 # Gojo tegsa to'xtashi kerak
@@ -27,5 +28,5 @@ adb shell input tap 1200 300; sleep 1; adb shell input tap 1200 300; sleep 3; k 
 adb shell input tap 80 78; sleep 14; k oyin holat; s oyin4
 k oyin toxta 60
 adb logcat -d -s SINOVOYIN | cut -c1-160 > natija/oyin.txt; grep HISOB natija/oyin.txt | tail -1 >> $F; grep kadr natija/oyin.txt | tail -2 >> $F
-adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|GestureDesc|MotionEventInjector|SecurityException|MediaProjection" -A4 | cut -c1-200 | tail -60 > natija/logcat.txt
+adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|GestureDesc|MotionEventInjector|SecurityException|MediaProjection|AccessibilityManagerS|InputFilter|AccessibilityInputF" -A2 | cut -c1-200 | tail -200 > natija/logcat.txt
 cat $F

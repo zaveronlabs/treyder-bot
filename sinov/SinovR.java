@@ -11,6 +11,18 @@ public class SinovR extends BroadcastReceiver {
             try {
                 if ("gap".equals(nom)) { Boshqar.eshitdim(a); r = "ok"; }
                 else if ("oyin".equals(nom)) { Oyinchi.sinovPaket = c.getPackageName(); r = a.equals("holat") ? "oynayapti=" + Oyinchi.oynayapti + " men=" + (Oyinchi.men != null) + " joriy=" + Qulf.joriyIlova + "\n" + Oyinchi.hisobot : a.equals("toxta") ? "" : "boshla: " + Oyinchi.boshla(c); if (a.equals("toxta")) { Oyinchi.toxta(true); Thread.sleep(1500); r = Oyinchi.hisobot + "\n" + new String(java.nio.file.Files.readAllBytes(new java.io.File(c.getFilesDir(), "oyin.txt").toPath())); } }
+                else if ("barmoq".equals(nom)) {
+                    StringBuffer sb = new StringBuffer(); Barmoqlar.iz = q -> { sb.append("\n   ").append(q); android.util.Log.i("SINOVOYIN", q); };
+                    Barmoqlar b = new Barmoqlar(() -> {}); float m = 1.5f;
+                    String[] nomlar = {"joystik 1s", "tugma 1s", "joystik + 3 bosish", "joystik burilish", "tugma ushlab joystik"};
+                    for (int j = 0; j < 5; j++) { int b0 = b.bekor, y0 = b.yuborildi; sb.append("\n").append(nomlar[j]);
+                        if (j == 0) { b.joystik(true, 212*m, 500*m, 290*m, 505*m); Thread.sleep(1000); b.joystik(false,0,0,0,0); }
+                        if (j == 1) { b.bos(1069*m, 498*m, 0); Thread.sleep(1000); b.qoy(); }
+                        if (j == 2) { b.joystik(true, 212*m, 500*m, 290*m, 505*m); for (int z = 0; z < 3; z++) { Thread.sleep(400); b.bos(1187*m, 498*m, 100); } Thread.sleep(400); b.joystik(false,0,0,0,0); }
+                        if (j == 3) { for (int z = 0; z < 4; z++) { b.joystik(true, 212*m, 500*m, (212 + (z % 2 == 0 ? 78 : -78))*m, 505*m); Thread.sleep(300); } b.joystik(false,0,0,0,0); }
+                        if (j == 4) { b.bos(1069*m, 498*m, 0); Thread.sleep(300); b.joystik(true, 212*m, 500*m, 290*m, 505*m); Thread.sleep(300); b.joystik(false,0,0,0,0); Thread.sleep(300); b.qoy(); }
+                        Thread.sleep(900); sb.append("  => yuborildi ").append(b.yuborildi - y0).append(", bekor ").append(b.bekor - b0); }
+                    b.yop(); r = sb.toString(); }
                 else if ("yangi".equals(nom)) { Boshqar.yangiSuhbat(); r = "ok"; }
                 else if ("elon".equals(nom)) { org.json.JSONArray x = Asbob.elonlar(c, false); r = x.length() + " ta; bo'sh properties: " + x.toString().contains("\"properties\":{}") + "\n" + x.toString(); }
                 else if ("ovozim".equals(nom)) {
