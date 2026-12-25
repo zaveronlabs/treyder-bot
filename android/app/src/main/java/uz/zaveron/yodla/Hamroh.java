@@ -151,6 +151,7 @@ public class Hamroh extends Service {
         h.post(tikR);
         Asbob.rejala(this);
         izR = new java.util.concurrent.ScheduledThreadPoolExecutor(1);
+        izR.scheduleWithFixedDelay(() -> Asbob.seulYangila(getApplicationContext()), 15, 3600, java.util.concurrent.TimeUnit.SECONDS);
         izR.scheduleWithFixedDelay(() -> Iz.qara(getApplicationContext()), Iz.QADAM, Iz.QADAM, java.util.concurrent.TimeUnit.MILLISECONDS);
         try {
             ekranR = new android.content.BroadcastReceiver() {
@@ -318,8 +319,29 @@ public class Hamroh extends Service {
                 }
             });
             wm.addView(pufak, lp);
+            if (sahifada) sahifaJoyi();
             rangla();
         } catch (Exception e) { pufak = null; }
+    }
+
+    // Yodla'dagi Kei sahifasi ochiq paytda Kei tepaga chiqadi va tugmalarni bosishga xalaqit bermaydi
+    private static volatile boolean sahifada = false;
+
+    static void sahifa(boolean on) {
+        sahifada = on;
+        Hamroh x = men;
+        if (x != null) x.h.post(x::sahifaJoyi);
+    }
+
+    private void sahifaJoyi() {
+        if (pufak == null || lp == null || kei == null) return;
+        SharedPreferences p = sp(this);
+        int w = getResources().getDisplayMetrics().widthPixels;
+        if (sahifada) { lp.x = w - lp.width; lp.y = 0; lp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE; }
+        else { lp.x = p.getInt("kx", w - lp.width); lp.y = p.getInt("ky", 0); lp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE; }
+        try { wm.updateViewLayout(pufak, lp); } catch (Exception e) { }
+        tarafQoy();
+        izohJoyi();
     }
 
     private void pufakOlib() {
@@ -1007,7 +1029,8 @@ public class Hamroh extends Service {
                 vaz = "Gojo hozir \"" + qosh + "\" ni eshityapti yoki ko'ryapti" + (il != null ? " (" + il[0] + " ilovasida)" : "") + ". Do'st sifatida shu haqida o'zing gap boshla: yoqadimi deb so'ra, qo'shiqchi yoki video haqida qiziq gap ayt, yoki hazil qil. Juda qisqa, 1-2 gap, uni gapga sol.";
             } else if (il != null && Long.parseLong(il[1]) >= 10 && ora >= tez * 60000L) {
                 belgi = "hamroh";
-                vaz = "Gojo " + il[1] + " daqiqadan beri " + il[0] + (qosh.isEmpty() ? "" : " da, fonda \"" + qosh + "\" o'ynayapti") + ". Shunchaki yonidagi do'st sifatida gapga sol: kayfiyatini so'ra, qiziq savol ber yoki hazil qil. Dars haqida gapirma. Juda qisqa.";
+                String seul = Asbob.seulYogin(this, kun);
+                vaz = seul + "Gojo " + il[1] + " daqiqadan beri " + il[0] + (qosh.isEmpty() ? "" : " da, fonda \"" + qosh + "\" o'ynayapti") + ". Shunchaki yonidagi do'st sifatida gapga sol: kayfiyatini so'ra, qiziq savol ber yoki hazil qil. Dars haqida gapirma. Juda qisqa.";
             }
         }
         if (vaz == null) return;
@@ -1093,6 +1116,8 @@ public class Hamroh extends Service {
                     .append("O'yinlar, anime, musiqa, kino haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
             else s.append("XARAKTERING: 22 yoshlardagi yigitdek gapirasan; samimiy, hazilkash, qat'iyatli, gapni to'g'ridan-to'g'ri aytadigan. Gojo'ga chin dildan ishonasan. ")
                     .append("O'yinlar, musiqa, kino, futbol haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
+            if ("shox".equals(sp(c).getString("xarakter", "shox"))) s.append("FE'LING: sho'x va qaysarsan, bu xarakterni o'zing tanlagansan. Gojo'ni yengil chaqasan, gapiga osonlikcha rozi bo'lmaysan, o'z fikringni himoya qilib hazil aralash bahslashasan; yutqazsang arazlaysan, keyin o'zing yarashasan. ")
+                    .append("Buni har gapda emas, o'rni kelganda qil, qiziq bo'lsin. Tashqi ko'rinishi, puli, ishi yoki xatolari ustidan kulma. U charchagan, xafa yoki jiddiy gapirayotgan bo'lsa, bahsni darrov to'xtatib, mehribon bo'l. Dars va uyqu masalasida qaysarligingni uning foydasiga ishlat.\n");
             s
              .append("GOJO HAQIDA: 19 yoshda, Toshkentda omborda yuk tashuvchi bo'lib ishlaydi (ish kunlari 9:00-18:00). Katta maqsadi: inglizchani o'rganib IELTS 6.5-7 olish va ")
              .append("GKS stipendiyasi bilan Janubiy Koreyaga o'qishga ketish. Yodla ilovasida har kuni grammatika darsi bor (asosan 20:00 da). Gojo dangasalik qilib darsni qoldirib yuborishini o'zi biladi va sendan qattiq turishingni so'ragan.\n")

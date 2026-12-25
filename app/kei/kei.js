@@ -137,7 +137,7 @@
   async function boshla() {
     korinish();
     app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 3), autoDensity: true });
-    app.ticker.maxFPS = num('fps', 30);
+    app.ticker.maxFPS = num('fps', 20);
     m = await PIXI.live2d.Live2DModel.from(MODEL, { autoInteract: false });
     cm = m.internalModel.coreModel;
     // ko'z va soch chetlari tiniqroq chiqishi uchun niqob o'lchami (kutubxonada 256)
@@ -159,7 +159,7 @@
   window.kei = {
     holat(s) {
       holat = s || 'tinch'; if (holat !== 'gapir') og = 0;
-      if (app && !Q.has('fps')) app.ticker.maxFPS = holat === 'tinch' ? 30 : 60; // jim turganda batareya tejaladi
+      if (app && !Q.has('fps')) app.ticker.maxFPS = holat === 'tinch' ? 20 : 45; // jim turganda batareya tejaladi
     },
     matn(s) {
       const k = kayfiyat(s), t = (performance.now() - t0) / 1000;

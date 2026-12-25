@@ -237,10 +237,12 @@ function rexView() {
       <details class="card"><summary><b>Qo'shimcha</b></summary>
         ${jon ? `<label class="muted small">Jonli suhbat modeli${h.jonliModel ? ` (hozir: ${esc(h.jonliModel)})` : ""}</label>${grid("rm", Object.entries(REX_JMODEL), h.jonliTanlov || "")}` : ""}
         <button class="opt rextg ${usul === "gemini" ? "sel" : ""}" data-ru2="gemini" type="button"><span>Google ovozi<small>Toza, lekin sekinroq va kunlik limiti kichik.</small></span><i>${usul === "gemini" ? "✓" : "Tanlash"}</i></button>
-        ${rexNeuronCard(h)}
+        ${usul === "neuron" ? rexNeuronCard(h) : ""}
         <label class="muted small">Zaxira ovoz (jonli suhbat ishlamaganda)</label>${grid("rv", Object.entries(REX_OVOZ), h.ovozUz)}</details>
       <p class="muted small" style="text-align:center;opacity:.7">Telefon ovozi: Gapiring by Gapi (gapi.uz), an adaptation of Kyutai Pocket TTS, CC BY 4.0.</p>`,
     qahramon: () => `<section class="card">${tg("kei", h.kei !== false, "Anime qahramon", "O'chirsang, o'rnida oddiy pufakcha turadi.")}</section>
+      ${h.xarakter ? `<section class="card"><b>Fe'li</b>${grid("rfe", [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]], h.xarakter)}
+        <span class="muted small">${h.xarakter === "shox" ? "Hazillashib bahslashadi. Charchagan yoki xafa bo'lsang, to'xtaydi." : "Yumshoq va g'amxo'r, kamroq bahslashadi."}</span></section>` : ""}
       ${rexQahramonCard(h)}
       <p class="muted small" style="text-align:center;opacity:.7">Kei: This content uses sample data owned and copyrighted by Live2D Inc.</p>`,
     sozla: () => `<section class="card"><b>Suhbat</b>
@@ -345,6 +347,7 @@ function rexView() {
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);
   });
+  on("[data-rfe]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ xarakter: e.currentTarget.dataset.rfe })); rexView(); });
   on("[data-rxh]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ heySez: +e.currentTarget.dataset.rxh })); rexView(); });
   if ($("rexhb")) every(rexHeyYangila, 400);
   if ($("rexizt")) $("rexizt").onclick = () => { NATIVE.ekranIzTozala(); rexView(); lateToast("Hammasi unutildi"); };
@@ -375,3 +378,13 @@ window.yodlaSahifa = (s) => { if (s === "rex") rexView(); };
 document.addEventListener("DOMContentLoaded", () => setTimeout(() => {
   try { rexSync(); const s = NATIVE && NATIVE.sahifaKirish ? NATIVE.sahifaKirish() : ""; if (s === "rex") rexView(); } catch (e) { console.error(e); }
 }, 700));
+
+// Kei sahifasi ochiq paytda ekrandagi Kei tepaga chiqib turadi va tugmalarni to'smaydi (Qahramon bo'limida joyini surish mumkin)
+let REX_JOY = false;
+function rexJoy() {
+  const on = !document.hidden && REX_TAB !== "qahramon" && !!$("rexv");
+  if (on === REX_JOY || !NATIVE || !NATIVE.hamrohJoy) return;
+  REX_JOY = on; NATIVE.hamrohJoy(on);
+}
+setInterval(rexJoy, 500);
+document.addEventListener("visibilitychange", rexJoy);
