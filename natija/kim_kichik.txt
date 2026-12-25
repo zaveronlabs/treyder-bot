@@ -1,0 +1,26 @@
+kichik 6378 KB; ega 26, boshqa 102
+toza 0.6s toza namuna: men99% ch 0.46 begona 63.3% | men97% ch 0.47 begona 54.1% | men95% ch 0.48 begona 51.2% | men90% ch 0.49 begona 40.4%
+toza 0.6s 2 namuna: men99% ch 0.46 begona 64.2% | men97% ch 0.47 begona 54.6% | men95% ch 0.48 begona 51.7% | men90% ch 0.49 begona 40.7%
+toza 1.0s toza namuna: men99% ch 0.52 begona 56.5% | men97% ch 0.55 begona 37.3% | men95% ch 0.57 begona 30.9% | men90% ch 0.60 begona 16.9%
+toza 1.0s 2 namuna: men99% ch 0.52 begona 57.3% | men97% ch 0.55 begona 37.5% | men95% ch 0.57 begona 31.0% | men90% ch 0.60 begona 16.9%
+toza 1.6s toza namuna: men99% ch 0.62 begona 31.7% | men97% ch 0.67 begona 14.2% | men95% ch 0.69 begona 8.8% | men90% ch 0.71 begona 5.2%
+toza 1.6s 2 namuna: men99% ch 0.62 begona 31.7% | men97% ch 0.67 begona 14.2% | men95% ch 0.69 begona 8.8% | men90% ch 0.71 begona 5.2%
+toza 2.5s toza namuna: men99% ch 0.72 begona 12.6% | men97% ch 0.76 begona 4.8% | men95% ch 0.77 begona 3.5% | men90% ch 0.80 begona 1.6%
+toza 2.5s 2 namuna: men99% ch 0.72 begona 12.6% | men97% ch 0.76 begona 4.8% | men95% ch 0.77 begona 3.5% | men90% ch 0.80 begona 1.6%
+shovqin 10 dB+xona 0.6s toza namuna: men99% ch 0.38 begona 87.7% | men97% ch 0.39 begona 81.7% | men95% ch 0.40 begona 77.4% | men90% ch 0.42 begona 66.4%
+shovqin 10 dB+xona 0.6s 2 namuna: men99% ch 0.43 begona 79.8% | men97% ch 0.45 begona 68.9% | men95% ch 0.45 begona 63.8% | men90% ch 0.47 begona 51.4%
+shovqin 10 dB+xona 1.0s toza namuna: men99% ch 0.43 begona 79.0% | men97% ch 0.45 begona 69.2% | men95% ch 0.46 begona 60.4% | men90% ch 0.48 begona 51.2%
+shovqin 10 dB+xona 1.0s 2 namuna: men99% ch 0.52 begona 62.8% | men97% ch 0.53 begona 51.0% | men95% ch 0.54 begona 46.2% | men90% ch 0.57 begona 32.3%
+shovqin 10 dB+xona 1.6s toza namuna: men99% ch 0.48 begona 65.4% | men97% ch 0.51 begona 48.5% | men95% ch 0.52 begona 42.4% | men90% ch 0.53 begona 36.8%
+shovqin 10 dB+xona 1.6s 2 namuna: men99% ch 0.61 begona 47.6% | men97% ch 0.64 begona 30.8% | men95% ch 0.65 begona 26.6% | men90% ch 0.67 begona 19.3%
+shovqin 10 dB+xona 2.5s toza namuna: men99% ch 0.49 begona 65.0% | men97% ch 0.51 begona 50.9% | men95% ch 0.53 begona 43.0% | men90% ch 0.54 begona 34.0%
+shovqin 10 dB+xona 2.5s 2 namuna: men99% ch 0.71 begona 27.3% | men97% ch 0.74 begona 17.2% | men95% ch 0.75 begona 12.4% | men90% ch 0.77 begona 9.5%
+shovqin 3 dB+xona 0.6s toza namuna: men99% ch 0.36 begona 97.4% | men97% ch 0.37 begona 93.7% | men95% ch 0.38 begona 89.6% | men90% ch 0.40 begona 82.2%
+shovqin 3 dB+xona 0.6s 2 namuna: men99% ch 0.43 begona 86.1% | men97% ch 0.44 begona 82.3% | men95% ch 0.44 begona 76.3% | men90% ch 0.46 begona 64.0%
+shovqin 3 dB+xona 1.0s toza namuna: men99% ch 0.40 begona 93.3% | men97% ch 0.42 begona 85.6% | men95% ch 0.43 begona 83.1% | men90% ch 0.44 begona 74.1%
+shovqin 3 dB+xona 1.0s 2 namuna: men99% ch 0.50 begona 75.9% | men97% ch 0.52 begona 64.3% | men95% ch 0.52 begona 61.8% | men90% ch 0.53 begona 54.7%
+shovqin 3 dB+xona 1.6s toza namuna: men99% ch 0.41 begona 94.0% | men97% ch 0.44 begona 83.4% | men95% ch 0.45 begona 80.1% | men90% ch 0.47 begona 67.9%
+shovqin 3 dB+xona 1.6s 2 namuna: men99% ch 0.59 begona 60.8% | men97% ch 0.61 begona 49.6% | men95% ch 0.63 begona 37.7% | men90% ch 0.64 begona 30.5%
+shovqin 3 dB+xona 2.5s toza namuna: men99% ch 0.38 begona 94.7% | men97% ch 0.40 begona 90.0% | men95% ch 0.42 begona 84.6% | men90% ch 0.45 begona 64.4%
+shovqin 3 dB+xona 2.5s 2 namuna: men99% ch 0.65 begona 54.2% | men97% ch 0.68 begona 37.2% | men95% ch 0.70 begona 31.1% | men90% ch 0.73 begona 20.2%
+117 s
