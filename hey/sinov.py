@@ -36,7 +36,7 @@ rnd=np.random.default_rng(1)
 P={p:wav(p) for p in sorted(glob.glob('w/p_*.mp3')) if os.path.getsize(p)>0}
 N={p:wav(p) for p in sorted(glob.glob('w/n_*.mp3')) if os.path.getsize(p)>0}
 for p in glob.glob('natija/*.wav'): N[p]=wav(p)
-if os.path.exists('uzun.mp3'): N['andrew']=wav('uzun.mp3')[:16000*2400]
+if os.path.exists('uzun.mp3'): N['andrew']=wav('uzun.mp3')[16000*60:16000*660]
 print('salbiy soat',sum(len(x) for x in N.values())/16000/3600)
 def yur(kw,x):
     st=kw.create_stream(); n=0
@@ -48,13 +48,17 @@ def yur(kw,x):
             if kw.get_result(st): n+=1; kw.reset_stream(st)
     return n
 import time
-for nomi,ks in (('kay',[0]),('kay+k',[0,3]),('hammasi',[0,1,2,3])):
-  for th,sc in ((.25,1.0),(.15,1.5),(.1,2.0),(.05,2.5)):
-    open('k.txt','w').write('\n'.join(' '.join(toks[i])+f' :{sc} #{th} @K{i}' for i in ks)+'\n')
-    kw=sherpa_onnx.KeywordSpotter(tokens=M+'/tokens.txt',encoder=enc,decoder=dec,joiner=jo,num_threads=2,keywords_file='k.txt',keywords_score=sc,keywords_threshold=th)
+from concurrent.futures import ProcessPoolExecutor
+TOP={'kay':[0],'kay+k':[0,3],'hammasi':[0,1,2,3]}[os.environ['TOPLAM']]
+def sina(a):
+    th,sc=a; kf=f'k_{th}.txt'
+    open(kf,'w').write('\n'.join(' '.join(toks[i])+f' :{sc} #{th} @K{i}' for i in TOP)+'\n')
+    kw=sherpa_onnx.KeywordSpotter(tokens=M+'/tokens.txt',encoder=enc,decoder=dec,joiner=jo,num_threads=1,keywords_file=kf,keywords_score=sc,keywords_threshold=th)
+    g=np.random.default_rng(1)
     ok=[p for p,x in P.items() if yur(kw,x)]
-    sh=[p for p,x in P.items() if yur(kw,x*.5+rnd.normal(0,.012,len(x)).astype(np.float32))]
+    sh=[p for p,x in P.items() if yur(kw,x*.5+g.normal(0,.012,len(x)).astype(np.float32))]
     t=time.time(); fp={p:n for p,x in N.items() if (n:=yur(kw,x))}; t=time.time()-t
     uz=[p for p in P if '_uz-' in p]
-    print(nomi,th,sc,'topdi',len(ok),'/',len(P),'shovqinda',len(sh),'uz',len([p for p in ok if p in uz]),'/',len(uz),'yolg\'on',sum(fp.values()),dict(list(fp.items())[:5]),'vaqt',round(t,1),flush=True)
-    if nomi=='hammasi' and th==.1: print('topilmagan',[p for p in P if p not in ok])
+    return f"{os.environ['TOPLAM']} {th} {sc} topdi {len(ok)}/{len(P)} shovqinda {len(sh)} uz {len([p for p in ok if p in uz])}/{len(uz)} yolg'on {sum(fp.values())} {dict(list(fp.items())[:6])} vaqt {t:.0f}s topilmagan {[p[4:-4] for p in P if p not in ok]}"
+with ProcessPoolExecutor(4) as ex:
+    for l in ex.map(sina,((.25,1.0),(.15,1.5),(.1,2.0),(.05,2.5))): print(l,flush=True)
