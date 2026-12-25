@@ -1,30 +1,31 @@
 {
- "sham": "2026-12-24 20:00",
- "vaqt": "2026-12-25 00:16",
+ "sham": "2026-12-25 00:00",
+ "vaqt": "2026-12-25 04:22",
  "model": "qwen2.5:14b",
  "tangalar": {
   "BTC": {
-   "tahlil": "BTC is currently in a bearish trend with the EMA 50 below the EMA 150 and 600, indicating a downtrend. The price is near resistance at 49588.0, and the RSI is overbought at 64.0, suggesting potential for a pullback. The daily structure is bearish, with the price below the EMA 50 and 200, and the daily RSI is neutral at 47.3. The ML forecast and news score are negative, adding to the bearish sentiment.",
+   "tahlil": "BTC is currently in a bearish market structure with a higher low and higher high pattern, but the trend is not confirmed by the EMA indicators. The price is near resistance at 49588.0, and the RSI is overbought at 64.7, indicating potential near-term correction. The ML forecast and news score are negative, suggesting a cautious approach.",
    "qaror": "kutish",
-   "ishonch": 75,
+   "ishonch": 70,
    "sabablar": [
     "trend_past",
     "qarshilik_yaqin",
     "miya_qarshi"
    ],
-   "narx": 49212.94
+   "narx": 49372.75
   },
   "ETH": {
-   "tahlil": "ETH/USDT is currently in a sideways market structure with a bearish bias on the daily timeframe, as indicated by the lower highs and lower lows. The price is near resistance at 1584.57 and has been consolidating around the EMA 50, but the EMA 600 suggests a longer-term bearish trend. RSI is in the overbought territory, indicating potential near-term weakness. The ML forecast is slightly positive, but the news score is negative, adding to the cautious sentiment.",
+   "tahlil": "ETH/USDT is currently in a sideways market structure with the price near the recent resistance level at 1584.57, which is 1.25% above the current price. The RSI is at 58, indicating moderate buying pressure but not overbought. The daily structure is also sideways, with the price below the daily EMA50 and EMA200, suggesting a bearish bias on the daily timeframe. The ML forecast is slightly positive, but the market news score is negative, indicating potential headwinds. Overall, the trend is not clearly defined, and the risk-reward ratio does not favor a long position at this time.",
    "qaror": "kutish",
-   "ishonch": 40,
+   "ishonch": 30,
    "sabablar": [
-    "trend_past"
+    "trend_past",
+    "qarshilik_yaqin"
    ],
-   "narx": 1560.9
+   "narx": 1565.0
   },
   "SOL": {
-   "tahlil": "SOL/USDT is currently in a corrective phase within a broader downtrend, as indicated by the trend rule being false and the EMA relationships. The price is near resistance at 61.58, with the RSI at 59.9 suggesting some overbought conditions in the short term. Volume is slightly elevated, but not confirming a breakout. The daily context shows a bearish setup with the price below the daily EMA50 and EMA200. The ML forecast and news score are negative, adding to the bearish sentiment.",
+   "tahlil": "SOL/USDT is currently in a bearish market structure with higher highs and higher lows not being confirmed, indicating potential weakness. The price is near resistance at 62.35, and the RSI is at 60.9, suggesting overbought conditions. The daily context shows a bearish trend with the price below the EMA50 and EMA200, and the ML forecast is negative (-0.44). The market context for BTC is also bearish, adding to the risk.",
    "qaror": "kutish",
    "ishonch": 75,
    "sabablar": [
@@ -32,10 +33,10 @@
     "qarshilik_yaqin",
     "miya_qarshi"
    ],
-   "narx": 61.22
+   "narx": 61.49
   },
   "BNB": {
-   "tahlil": "BNB/USDT is currently in a corrective phase within a broader downtrend, as indicated by the trend rule being false and the EMA indicators showing negative divergence. The price is near resistance at 467 USDT, with the RSI at 60.2, suggesting some overbought conditions. The daily structure is mixed, and the ML forecast is negative, adding to the bearish sentiment. Overall, the risk-reward ratio does not favor a long position at this time.",
+   "tahlil": "BNB/USDT is currently in a bearish market structure with higher highs and higher lows failing to form a clear uptrend. The price is near resistance at 467.0, and the RSI is overbought at 61.3, indicating potential near-term weakness. The daily context is also bearish, with the price below the 50 and 200 EMAs. The ML forecast and news score are negative, suggesting a higher risk of a downturn.",
    "qaror": "kutish",
    "ishonch": 75,
    "sabablar": [
@@ -43,19 +44,19 @@
     "qarshilik_yaqin",
     "miya_qarshi"
    ],
-   "narx": 464.0
+   "narx": 465.7
   },
   "XRP": {
-   "tahlil": "XRP/USDT is currently in a bearish market structure with lower lows and lower highs, indicating a downtrend. The price is near resistance at 0.8162, and the RSI is at 62.4, suggesting overbought conditions in the short term. The daily timeframe also shows a bearish trend with the price below the EMA 50 and 150. The ML forecast and news score are negative, adding to the bearish sentiment.",
+   "tahlil": "XRP/USDT is currently in a bearish market structure with lower highs and lower lows, indicating a downtrend. The price is near resistance at 0.8162, and the RSI is overbought at 62.2, suggesting potential for a pullback or reversal. The daily timeframe also shows a bearish trend with the price below the EMA 50 and 200, and the RSI is neutral at 48.2, aligning with the 4-hour timeframe's bearish sentiment.",
    "qaror": "kutish",
-   "ishonch": 75,
+   "ishonch": 70,
    "sabablar": [
     "trend_past",
     "struktura_salbiy",
     "qarshilik_yaqin",
     "miya_qarshi"
    ],
-   "narx": 0.811
+   "narx": 0.8107
   }
  }
 }
