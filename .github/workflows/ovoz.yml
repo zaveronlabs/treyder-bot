@@ -4,26 +4,17 @@ on:
     branches: [ovoz-sinov]
 permissions:
   contents: write
+  actions: read
 jobs:
-  yarat:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy: { fail-fast: false, matrix: { s: [0,1,2,3,4,5] } }
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q edge-tts && timeout 420 python3 hey/yarat.py ${{ matrix.s }} 6
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: 'kl${{ matrix.s }}', path: kl, retention-days: 3 }
   orgat:
-    needs: yarat
-    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - uses: actions/download-artifact@v4
-        with: { path: kl }
+        with: { path: kl, run-id: 51760158697, github-token: '${{ github.token }}' }
       - name: Orgatish
         run: |
           (sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true) &

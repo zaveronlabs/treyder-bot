@@ -1,6 +1,7 @@
 import glob, os, subprocess, random, time, json, sys
 import numpy as np, onnxruntime as ort
 from concurrent.futures import ProcessPoolExecutor
+import multiprocessing as mp; mp.set_start_method('fork')
 T0=time.time(); L=lambda *a: print(f'[{time.time()-T0:.0f}s]',*a,flush=True)
 SR=16000; W=16
 def ses(p):
@@ -51,7 +52,7 @@ def ishla(a):
 def oqim(a):                      # sinov: 5 soniyalik oqim, eng katta ehtimol uchun belgilar
     p,sh,seed=a; g=np.random.default_rng(seed); x=KL[p]; y=np.concatenate([np.zeros(int(2.4*SR)),x,np.zeros(SR)]); y/=np.sqrt((x**2).mean())+1e-9
     y+=shov(g,len(y),1)*10**(-sh/20); return p,bel(np.clip(y*1500,-32768,32767))
-if __name__=='__main__' or True:
+if __name__=='__main__':
     fs=sorted(glob.glob('kl/**/*.mp3',recursive=True))
     fs=[f.replace('\\','/') for f in fs]
     with ProcessPoolExecutor(4) as ex: KL={p:kes(x) for p,x in zip(fs,ex.map(oqi,fs,chunksize=32)) if len(x)>1600}
