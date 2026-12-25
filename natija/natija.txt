@@ -18,13 +18,11 @@ Override size: 864x1920
     init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=864x1920 340dpi cur=864x1920 app=864x1920 rng=864x813-1920x1869
 === 02 barmoq x
 
-joystik 1s  => yuborildi 11, bekor 0
-tugma 1s  => yuborildi 9, bekor 0
-joystik + 3 bosish
-   BEKOR joy davomi ushlab 436.0,757.5>435.0,757.5 tug yangi ushlab 1780.5,747.0>1780.5,747.0  => yuborildi 9, bekor 1
-joystik burilish  => yuborildi 17, bekor 0
-tugma ushlab joystik
-   BEKOR joy yangi ushlab 318.0,750.0>435.0,757.5 tug davomi ushlab 1604.5,747.0>1603.5,747.0  => yuborildi 5, bekor 1
+joystik 1s  => yuborildi 12, bekor 0
+tugma 1s  => yuborildi 15, bekor 0
+joystik + 3 bosish  => yuborildi 25, bekor 0
+joystik burilish  => yuborildi 15, bekor 0
+tugma ushlab joystik  => yuborildi 9, bekor 0
 TAMOM
 === 03 oyin boshla
 boshla: 
@@ -43,13 +41,52 @@ oynayapti=true men=true joriy=uz.zaveron.yodla
 TAMOM
 === 07 oyin holat
 oynayapti=false men=true joriy=uz.zaveron.yodla
-2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 10 kadr, ko'rish 97 ms, kechikish 117 ms, uzilish 0.
+2 daqiqa: 13 podacha, 8 zarba, 0 blok, 0 qabul. Sekundiga 9 kadr, ko'rish 70 ms, kechikish 86 ms, uzilish 0.
 TAMOM
 === 08 oyin toxta
-2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 10 kadr, ko'rish 97 ms, kechikish 117 ms, uzilish 0.
-2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 10 kadr, ko'rish 97 ms, kechikish 117 ms, uzilish 0.
+2 daqiqa: 13 podacha, 8 zarba, 0 blok, 0 qabul. Sekundiga 9 kadr, ko'rish 70 ms, kechikish 86 ms, uzilish 0.
+2 daqiqa: 13 podacha, 8 zarba, 0 blok, 0 qabul. Sekundiga 9 kadr, ko'rish 70 ms, kechikish 86 ms, uzilish 0.
+2.05 podacha
+3.54 podachaga sakrash
+4.08 kuchlanish
+4.70 zarba (vaqt bo'yicha)
+7.62 podacha
+8.87 bizda 1-teginish
+9.06 podachaga sakrash
+9.64 kuchlanish
+10.03 zarba
+12.99 podacha
+17.20 podacha
+18.81 podachaga sakrash
+19.40 kuchlanish
+19.98 zarba
+22.69 podacha
+29.03 podacha
+30.64 podachaga sakrash
+31.40 kuchlanish
+31.75 zarba (vaqt bo'yicha)
+34.50 podacha
+36.04 podachaga sakrash
+36.27 bizda 1-teginish
+36.67 kuchlanish
+37.00 zarba
+39.95 podacha
+41.53 podachaga sakrash
+42.13 kuchlanish
+42.66 zarba (vaqt bo'yicha)
+45.34 podacha
+46.93 podachaga sakrash
+47.47 kuchlanish
+47.92 zarba
+50.86 podacha
+55.05 podacha
+56.83 podachaga sakrash
+57.42 kuchlanish
+57.88 zarba
+60.57 podacha
+64.80 podacha
 
 TAMOM
-12-25 18:20:44.871  3616  3616 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 0
-12-25 18:21:50.847  3616  3616 I SINOVOYIN: kadr 1500 vaqt 78 o'lcham 1920x864
-12-25 18:22:04.624  3616  3616 I SINOVOYIN: kadr 1800 vaqt 93 o'lcham 1920x864
+12-25 18:29:23.635  3704  3704 I SINOVOYIN: HISOB podacha 0/9 zarba 0/0 blok 0/0 ikki barmoq 26
+12-25 18:29:24.961  3704  3704 I SINOVOYIN: kadr 2100 vaqt 99 o'lcham 1920x864
+12-25 18:29:36.909  3704  3704 I SINOVOYIN: kadr 2400 vaqt 111 o'lcham 1920x864

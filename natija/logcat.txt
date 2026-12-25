@@ -1,19 +1,19 @@
-12-25 18:20:34.349   519   519 W AccessibilityManagerService:  wait for adding window timeout: 19
-12-25 18:20:34.354  1053  1070 W SettingsPrefController: Skipping updateNonIndexableKeys, key already in list. com.android.settings.network.telephony.DisableSimFooterPreferenceController@6d7561a
-12-25 18:20:34.354  1053  1070 W SettingsPrefController: Skipping updateNonIndexableKeys, key already in list. com.android.settings.network.telephony.NrDisabledInDsdsFooterPreferenceController@807c54b
+12-25 18:27:49.599   521   521 W AccessibilityManagerService:  wait for adding window timeout: 17
+12-25 18:27:49.644   521   608 D ActivityManager: freezing 2087 com.android.providers.calendar
+12-25 18:27:49.692  1502  1615 I KeyboardDefManager: KeyboardDefManager.lambda$loadKeyboardDef$2():382 parsing keyboard def from xml failed or task was canceled.
 --
-12-25 18:20:34.617   519   519 W AccessibilityManagerService:  wait for adding window timeout: 20
-12-25 18:20:34.624  1557  1757 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.jso
-12-25 18:20:34.653  1053  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.fuelgauge.batterysaver.BatterySaverFooterPreferenceController
+12-25 18:28:14.117   521  2141 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-25 18:28:14.119  1459  3435 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-25 18:28:14.124   521  2648 D CoreBackPreview: Window{70121ff u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvok
 --
-12-25 18:20:51.412   519  2653 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-25 18:20:51.420   519   592 D CoreBackPreview: Window{d32c855 u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvok
-12-25 18:20:51.554   519   538 V WindowManager: Sent Transition #11 createdAt=12-25 18:20:51.237 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 
+12-25 18:28:16.153   521   521 W Looper  : Slow dispatch took 100ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@24ebebd> m=0
+12-25 18:28:16.247  1406  4574 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService finished executing. cause:5 result: 3 elapsed_millis: 242 uptime_mill
+12-25 18:28:16.421  3704  3758 D EGL_emulation: app_time_stats: avg=60.26ms min=31.81ms max=279.97ms count=17
 --
-12-25 18:20:52.266   519   519 W AccessibilityManagerService:  wait for adding window timeout: 21
-12-25 18:20:52.275  1472  1509 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
-12-25 18:20:52.285   519  2655 W ActivityTaskManager: Request to remove task ignored for non-existent task 10
+12-25 18:28:25.144   521  1113 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
+12-25 18:28:25.159  3704  3704 I SINOVOYIN: 37.10 [dunyo] sakradi x=-580
+12-25 18:28:25.165  1067  4248 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.datetime.LocationProviderStatusPreferenceController
 --
-12-25 18:22:14.740  3616  4023 V MediaProjection: Dispatch stop to 1 callbacks.
-12-25 18:22:14.756   519  2646 I InputManager: Not applying additional properties for display 2 because the pointer is currently targeting display 0.
-12-25 18:22:14.757  3616  3616 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9c11be2
+12-25 18:29:36.898  3704  3720 V MediaProjection: Dispatch stop to 1 callbacks.
+12-25 18:29:36.909  3704  3704 I SINOVOYIN: kadr 2400 vaqt 111 o'lcham 1920x864
+12-25 18:29:36.914  3704  3704 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7037fd4
