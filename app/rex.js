@@ -255,7 +255,7 @@ function rexSpike(h) {
   if (h.spikeOn) return `<div class="rexfakt"><span><b>🏐 Kei o'yinda</b><br><small class="muted">O'yindagi yumaloq tugma: ⏸ to'xtaydi, ▶ davom etadi.</small>${n}</span></div>
     <div class="row2"><button class="btn ghost" id="rexspx" type="button">Tugatish</button><button class="btn main" id="rexsp" type="button">O'yinga o'tish</button></div>`;
   return `<button class="btn ghost" id="rexsp" type="button">🏐 Kei The Spike o'ynasin</button>
-    <span class="muted small">Android ekranni ko'rishga ruxsat so'raydi, «Boshlash»ni bos. Match boshlansa o'zi o'ynaydi, ekranga ikki marta tegsang boshqaruv senga o'tadi. Kadrlar telefondan chiqmaydi. Faqat kompyuterga qarshi o'yinda ishlat.</span>${h.spikeHisobot ? `<details><summary>Oxirgi o'yini</summary><div class="rexfakt"><span>${esc(h.spikeHisobot)}</span></div></details>` : ""}`;
+    <span class="muted small">Android ekranni ko'rishga ruxsat so'raydi, «Boshlash»ni bos. Match boshlansa o'zi o'ynaydi. To'xtatish: o'yindagi chap tepadagi ⏸ tugma. Kadrlar telefondan chiqmaydi. Faqat kompyuterga qarshi o'yinda ishlat.</span>${h.spikeHisobot ? `<details><summary>Oxirgi o'yini</summary><div class="rexfakt"><span>${esc(h.spikeHisobot)}</span></div></details>` : ""}`;
 }
 
 let REX_TAB = "suhbat";
