@@ -34,7 +34,12 @@ final class Jonli {
 
     private final Hamroh hm;
     volatile boolean tirik = false;
-    private volatile boolean modelGapir = false, tashla = false, turnTugadi = false;
+    private volatile boolean modelGapir = false, tashla = false, turnTugadi = true, genTugadi = true;
+    private volatile long tashlaVaqt = 0;
+    // dars rejimi: mikrofon faqat savol tugmasidan yoki Keining gapidan keyin bir oz ochiladi
+    volatile boolean dars = false;
+    private volatile long mikGacha = 0;
+    static volatile long tanishBand = 0;         // Yodla o'zi javobni tinglayapti: mikrofon unga kerak
     private volatile long oxirgiFaol = 0, boshi = 0, oxirgiOvoz = 0;
     private WebSocket ws;
     private OkHttpClient cl;
@@ -75,7 +80,7 @@ final class Jonli {
         if (!tanlov.isEmpty() && !tanlov.equals(sm)) { sm = tanlov; ss = -1; }
         if (GeminiOvoz.yoniq(hm)) GeminiOvoz.isit(hm);
         UzOvoz.isit(hm);
-        ekran = Ekran.yoniq(hm);
+        ekran = Ekran.yoniq(hm) && !dars;        // darsda sahifa matni yuboriladi, rasm shart emas
         StringBuilder xatolar = new StringBuilder();
         // yangi imkoniyatlar (internet, amallar) qo'shilgach, eski shakl bir marta qayta tanlanadi
         if (p.getInt("jonliV", 0) < 2) ss = -1;
@@ -115,6 +120,7 @@ final class Jonli {
 
     private volatile int shakl = 0;
     private final boolean ingliz;                // inglizcha suhbat darsi: o'ylashga ko'proq vaqt
+    void yakunla() { yakun = System.currentTimeMillis(); }
     private volatile long yakun = 0;             // ilova yoki musiqa ochildi: gapi tugagach suhbat yopiladi
 
     private JSONObject setup(String m, int shakl0, String ovoz, String tizim) throws Exception {
@@ -192,15 +198,15 @@ final class Jonli {
             if (sc == null) return;
             JSONObject it = sc.optJSONObject("inputTranscription");
             if (it != null) { synchronized (senM) { senM.append(it.optString("text")); } oxirgiFaol = System.currentTimeMillis(); }
+            if (tashla && System.currentTimeMillis() - tashlaVaqt > 2500) tashla = false;
             if (gapOxiri > 0 && modelBosh == 0 && !tashla && (sc.has("outputTranscription") || sc.has("modelTurn"))) modelBosh = System.currentTimeMillis();
             JSONObject ot = sc.optJSONObject("outputTranscription");
             if (ot != null) {
                 String tx = ot.optString("text");
                 if (modelBosh > 0 && matnBosh == 0) matnBosh = System.currentTimeMillis();
                 String hammasi;
-                synchronized (uM) { uM.append(tx); hammasi = toza(uM.toString()); }
-                hm.izohKorsat(hammasi, 0);
-                hm.keiMatn(hammasi);
+                synchronized (uM) { if (!tashla) uM.append(tx); hammasi = toza(uM.toString()); }
+                if (!tashla) { hm.izohKorsat(hammasi, 0); hm.keiMatn(hammasi); }
                 if (nr && !tashla) {
                     if (!modelGapir) { modelGapir = true; hm.jonliHolat(Hamroh.GAPIRYAPTI); }
                     yangiJavob();
@@ -208,7 +214,7 @@ final class Jonli {
                     synchronized (jumla) { jumla.append(tx); jumlaKes(false); }
                 }
             }
-            if (sc.optBoolean("interrupted")) { tozalaOvoz(); }
+            if (sc.optBoolean("interrupted")) { tozalaOvoz(); tashla = false; turnTugadi = genTugadi = true; }
             JSONObject mt = sc.optJSONObject("modelTurn");
             if (mt != null) {
                 JSONArray ps = mt.optJSONArray("parts");
@@ -227,11 +233,12 @@ final class Jonli {
             }
             // matn to'liq tayyor: turnComplete ovoz "chalib bo'linguncha" kechikadi, shuning uchun uni kutmaymiz
             if (sc.optBoolean("generationComplete") && nr && !tashla) synchronized (jumla) { jumlaKes(true); }
+            if (sc.optBoolean("generationComplete")) genTugadi = true;
             if (sc.optBoolean("turnComplete") || sc.optBoolean("generationComplete")) {
                 if (sc.optBoolean("turnComplete")) {
                     if (nr && !tashla) synchronized (jumla) { jumlaKes(true); }
                     synchronized (jumla) { jumla.setLength(0); }
-                    turnTugadi = true;
+                    turnTugadi = genTugadi = true;
                     tashla = false;
                     String sen, u;
                     synchronized (senM) { sen = toza(senM.toString()); senM.setLength(0); }
@@ -252,6 +259,7 @@ final class Jonli {
                 for (int i = 0; i < f.length(); i++) {
                     JSONObject x = f.getJSONObject(i);
                     String nom = x.optString("name"), n = Asbob.bajar(hm, nom, x.optJSONObject("args"));
+                    if ("dars_tugat".equals(nom) || "anime_boshla".equals(nom) && !n.startsWith("xato")) yakun = System.currentTimeMillis();
                     if ("ekran_xotira".equals(nom) && !n.startsWith("xato")) {
                         byte[] r = Iz.rasm(x.optJSONObject("args") == null ? 5 : x.optJSONObject("args").optInt("daqiqa_oldin", 5));
                         WebSocket w0 = ws;
@@ -277,7 +285,7 @@ final class Jonli {
 
     private void yangiJavob() {
         if (!turnTugadi) return;
-        turnTugadi = false;
+        turnTugadi = genTugadi = false;
         aytilgan = 0;
         birinchiKetdi = false;
         inglizcha = false;
@@ -296,7 +304,7 @@ final class Jonli {
 
     private void bolakBer(String g) {
         if (g.isEmpty() || inglizcha) return;
-        if (!bolakBor && "en".equals(NeuronOvoz.til(g))) {
+        if (!(dars && uz) && !bolakBor && "en".equals(NeuronOvoz.til(g))) {
             // inglizcha javob: jonli ovozning talaffuzi yaxshi, uni o'z holicha chalamiz
             inglizcha = true;
             synchronized (gBuf) { for (byte[] b : gBuf) navbat.offer(b); gBuf.clear(); }
@@ -377,7 +385,8 @@ final class Jonli {
                     }
                     ok = x.ok;
                 } else if (uz) {
-                    ok = UzOvoz.ayt(hm, gap, b -> { if (av != avlod || !tirik) return false; vaqtYoz(); navbatga(b); return true; });
+                    GeminiOvoz.Oqim oq = b -> { if (av != avlod || !tirik) return false; vaqtYoz(); navbatga(b); return true; };
+                    ok = dars ? darsAyt(gap, av, oq) : UzOvoz.ayt(hm, gap, oq);
                 } else {
                     byte[] pcm = NeuronOvoz.ayt(hm, gap);
                     ok = pcm != null && pcm.length > 0;
@@ -404,6 +413,25 @@ final class Jonli {
             } catch (InterruptedException e) { break; }
             finally { ttsKut.decrementAndGet(); }
         }
+    }
+
+    // darsda gap ichidagi inglizcha misollar inglizcha ovozda, qolgani telefon ovozida o'qiladi
+    private boolean darsAyt(String gap, int av, GeminiOvoz.Oqim oq) {
+        java.util.List<String[]> q = Talaffuz.bol(gap);
+        java.util.List<java.util.concurrent.FutureTask<byte[]>> en = new java.util.ArrayList<>();
+        for (String[] x : q) {
+            java.util.concurrent.FutureTask<byte[]> f = "en".equals(x[0]) ? new java.util.concurrent.FutureTask<>(() -> Talaffuz.ingliz(hm, x[1])) : null;
+            if (f != null) new Thread(f, "kei-en").start();
+            en.add(f);
+        }
+        for (int i = 0; i < q.size(); i++) {
+            if (av != avlod || !tirik) return true;
+            byte[] b = null;
+            if (en.get(i) != null) try { b = en.get(i).get(6, TimeUnit.SECONDS); } catch (Exception e) { }
+            if (b != null) { oq.keldi(b); continue; }
+            if (!UzOvoz.ayt(hm, q.get(i)[1], oq)) return false;
+        }
+        return true;
     }
 
     private void navbatga(byte[] pcm) {
@@ -449,14 +477,41 @@ final class Jonli {
         new Thread(this::karnay, "kei-karnay").start();
         new Thread(this::mikrofon, "kei-mik").start();
         if (nr) new Thread(this::ttsIsh, "kei-tts").start();
-        if (birinchiGap != null) {
-            try {
-                ws.send(new JSONObject().put("clientContent", new JSONObject()
-                        .put("turns", new JSONArray().put(new JSONObject().put("role", "user").put("parts", new JSONArray().put(new JSONObject().put("text", birinchiGap)))))
-                        .put("turnComplete", true)).toString());
-            } catch (Exception e) { }
-        }
+        if (birinchiGap != null) matnYubor(birinchiGap);
     }
+
+    private boolean matnYubor(String m) {
+        WebSocket w = ws;
+        try {
+            return w != null && w.send(new JSONObject().put("clientContent", new JSONObject()
+                    .put("turns", new JSONArray().put(new JSONObject().put("role", "user").put("parts", new JSONArray().put(new JSONObject().put("text", m)))))
+                    .put("turnComplete", true)).toString());
+        } catch (Exception e) { return false; }
+    }
+
+    // dars sahifasidan xabar: Kei hozirgi gapini to'xtatib, shunga javob beradi
+    boolean xabar(String m) {
+        if (!tirik) return false;
+        jim();
+        mikYop();
+        oxirgiFaol = System.currentTimeMillis();
+        return matnYubor(m);
+    }
+
+    // gapirayotgan bo'lsa jim qiladi (qolgan ovozi ham tashlanadi)
+    void jim() {
+        if (!turnTugadi && !genTugadi) { tashla = true; tashlaVaqt = System.currentTimeMillis(); }
+        tozalaOvoz();
+        synchronized (gBuf) { gBuf.clear(); }
+        modelGapir = false;
+        hm.ogDaraja(0);
+        oxirgiFaol = System.currentTimeMillis();
+    }
+
+    boolean mikOchiq() { return !dars || System.currentTimeMillis() < mikGacha && System.currentTimeMillis() > tanishBand; }
+    void mikOch(int ms) { oxirgiFaol = System.currentTimeMillis(); mikGacha = Math.max(mikGacha, oxirgiFaol + ms); }
+    void mikYop() { mikGacha = 0; }
+    boolean gapiryapti() { return modelGapir; }
 
     private void karnay() {
         while (tirik) {
@@ -475,12 +530,12 @@ final class Jonli {
                     hm.ogDaraja(0);
                     oxirgiFaol = System.currentTimeMillis();
                     if (yakun > 0) { tugat(null); break; }
-                    hm.jonliHolat(Hamroh.TINGLAYAPTI);
+                    if (dars) { mikOch(9000); hm.jonliHolat(Hamroh.TINCH); } else hm.jonliHolat(Hamroh.TINGLAYAPTI);
                 }
                 long now = System.currentTimeMillis();
                 if (yakun > 0 && !modelGapir && now - yakun > 7000) { tugat(null); break; }
-                if (!modelGapir && now - oxirgiFaol > (ingliz ? 50000 : SUKUT_MS)) { tugat(null); break; }
-                if (now - boshi > MAKS_MS && !modelGapir) { tugat(null); break; }
+                if (!modelGapir && now - oxirgiFaol > (dars ? 75000 : ingliz ? 50000 : SUKUT_MS)) { tugat(null); break; }
+                if (now - boshi > MAKS_MS && !modelGapir && (!dars || now > mikGacha + 4000)) { tugat(null); break; }
             } catch (InterruptedException e) { break; }
         }
     }
@@ -500,7 +555,23 @@ final class Jonli {
             double fon = 300;
             int gapli = 0, sokin = 0;           // ketma-ket bo'laklar: gap va undan keyingi jimlik
             java.util.ArrayDeque<byte[]> oldin = new java.util.ArrayDeque<>();
+            boolean ochiq = true;               // dars rejimida: mikrofon hozir yozyaptimi
             while (tirik) {
+                if (dars) {
+                    boolean kerak = mikOchiq() && !modelGapir;
+                    if (kerak != ochiq) {
+                        ochiq = kerak;
+                        gapli = sokin = 0; oldin.clear();
+                        hm.darsMik(kerak);
+                        if (kerak) { ar.startRecording(); if (ar.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) { ar.stop(); ochiq = false; Thread.sleep(300); continue; } }
+                        else {
+                            ar.stop();
+                            WebSocket w = ws;       // gap tugaganini server ham bilsin
+                            if (w != null) for (int i = 0; i < 25; i++) yubor(w, jim, jim.length);
+                        }
+                    }
+                    if (!ochiq) { Thread.sleep(50); continue; }
+                } else if (!ochiq) { ar.startRecording(); ochiq = true; }
                 int n = ar.read(b, 0, b.length);
                 if (n <= 0) break;
                 long q = 0; int k = 0;
@@ -518,6 +589,7 @@ final class Jonli {
                     if (baland) {
                         oxirgiFaol = System.currentTimeMillis();
                         gapli++;
+                        if (dars && gapli >= 4) mikOch(5000);     // gapirib turganda yopilib qolmasin
                         qayta = sokin > 10;     // jimlikdan keyin gap davom etdi: so'z boshi kesilmasin
                         sokin = 0;
                         if (gapli >= 4 && modelBosh == 0) gapOxiri = oxirgiFaol;
@@ -561,7 +633,7 @@ final class Jonli {
 
     // Kei bosilganda: gapirayotgan bo'lsa jim bo'ladi, aks holda suhbat tugaydi
     void bosildi() {
-        if (modelGapir) { tashla = true; tozalaOvoz(); modelGapir = false; hm.ogDaraja(0); oxirgiFaol = System.currentTimeMillis(); hm.jonliHolat(Hamroh.TINGLAYAPTI); }
+        if (modelGapir) { jim(); hm.jonliHolat(Hamroh.TINGLAYAPTI); }
         else tugat(null);
     }
 

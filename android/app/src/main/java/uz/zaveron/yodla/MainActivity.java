@@ -168,7 +168,7 @@ public class MainActivity extends Activity {
         public void tinglaJim(final String til) { runOnUiThread(() -> { jim = true; eshit(til); }); }
 
         @JavascriptInterface
-        public void toxtat() { runOnUiThread(() -> { eshityapti = false; if (sr != null) sr.cancel(); ovozYop(false); }); }
+        public void toxtat() { runOnUiThread(() -> { eshityapti = false; Jonli.tanishBand = 0; if (sr != null) sr.cancel(); ovozYop(false); }); }
 
         // --- AI suhbatdosh ---
         @JavascriptInterface
@@ -312,7 +312,7 @@ public class MainActivity extends Activity {
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
-                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("oyin", p.getBoolean("oyin", false)).put("xarakter", p.getString("xarakter", "shox")).put("heyKei", p.getBoolean("heyKei", false)).put("heyDoim", p.getBoolean("heyDoim", false)).put("heySez", p.getInt("heySez", 1)).put("heySoni", p.getInt("heySoni", 0)).put("heyXato", p.getString("heyXato", "")).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
+                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("oyin", p.getBoolean("oyin", false)).put("xarakter", p.getString("xarakter", "shox")).put("heyKei", p.getBoolean("heyKei", false)).put("heyDoim", p.getBoolean("heyDoim", false)).put("heySez", p.getInt("heySez", 1)).put("heySoni", p.getInt("heySoni", 0)).put("heyXato", p.getString("heyXato", "")).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("animeBor", true).put("anime", Anime.yoniq).put("animeDaq", Anime.daqiqa()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
                         .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25)).put("musiqada", p.getBoolean("musiqada", false))
                         .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
                         .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
@@ -467,6 +467,36 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface
         public void hamrohIngliz() { Hamroh.buyruq(MainActivity.this, "ingliz", null); }
+        // --- Kei bilan dars ---
+        @JavascriptInterface
+        public void darsBoshla(boolean suhbatdan) { Hamroh.darsBoshla(MainActivity.this, suhbatdan); }
+        @JavascriptInterface
+        public void darsBet(String m) { Hamroh.darsBet = m == null ? "" : m; }
+        @JavascriptInterface
+        public void darsXabar(String m) { Hamroh.darsYubor(MainActivity.this, m); }
+        @JavascriptInterface
+        public void darsSavol() { Hamroh x = Hamroh.men; if (x != null) x.darsSavol(); }
+        @JavascriptInterface
+        public void darsJim() { Hamroh x = Hamroh.men; if (x != null) x.darsJim(); }
+        @JavascriptInterface
+        public void darsTugat(boolean gapirib) { Hamroh.darsTugat(gapirib); }
+        @JavascriptInterface
+        public void darsLugat(String s) { Talaffuz.lugat(s); }
+        @JavascriptInterface
+        public void darsJoy(final int past) {
+            runOnUiThread(() -> {
+                if (past <= 0) { Hamroh.darsJoy(0); return; }
+                int[] l = new int[2];
+                web.getLocationOnScreen(l);
+                Hamroh.darsJoy(l[1] + Math.round(past * getResources().getDisplayMetrics().density));
+            });
+        }
+        @JavascriptInterface
+        public void anime(String amal) {
+            if ("boshla".equals(amal)) Anime.boshla();
+            else if ("bekor".equals(amal)) Anime.bekor();
+            else if ("tugat".equals(amal)) Hamroh.buyruq(MainActivity.this, "anime", null);
+        }
         @JavascriptInterface
         public void hamrohOchir(String tur, int i) {
             if ("eslatmalar".equals(tur) || "keiSoz".equals(tur) || "keiXato".equals(tur)) Asbob.ochir(MainActivity.this, tur, i);
@@ -752,6 +782,16 @@ public class MainActivity extends Activity {
 
     private void js(String kod) { web.evaluateJavascript(kod, null); }
 
+    // sahifadan javob kutadi (faqat ishchi oqimdan chaqiriladi). null = javob kelmadi
+    String jsJavob(String kod, int ms) {
+        final java.util.concurrent.LinkedBlockingQueue<String> q = new java.util.concurrent.LinkedBlockingQueue<>();
+        runOnUiThread(() -> { try { web.evaluateJavascript(kod, v -> q.offer(v == null ? "null" : v)); } catch (Exception e) { q.offer("null"); } });
+        try {
+            String v = q.poll(ms, java.util.concurrent.TimeUnit.MILLISECONDS);
+            return v == null || "null".equals(v) ? null : new JSONArray("[" + v + "]").getString(0);
+        } catch (Exception e) { return null; }
+    }
+
     @Override
     protected void onActivityResult(int kod, int natija, Intent d) {
         super.onActivityResult(kod, natija, d);
@@ -915,11 +955,12 @@ public class MainActivity extends Activity {
             sr.setRecognitionListener(new RecognitionListener() {
                 @Override public void onResults(Bundle b) {
                     eshityapti = false;
+                    Jonli.tanishBand = 0;
                     ovozOch();
                     ArrayList<String> r = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     js("window.yodlaEshitdi&&window.yodlaEshitdi(" + new JSONArray(r == null ? new ArrayList<String>() : r) + "," + (engBaland > -50f ? String.valueOf(engBaland) : "null") + ")");
                 }
-                @Override public void onError(int e) { eshityapti = false; ovozOch(); xato(String.valueOf(e)); }
+                @Override public void onError(int e) { eshityapti = false; Jonli.tanishBand = 0; ovozOch(); xato(String.valueOf(e)); }
                 @Override public void onReadyForSpeech(Bundle b) { }
                 @Override public void onBeginningOfSpeech() { }
                 @Override public void onRmsChanged(float v) { if (v > engBaland) engBaland = v; }
@@ -939,6 +980,7 @@ public class MainActivity extends Activity {
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L);
         sr.cancel();
         eshityapti = true;
+        Jonli.tanishBand = System.currentTimeMillis() + 20000;
         engBaland = -100f;
         if (jim) ovozYop(true);
         sr.startListening(i);
@@ -982,6 +1024,8 @@ public class MainActivity extends Activity {
         recentsdanYashir();
         ovozYop(false);
         Ustoz.oldinda = false;
+        Hamroh.darsJoy(0);
+        Jonli.tanishBand = 0;
         if (sr != null && eshityapti) { eshityapti = false; sr.cancel(); xato("aborted"); }
     }
 

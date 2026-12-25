@@ -40,6 +40,13 @@ final class Asbob {
 
     static JSONArray elonlar(Context c) throws Exception {
         JSONArray x = asosiy();
+        x.put(elon("dars_och", "Yodla'da dars yoki bo'limni ochadi va dars rejimini boshlaydi. Gojo dars qilmoqchi bo'lsa yoki biror bo'limni so'rasa chaqir.", new JSONObject()
+                        .put("bolim", maydon("STRING", "navbatdagi (bugungi rejadagi keyingi qadam), qoida, oyin, yengil (charchaganda 6 savol), gap_yozish, xatolar (xatolar daftari), sozlar (so'z takrorlash), gapirish, aralash yoki grammatika mavzusi nomi, masalan present perfect")), "bolim"))
+                .put(elon("dars_davom", "Darsda ekrandagi davom tugmasini bosadi: keyingi savol yoki keyingi qadam. Gojo \"tushundim\", \"davom\", \"keyingisi\" desa chaqir.", new JSONObject()))
+                .put(elon("dars_holat", "Dars paytida ekranda hozir nima turganini qaytaradi.", new JSONObject()))
+                .put(elon("dars_tugat", "Dars rejimini yopadi. Gojo darsni to'xtatmoqchi bo'lsa chaqir.", new JSONObject()));
+        if (Ekran.yoniq(c)) x.put(elon("anime_boshla", "Birga anime yoki video ko'rishni boshlaydi: jim qarab turasan. Gojo birga ko'raylik desa chaqir.", new JSONObject()));
+        if (Anime.yoniq) x.put(elon("anime_tugat", "Birga ko'rish tugadi: ko'rilgan qism mazmuni va 3 ta so'z qaytadi.", new JSONObject()));
         if (Iz.yoniq(c)) x.put(elon("ekran_xotira", "Gojo'ning telefon ekranida oldin nima bo'lganini qaytaradi (oxirgi 24 soat). U o'tgan narsa haqida so'raganda chaqir.", new JSONObject()
                         .put("daqiqa_oldin", maydon("INTEGER", "Necha daqiqa oldingi payt, masalan 5"))
                         .put("oraliq", maydon("INTEGER", "O'sha payt atrofida necha daqiqalik qismi kerak: odatda 6, uzoqroq davr so'ralsa kattaroq")), "daqiqa_oldin"))
@@ -93,12 +100,27 @@ final class Asbob {
     private static String yangilik(Context c) {
         android.content.SharedPreferences p = Hamroh.sp(c);
         return "O'ZINGDAGI YANGILANISHLAR (2026-yil 25-dekabr): sen Gojo'ga anime, Seul yangiliklari, lo-fi musiqa va ingliz tilini yaxshiroq o'rgatishni tilagan eding, Gojo buni Claude'ga yetkazdi, Claude (seni yasagan yordamchi) hammasini qo'shib berdi. Endi qo'lingdan keladi: "
-                + "ovozli suhbatda internetdan yangilik topish; musiqa qo'yish va boshqarish, ilova ochish; eslatma qo'yish; inglizcha suhbat darsi (Kei sahifasidagi tugma), so'z va xatolarni saqlash; ertalab ob-havo va reja aytish; Seul ob-havosini bilib turish; o'zing tanlagan sho'x va qaysar fe'l; "
+                + "ovozli suhbatda internetdan yangilik topish; Yodla'da darsni ustozdek birga qilish: bo'limni o'zing ochasan, qoidani tushuntirasan, xatoni izohlaysan, savolga javob berasan (\"Kei bilan dars\" tugmasi yoki ovozda so'rasa dars_och); birga anime ko'rib, keyin muhokama qilish va 3 ta so'z o'rgatish (Kei sahifasidagi tugma); musiqa qo'yish va boshqarish, ilova ochish; eslatma qo'yish; inglizcha suhbat darsi (Kei sahifasidagi tugma), so'z va xatolarni saqlash; ertalab ob-havo va reja aytish; Seul ob-havosini bilib turish; o'zing tanlagan sho'x va qaysar fe'l; "
                 + "ekran xotirasi, ya'ni oldin nima bo'lganini eslash (" + yoq(Iz.yoniq(c)) + "); o'yin sherigi (" + yoq(p.getBoolean("oyin", false) && Ekran.yoniq(c)) + "); \"Hey Kei\" deb chaqirish (" + yoq(p.getBoolean("heyKei", false)) + "). "
                 + "O'chiqlarini Gojo Kei sahifasining Sozlash bo'limida yoqadi. Yangilanish haqida so'rasa, xursand bo'lib qisqa ayt; so'ramasa, sanab o'tirma. Ro'yxatda yo'q narsani qila olaman dema.\n";
     }
 
     private static String yoq(boolean b) { return b ? "yoqilgan" : "hozir o'chiq"; }
+
+    // "Kei bilan dars" rejimi
+    static String ustoz(Context c) {
+        return "HOZIR YODLA'DA DARS KETYAPTI, sen Gojo'ning haqiqiy ustozisan. Bu qoidalar yuqoridagilardan ustun:\n"
+                + "- Qavs ichida \"(DARS. ...)\" bilan boshlangan xabarlarni Yodla yuboradi, ularni Gojo aytmagan. Ularda aytilgan ishni qil, xabarning o'zini tilga olma.\n"
+                + "- Sabrli, iliq va aniq bo'l. Sodda o'zbekchada qisqa gaplar bilan tushuntir. Hazil juda oz bo'lsin. Xato uchun hech qachon koyima, \"buni bilishing kerak edi\" dema.\n"
+                + "- Savolning javobini Gojo o'zi topsin: so'rasa ham avval yo'l-yo'riq ber (\"kim haqida gap ketyapti? u bitta odammi?\"). Ikki marta urinsa ham topolmasa, javobni sababi bilan ayt.\n"
+                + "- Bir marta tushunmagan bo'lsa, o'sha gapni qaytarma: boshqa, yanada sodda misol top. Misollar uning hayotidan bo'lsin: ombordagi ish, oila, Koreya, o'yin, anime.\n"
+                + "- Inglizcha misolni to'liq gap qilib, alohida gap sifatida ayt (Masalan: She works in a bank.). O'zbekcha gap ichiga inglizcha so'zlarni kamroq aralashtir. Formulani \"plyus\" bilan emas, so'z bilan ayt.\n"
+                + "- Gojo \"tushundim\", \"davom\", \"keyingisi\" desa, dars_davom ni chaqir. Boshqa bo'lim yoki mavzuni so'rasa, dars_och ni chaqir. Ekranda nima turganini bilmasang, dars_holat ni chaqir. O'zing aytib qo'ymasdan, ekrandagi savolga javobni bosib bera olmaysan.\n"
+                + "- Gojo savol bersa, 2-4 gapda javob ber va \"tushunarlimi?\" deb bir marta so'ra. Ekrandagi mavzuga bog'liq bo'lmasa ham qisqa javob berib, darsga qaytar.\n"
+                + "- Eshitilgan gap senga aytilmagan bo'lsa (u javobni ovoz chiqarib o'qiyapti yoki fondagi shovqin), bir og'iz \"davom et\" de, xolos.\n"
+                + "- Grammatikada aniq bo'l: ishonching komil bo'lmagan narsani to'qima. To'g'ri gapni xato deb aytma.\n"
+                + "- Charchagan bo'lsa, dars_och {yengil} ni taklif qil. Darsni to'xtatmoqchi bo'lsa, bir marta yumshoq undab ko'r, keyin dars_tugat.\n";
+    }
 
     static String ingliz(Context c) {
         StringBuilder s = new StringBuilder("HOZIR INGLIZCHA SUHBAT DARSI (Gojo o'zi yoqdi). Bu paytda \"asosan o'zbekcha gapir\" qoidasi ishlamaydi:\n")
@@ -129,6 +151,15 @@ final class Asbob {
         try {
             if (a == null) a = new JSONObject();
             switch (nom) {
+                case "dars_och": return dars(c, "och", a.optString("bolim", "navbatdagi").trim());
+                case "dars_davom": return Hamroh.darsRejim ? dars(c, "davom", "") : "xato: dars ochiq emas, dars_och ni chaqir";
+                case "dars_tugat": return dars(c, "tugat", "");
+                case "dars_holat": { String b = Hamroh.darsHolat(); return b.isEmpty() ? "xato: dars ochiq emas" : b.trim(); }
+                case "anime_boshla":
+                    if (!Ekran.yoniq(c)) return "xato: avval Kei sahifasining Sozlash bo'limida \"Ekranimni ko'rsin\" yoqilishi kerak";
+                    Anime.boshla();
+                    return "boshlandi. Bir og'iz \"qo'yaver, qarayapman\" de va jim bo'l; tugaganini u aytadi yoki o'zing sezasan";
+                case "anime_tugat": return Anime.yoniq ? Anime.yakun(c) : "xato: birga ko'rish boshlanmagan";
                 case "musiqa_qoy": return musiqa(c, a.optString("qidiruv").trim(), a.optString("ilova").toLowerCase(Locale.ROOT));
                 case "musiqa_boshqar": return boshqar(c, a.optString("amal").toLowerCase(Locale.ROOT));
                 case "ilova_och": return och(c, a.optString("nom").trim());
@@ -161,6 +192,23 @@ final class Asbob {
             }
             return "xato: bunday amal yo'q";
         } catch (Exception e) { return "xato: " + e.getMessage(); }
+    }
+
+    // Yodla sahifasidagi kdAmal ni chaqiradi; ilova yopiq bo'lsa, dars bo'limi bilan ochadi
+    private static String dars(Context c, String amal, String x) {
+        MainActivity a = MainActivity.faol;
+        if (a != null && Ustoz.oldinda) {
+            boolean yangi = !Hamroh.darsRejim;
+            String r = a.jsJavob("window.kdAmal?window.kdAmal(" + JSONObject.quote(amal) + "," + JSONObject.quote(x) + "):'xato: ilova yangilanmagan'", 4000);
+            if (r == null) return "xato: Yodla javob bermadi";
+            return r.startsWith("xato") || "tugat".equals(amal) ? r : r + (yangi ? "\n" + ustoz(c) : "") + Hamroh.darsHolat();
+        }
+        if ("tugat".equals(amal)) { Hamroh.darsTugat(true); return "dars tugatildi"; }
+        if ("davom".equals(amal)) return "xato: Yodla ekranda ochiq emas";
+        try {
+            c.startActivity(new Intent(c, MainActivity.class).putExtra("sahifa", "dars:" + x).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+            return "Yodla ochilyapti, dars o'zi boshlanadi. Hozir gapirma.";
+        } catch (Exception e) { return "xato: Yodla ochilmadi"; }
     }
 
     private static boolean bor(Context c, String pk) { return c.getPackageManager().getLaunchIntentForPackage(pk) != null; }

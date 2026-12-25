@@ -237,7 +237,7 @@
     if (!on || busy || document.hidden) return;
     const h0 = holat();
     if (!h0) return;
-    if (gapiryapti()) return navbat(400);
+    if (gapiryapti() || (window.kdBand && window.kdBand())) return navbat(400);
     if (h0 === "mic") return micBos();
     try {
       if (!localStorage.getItem("ovozJavobIzoh") && holat() !== "davom") {
