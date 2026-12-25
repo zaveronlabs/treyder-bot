@@ -152,5 +152,5 @@ final class Chaqiruv extends Thread {
     }
 
     // sezgirlik: 0 = kam adashsin, 1 = o'rtacha, 2 = oson eshitsin
-    private static float chegara(int s) { return s <= 0 ? 0.9f : s == 1 ? 0.75f : 0.5f; }
+    private static float chegara(int s) { return s <= 0 ? 0.9f : s == 1 ? 0.65f : 0.4f; }
 }
