@@ -1,0 +1,12 @@
+[0;93m2026-12-25 09:28:40.601701911 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[52s] musbat 617 manfiy 2018 ovoz 140 sinovda 25 uzunlik [0.398 0.56  1.03 ]
+[53s] tashqi belgilar (481345, 96) 10.696555555555555 soat
+[644s] o'rgatish to'plami (22000, 16, 96)
+[705s] o'rgandi
+[721s] th 0.3: shovqin25: 100% (uz 100% n24, turkiy 100%) shovqin8: 90% (uz 96% n24, turkiy 50%) | yolg'on: 1.87/soat, ingliz 10 daq 1, o'xshash uz 35/173 ['n_00678', 'n_00684', 'n_00696', 'n_00685', 'n_00674', 'n_00687', 'n_00693', 'n_00682']
+[721s] th 0.5: shovqin25: 98% (uz 100% n24, turkiy 100%) shovqin8: 85% (uz 92% n24, turkiy 50%) | yolg'on: 1.40/soat, ingliz 10 daq 1, o'xshash uz 28/173 ['n_00684', 'n_00696', 'n_00685', 'n_00687', 'n_00693', 'n_00682', 'n_50190', 'n_50200']
+[722s] th 0.6: shovqin25: 97% (uz 100% n24, turkiy 92%) shovqin8: 84% (uz 92% n24, turkiy 50%) | yolg'on: 1.40/soat, ingliz 10 daq 1, o'xshash uz 24/173 ['n_00684', 'n_00685', 'n_00693', 'n_00682', 'n_50190', 'n_50200', 'n_50201', 'n_50122']
+[722s] th 0.7: shovqin25: 94% (uz 100% n24, turkiy 67%) shovqin8: 78% (uz 79% n24, turkiy 33%) | yolg'on: 1.17/soat, ingliz 10 daq 1, o'xshash uz 22/173 ['n_00684', 'n_00685', 'n_00693', 'n_00682', 'n_50190', 'n_50200', 'n_50201', 'n_50122']
+[722s] th 0.8: shovqin25: 92% (uz 100% n24, turkiy 67%) shovqin8: 72% (uz 71% n24, turkiy 25%) | yolg'on: 0.93/soat, ingliz 10 daq 1, o'xshash uz 19/173 ['n_00684', 'n_00685', 'n_00693', 'n_00682', 'n_50190', 'n_50200', 'n_50201', 'n_50122']
+[722s] th 0.9: shovqin25: 88% (uz 100% n24, turkiy 50%) shovqin8: 54% (uz 29% n24, turkiy 8%) | yolg'on: 0.23/soat, ingliz 10 daq 0, o'xshash uz 9/173 ['n_00685', 'n_00693', 'n_00682', 'n_50200', 'n_50201', 'n_50166', 'n_50206', 'n_50148']
+[723s] th 0.95: shovqin25: 83% (uz 100% n24, turkiy 50%) shovqin8: 31% (uz 8% n24, turkiy 0%) | yolg'on: 0.23/soat, ingliz 10 daq 0, o'xshash uz 8/173 ['n_00693', 'n_00682', 'n_50200', 'n_50201', 'n_50166', 'n_50206', 'n_50148', 'n_50149']
