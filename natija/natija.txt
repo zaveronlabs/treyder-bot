@@ -9,36 +9,39 @@ package:com.google.android.apps.messaging
 package:com.android.vending
 package:com.google.android.youtube
 Physical size: 320x640
-Override size: 1080x1920
+Override size: 864x1920
 === 01 yoq x
 imo=true
 TAMOM
 Physical size: 320x640
-Override size: 1080x1920
-    init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=1080x1920 420dpi cur=1080x1920 app=1080x1920 rng=1080x1017-1920x1857
+Override size: 864x1920
+    init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=864x1920 340dpi cur=864x1920 app=864x1920 rng=864x813-1920x1869
 === 02 oyin boshla
 boshla: 
 TAMOM
 === 03 oyin holat
-oynayapti=true men=true joriy=uz.zaveron.yodla
+oynayapti=false men=true joriy=uz.zaveron.yodla
 
 TAMOM
 === 04 oyin holat
 oynayapti=false men=true joriy=uz.zaveron.yodla
-2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 104 ms, kechikish 133 ms, uzilish 0.
+
 TAMOM
 === 05 oyin holat
 oynayapti=false men=true joriy=uz.zaveron.yodla
-2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 104 ms, kechikish 133 ms, uzilish 0.
+
 TAMOM
 === 06 oyin holat
 oynayapti=true men=true joriy=uz.zaveron.yodla
-2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 104 ms, kechikish 133 ms, uzilish 0.
-TAMOM
-=== 07 oyin toxta
-1 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 85 ms, kechikish 104 ms, uzilish 0.
-1 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 85 ms, kechikish 104 ms, uzilish 0.
 
 TAMOM
-12-25 18:00:11.767  3316  3316 I SINOVOYIN: kadr 1800 vaqt 84 o'lcham 1920x1080
-12-25 18:00:25.635  3316  3316 I SINOVOYIN: kadr 2100 vaqt 98 o'lcham 1920x1080
+=== 07 oyin toxta
+1 daqiqa: 2 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 19 kadr, ko'rish 49 ms, kechikish 66 ms, uzilish 3.
+1 daqiqa: 2 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 19 kadr, ko'rish 49 ms, kechikish 66 ms, uzilish 3.
+1.25 podacha
+1.61 podacha
+
+TAMOM
+12-25 18:05:27.343  3724  3724 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 0
+12-25 18:06:26.127  3724  3724 I SINOVOYIN: kadr 2100 vaqt 73 o'lcham 1920x864
+12-25 18:06:37.277  3724  3724 I SINOVOYIN: kadr 2400 vaqt 85 o'lcham 1920x864

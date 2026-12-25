@@ -1,11 +1,11 @@
-12-25 17:58:56.815   516   964 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-25 17:58:56.877  5180  5233 I NearbySharing: Stopping scanning because Nearby Sharing is disabled. [CONTEXT service_id=194 ]
-12-25 17:58:56.877  5180  5233 I NearbySharing: Failed to stop scanning because we're not scanning. [CONTEXT service_id=194 ]
-12-25 17:58:56.886  5180  5233 I NearbySharing: Can't stop advertising FastInitiation. Not advertising. [CONTEXT service_id=194 ]
-12-25 17:58:56.886  5180  5233 I NearbySharing: Stopping Fast Init advertisement because we're not scanning in the foreground. [CONTEXT service_id=194 ]
+12-25 18:05:21.515   522   900 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-25 18:05:21.516  2169  5379 D TrafficStats: tagSocket(78) with statsTag=0xffffff01, statsUid=10130
+12-25 18:05:21.518   522  2393 D CoreBackPreview: Window{66cb90 u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvoke
+12-25 18:05:21.519  2597  2849 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-25 18:05:21.529  1418  1423 I .gms.persistent: Compiler allocated 4912KB to compile void bwhy.D(java.util.Set, java.util.List, dmtw, java.lang.String, boolean, dzew, bwhx, java.util.LinkedHashMap, 
 --
-12-25 18:00:35.110  3316  3338 V MediaProjection: Dispatch stop to 1 callbacks.
-12-25 18:00:35.119   516  2806 D CoreBackPreview: Window{44f808d u0 uz.zaveron.yodla}: Setting back callback null
-12-25 18:00:35.130   516  2741 W InputManager-JNI: Input channel object '44f808d uz.zaveron.yodla (client)' was disposed without first being removed with the input manager!
-12-25 18:00:35.155  5180  6291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
-12-25 18:00:35.156  5180  6291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-25 18:06:41.814  3724  6160 V MediaProjection: Dispatch stop to 1 callbacks.
+12-25 18:06:41.814   522   542 V WindowManager: Content Recording: Pause the recording session on display 2
+12-25 18:06:41.820  3724  3724 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@73e5360
+12-25 18:06:41.820   522   593 D CoreBackPreview: Window{44ce468 u0 uz.zaveron.yodla}: Setting back callback null
+12-25 18:06:41.821   522   593 W InputManager-JNI: Input channel object '44ce468 uz.zaveron.yodla (client)' was disposed without first being removed with the input manager!
