@@ -7,16 +7,32 @@ permissions: { contents: write, actions: read }
 jobs:
   olch:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [kichik, 3dspeaker_speech_campplus_sv_en_voxceleb_16k, 3dspeaker_speech_campplus_sv_en_voxceleb_16k@int8, wespeaker_en_voxceleb_CAM++, wespeaker_en_voxceleb_resnet34_LM, wespeaker_en_voxceleb_resnet34_LM@int8, 3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - uses: actions/download-artifact@v4
         with: { path: kl, run-id: 51760158697, github-token: '${{ github.token }}' }
       - uses: actions/download-artifact@v4
         with: { path: kl, run-id: 51762743474, github-token: '${{ github.token }}' }
-      - run: |
+      - name: Olchash
+        env: { M: '${{ matrix.m }}' }
+        run: |
           (which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)) >/dev/null 2>&1
-          pip install -q numpy onnxruntime && timeout 600 python3 kim/olch.py kl 2>&1 | tail -40
-      - run: |
+          pip install -q numpy onnxruntime onnx
+          if [ "$M" = kichik ]; then cp kim/ovozim.onnx m.onnx; else
+            curl -sSfL --retry 3 -o a.onnx "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/${M%@int8}.onnx"; ls -la a.onnx; sha256sum a.onnx
+            case "$M" in *@int8) python3 kim/yig.py kim/old.onnx a.onnx m.onnx int8;; *) python3 kim/yig.py kim/old.onnx a.onnx m.onnx;; esac
+          fi 2>&1 | tee log.txt
+          timeout 300 python3 kim/olch.py kl m.onnx "$M" 2>&1 | tail -40
+          cat log.txt >> "natija/kim_$M.txt"
+      - if: always()
+        run: |
           git config user.name sinov; git config user.email sinov@users.noreply.github.com
-          git add natija && git commit -q -m "natija [skip ci]" && git pull -q --rebase && git push -q
+          git add natija && git commit -q -m "natija [skip ci]"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%6+1)); done
