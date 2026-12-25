@@ -162,7 +162,7 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
             miya.kadr(hozir);
             double q = (System.nanoTime() - n0) / 1e6, k = (System.nanoTime() - ts) / 1e9;
             kadrlar++; ms += (q - ms) * (kadrlar < 20 ? .2 : .03); kech += (k - kech) * (kadrlar < 20 ? .2 : .03);
-            miya.kechik = Math.max(.03, Math.min(.16, kech + .03));     // ko'rish kechikishi + barmoq bo'lagi
+            if (miya.olchangan < 0) miya.kechik = Math.max(.03, Math.min(.16, kech + .03));     // ko'rish kechikishi + barmoq bo'lagi
             if (miya.holat != 0) ishladi = true;
             if (hozir - Math.max(t0, miya.oxHolat) > 60) h.post(() -> { if (oynayapti) { oyna(false); xabar(ishladi ? "O'yin tugadi shekilli, to'xtadim 🏐" : "O'yin maydonini ko'rmayapman, match ichida ▶ ni bos"); } });
         } catch (Throwable e) { yoz("xato " + e); }
@@ -221,8 +221,8 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
     private void yozib() {
         double s = hozir - t0;
         if (kadrlar < 30) return;
-        StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "%.0f daqiqa: %d podacha, %d zarba, %d blok, %d qabul. Sekundiga %.0f kadr, ko'rish %.0f ms, kechikish %.0f ms, uzilish %d.",
-                Math.ceil(s / 60), podachalar, zarbalar, bloklar, qabullar, kadrlar / Math.max(1, s), ms, kech * 1000, qol.bekor));
+        StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "%.0f daqiqa: %d podacha, %d zarba, %d blok, %d qabul. Sekundiga %.0f kadr, ko'rish %.0f ms, kechikish %.0f/%.0f ms, uzilish %d.",
+                Math.ceil(s / 60), podachalar, zarbalar, bloklar, qabullar, kadrlar / Math.max(1, s), ms, kech * 1000, miya.olchangan * 1000, qol.bekor));
         hisobot = b.toString();
         try (java.io.FileWriter w = new java.io.FileWriter(new java.io.File(getFilesDir(), "oyin.txt"))) {
             w.write(b.append('\n').toString()); synchronized (jurnal) { for (String x : jurnal) w.write(x + "\n"); }

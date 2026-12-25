@@ -14,7 +14,7 @@ final class OyinMiya {
     }
 
     // ---- Gojo'ning vaqtlari (soniya) ----
-    double podachaKuch = .70, podachaSakra = .49, kuchlan = .53, sakrashZarba = 1.13, blokOldin = .40;
+    double podachaKuch = .70, podachaSakra = .53, kuchlan = .55, sakrashZarba = 1.13, blokOldin = .40;
     double kechik = .06;                 // ko'rishdan bosishgacha ketadigan vaqt
     double zarbaBaland = -222;           // to'pga tegadigan balandlik
     double yugurish = 160;               // sakrash bosilgandan zarbagacha oldinga siljish
@@ -40,6 +40,8 @@ final class OyinMiya {
 
     void kadr(double t) {
         koz.kor(); top.kadr(koz, t);
+        if (oldT > 0 && t > oldT && t - oldT < .3) davr += (t - oldT - davr) * .1;
+        oldT = t;
         holatniTop(t); joylar(t); teginish();
         qaror(t);
     }
@@ -47,10 +49,25 @@ final class OyinMiya {
     // ---- ekranda nima bor ----
     private void holatniTop(double t) {
         int h = OyinNaqsh.top(koz.tugma[0], koz.tugma[1]);
-        if (h == xom) xomN++; else { xom = h; xomN = 1; }
-        if (xomN >= 2 && h != holat && (h != 0 || xomN >= 6)) { holat = h; holatdan = t; }
+        if (h == xom) xomN++; else { xom = h; xomN = 1; xomT = t; }
+        if (xomN >= 2 && h != holat && (h != 0 || xomN >= 6)) { olch(holat, h); holat = h; holatdan = t; }
         if (holat != 0) oxHolat = t;
     }
+
+    /** Haqiqiy kechikish: buyruqdan natija ekranda ko'ringuncha (o'yinning o'z vaqti chiqarib tashlanadi). Har podachada aniqlashadi. */
+    private double otildi = -9, davr = .033, oldT, xomT; double olchangan = -1;
+    private void olch(int eski, int yangi) {
+        double v;
+        if (eski == OyinKoz.PODACHA && yangi == OyinKoz.YER && xomT - otildi < 1.2) v = xomT - otildi - OCHILISH;
+        else if (yangi == OyinKoz.HAVO && podachaniki && sakrash >= 0 && xomT - sakrash > .4 && xomT - sakrash < 1.2) v = xomT - sakrash - KOTARILISH;
+        else return;
+        v -= davr / 2 - .017;
+        if (v < -.06 || v > .45) return;
+        v = Math.max(.02, v);
+        olchangan = olchangan < 0 ? v : olchangan + (v - olchangan) * .4;
+        kechik = Math.min(.40, olchangan);
+    }
+    static final double OCHILISH = .44, KOTARILISH = .61;      // Gojo'ning 9 ta podachasidan o'lchangan
 
     private void joylar(double t) {
         if (koz.torBor) {
@@ -88,11 +105,12 @@ final class OyinMiya {
 
     // ---- qaror ----
     private void qaror(double t) {
+        if (sakrash >= 0 && holat == OyinKoz.PODACHA) { if (t - sakrash < .75) havoda(t); else { sakrash = -1; podacha = -1; holatdan = t; yur(0); } return; }
         if (holat == OyinKoz.PODACHA) { podachaQil(t); return; }
         if (podacha >= 0) {                       // to'p tashlandi, sakrash vaqtini kutyapmiz
             if (ushlab) { ushlab = false; b.qoy(); }
             if (t - podacha > 1.4) podacha = -1;
-            else if (t - podacha >= podachaSakra - kechik) { podacha = -1; podachaniki = true; sakra(t); return; }
+            else if (t - podacha >= podachaSakra - davr / 2) { podacha = -1; podachaniki = true; sakra(t); return; }
             else return;
         }
         if (sakrash >= 0) { havoda(t); return; }
@@ -124,8 +142,8 @@ final class OyinMiya {
         double d = t - holatdan;
         if (podacha < 0) { podacha = 0; qadam = 0; ushlab = false; }
         if (qadam == 0) { if (d < .35) yur(0); else if (d < .75) yur(-1); else { yur(0); if (d > .9) { qadam = 1; ushlab = true; b.ushla(1); podacha = t; b.ayt("podacha"); } } }
-        else if (qadam == 1 && t - podacha >= podachaKuch) { qadam = 2; ushlab = false; b.qoy(); podacha = t; }
-        else if (qadam == 2 && xom == OyinKoz.YER && t - podacha >= podachaSakra - kechik) { podacha = -1; podachaniki = true; sakra(t); }
+        else if (qadam == 1 && t - podacha >= podachaKuch) { qadam = 2; ushlab = false; b.qoy(); podacha = otildi = t; }
+        else if (qadam == 2 && t - podacha >= podachaSakra - davr / 2) { podacha = -1; podachaniki = true; sakra(t); }
         else if (qadam == 2 && t - podacha > 2.5) { qadam = 0; holatdan = t; podacha = -1; }
     }
 
@@ -133,11 +151,11 @@ final class OyinMiya {
 
     private void havoda(double t) {
         double d = t - sakrash;
-        if (qadam == 0 && d >= kuchlan) { qadam = 1; b.bos(2, .10); b.ayt("kuchlanish"); }
+        if (qadam == 0 && d >= kuchlan - davr / 2) { qadam = 1; b.bos(2, .10); b.ayt("kuchlanish"); }
         if (qadam == 1 && d > .85) {
             double k = .10 + kechik; boolean tay = false;
             if (top.bor && men) tay = top.yDa(t + k) >= menY + menV * k - 8 && Math.abs(topX(t + k) - menX) < 70;
-            if (tay && d > .9 || d > (podachaniki ? 1.08 : 1.32)) { qadam = 2; b.bos(2, .08); b.ayt((tay ? "zarba" : "zarba (vaqt bo'yicha)")); }
+            if (tay && d > .9 || d > (podachaniki ? 1.08 : 1.32) - davr / 2) { qadam = 2; b.bos(2, .08); b.ayt((tay ? "zarba" : "zarba (vaqt bo'yicha)")); }
         }
         if (d > 1.55 || d > .95 && holat == OyinKoz.YER && t - holatdan < .3) { sakrash = -1; bosilgan = t; biz = 0; yur(0); }
     }
