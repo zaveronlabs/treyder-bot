@@ -1,27 +1,19 @@
-12-25 18:13:23.146   548   548 W AccessibilityManagerService:  wait for adding window timeout: 17
-12-25 18:13:23.168  1549  1843 I SP      : Registering content_cache.2020101916, url: https://www.gstatic.com/android/keyboard/modelpack/contentcache/202010191648/superpacks_manifest.json, constraints
-12-25 18:13:23.193   361  4904 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 10086 0}
+12-25 18:20:34.349   519   519 W AccessibilityManagerService:  wait for adding window timeout: 19
+12-25 18:20:34.354  1053  1070 W SettingsPrefController: Skipping updateNonIndexableKeys, key already in list. com.android.settings.network.telephony.DisableSimFooterPreferenceController@6d7561a
+12-25 18:20:34.354  1053  1070 W SettingsPrefController: Skipping updateNonIndexableKeys, key already in list. com.android.settings.network.telephony.NrDisabledInDsdsFooterPreferenceController@807c54b
 --
-12-25 18:13:23.308   548   548 W AccessibilityManagerService:  wait for adding window timeout: 18
-12-25 18:13:23.308   548   637 D ActivityManager: freezing 3471 com.android.camera2
-12-25 18:13:23.309   548  2466 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-25 18:20:34.617   519   519 W AccessibilityManagerService:  wait for adding window timeout: 20
+12-25 18:20:34.624  1557  1757 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.jso
+12-25 18:20:34.653  1053  1070 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.google.android.settings.fuelgauge.batterysaver.BatterySaverFooterPreferenceController
 --
-12-25 18:13:47.952   548  2255 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
-12-25 18:13:47.955  5241  5256 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10118; state: ENABLED
-12-25 18:13:47.961  1434  5173 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-25 18:20:51.412   519  2653 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-25 18:20:51.420   519   592 D CoreBackPreview: Window{d32c855 u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvok
+12-25 18:20:51.554   519   538 V WindowManager: Sent Transition #11 createdAt=12-25 18:20:51.237 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 
 --
-12-25 18:13:50.960   548   562 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-25 18:13:50.966  1434  5173 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
-12-25 18:13:50.966  1434  5173 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-25 18:20:52.266   519   519 W AccessibilityManagerService:  wait for adding window timeout: 21
+12-25 18:20:52.275  1472  1509 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-25 18:20:52.285   519  2655 W ActivityTaskManager: Request to remove task ignored for non-existent task 10
 --
-12-25 18:13:51.968   548   548 W AccessibilityManagerService:  wait for adding window timeout: 19
-12-25 18:13:51.970   548   548 I PackageWatchdog: Syncing health check requests for packages: {}
-12-25 18:13:51.970   548   548 D ExplicitHealthCheckController: Getting health check supported packages
---
-12-25 18:14:01.750   548   548 W Looper  : Slow delivery took 254ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@df2cae3> m=0
-12-25 18:14:01.751   548   548 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthChe
-12-25 18:14:01.751   548   548 I ExplicitHealthCheckController: Service initialized, syncing requests
---
-12-25 18:15:11.757  3736  3763 V MediaProjection: Dispatch stop to 1 callbacks.
-12-25 18:15:11.773  3736  3736 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d6f7da0
-12-25 18:15:11.778   548  1868 D CoreBackPreview: Window{8b2b3aa u0 uz.zaveron.yodla}: Setting back callback null
+12-25 18:22:14.740  3616  4023 V MediaProjection: Dispatch stop to 1 callbacks.
+12-25 18:22:14.756   519  2646 I InputManager: Not applying additional properties for display 2 because the pointer is currently targeting display 0.
+12-25 18:22:14.757  3616  3616 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9c11be2
