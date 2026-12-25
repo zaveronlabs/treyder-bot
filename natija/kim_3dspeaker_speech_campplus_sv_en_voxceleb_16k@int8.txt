@@ -1,0 +1,23 @@
+3dspeaker_speech_campplus_sv_en_voxceleb_16k@int8 9835 KB; ega 23, boshqa 105
+toza 0.6s toza namuna: men99% ch 0.12 begona 52.3% | men97% ch 0.16 begona 36.2% | men95% ch 0.20 begona 22.8% | men90% ch 0.27 begona 9.0%
+toza 0.6s 2 namuna: men99% ch 0.15 begona 55.1% | men97% ch 0.19 begona 37.3% | men95% ch 0.22 begona 25.1% | men90% ch 0.28 begona 11.8%
+toza 1.0s toza namuna: men99% ch 0.17 begona 38.9% | men97% ch 0.25 begona 15.5% | men95% ch 0.30 begona 8.3% | men90% ch 0.38 begona 2.4%
+toza 1.0s 2 namuna: men99% ch 0.17 begona 49.9% | men97% ch 0.26 begona 18.7% | men95% ch 0.31 begona 10.1% | men90% ch 0.39 begona 2.9%
+toza 1.6s toza namuna: men99% ch 0.22 begona 28.0% | men97% ch 0.33 begona 8.6% | men95% ch 0.37 begona 4.8% | men90% ch 0.45 begona 1.7%
+toza 1.6s 2 namuna: men99% ch 0.22 begona 36.2% | men97% ch 0.33 begona 10.4% | men95% ch 0.37 begona 6.0% | men90% ch 0.45 begona 1.8%
+toza 2.5s toza namuna: men99% ch 0.29 begona 18.8% | men97% ch 0.39 begona 5.0% | men95% ch 0.47 begona 1.8% | men90% ch 0.56 begona 0.9%
+toza 2.5s 2 namuna: men99% ch 0.29 begona 22.2% | men97% ch 0.39 begona 5.9% | men95% ch 0.47 begona 2.1% | men90% ch 0.56 begona 0.8%
+shovqin 10 dB+xona 0.6s toza namuna: men99% ch 0.02 begona 79.1% | men97% ch 0.05 begona 65.7% | men95% ch 0.09 begona 49.9% | men90% ch 0.11 begona 38.7%
+shovqin 10 dB+xona 0.6s 2 namuna: men99% ch 0.12 begona 66.7% | men97% ch 0.16 begona 47.4% | men95% ch 0.18 begona 40.5% | men90% ch 0.22 begona 26.4%
+shovqin 10 dB+xona 1.0s toza namuna: men99% ch 0.08 begona 62.5% | men97% ch 0.12 begona 42.3% | men95% ch 0.16 begona 29.4% | men90% ch 0.22 begona 11.9%
+shovqin 10 dB+xona 1.0s 2 namuna: men99% ch 0.19 begona 49.1% | men97% ch 0.24 begona 30.1% | men95% ch 0.28 begona 18.3% | men90% ch 0.33 begona 10.0%
+shovqin 10 dB+xona 1.6s toza namuna: men99% ch 0.06 begona 75.4% | men97% ch 0.15 begona 37.2% | men95% ch 0.19 begona 23.1% | men90% ch 0.25 begona 10.0%
+shovqin 10 dB+xona 1.6s 2 namuna: men99% ch 0.19 begona 54.7% | men97% ch 0.26 begona 29.2% | men95% ch 0.31 begona 16.8% | men90% ch 0.40 begona 4.9%
+shovqin 10 dB+xona 2.5s toza namuna: men99% ch 0.16 begona 39.4% | men97% ch 0.23 begona 17.6% | men95% ch 0.27 begona 11.1% | men90% ch 0.34 begona 3.6%
+shovqin 10 dB+xona 2.5s 2 namuna: men99% ch 0.23 begona 46.9% | men97% ch 0.37 begona 10.5% | men95% ch 0.43 begona 4.9% | men90% ch 0.46 begona 3.2%
+2,5 s gap bitta oqimda 38 ms; jami 114 s-rw-r--r-- 1 runner runner 29596979 Dec 25 16:33 a.onnx
+98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5  a.onnx
+[0;93m2026-12-25 16:33:51.739695401 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+{'framework': '3d-speaker', 'language': 'English', 'url': 'https://www.modelscope.cn/models/iic/speech_campplus_sv_en_voxceleb_16k/summary', 'comment': 'This model is from iic/speech_campplus_sv_en_voxceleb_16k', 'sample_rate': '16000', 'output_dim': '512', 'normalize_samples': '1', 'feature_normalize_type': 'global-mean'} [('x', ['N', 'T', 80])] ['embedding'] 13
+ok m.onnx
