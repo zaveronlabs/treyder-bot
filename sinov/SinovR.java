@@ -11,7 +11,8 @@ public class SinovR extends BroadcastReceiver {
             try {
                 if ("gap".equals(nom)) { Boshqar.eshitdim(a); r = "ok"; }
                 else if ("yangi".equals(nom)) { Boshqar.yangiSuhbat(); r = "ok"; }
-                else if ("yoq".equals(nom)) { Hamroh.sp(c).edit().putBoolean("boshqar", true).commit(); r = "imo=" + (Qulf.men != null && Boshqar.imoBor(Qulf.men)); }
+                else if ("elon".equals(nom)) { org.json.JSONArray x = Asbob.elonlar(c, false); r = x.length() + " ta; bo'sh properties: " + x.toString().contains("\"properties\":{}") + "\n" + x.toString(); }
+                else if ("yoq".equals(nom)) { Hamroh.sp(c).edit().putBoolean("boshqar", true).putBoolean("ekran", true).putBoolean("yoniq", true).commit(); Hamroh.boshla(c); r = "imo=" + (Qulf.men != null && Boshqar.imoBor(Qulf.men)); }
                 else { long t = System.currentTimeMillis(); r = Boshqar.bormi(nom) ? Boshqar.bajar(c, nom, new JSONObject(a)) : Asbob.bajar(c, nom, new JSONObject(a)); r += "\n[" + (System.currentTimeMillis() - t) + " ms]"; }
             } catch (Throwable e) { r = "ISTISNO " + e; }
             try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getExternalFilesDir(null), id + ".txt"))) { o.write((r + "\nTAMOM\n").getBytes()); } catch (Exception e) { }

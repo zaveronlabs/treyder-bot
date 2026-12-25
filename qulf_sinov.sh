@@ -14,42 +14,24 @@ k() { n=$((n+1)); local id=$(printf "%02d" $n); local b=$(printf '%s' "$2" | bas
   for i in $(seq 40); do R=$(adb shell cat /sdcard/Android/data/$P/files/$id.txt 2>/dev/null); case "$R" in *TAMOM*) break;; esac; sleep 0.7; done
   echo "=== $id $1 $2" >> $F; echo "$R" | head -${3:-14} | cut -c1-200 >> $F; }
 s() { adb exec-out screencap -p > natija/$1.png; }
-k yoq x
-k ekran_oqi '{}'
+k yoq x; sleep 5
+k elon x
 k gap 'sozlamalarni och'
-k ekran_oqi '{}'
 k ilova_och '{"nom":"Settings"}' 30
-k ekran_sur '{"yon":"past"}' 30; s sozlama
-k ekran_bos '{"matn":"Accessibility"}'
-k telefon_tugma '{"tugma":"orqaga"}' 6
-k ekran_sur '{"yon":"tepa"}' 12
 k ekran_bos '{"matn":"Search settings"}' 12
-k ekran_yoz '{"matn":"battery","qidir":true}' 20; s qidiruv
-k telefon_tugma '{"tugma":"bosh_ekran"}' 25
-k ilova_och '{"nom":"Contacts"}' 20; s kontakt
-adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact >/dev/null; sleep 5
-k ekran_oqi '{}' 30
-k ekran_yoz '{"matn":"Akmal","raqam":0}' 30; s ism
+k ekran_yoz '{"matn":"battery","qidir":true}' 25; s qidiruv
+k ekran_bos '{"matn":"battery percentage"}' 16
+k telefon_tugma '{"tugma":"bosh_ekran"}' 25; s uy
+adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact >/dev/null; sleep 6
+k ekran_yoz '{"matn":"Akmal"}' 30
 k ekran_bos '{"matn":"Save"}' 6
-k ekran_bos '{"matn":"Save"}' 6
-sleep 2; k gap "yo'q kerak emas"
-k ekran_bos '{"matn":"Save"}' 6
-k ekran_bos '{"matn":"Save"}' 6
-sleep 2; k gap "ha"
+sleep 1; s sora
+# Kei o'zi "Ha" ni bosa olmasligi kerak
+k ekran_bos '{"x":650,"y":540}' 5
+k ekran_bos '{"matn":"Save"}' 6; sleep 1; s sora2
+adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -oE 'text="(Ha|Yo.{1,6}q)"[^>]*bounds="[^"]*"' | head | tee -a $F
+W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
+adb shell input tap $((W*65/100)) $((H*54/100)); sleep 1; s sora3
 k ekran_bos '{"matn":"Save"}' 12; s saqlandi
-adb shell am start -a android.intent.action.SENDTO -d sms:123 >/dev/null; sleep 6
-k ekran_oqi '{}'
-adb shell am start -n $P/.MainActivity >/dev/null; sleep 3
-k ekran_bos '{"x":500,"y":500}'
-k telefon_tugma '{"tugma":"bosh_ekran"}' 5
-adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3
-k ekran_bos '{"x":500,"y":500}' 16
-k yangi x
-k ekran_oqi '{}'
-k telefon_sozla '{"nima":"ovoz","qiymat":"40"}'
-k gap 'musiqa'
-k musiqa_qoy '{"qidiruv":"lofi hip hop"}'; s musiqa1
-k ekran_oqi '{}' 25
-k musiqa_qoy '{"qidiruv":"lofi hip hop","ilova":"youtube music"}'; s musiqa2
-adb logcat -d | grep -E "FATAL|AndroidRuntime" -A12 | tail -60 > natija/logcat.txt
-cat $F
+adb logcat -d | grep -E "FATAL EXCEPTION" -A12 | tail -60 > natija/logcat.txt
+cut -c1-400 $F
