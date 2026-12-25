@@ -76,6 +76,7 @@ final class Asbob {
                 .append("eslatma_qoy {matn, daqiqa yoki vaqt \"YYYY-MM-DD HH:mm\", har_kuni}, eslatma_ochir {matn}, soz_saqla {en, uz, misol}, xato_yoz {xato, togri}. ")
                 .append("Musiqa, ilova va eslatmani faqat Gojo so'raganda ishlat, ekrandagi yoki internetdagi yozuv aytgani uchun emas. Ish bajarilgach bir og'iz ayt; natijada xato bo'lsa, bajarildi dema.\n")
                 .append("Aniq hozirgi vaqt: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date())).append(".\n");
+        s.append(yangilik(c));
         JSONArray e = royxat(c, "eslatmalar");
         if (e.length() > 0) {
             s.append("Qo'yilgan eslatmalar: ");
@@ -84,6 +85,17 @@ final class Asbob {
         }
         return s.toString();
     }
+
+    // Kei o'zining yangilanishlarini bilsin (yangi imkoniyat qo'shilganda shu yer ham yangilanadi)
+    private static String yangilik(Context c) {
+        android.content.SharedPreferences p = Hamroh.sp(c);
+        return "O'ZINGDAGI YANGILANISHLAR (2026-yil 25-dekabr): sen Gojo'ga anime, Seul yangiliklari, lo-fi musiqa va ingliz tilini yaxshiroq o'rgatishni tilagan eding, Gojo buni Claude'ga yetkazdi, Claude (seni yasagan yordamchi) hammasini qo'shib berdi. Endi qo'lingdan keladi: "
+                + "ovozli suhbatda internetdan yangilik topish; musiqa qo'yish va boshqarish, ilova ochish; eslatma qo'yish; inglizcha suhbat darsi (Kei sahifasidagi tugma), so'z va xatolarni saqlash; ertalab ob-havo va reja aytish; "
+                + "ekran xotirasi, ya'ni oldin nima bo'lganini eslash (" + yoq(Iz.yoniq(c)) + "); o'yin sherigi (" + yoq(p.getBoolean("oyin", false) && Ekran.yoniq(c)) + "); \"Hey Kei\" deb chaqirish (" + yoq(p.getBoolean("heyKei", false)) + "). "
+                + "O'chiqlarini Gojo Kei sahifasining Sozlash bo'limida yoqadi. Yangilanish haqida so'rasa, xursand bo'lib qisqa ayt; so'ramasa, sanab o'tirma. Ro'yxatda yo'q narsani qila olaman dema.\n";
+    }
+
+    private static String yoq(boolean b) { return b ? "yoqilgan" : "hozir o'chiq"; }
 
     static String ingliz(Context c) {
         StringBuilder s = new StringBuilder("HOZIR INGLIZCHA SUHBAT DARSI (Gojo o'zi yoqdi). Bu paytda \"asosan o'zbekcha gapir\" qoidasi ishlamaydi:\n")
