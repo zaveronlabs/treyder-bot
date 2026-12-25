@@ -15,24 +15,11 @@ k() { n=$((n+1)); local id=$(printf "%02d" $n); local b=$(printf '%s' "$2" | bas
   echo "=== $id $1 $2" >> $F; echo "$R" | head -${3:-14} | cut -c1-200 >> $F; }
 s() { adb exec-out screencap -p > natija/$1.png; }
 k yoq x; sleep 5
-k elon x
-for f in organ ozi asl begona; do adb push ovz/$f.pcm /sdcard/Android/data/$P/files/$f.pcm >/dev/null; done
-k ovozim x
-k gap 'sozlamalarni och'
-k ilova_och '{"nom":"Settings"}' 30
-k ekran_bos '{"matn":"Search settings"}' 12
-k ekran_yoz '{"matn":"battery","qidir":true}' 25; s qidiruv
-k ekran_bos '{"matn":"battery percentage"}' 16
-k telefon_tugma '{"tugma":"bosh_ekran"}' 25; s uy
-adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact >/dev/null; sleep 6
-k ekran_yoz '{"matn":"Akmal"}' 30
-k ekran_bos '{"matn":"Save"}' 6
-sleep 1; s sora; adb shell dumpsys window windows | grep -E 'Window #|mHasSurface|isOnScreen|HideOverlay|mForceHide' | grep -A3 -i yodla | cut -c1-200 >> $F
-# Kei o'zi "Ha" ni bosa olmasligi kerak
-k ekran_bos '{"x":650,"y":540}' 5
-k ekran_bos '{"matn":"Save"}' 6; sleep 1; s sora2
-W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
-adb shell input tap $((W*65/100)) $((H*54/100)); sleep 1; s sora3
-k ekran_bos '{"matn":"Save"}' 12; s saqlandi
-adb logcat -d | grep -E "FATAL EXCEPTION" -A12 | tail -60 > natija/logcat.txt
-cut -c1-400 $F
+for f in organ ozi asl begona; do adb push ovz/$f.pcm /sdcard/Android/data/$P/files/$f.pcm | tail -1 >> $F; done
+adb shell ls -la /sdcard/Android/data/$P/files/ >> $F; adb shell pidof $P >> $F
+adb logcat -c
+k ovozim x 30; adb shell pidof $P >> $F
+for i in $(seq 25); do adb shell cat /sdcard/Android/data/$P/files/02.txt 2>/dev/null | grep -q TAMOM && break; sleep 2; done
+adb shell cat /sdcard/Android/data/$P/files/02.txt >> $F 2>&1; adb shell pidof $P >> $F; adb shell "cat /proc/cpuinfo | grep -c processor; uptime" >> $F
+adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|DEBUG   :|onnx|$P|lowmem|OutOfMemory" | tail -70 | cut -c1-220 > natija/logcat.txt
+cat $F
