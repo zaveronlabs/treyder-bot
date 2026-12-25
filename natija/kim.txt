@@ -1,0 +1,18 @@
+144 ovoz; uzunligi (s): az-AZ-BabekNeural 94, az-AZ-BanuNeural 88, de-DE-FlorianMultilingualNeural 51, en-US-AndrewMultilingualNeural 55, en-US-AvaMultilingualNeural 65, es-ES-AlvaroNeural 54, es-MX-DaliaNeural 60, et-EE-KertNeural 51, fi-FI-HarriNeural 58, fi-FI-NooraNeural 65, hr-HR-SreckoNeural 56, id-ID-ArdiNeural 61, id-ID-GadisNeural 69, it-IT-DiegoNeural 70, it-IT-ElsaNeural 65, kk-KZ-DauletNeural 50, ms-MY-OsmanNeural 60, pl-PL-MarekNeural 64, pl-PL-ZofiaNeural 66, ro-RO-AlinaNeural 56, sq-AL-IlirNeural 61, tr-TR-AhmetNeural 86, tr-TR-EmelNeural 91, uz-UZ-MadinaNeural 60, uz-UZ-SardorNeural 63
+ega 25, cohort 52, begona 76
+toza 0.6s cos: men 99% o`tsa: chegara 0.61 begona 48.3%  men 97% o`tsa: chegara 0.63 begona 33.9%  men 95% o`tsa: chegara 0.64 begona 28.8%  men 90% o`tsa: chegara 0.66 begona 21.0%
+toza 0.6s norm: men 99% o`tsa: chegara -1.45 begona 43.0%  men 97% o`tsa: chegara -1.10 begona 32.9%  men 95% o`tsa: chegara -0.85 begona 26.3%  men 90% o`tsa: chegara -0.47 begona 17.4%
+toza 1.0s cos: men 99% o`tsa: chegara 0.67 begona 35.6%  men 97% o`tsa: chegara 0.69 begona 23.8%  men 95% o`tsa: chegara 0.72 begona 15.9%  men 90% o`tsa: chegara 0.74 begona 9.0%
+toza 1.0s norm: men 99% o`tsa: chegara -0.26 begona 22.0%  men 97% o`tsa: chegara 0.15 begona 14.5%  men 95% o`tsa: chegara 0.42 begona 10.4%  men 90% o`tsa: chegara 0.81 begona 6.0%
+toza 1.6s cos: men 99% o`tsa: chegara 0.68 begona 32.3%  men 97% o`tsa: chegara 0.72 begona 16.7%  men 95% o`tsa: chegara 0.75 begona 10.1%  men 90% o`tsa: chegara 0.78 begona 4.0%
+toza 1.6s norm: men 99% o`tsa: chegara -0.12 begona 22.8%  men 97% o`tsa: chegara 0.45 begona 12.7%  men 95% o`tsa: chegara 0.69 begona 9.4%  men 90% o`tsa: chegara 1.19 begona 4.8%
+toza 2.5s cos: men 99% o`tsa: chegara 0.75 begona 20.5%  men 97% o`tsa: chegara 0.79 begona 9.4%  men 95% o`tsa: chegara 0.81 begona 5.7%  men 90% o`tsa: chegara 0.83 begona 2.9%
+toza 2.5s norm: men 99% o`tsa: chegara 0.80 begona 15.4%  men 97% o`tsa: chegara 1.33 begona 8.5%  men 95% o`tsa: chegara 1.52 begona 6.4%  men 90% o`tsa: chegara 1.94 begona 3.3%
+shovqin 10 dB + xona 0.6s cos: men 99% o`tsa: chegara 0.48 begona 79.5%  men 97% o`tsa: chegara 0.51 begona 64.7%  men 95% o`tsa: chegara 0.52 begona 56.4%  men 90% o`tsa: chegara 0.53 begona 46.3%
+shovqin 10 dB + xona 0.6s norm: men 99% o`tsa: chegara -3.37 begona 81.2%  men 97% o`tsa: chegara -2.77 begona 65.5%  men 95% o`tsa: chegara -2.51 begona 56.7%  men 90% o`tsa: chegara -2.16 begona 44.4%
+shovqin 10 dB + xona 1.0s cos: men 99% o`tsa: chegara 0.51 begona 63.9%  men 97% o`tsa: chegara 0.53 begona 51.2%  men 95% o`tsa: chegara 0.55 begona 44.4%  men 90% o`tsa: chegara 0.56 begona 33.7%
+shovqin 10 dB + xona 1.0s norm: men 99% o`tsa: chegara -2.50 begona 58.0%  men 97% o`tsa: chegara -2.14 begona 45.5%  men 95% o`tsa: chegara -2.00 begona 41.2%  men 90% o`tsa: chegara -1.64 begona 30.0%
+shovqin 10 dB + xona 1.6s cos: men 99% o`tsa: chegara 0.51 begona 58.8%  men 97% o`tsa: chegara 0.53 begona 44.3%  men 95% o`tsa: chegara 0.54 begona 39.7%  men 90% o`tsa: chegara 0.56 begona 30.2%
+shovqin 10 dB + xona 1.6s norm: men 99% o`tsa: chegara -2.78 begona 61.1%  men 97% o`tsa: chegara -2.43 begona 49.9%  men 95% o`tsa: chegara -2.09 begona 39.0%  men 90% o`tsa: chegara -1.58 begona 23.6%
+shovqin 10 dB + xona 2.5s cos: men 99% o`tsa: chegara 0.57 begona 51.6%  men 97% o`tsa: chegara 0.60 begona 34.8%  men 95% o`tsa: chegara 0.61 begona 28.9%  men 90% o`tsa: chegara 0.62 begona 22.4%
+shovqin 10 dB + xona 2.5s norm: men 99% o`tsa: chegara -1.69 begona 43.5%  men 97% o`tsa: chegara -1.45 begona 35.8%  men 95% o`tsa: chegara -1.20 begona 27.9%  men 90% o`tsa: chegara -0.73 begona 15.9%
