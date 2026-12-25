@@ -1,11 +1,21 @@
--rw-r--r-- 1 runner runner 29596979 Dec 25 16:27 a.onnx
+3dspeaker_speech_campplus_sv_en_voxceleb_16k 30504 KB; ega 23, boshqa 105
+toza 0.6s toza namuna: men99% ch 0.11 begona 46.2% | men97% ch 0.16 begona 27.2% | men95% ch 0.19 begona 18.4% | men90% ch 0.25 begona 7.2%
+toza 0.6s 2 namuna: men99% ch 0.14 begona 48.9% | men97% ch 0.18 begona 31.4% | men95% ch 0.22 begona 19.9% | men90% ch 0.27 begona 9.7%
+toza 1.0s toza namuna: men99% ch 0.17 begona 30.3% | men97% ch 0.23 begona 15.1% | men95% ch 0.27 begona 7.9% | men90% ch 0.37 begona 2.0%
+toza 1.0s 2 namuna: men99% ch 0.18 begona 38.0% | men97% ch 0.25 begona 16.9% | men95% ch 0.29 begona 8.9% | men90% ch 0.38 begona 2.4%
+toza 1.6s toza namuna: men99% ch 0.21 begona 23.7% | men97% ch 0.34 begona 5.1% | men95% ch 0.37 begona 3.2% | men90% ch 0.44 begona 1.6%
+toza 1.6s 2 namuna: men99% ch 0.21 begona 31.4% | men97% ch 0.34 begona 6.8% | men95% ch 0.38 begona 4.0% | men90% ch 0.44 begona 1.8%
+toza 2.5s toza namuna: men99% ch 0.29 begona 13.0% | men97% ch 0.44 begona 2.0% | men95% ch 0.49 begona 1.4% | men90% ch 0.55 begona 0.8%
+toza 2.5s 2 namuna: men99% ch 0.29 begona 15.8% | men97% ch 0.44 begona 2.3% | men95% ch 0.49 begona 1.5% | men90% ch 0.55 begona 0.8%
+shovqin 10 dB+xona 0.6s toza namuna: men99% ch -0.02 begona 82.7% | men97% ch 0.05 begona 58.3% | men95% ch 0.08 begona 44.2% | men90% ch 0.11 begona 31.7%
+shovqin 10 dB+xona 0.6s 2 namuna: men99% ch 0.10 begona 62.2% | men97% ch 0.14 begona 48.5% | men95% ch 0.17 begona 35.5% | men90% ch 0.21 begona 22.7%
+shovqin 10 dB+xona 1.0s toza namuna: men99% ch 0.04 begona 68.6% | men97% ch 0.13 begona 29.1% | men95% ch 0.16 begona 20.1% | men90% ch 0.21 begona 9.3%
+shovqin 10 dB+xona 1.0s 2 namuna: men99% ch 0.16 begona 48.9% | men97% ch 0.24 begona 22.2% | men95% ch 0.27 begona 15.1% | men90% ch 0.31 begona 9.5%
+shovqin 10 dB+xona 1.6s toza namuna: men99% ch 0.06 begona 65.9% | men97% ch 0.15 begona 28.6% | men95% ch 0.18 begona 20.4% | men90% ch 0.24 begona 7.8%
+shovqin 10 dB+xona 1.6s 2 namuna: men99% ch 0.17 begona 52.0% | men97% ch 0.26 begona 21.4% | men95% ch 0.31 begona 11.9% | men90% ch 0.38 begona 4.4%
+shovqin 10 dB+xona 2.5s toza namuna: men99% ch 0.16 begona 31.3% | men97% ch 0.23 begona 13.0% | men95% ch 0.28 begona 6.1% | men90% ch 0.32 begona 3.2%
+shovqin 10 dB+xona 2.5s 2 namuna: men99% ch 0.23 begona 35.4% | men97% ch 0.38 begona 6.7% | men95% ch 0.41 begona 4.3% | men90% ch 0.46 begona 2.4%
+2,5 s gap bitta oqimda 45 ms; jami 125 s-rw-r--r-- 1 runner runner 29596979 Dec 25 16:33 a.onnx
 98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5  a.onnx
 {'framework': '3d-speaker', 'language': 'English', 'url': 'https://www.modelscope.cn/models/iic/speech_campplus_sv_en_voxceleb_16k/summary', 'comment': 'This model is from iic/speech_campplus_sv_en_voxceleb_16k', 'sample_rate': '16000', 'output_dim': '512', 'normalize_samples': '1', 'feature_normalize_type': 'global-mean'} [('x', ['N', 'T', 80])] ['embedding'] 13
-Traceback (most recent call last):
-  File "/home/runner/work/treyder-bot/treyder-bot/kim/yig.py", line 11, in <module>
-    else: a=version_converter.convert_version(a,v)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/onnx/version_converter.py", line 40, in convert_version
-    converted_model_str = C.convert_version(model_str, target_version)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: /project/onnx/version_converter/BaseConverter.h:66: adapter_lookup: Assertion `false` failed: No Adapter From Version $15 for Pow
+ok m.onnx
