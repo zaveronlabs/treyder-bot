@@ -9,7 +9,7 @@ public class SinovDunyo {
     void l(String s) { log.append(String.format("%.2f [dunyo] %s%n", t, s)); }
     // to'p (x,y) dan ketib, s soniyadan keyin (x2,y2) da bo'ladi
     void ot(double x2, double y2, double s) { bvx = (x2 - bx) / s; bvy = (y2 - by - g * s * s / 2) / s; uchmoqda = true; keyT = t + s; }
-    public void yangi() { holat = OyinKoz.PODACHA; holatT = t; mx = -560; my = -3; bx = mx + 12; by = -10; uchmoqda = false; tomon = teg = 0; sakT = bos1 = blokT = zT = -1; keyT = 9e9; ushla = false; nur = false; g = 620; }
+    public void yangi() { holat = OyinKoz.PODACHA; holatT = t; mx = -560; my = -3; bx = mx + 12; by = -10; uchmoqda = false; podacha = false; tomon = teg = 0; sakT = bos1 = blokT = zT = -1; keyT = 9e9; ushla = false; nur = false; g = 620; }
     public void past(int k) {                // o'ng tugma bosildi
         if (holat == OyinKoz.PODACHA && k == 1 && !uchmoqda) { ushla = true; bos1 = t; }
         else if (holat == OyinKoz.TOR && k == 1) { ushla = true; }
