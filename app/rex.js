@@ -163,7 +163,8 @@ function rexEkranCard(h, tg, r) {
     ${h.ekran && x === "qayta" ? r("ekranx", false, "Xizmatni bir marta o'chirib yoqish", "Yangi ruxsat kuchga kirishi uchun: «Yodla qulfi»ni o'chir, keyin qayta yoq.") : ""}
     ${h.ekran && !x ? `<button class="btn ghost" id="rexek" type="button">Sinab ko'rish</button><div id="rexeko" style="display:flex;gap:12px;align-items:center"></div>` : ""}
     ${h.ekran && !x && h.ekranXotira !== undefined ? tg("ekranXotira", !!h.ekranXotira, "🧠 Eslab qolsin", "«5 daqiqa oldin nima qildim?» desang, aytib beradi.") + (h.ekranXotira ? rexIz() : "") : ""}
-    <span class="muted small">${h.ekranXotira ? "Suhbat paytida ekran rasmi javob uchun Google'ga yuboriladi. Xotira uchun har 20 soniyada qaraydi: rasmlar 20 daqiqa, yozuvlar 24 soat faqat telefoningda turadi. Oldingi narsani so'rasang, kerakli qismi Google'ga ketadi. Yozishmalarning matni yozilmaydi." : "Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi."} Bank ilovalari, SMS va parol yozayotgan payting olinmaydi.</span>`}</section>`;
+    ${h.ekran && !x && h.oyin !== undefined ? tg("oyin", !!h.oyin, "🎮 O'yin sherigi", "O'yin paytida ekranga qarab turadi, ahyon-ahyonda maslahat beradi yoki hayajonlanadi.") : ""}
+    <span class="muted small">${h.oyin ? "O'yin paytida bir necha daqiqada bitta rasm Google'ga ketadi. " : ""}${h.ekranXotira ? "Suhbat paytida ekran rasmi javob uchun Google'ga yuboriladi. Xotira uchun har 20 soniyada qaraydi: rasmlar 20 daqiqa, yozuvlar 24 soat faqat telefoningda turadi. Oldingi narsani so'rasang, kerakli qismi Google'ga ketadi. Yozishmalarning matni yozilmaydi." : "Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi."} Bank ilovalari, SMS va parol yozayotgan payting olinmaydi.</span>`}</section>`;
 }
 
 let REX_TAB = "suhbat";
@@ -317,6 +318,7 @@ function rexView() {
     if (k === "batareya" || k === "xiaomi") { NATIVE.ustozRuxsat && NATIVE.ustozRuxsat(k); return; }
     if (k === "musiqada") { NATIVE.hamrohSozla(JSON.stringify({ musiqada: !h.musiqada })); return rexView(); }
     if (k === "ekran") { NATIVE.hamrohSozla(JSON.stringify({ ekran: !h.ekran })); return rexView(); }
+    if (k === "oyin") { NATIVE.hamrohSozla(JSON.stringify({ oyin: !h.oyin })); return rexView(); }
     if (k === "ekranXotira") { NATIVE.hamrohSozla(JSON.stringify({ ekranXotira: !h.ekranXotira })); return rexView(); }
     if (k === "ekranx") { NATIVE.qulfRuxsat && NATIVE.qulfRuxsat("xizmat"); return; }
     if (k === "uzx") { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: h.uzXizmat === "neuron" ? "" : "neuron" })); return rexView(); }

@@ -312,7 +312,7 @@ public class MainActivity extends Activity {
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
-                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
+                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("oyin", p.getBoolean("oyin", false)).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
                         .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25)).put("musiqada", p.getBoolean("musiqada", false))
                         .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
                         .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
@@ -398,6 +398,7 @@ public class MainActivity extends Activity {
                 if (j.has("jonliTanlov")) e.putString("jonliTanlov", j.getString("jonliTanlov"));
                 if (j.has("uzXizmat")) e.putString("uzXizmat", j.getString("uzXizmat"));
                 if (j.has("ekran")) e.putBoolean("ekran", j.getBoolean("ekran"));
+                if (j.has("oyin")) e.putBoolean("oyin", j.getBoolean("oyin"));
                 if (j.has("ekranXotira")) { e.putBoolean("ekranXotira", j.getBoolean("ekranXotira")).commit(); if (!j.getBoolean("ekranXotira")) Iz.tozala(MainActivity.this); }
                 if (j.has("musiqada")) e.putBoolean("musiqada", j.getBoolean("musiqada"));
                 if (j.has("ozTez")) e.putInt("ozTez", j.getInt("ozTez"));

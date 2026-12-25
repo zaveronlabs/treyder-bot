@@ -64,6 +64,7 @@ final class Asbob {
                         .put("har_kuni", maydon("BOOLEAN", "Har kuni takrorlansinmi")), "matn"))
                 .put(elon("eslatma_ochir", "Eslatmani bekor qiladi.", new JSONObject()
                         .put("matn", maydon("STRING", "O'chiriladigan eslatma matni yoki uning bir qismi")), "matn"))
+                .put(new JSONObject().put("name", "ob_havo").put("description", "Toshkentdagi hozirgi va bugungi ob-havo."))
                 .put(elon("soz_saqla", "Gojo o'rgangan yangi inglizcha so'z yoki iborani saqlaydi.", new JSONObject()
                         .put("en", maydon("STRING", "Inglizcha so'z")).put("uz", maydon("STRING", "O'zbekcha ma'nosi")).put("misol", maydon("STRING", "Qisqa inglizcha misol gap")), "en", "uz"))
                 .put(elon("xato_yoz", "Gojo'ning inglizcha xatosini keyin takrorlash uchun yozib qo'yadi.", new JSONObject()
@@ -136,6 +137,7 @@ final class Asbob {
                 String s = Iz.oqi(c, a.optInt("daqiqa_oldin", 5), a.optInt("oraliq", 6));
                 return s.isEmpty() ? "o'sha paytda hech narsa yozilmagan (ekran o'chiq, bosh ekran yoki maxfiy ilova ochiq bo'lgan)" : s;
             }
+            if ("ob_havo".equals(nom)) return obHavo();
             if ("ekran_unut".equals(nom)) {
                 int d = a.optInt("daqiqa", 0);
                 if (d <= 0) return "xato: necha daqiqaligini so'ra";
@@ -174,6 +176,21 @@ final class Asbob {
         am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, k));
         am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, k));
         return "buyruq yuborildi";
+    }
+
+    // Toshkent ob-havosi (open-meteo, kalitsiz). Ishchi oqimda chaqiriladi
+    static String obHavo() {
+        okhttp3.Request q = new okhttp3.Request.Builder().url("https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=temperature_2m,weather_code"
+                + "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FTashkent&forecast_days=1").build();
+        try (okhttp3.Response r = new okhttp3.OkHttpClient.Builder().callTimeout(6, java.util.concurrent.TimeUnit.SECONDS).build().newCall(q).execute()) {
+            JSONObject j = new JSONObject(r.body().string()), h = j.getJSONObject("current"), k = j.getJSONObject("daily");
+            return "Toshkent, hozir " + Math.round(h.getDouble("temperature_2m")) + " daraja, " + osmon(h.getInt("weather_code")) + "; bugun " + Math.round(k.getJSONArray("temperature_2m_min").getDouble(0)) + " dan "
+                    + Math.round(k.getJSONArray("temperature_2m_max").getDouble(0)) + " darajagacha, " + osmon(k.getJSONArray("weather_code").getInt(0)) + ", yog'ingarchilik ehtimoli " + k.getJSONArray("precipitation_probability_max").optInt(0) + " foiz";
+        } catch (Exception e) { return "xato: ob-havo olinmadi, uni tilga olma"; }
+    }
+
+    private static String osmon(int k) {
+        return k == 0 ? "ochiq" : k <= 2 ? "biroz bulutli" : k == 3 ? "bulutli" : k <= 48 ? "tuman" : k <= 57 ? "mayda yomg'ir" : k <= 67 ? "yomg'ir" : k <= 77 ? "qor" : k <= 82 ? "jala" : k <= 86 ? "qor" : "momaqaldiroq";
     }
 
     private static String sodda(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
