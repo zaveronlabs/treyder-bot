@@ -30,10 +30,10 @@ public class SinovDunyo {
     }
     public void qadam(double dt) {
         t += dt;
-        if (holat == OyinKoz.PODACHA && podacha && t - tk > .35) holat = OyinKoz.YER;
+        if (holat == OyinKoz.PODACHA && podacha && t - tk > .45) holat = OyinKoz.YER;
         if (sakT >= 0) {
             double d = t - sakT;
-            if (d < .15) mx += 600 * dt * (joy > 0 ? 1 : 0); else if (d > .55) { holat = OyinKoz.HAVO; double q = d - .55; my = q < .6 ? -3 - 212 * Math.pow(q / .6, .55) : -215 + 700 * (q - .6) * (q - .6); mx += joy * 90 * dt; if (my > -3) { my = -3; sakT = -1; holat = OyinKoz.YER; } }
+            if (d < .15) mx += 600 * dt * (joy > 0 ? 1 : 0); else if (d > .55) { if (d > .61) holat = OyinKoz.HAVO; double q = d - .55; my = q < .6 ? -3 - 212 * Math.pow(q / .6, .55) : -215 + 700 * (q - .6) * (q - .6); mx += joy * 90 * dt; if (my > -3) { my = -3; sakT = -1; holat = OyinKoz.YER; } }
         } else if (blokT >= 0) { double d = t - blokT; holat = d > .1 ? OyinKoz.HAVO : holat; my = d < .1 ? -3 : d < .5 ? -3 - 172 * Math.pow((d - .1) / .4, .6) : -175 + 700 * (d - .5) * (d - .5); if (my > -3) { my = -3; blokT = -1; holat = OyinKoz.YER; } }
         else if (!(holat == OyinKoz.PODACHA)) { if (!ushla) mx = Math.max(-700, Math.min(-18, mx + joy * 700 * dt)); holat = mx > -40 && (tomon == 1 || ushla) ? OyinKoz.TOR : OyinKoz.YER; }
         else mx = Math.max(-640, Math.min(-500, mx + joy * 200 * dt));
