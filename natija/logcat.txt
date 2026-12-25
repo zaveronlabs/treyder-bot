@@ -1,11 +1,27 @@
-12-25 18:05:21.515   522   900 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-25 18:05:21.516  2169  5379 D TrafficStats: tagSocket(78) with statsTag=0xffffff01, statsUid=10130
-12-25 18:05:21.518   522  2393 D CoreBackPreview: Window{66cb90 u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvoke
-12-25 18:05:21.519  2597  2849 W TimedProcessReaper: Scheduling killing of process to refresh configuration
-12-25 18:05:21.529  1418  1423 I .gms.persistent: Compiler allocated 4912KB to compile void bwhy.D(java.util.Set, java.util.List, dmtw, java.lang.String, boolean, dzew, bwhx, java.util.LinkedHashMap, 
+12-25 18:13:23.146   548   548 W AccessibilityManagerService:  wait for adding window timeout: 17
+12-25 18:13:23.168  1549  1843 I SP      : Registering content_cache.2020101916, url: https://www.gstatic.com/android/keyboard/modelpack/contentcache/202010191648/superpacks_manifest.json, constraints
+12-25 18:13:23.193   361  4904 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 10086 0}
 --
-12-25 18:06:41.814  3724  6160 V MediaProjection: Dispatch stop to 1 callbacks.
-12-25 18:06:41.814   522   542 V WindowManager: Content Recording: Pause the recording session on display 2
-12-25 18:06:41.820  3724  3724 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@73e5360
-12-25 18:06:41.820   522   593 D CoreBackPreview: Window{44ce468 u0 uz.zaveron.yodla}: Setting back callback null
-12-25 18:06:41.821   522   593 W InputManager-JNI: Input channel object '44ce468 uz.zaveron.yodla (client)' was disposed without first being removed with the input manager!
+12-25 18:13:23.308   548   548 W AccessibilityManagerService:  wait for adding window timeout: 18
+12-25 18:13:23.308   548   637 D ActivityManager: freezing 3471 com.android.camera2
+12-25 18:13:23.309   548  2466 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+--
+12-25 18:13:47.952   548  2255 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
+12-25 18:13:47.955  5241  5256 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10118; state: ENABLED
+12-25 18:13:47.961  1434  5173 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+--
+12-25 18:13:50.960   548   562 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-25 18:13:50.966  1434  5173 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-25 18:13:50.966  1434  5173 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+--
+12-25 18:13:51.968   548   548 W AccessibilityManagerService:  wait for adding window timeout: 19
+12-25 18:13:51.970   548   548 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 18:13:51.970   548   548 D ExplicitHealthCheckController: Getting health check supported packages
+--
+12-25 18:14:01.750   548   548 W Looper  : Slow delivery took 254ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@df2cae3> m=0
+12-25 18:14:01.751   548   548 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthChe
+12-25 18:14:01.751   548   548 I ExplicitHealthCheckController: Service initialized, syncing requests
+--
+12-25 18:15:11.757  3736  3763 V MediaProjection: Dispatch stop to 1 callbacks.
+12-25 18:15:11.773  3736  3736 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d6f7da0
+12-25 18:15:11.778   548  1868 D CoreBackPreview: Window{8b2b3aa u0 uz.zaveron.yodla}: Setting back callback null

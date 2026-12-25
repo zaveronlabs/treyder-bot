@@ -16,32 +16,46 @@ TAMOM
 Physical size: 320x640
 Override size: 864x1920
     init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=864x1920 340dpi cur=864x1920 app=864x1920 rng=864x813-1920x1869
-=== 02 oyin boshla
+=== 02 barmoq x
+
+joystik 1s
+   BEKOR joy davomi ushlab 435.0,757.5>435.0,757.5  => yuborildi 2, bekor 1
+tugma 1s
+   BEKOR tug davomi ushlab 1603.5,747.0>1603.5,747.0  => yuborildi 2, bekor 1
+joystik + 3 bosish
+   BEKOR joy davomi ushlab 435.0,757.5>435.0,757.5
+   BEKOR tug davomi ushlab 1780.5,747.0>1780.5,747.0
+   BEKOR tug davomi ushlab 1780.5,747.0>1780.5,747.0  => yuborildi 6, bekor 3
+joystik burilish
+   BEKOR joy davomi ushlab 435.0,757.5>435.0,757.5
+   BEKOR joy davomi ushlab 435.0,757.5>435.0,757.5  => yuborildi 4, bekor 2
+tugma ushlab joystik
+   BEKOR tug davomi ushlab 1603.5,747.0>1603.5,747.0  => yuborildi 2, bekor 1
+TAMOM
+=== 03 oyin boshla
 boshla: 
 TAMOM
-=== 03 oyin holat
-oynayapti=false men=true joriy=uz.zaveron.yodla
-
-TAMOM
 === 04 oyin holat
-oynayapti=false men=true joriy=uz.zaveron.yodla
+oynayapti=true men=true joriy=uz.zaveron.yodla
 
 TAMOM
 === 05 oyin holat
-oynayapti=false men=true joriy=uz.zaveron.yodla
+oynayapti=true men=true joriy=uz.zaveron.yodla
 
 TAMOM
 === 06 oyin holat
 oynayapti=true men=true joriy=uz.zaveron.yodla
 
 TAMOM
-=== 07 oyin toxta
-1 daqiqa: 2 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 19 kadr, ko'rish 49 ms, kechikish 66 ms, uzilish 3.
-1 daqiqa: 2 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 19 kadr, ko'rish 49 ms, kechikish 66 ms, uzilish 3.
-1.25 podacha
-1.61 podacha
+=== 07 oyin holat
+oynayapti=false men=true joriy=uz.zaveron.yodla
+2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 9 kadr, ko'rish 84 ms, kechikish 108 ms, uzilish 0.
+TAMOM
+=== 08 oyin toxta
+2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 9 kadr, ko'rish 84 ms, kechikish 108 ms, uzilish 0.
+2 daqiqa: 0 podacha, 0 zarba, 0 blok, 0 qabul. Sekundiga 9 kadr, ko'rish 84 ms, kechikish 108 ms, uzilish 0.
 
 TAMOM
-12-25 18:05:27.343  3724  3724 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 0
-12-25 18:06:26.127  3724  3724 I SINOVOYIN: kadr 2100 vaqt 73 o'lcham 1920x864
-12-25 18:06:37.277  3724  3724 I SINOVOYIN: kadr 2400 vaqt 85 o'lcham 1920x864
+12-25 18:13:46.019  3736  3736 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 0
+12-25 18:14:57.610  3736  3736 I SINOVOYIN: kadr 2100 vaqt 98 o'lcham 1920x864
+12-25 18:15:08.776  3736  3736 I SINOVOYIN: kadr 2400 vaqt 110 o'lcham 1920x864
