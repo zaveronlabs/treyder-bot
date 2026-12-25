@@ -18,10 +18,20 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: APK'ni yuklab olish
+      - uses: actions/checkout@v4
+        with: { ref: yodla-sinov, path: y }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Sinov APK (faqat shu yerda, sinov eshigi bilan)
         run: |
-          curl -sL -o new.apk https://github.com/zaveronlabs/treyder-bot/releases/download/yodla-apk/Yodla.apk
-          ls -l *.apk
+          cp sinov/SinovR.java y/android/app/src/main/java/uz/zaveron/yodla/
+          sed -i 's#</application>#<receiver android:name=".SinovR" android:exported="true" /></application>#' y/android/app/src/main/AndroidManifest.xml
+          rm -f y/app/*.mp3
+          mkdir -p y/android/app/src/main/assets && cp -r y/app/. y/android/app/src/main/assets/
+          gradle -p y/android assembleRelease --no-daemon -q
+          cp y/android/app/build/outputs/apk/release/app-release.apk new.apk; rm -rf y/android/app/build; ls -l new.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
