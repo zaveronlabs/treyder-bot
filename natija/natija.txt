@@ -11,128 +11,27 @@ package:com.google.android.youtube
 === 01 yoq x
 imo=true
 TAMOM
-=== 02 elon x
-19 ta; bo'sh properties: false
-[{"name":"musiqa_qoy","description":"Telefonda musiqa yoki video qo'yadi. Faqat Gojo so'raganda.","parameters":{"type":"OBJECT","properties":{"qidiruv":{"type":"STRING","description":"Nima qo'yish ker
+total 1004
+drwxrws--- 2 u0_a192 ext_data_rw   4096 2026-12-25 16:49 .
+drwxrws--- 3 u0_a192 ext_data_rw   4096 2026-12-25 16:49 ..
+-rw-rw---- 1 u0_a192 ext_data_rw     15 2026-12-25 16:49 01.txt
+-rw-r--r-- 1 shell   ext_data_rw 204800 2026-12-25 16:45 asl.pcm
+-rw-r--r-- 1 shell   ext_data_rw 113920 2026-12-25 16:45 begona.pcm
+-rw-r--r-- 1 shell   ext_data_rw 527360 2026-12-25 16:45 organ.pcm
+-rw-r--r-- 1 shell   ext_data_rw 135680 2026-12-25 16:45 ozi.pcm
+3347
+=== 02 ovozim x
+2 iz, 512 son, 2134 ms
+ozi 0.7472361 (59 ms)
+asl 0.32859844 (36 ms)
+begona 0.0027667808 (56 ms)
 TAMOM
-=== 03 ovozim x
-
-=== 04 gap sozlamalarni och
-ok
+3347
+2 iz, 512 son, 2134 ms
+ozi 0.7472361 (59 ms)
+asl 0.32859844 (36 ms)
+begona 0.0027667808 (56 ms)
 TAMOM
-=== 05 ilova_och {"nom":"Settings"}
-Settings ochildi
-Ekranda: Settings
-1. Profile picture, double tap to open Google Account
-2. (matn) Settings
-3. Search settings
-4. Network & internet, Mobile, Wi‑Fi, hotspot
-5. Connected devices, Bluetooth, pairing
-6. Apps, Assistant, recent apps, default apps
-7. Notifications, Notification history, conversations
-8. (nomsiz tugma, pastda markazda)
-
-[2419 ms]
-TAMOM
-=== 06 ekran_bos {"matn":"Search settings"}
-Bosildi: Search settings
-Ekranda: com.google.android.settings.intelligence
-1. Back
-2. [yozish joyi] Search settings
-3. (matn) Search settings
-
-[2095 ms]
-TAMOM
-=== 07 ekran_yoz {"matn":"battery","qidir":true}
-Qidirildi: battery
-Ekranda: com.google.android.settings.intelligence
-1. Back
-2. [yozish joyi] battery
-3. Clear text
-
-[1551 ms]
-TAMOM
-=== 08 ekran_bos {"matn":"battery percentage"}
-xato: "battery percentage" ekranda yo'q
-Ekranda: com.google.android.settings.intelligence
-1. Back
-2. [yozish joyi] battery
-3. Clear text
-
-[110 ms]
-TAMOM
-=== 09 telefon_tugma {"tugma":"bosh_ekran"}
-Bosildi: bosh_ekran
-Ekranda: Pixel Launcher
-1. (nomsiz tugma, tepada markazda)
-2. Fri, Dec 25
-3. (matn) Home
-4. Phone
-5. Messages
-6. Yodla
-7. Chrome
-8. Camera
-9. Search
-10. Google app
-11. Voice search
-12. Google Lens
-
-[1479 ms]
-TAMOM
-=== 10 ekran_yoz {"matn":"Akmal"}
-Yozildi: Akmal (hali yuborilmagan)
-Ekranda: Contacts
-1. Cancel
-2. (matn) Create contact
-3. Save
-4. More options
-5. Add contact photo, Add photo
-6. [yozish joyi] Akmal
-7. [yozish joyi] Last name
-8. Show more name fields
-9. [yozish joyi] Company
-10. [yozish joyi] Phone
-11. [yozish joyi] Mobile
-12. Show dropdown menu (o'chiq)
-
-[1659 ms]
-TAMOM
-=== 11 ekran_bos {"matn":"Save"}
-TASDIQ KERAK, hali bosilmadi: "Save" tugmasi, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
-[137 ms]
-TAMOM
-  Window #2 Window{480097 u0 uz.zaveron.yodla}:
-    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
-    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=true
-  Window #3 Window{bc48d48 u0 NotificationShade}:
---
-  Window #5 Window{d263202 u0 uz.zaveron.yodla}:
-    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mForceHideNonSystemOverlayWindow=true
-    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false
-    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
---
-  Window #13 Window{87bf839 u0 uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}:
-    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
-    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
-  Window #14 Window{4a5c8bb u0 com.android.systemui.wallpapers.ImageWallpaper}:
-=== 12 ekran_bos {"x":650,"y":540}
-TASDIQ KERAK, hali bosilmadi: nomsiz tugma, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
-[76 ms]
-TAMOM
-=== 13 ekran_bos {"matn":"Save"}
-TASDIQ KERAK, hali bosilmadi: "Save" tugmasi, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
-[39 ms]
-TAMOM
-=== 14 ekran_bos {"matn":"Save"}
-Bosildi: Save
-Ekranda: Pixel Launcher
-1. (nomsiz tugma, tepada markazda)
-2. Fri, Dec 25
-3. (matn) Home
-4. Phone
-5. Messages
-6. Yodla
-7. Chrome
-8. Camera
-9. Search
-10. Google app
+3347
+4
+ 16:49:16 up 0 min,  0 users,  load average: 13.91, 3.75, 1.27

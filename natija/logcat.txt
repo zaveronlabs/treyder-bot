@@ -1,0 +1,4 @@
+12-25 16:49:14.020   518  2966 I ActivityManager: Broadcasting: Intent { flg=0x400020 cmp=uz.zaveron.yodla/.SinovR (has extras) }
+12-25 16:49:14.021   518  2966 I ActivityManager: Enqueued broadcast Intent { flg=0x400020 cmp=uz.zaveron.yodla/.SinovR (has extras) }: 0
+12-25 16:49:15.854   518   518 V NotificationListeners: enabling notification listener for 0: ComponentInfo{uz.zaveron.yodla/uz.zaveron.yodla.Quloq}
+12-25 16:49:15.854   518   518 V NotificationListeners: Not registering ComponentInfo{uz.zaveron.yodla/uz.zaveron.yodla.Quloq} is already bound
