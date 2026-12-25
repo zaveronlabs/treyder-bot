@@ -1,0 +1,2 @@
+mel.onnx, emb.onnx: Google "speech_embedding" model, ONNX files from openWakeWord v0.5.1 (https://github.com/dscripka/openWakeWord), Apache License 2.0.
+heykei.onnx: trained for this app (branch ovoz-sinov, hey/orgat.py) on synthetic voices.

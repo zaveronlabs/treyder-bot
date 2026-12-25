@@ -146,6 +146,24 @@ function rexVaqtMatn(at) {
   return (k(d) === k(new Date()) ? "bugun" : k(d) === k(new Date(Date.now() + 864e5)) ? "ertaga" : d.getDate() + "." + String(d.getMonth() + 1).padStart(2, "0")) + " " + t;
 }
 
+// "Hey Kei" deb chaqirish
+function rexHeyCard(h, tg, grid) {
+  if (h.heyKei === undefined) return "";
+  return `<section class="card"><b>Ismini aytib chaqirish</b>
+    ${tg("heyKei", !!h.heyKei, "👂 «Hey Kei»", "Telefonga tegmasdan chaqirasan, o'zi suhbatni boshlaydi.")}
+    ${h.heyKei ? `<div class="rexhey"><div class="rexpb"><i id="rexhb" style="width:0%"></i></div><span class="muted small" id="rexhh">«Hey Kei» deb ko'r, chiziq to'lishi kerak.</span></div>
+    ${grid("rxh", [["0", "Kam adashsin"], ["1", "O'rtacha"], ["2", "Oson eshitsin"]], String(h.heySez === undefined ? 1 : h.heySez), 3)}
+    ${tg("heyDoim", !!h.heyDoim, "Ekran o'chiq paytda ham", "Cho'ntakda ham eshitadi, lekin batareyani ko'proq yeydi.")}
+    ${h.heyXato ? `<span class="muted small">⚠ ${esc(h.heyXato)}</span>` : ""}` : ""}
+    <span class="muted small">Ovozing faqat telefonning o'zida tekshiriladi, chaqirmaguningcha hech qayerga yuborilmaydi. Yoqiq paytda Android mikrofon belgisini ko'rsatib turadi.</span></section>`;
+}
+function rexHeyYangila() {
+  const b = $("rexhb"); if (!b) return;
+  let d = {}; try { d = JSON.parse(NATIVE.heyHolat()); } catch (e) {}
+  b.style.width = (d.ball || 0) + "%";
+  $("rexhh").textContent = !d.on ? "Hozir eshitmayapti (Kei band yoki o'chiq)." : d.ball >= 50 ? "Eshitdi!" : "«Hey Kei» deb ko'r, chiziq to'lishi kerak.";
+}
+
 function rexIz() {
   let l = []; try { l = JSON.parse(NATIVE.ekranIz()); } catch (e) {}
   return `<details><summary>Eslab qolganlari (${l.length ? "oxirgi " + l.length : "hozircha bo'sh"})</summary>
@@ -231,6 +249,7 @@ function rexView() {
         ${h.ozi ? `${grid("rt", [[45, "Kamroq"], [25, "O'rtacha"], [12, "Ko'proq"]], h.ozTez || 25, 3)}
         ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, xalaqit bermaydi.")}` : ""}
         ${tg("pufak", h.pufak && !h.yashirin, "Ekranda ko'rinib tursin", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}</section>
+      ${rexHeyCard(h, tg, grid)}
       ${rexEkranCard(h, tg, r)}
       <section class="card"><b>Ismi</b><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div></section>
       ${ruxCard}
@@ -318,6 +337,7 @@ function rexView() {
     if (k === "batareya" || k === "xiaomi") { NATIVE.ustozRuxsat && NATIVE.ustozRuxsat(k); return; }
     if (k === "musiqada") { NATIVE.hamrohSozla(JSON.stringify({ musiqada: !h.musiqada })); return rexView(); }
     if (k === "ekran") { NATIVE.hamrohSozla(JSON.stringify({ ekran: !h.ekran })); return rexView(); }
+    if (k === "heyKei" || k === "heyDoim") { if (k === "heyKei" && !h.heyKei && !h.mik) return NATIVE.hamrohRuxsat("mik"); NATIVE.hamrohSozla(JSON.stringify({ [k]: !h[k] })); return rexView(); }
     if (k === "oyin") { NATIVE.hamrohSozla(JSON.stringify({ oyin: !h.oyin })); return rexView(); }
     if (k === "ekranXotira") { NATIVE.hamrohSozla(JSON.stringify({ ekranXotira: !h.ekranXotira })); return rexView(); }
     if (k === "ekranx") { NATIVE.qulfRuxsat && NATIVE.qulfRuxsat("xizmat"); return; }
@@ -325,6 +345,8 @@ function rexView() {
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);
   });
+  on("[data-rxh]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ heySez: +e.currentTarget.dataset.rxh })); rexView(); });
+  if ($("rexhb")) every(rexHeyYangila, 400);
   if ($("rexizt")) $("rexizt").onclick = () => { NATIVE.ekranIzTozala(); rexView(); lateToast("Hammasi unutildi"); };
   if ($("rexek")) $("rexek").onclick = () => {
     const v = NATIVE.ekranSinov(), el = $("rexeko");

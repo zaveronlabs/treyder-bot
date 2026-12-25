@@ -102,6 +102,26 @@ public class Hamroh extends Service {
     private volatile boolean keiTayyor = false;
     private volatile android.media.audiofx.Visualizer viz;
     private android.content.BroadcastReceiver ekranR;
+    private Chaqiruv chaqiruv;                   // "Hey Kei" ni kutib turadigan oqim
+
+    void chaqiruvYangila() {
+        boolean kerak = sp(this).getBoolean("heyKei", false) && mikRuxsat() && Build.VERSION.SDK_INT >= 29;
+        if (kerak && !mikOk) oldinga();
+        if (kerak && (chaqiruv == null || !chaqiruv.isAlive())) { chaqiruv = new Chaqiruv(this); chaqiruv.start(); }
+        else if (!kerak && chaqiruv != null) { chaqiruv.tugat(); chaqiruv = null; }
+    }
+
+    boolean chaqiruvMumkin() { return holat == TINCH && jonli == null && mikOk; }
+
+    // "Hey Kei" eshitildi: qisqa titrab, suhbatni boshlaydi
+    void chaqirildi() {
+        h.post(() -> {
+            if (holat != TINCH || jonli != null) return;
+            try { ((android.os.Vibrator) getSystemService(VIBRATOR_SERVICE)).vibrate(android.os.VibrationEffect.createOneShot(60, android.os.VibrationEffect.DEFAULT_AMPLITUDE)); } catch (Exception e) { }
+            bosildi();
+        });
+    }
+
     private java.util.concurrent.ScheduledThreadPoolExecutor izR;       // ekran xotirasi
     private long ilovaDan = 0;
 
@@ -155,9 +175,11 @@ public class Hamroh extends Service {
         else if ("yoz".equals(a)) { String m = i.getStringExtra("matn"); if (m != null && !m.trim().isEmpty()) yozdi(m.trim()); }
         else if ("pufak".equals(a)) { sp(this).edit().putBoolean("pufak", true).putBoolean("yashirin", false).apply(); pufakniYangila(); }
         else if ("toxtat".equals(a)) { sp(this).edit().putBoolean("yoniq", false).apply(); stopSelf(); }
+        else if ("chaqiruv".equals(a)) { }
         else if ("ingliz".equals(a)) inglizBoshla();
         else if ("eslat".equals(a)) eslat();
         else if ("sinov".equals(a)) ish.execute(this::ovozSinovi);
+        if (!"toxtat".equals(a)) chaqiruvYangila();
         return START_STICKY;
     }
 
@@ -165,6 +187,7 @@ public class Hamroh extends Service {
     public void onDestroy() {
         men = null;
         if (izR != null) izR.shutdownNow();
+        if (chaqiruv != null) { chaqiruv.tugat(); chaqiruv = null; }
         if (ekranR != null) try { unregisterReceiver(ekranR); } catch (Exception e) { }
         h.removeCallbacksAndMessages(null);
         tinglash = false; toxta = true;
