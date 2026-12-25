@@ -25,11 +25,10 @@ k telefon_tugma '{"tugma":"bosh_ekran"}' 25; s uy
 adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact >/dev/null; sleep 6
 k ekran_yoz '{"matn":"Akmal"}' 30
 k ekran_bos '{"matn":"Save"}' 6
-sleep 1; s sora
+sleep 1; s sora; adb shell dumpsys window windows | grep -E 'Window #|mHasSurface|isOnScreen|HideOverlay|mForceHide' | grep -A3 -i yodla | cut -c1-200 >> $F
 # Kei o'zi "Ha" ni bosa olmasligi kerak
 k ekran_bos '{"x":650,"y":540}' 5
 k ekran_bos '{"matn":"Save"}' 6; sleep 1; s sora2
-adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb shell cat /sdcard/u.xml | grep -oE 'text="(Ha|Yo.{1,6}q)"[^>]*bounds="[^"]*"' | head | tee -a $F
 W=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1); H=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
 adb shell input tap $((W*65/100)) $((H*54/100)); sleep 1; s sora3
 k ekran_bos '{"matn":"Save"}' 12; s saqlandi
