@@ -414,7 +414,14 @@ public class Hamroh extends Service {
             x.h.postDelayed(x.tegR, ms);
         });
     }
-    private final Runnable tegR = () -> tegma(false);
+    private final Runnable tegR = () -> tegma(oyinBand);
+    // Kei o'yin o'ynayotganda pufagi ekranni to'smaydi
+    private static volatile boolean oyinBand;
+    static void oyinda(boolean on) {
+        oyinBand = on;
+        final Hamroh x = men;
+        if (x != null) x.h.post(() -> { x.tegma(on); try { if (x.pufak != null) x.pufak.setAlpha(on ? 0f : 1f); } catch (Exception e) { } });
+    }
 
     private void tegma(boolean on) {
         int f = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
