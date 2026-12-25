@@ -11,27 +11,27 @@ package:com.google.android.youtube
 === 01 yoq x
 imo=true
 TAMOM
-total 1004
-drwxrws--- 2 u0_a192 ext_data_rw   4096 2026-12-25 16:49 .
-drwxrws--- 3 u0_a192 ext_data_rw   4096 2026-12-25 16:49 ..
--rw-rw---- 1 u0_a192 ext_data_rw     15 2026-12-25 16:49 01.txt
--rw-r--r-- 1 shell   ext_data_rw 204800 2026-12-25 16:45 asl.pcm
--rw-r--r-- 1 shell   ext_data_rw 113920 2026-12-25 16:45 begona.pcm
--rw-r--r-- 1 shell   ext_data_rw 527360 2026-12-25 16:45 organ.pcm
--rw-r--r-- 1 shell   ext_data_rw 135680 2026-12-25 16:45 ozi.pcm
-3347
-=== 02 ovozim x
-2 iz, 512 son, 2134 ms
-ozi 0.7472361 (59 ms)
-asl 0.32859844 (36 ms)
-begona 0.0027667808 (56 ms)
+=== 02 oyin boshla
+boshla: 
 TAMOM
-3347
-2 iz, 512 son, 2134 ms
-ozi 0.7472361 (59 ms)
-asl 0.32859844 (36 ms)
-begona 0.0027667808 (56 ms)
+=== 03 oyin holat
+oynayapti=false men=false joriy=uz.zaveron.yodla
+
 TAMOM
-3347
-4
- 16:49:16 up 0 min,  0 users,  load average: 13.91, 3.75, 1.27
+=== 04 oyin holat
+oynayapti=false men=false joriy=uz.zaveron.yodla
+
+TAMOM
+=== 05 oyin holat
+oynayapti=false men=false joriy=uz.zaveron.yodla
+
+TAMOM
+=== 06 oyin holat
+oynayapti=false men=false joriy=uz.zaveron.yodla
+
+TAMOM
+=== 07 oyin toxta
+ISTISNO java.nio.file.NoSuchFileException: /data/user/0/uz.zaveron.yodla/files/oyin.txt
+TAMOM
+12-25 17:53:19.021  3785  3785 I SINOVOYIN: kadr 1200 vaqt 67 o'lcham 1920x1080
+12-25 17:53:36.816  3785  3785 I SINOVOYIN: kadr 1500 vaqt 85 o'lcham 1920x1080
