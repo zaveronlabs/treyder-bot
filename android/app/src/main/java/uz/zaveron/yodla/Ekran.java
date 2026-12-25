@@ -71,12 +71,35 @@ final class Ekran {
         return false;
     }
 
+    private static volatile int[] iz;       // oxirgi yuborilgan ekranning kichik nusxasi (24x48, kulrang)
+    private static final Object QULF = new Object();
+    static void unut() { iz = null; }
+
+    // suhbat uchun rasm; ekran oldingi rasmdan deyarli farq qilmasa null
+    static byte[] yangi() { synchronized (QULF) { return ol(1024, 60, true); } }
+
+    static byte[] ol(int uzun, int sifat) { return ol(uzun, sifat, false); }
+
+    private static boolean oxshash(Bitmap b) {
+        Bitmap k = Bitmap.createScaledBitmap(b, 24, 48, true);
+        int[] p = new int[24 * 48], old = iz;
+        k.getPixels(p, 0, 24, 0, 0, 24, 48);
+        int farq = 0;
+        for (int i = 0; i < p.length; i++) {
+            p[i] = (Color.red(p[i]) + Color.green(p[i]) + Color.blue(p[i])) / 3;
+            if (old != null && Math.abs(p[i] - old[i]) > 10) farq++;
+        }
+        if (old != null && farq < p.length / 40) return true;      // burchakdagi Kei qimirlashi hisobga olinmaydi
+        iz = p;
+        return false;
+    }
+
     // JPEG yoki null. Maxfiy oyna ochiq bo'lsa, o'rniga "yashirin" degan bo'sh rasm. Ishchi oqimda chaqiriladi
-    static byte[] ol(int uzun, int sifat) {
+    private static byte[] ol(int uzun, int sifat, boolean farqli) {
         final Qulf q = Qulf.men;
         String h = holat();
         if (!h.isEmpty()) { oxirgiXato = h; return null; }
-        if (maxfiy(q)) return yashirin();
+        if (maxfiy(q)) { iz = null; return yashirin(); }
         final CountDownLatch l = new CountDownLatch(1);
         final Bitmap[] b = {null};
         try {
@@ -91,7 +114,8 @@ final class Ekran {
                 @Override public void onFailure(int kod) { oxirgiXato = "rasm olinmadi (" + kod + ")"; l.countDown(); }
             });
             if (!l.await(2, TimeUnit.SECONDS) || b[0] == null) return null;
-            if (maxfiy(q)) return yashirin();       // shu orada bank ilovasi ochilgan bo'lsa
+            if (maxfiy(q)) { iz = null; return yashirin(); }       // shu orada bank ilovasi ochilgan bo'lsa
+            if (farqli && oxshash(b[0])) return null;
             int w = b[0].getWidth(), y = b[0].getHeight();
             float k = Math.min(1f, uzun / (float) Math.max(w, y));
             Bitmap s = k < 1f ? Bitmap.createScaledBitmap(b[0], Math.round(w * k), Math.round(y * k), true) : b[0];

@@ -751,7 +751,7 @@ public class Hamroh extends Service {
             t.write(pcm, 0, pcm.length);
             at = t;
             t.play();
-            long dav = pcm.length / 48L + 180;
+            long dav = pcm.length / 48L + 60;
             long t0 = System.currentTimeMillis();
             while (at == t && System.currentTimeMillis() - t0 < dav) {
                 if (kei != null) {

@@ -272,7 +272,7 @@ final class Jonli {
                 boolean oxir = i + 1 >= jumla.length();
                 if (ch == '.' || ch == '!' || ch == '?' || ch == '…') {
                     if (oxir ? hammasi || (gem || uz) && !Character.isDigit(jumla.charAt(i - 1)) : Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
-                } else if ((gem || uz) && !birinchiKetdi && ch == ',' && i >= 14 && !oxir && Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
+                } else if ((gem || uz) && !birinchiKetdi && ch == ',' && i >= (uz ? 9 : 14) && !oxir && Character.isWhitespace(jumla.charAt(i + 1))) { k = i; break; }
             }
             if (k < 0) break;
             String g = jumla.substring(0, k + 1).trim();
@@ -385,6 +385,7 @@ final class Jonli {
         uz = UzOvoz.yoniq(hm);
         nr = gem || uz || NeuronOvoz.yoniq(hm);
         boshi = oxirgiFaol = System.currentTimeMillis();
+        Ekran.unut();
         ekranYubor();
         try {
             int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
@@ -490,7 +491,7 @@ final class Jonli {
         ekranVaqt = System.currentTimeMillis();
         new Thread(() -> {
             try {
-                byte[] j = Ekran.ol(1280, 65);
+                byte[] j = Ekran.yangi();      // ekran o'zgarmagan bo'lsa, qayta yuborilmaydi (javob sekinlashmasin)
                 WebSocket w = ws;
                 if (j != null && tirik && w != null) w.send(new JSONObject().put("realtimeInput", new JSONObject().put("video", new JSONObject()
                         .put("data", Base64.encodeToString(j, Base64.NO_WRAP)).put("mimeType", "image/jpeg"))).toString());

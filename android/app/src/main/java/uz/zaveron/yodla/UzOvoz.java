@@ -170,8 +170,10 @@ final class UzOvoz {
                 final int kerak = tezlik > 0 && tezlik < 1.15f ? (int) (48000 * (b.length() / 14.0 * (1.15 - tezlik) + 0.1)) : 0;
                 final boolean[] boshlandi = {kerak == 0};
                 long t0 = System.nanoTime();
+                final Jimlik jm = new Jimlik();        // gaplar orasida uzoq to'xtalib qolmasin
                 int n = m.ayt(b, uslub(b), t0, a -> {
-                    byte[] d = pcm(a);
+                    byte[] d = pcm(jm.ber(a));
+                    if (d.length == 0) return davom[0];
                     if (!boshlandi[0]) {
                         y.write(d, 0, d.length);
                         if (y.size() < kerak) return true;
@@ -181,7 +183,9 @@ final class UzOvoz {
                     return davom[0] = oqim.keldi(d);
                 });
                 double sek = (System.nanoTime() - t0) / 1e9;
-                if (!boshlandi[0] && y.size() > 0) davom[0] = oqim.keldi(y.toByteArray());
+                byte[] dum = pcm(jm.tugat(b));
+                if (!boshlandi[0]) { y.write(dum, 0, dum.length); dum = y.toByteArray(); }
+                if (davom[0] && dum.length > 0) davom[0] = oqim.keldi(dum);
                 if (n > 24000 && davom[0]) {
                     float tz = (float) (n / 24000.0 / sek);
                     SharedPreferences.Editor e = p.edit().putFloat("uzTez", tz);
