@@ -1,0 +1,60 @@
+12-25 15:42:32.414   337   337 I zygote64: option[9]=-Xmx576m
+12-25 15:42:32.414   337   337 I zygote64: option[10]=-XX:HeapGrowthLimit=192m
+12-25 15:42:32.414   337   337 I zygote64: option[11]=-XX:HeapMinFree=512k
+--
+12-25 15:42:45.941   953   953 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 15:42:45.942   337   337 W Zygote  : forkRepeatedly terminated due to non-simple command
+12-25 15:42:45.942   337   337 D Zygote  : mbuffer starts with 14, nice name is webview_zygote, mEnd = 404, mNext = 165, mLinesLeft = 6, mFd = 6
+12-25 15:42:45.947   970   970 I AidlLazyServiceRegistrar: Registering service android.hardware.gnss.IGnss/default
+12-25 15:42:45.948   337   337 D Zygote  : Forked child process 979
+12-25 15:42:45.950   523   582 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-25 15:42:45.950   523   897 I ActivityManager: Process WebViewLoader-x86_64 (pid 953) has died: psvc PER 
+12-25 15:42:45.951   523   897 D OomAdjuster: Not killing cached processes
+12-25 15:42:46.136     0     0 I servicemanager: Found android.hardware.gnss.IGnss/default in device VINTF manifest.
+12-25 15:42:46.139     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 15:42:45.952   523   523 D GnssJni : Successfully got GNSS AIDL handle. Version=2.
+12-25 15:42:45.952   523   552 I libprocessgroup: Successfully killed process cgroup uid 1037 pid 953 in 0ms
+12-25 15:42:45.954   523   541 D DisplayManagerService: Drop pending events for gone uid 1037
+--
+12-25 15:42:51.574  2358  2358 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 15:42:51.575  1080  1080 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-25 15:42:51.576  1621  1621 D MultiDisplayService: Creating display 0
+12-25 15:42:51.577  2358  2358 I AndroidRuntime: Using default boot image
+12-25 15:42:51.577  2358  2358 I AndroidRuntime: Leaving lock profiling enabled
+12-25 15:42:51.579  2358  2358 I app_process: Core platform API reporting enabled, enforcing=false
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 1
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 2
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 3
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 4
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 5
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 6
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 7
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 8
+12-25 15:42:51.579  2358  2358 I app_process: Using CollectorTypeCC GC.
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 9
+12-25 15:42:51.579  1621  1621 D MultiDisplayService: Creating display 10
+--
+12-25 15:42:51.863  2358  2358 D AndroidRuntime: Calling main entry com.android.commands.svc.Svc
+12-25 15:42:51.864  1522  1522 I ShortcutsDataManager: AbstractContentDataManager$ImportContentTask.onPostExecute():259 onPostExecute() : Result = [2,0]
+12-25 15:42:51.864  1522  1522 I ShortcutsDataManager: ShortcutsDataManager.onImportFinished():80 onImportFinished() : Result = 2 : Count = 0
+12-25 15:42:51.855  2358  2358 W main    : type=1400 audit(0.0:9): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 15:42:51.866  2358  2358 D AndroidRuntime: Shutting down VM
+12-25 15:42:51.870  1080  1130 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.google.android.documentsui/com.android.documentsui.LauncherActivity}
+12-25 15:42:51.870  2358  2385 W app_process: Thread attaching while runtime is shutting down: perfetto_hprof_listener
+12-25 15:42:51.870  2358  2385 E perfetto_hprof: failed to attach thread.
+12-25 15:42:51.859  2358  2358 W main    : type=1400 audit(0.0:10): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-25 15:42:51.871  1591  1952 I AiAiPeopleSuggest: EchoSharesheetPredictorImpl reloadEventCache
+12-25 15:42:51.871  2358  2404 W app_process: Thread attaching while runtime is shutting down: binder:2358_1
+12-25 15:42:51.871  2358  2404 I AndroidRuntime: NOTE: attach of thread 'binder:2358_1' failed
+12-25 15:42:51.872   523  1739 D SystemServerTiming: getUserSwitchability-0
+12-25 15:42:51.872   523  1739 D SystemServerTiming: TM.isInCall
+12-25 15:42:51.872   523  1739 V SystemServerTiming: TM.isInCall took to complete: 0ms
+12-25 15:42:51.872   523  1739 D SystemServerTiming: hasUserRestriction-DISALLOW_USER_SWITCH
+12-25 15:42:51.872   523  1739 V SystemServerTiming: hasUserRestriction-DISALLOW_USER_SWITCH took to complete: 0ms
+12-25 15:42:51.872   523  1739 D SystemServerTiming: getInt-ALLOW_USER_SWITCHING_WHEN_SYSTEM_USER_LOCKED
+12-25 15:42:51.872   523  1739 V SystemServerTiming: getInt-ALLOW_USER_SWITCHING_WHEN_SYSTEM_USER_LOCKED took to complete: 0ms
+12-25 15:42:51.872   523  1739 D SystemServerTiming: isUserUnlocked-USER_SYSTEM
+12-25 15:42:51.872   523  1739 V SystemServerTiming: isUserUnlocked-USER_SYSTEM took to complete: 0ms
+12-25 15:42:51.872   523  1739 V SystemServerTiming: getUserSwitchability-0 took to complete: 0ms
+12-25 15:42:51.873  1591  2048 I AiAiOdi : StatusBarNotificationProcessor created.
+12-25 15:42:51.876   523  1595 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 1000; state: DISABLED

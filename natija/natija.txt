@@ -1,0 +1,226 @@
+ORNATISH=0
+package:com.android.providers.contacts
+package:com.google.android.contacts
+package:com.android.providers.contacts.auto_generated_rro_product__
+package:com.google.android.apps.youtube.music
+package:com.android.chrome
+package:com.android.musicfx
+package:com.google.android.apps.messaging
+package:com.android.vending
+package:com.google.android.youtube
+=== 01 yoq x
+imo=true
+TAMOM
+=== 02 ekran_oqi {}
+xato: Gojo buni ovozda so'ramagan
+[0 ms]
+TAMOM
+=== 03 gap sozlamalarni och
+ok
+TAMOM
+=== 04 ekran_oqi {}
+xato: Yodla ichida bosa olmaysan (dars uchun dars_och bor)
+[6 ms]
+TAMOM
+=== 05 ilova_och {"nom":"Settings"}
+Settings ochildi
+Ekranda: Settings
+1. Profile picture, double tap to open Google Account
+- Settings
+2. Search settings
+3. Network & internet, Mobile, Wi‑Fi, hotspot
+4. Connected devices, Bluetooth, pairing
+5. Apps, Assistant, recent apps, default apps
+6. Notifications, Notification history, conversations
+7. (nomsiz tugma, pastda markazda)
+
+[1810 ms]
+TAMOM
+=== 06 ekran_sur {"yon":"past"}
+Surildi
+Ekranda: Settings
+1. Search settings
+2. Apps, Assistant, recent apps, default apps
+3. Notifications, Notification history, conversations
+4. Battery, 100%
+5. Storage, 34% used - 5.25 GB free
+6. Sound & vibration, Volume, haptics, Do Not Disturb
+7. Display, Dark theme, font size, brightness
+8. (nomsiz tugma, pastda markazda)
+
+[1604 ms]
+TAMOM
+=== 07 ekran_bos {"matn":"Accessibility"}
+xato: "Accessibility" ekranda yo'q
+Ekranda: Settings
+1. Search settings
+2. Apps, Assistant, recent apps, default apps
+3. Notifications, Notification history, conversations
+4. Battery, 100%
+5. Storage, 34% used - 5.25 GB free
+6. Sound & vibration, Volume, haptics, Do Not Disturb
+7. Display, Dark theme, font size, brightness
+8. (nomsiz tugma, pastda markazda)
+
+[59 ms]
+TAMOM
+=== 08 telefon_tugma {"tugma":"orqaga"}
+Bosildi: orqaga
+Endi: Yodla ichida bosa olmaysan (dars uchun dars_och bor)
+[1089 ms]
+TAMOM
+=== 09 ekran_sur {"yon":"tepa"}
+xato: Yodla ichida bosa olmaysan (dars uchun dars_och bor)
+[8 ms]
+TAMOM
+=== 10 ekran_bos {"matn":"Search settings"}
+xato: Yodla ichida bosa olmaysan (dars uchun dars_och bor)
+[7 ms]
+TAMOM
+=== 11 ekran_yoz {"matn":"battery","qidir":true}
+xato: Yodla ichida bosa olmaysan (dars uchun dars_och bor)
+[7 ms]
+TAMOM
+=== 12 telefon_tugma {"tugma":"bosh_ekran"}
+Bosildi: bosh_ekran
+Ekranda: 
+
+[1095 ms]
+TAMOM
+=== 13 ilova_och {"nom":"Contacts"}
+Contacts ochildi
+Ekranda: Contacts
+- Contacts
+- Back up & organize your contacts with Google
+- Contacts works best with a Google Account. You'll be able to safely back up and sync your contacts to your devices.
+1. Skip
+2. Sign in
+
+[3063 ms]
+TAMOM
+=== 14 ekran_oqi {}
+Ekranda: Contacts
+1. Cancel
+- Create contact
+2. Save
+3. More options
+4. Add contact photo, Add photo
+5. [yozish joyi] First name
+6. [yozish joyi] Last name
+7. Show more name fields
+8. [yozish joyi] Company
+9. [yozish joyi] Phone
+10. [yozish joyi] Mobile
+11. Show dropdown menu (o'chiq)
+
+[17 ms]
+TAMOM
+=== 15 ekran_yoz {"matn":"Akmal","raqam":0}
+Yozildi: Akmal (hali yuborilmagan)
+Ekranda: Contacts
+1. Cancel
+- Create contact
+2. Save
+3. More options
+4. Add contact photo, Add photo
+5. [yozish joyi] Akmal
+6. [yozish joyi] Last name
+7. Show more name fields
+8. [yozish joyi] Company
+9. [yozish joyi] Phone
+10. [yozish joyi] Mobile
+11. Show dropdown menu (o'chiq)
+
+[1117 ms]
+TAMOM
+=== 16 ekran_bos {"matn":"Save"}
+TASDIQ KERAK, hali bosilmadi: "Save" tugmasi, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut.
+[28 ms]
+TAMOM
+=== 17 ekran_bos {"matn":"Save"}
+TASDIQ KERAK, hali bosilmadi: Gojo aniq "ha" demadi. Yana bir marta so'ra va kut.
+[1215 ms]
+TAMOM
+=== 18 gap yo'q kerak emas
+ok
+TAMOM
+=== 19 ekran_bos {"matn":"Save"}
+xato: Gojo rozi bo'lmadi, bosilmadi
+[35 ms]
+TAMOM
+=== 20 ekran_bos {"matn":"Save"}
+TASDIQ KERAK, hali bosilmadi: "Save" tugmasi, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut.
+[13 ms]
+TAMOM
+=== 21 gap ha
+ok
+TAMOM
+=== 22 ekran_bos {"matn":"Save"}
+Bosildi: Save
+Ekranda: Contacts
+- Contacts
+- Back up & organize your contacts with Google
+- Contacts works best with a Google Account. You'll be able to safely back up and sync your contacts to your devices.
+1. Skip
+2. Sign in
+
+[1123 ms]
+TAMOM
+=== 23 ekran_oqi {}
+xato: maxfiy oyna ochiq (bank, SMS, parol yoki bildirishnomalar), buni Gojo o'zi qiladi
+[3 ms]
+TAMOM
+=== 24 ekran_bos {"x":500,"y":500}
+xato: Yodla ichida bosa olmaysan (dars uchun dars_och bor)
+[6 ms]
+TAMOM
+=== 25 telefon_tugma {"tugma":"bosh_ekran"}
+Bosildi: bosh_ekran
+Ekranda: Pixel Launcher
+1. (nomsiz tugma, tepada markazda)
+2. Fri, Dec 25
+- Home
+=== 26 ekran_bos {"x":500,"y":500}
+Bosildi: Network & internet, Mobile, Wi‑Fi, hotspot
+Ekranda: Settings
+- Network & internet
+1. Navigate up
+2. Internet, AndroidWifi
+3. Calls & SMS, T-Mobile
+4. SIMs, T-Mobile
+5. Hotspot & tethering, Off
+6. Data Saver
+
+[1215 ms]
+TAMOM
+=== 27 yangi x
+ok
+TAMOM
+=== 28 ekran_oqi {}
+xato: Gojo buni ovozda so'ramagan
+[0 ms]
+TAMOM
+=== 29 telefon_sozla {"nima":"ovoz","qiymat":"40"}
+ovoz 40 foiz bo'ldi
+[8 ms]
+TAMOM
+=== 30 gap musiqa
+ok
+TAMOM
+=== 31 musiqa_qoy {"qidiruv":"lofi hip hop"}
+xato: YouTube ochildi, lekin "lofi hip hop" o'zi boshlanmadi. ekran_oqi bilan natijani topib bos.
+[10378 ms]
+TAMOM
+=== 32 ekran_oqi {}
+Ekranda: Chrome
+- Welcome to Chrome
+1. Add account to device
+2. Use without an account
+- By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. …
+
+[15 ms]
+TAMOM
+=== 33 musiqa_qoy {"qidiruv":"lofi hip hop","ilova":"youtube music"}
+xato: YouTube Music ochildi, lekin "lofi hip hop" o'zi boshlanmadi. ekran_oqi bilan natijani topib bos.
+[9858 ms]
+TAMOM
