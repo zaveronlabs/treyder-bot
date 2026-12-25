@@ -38,7 +38,17 @@ final class Asbob {
         return new JSONObject().put("name", nom).put("description", izoh).put("parameters", p);
     }
 
-    static JSONArray elonlar() throws Exception {
+    static JSONArray elonlar(Context c) throws Exception {
+        JSONArray x = asosiy();
+        if (Iz.yoniq(c)) x.put(elon("ekran_xotira", "Gojo'ning telefon ekranida oldin nima bo'lganini qaytaradi (oxirgi 24 soat). U o'tgan narsa haqida so'raganda chaqir.", new JSONObject()
+                        .put("daqiqa_oldin", maydon("INTEGER", "Necha daqiqa oldingi payt, masalan 5"))
+                        .put("oraliq", maydon("INTEGER", "O'sha payt atrofida necha daqiqalik qismi kerak: odatda 6, uzoqroq davr so'ralsa kattaroq")), "daqiqa_oldin"))
+                .put(elon("ekran_unut", "Ekran xotirasining oxirgi qismini o'chiradi. Faqat Gojo \"unut\" desa.", new JSONObject()
+                        .put("daqiqa", maydon("INTEGER", "Oxirgi necha daqiqa o'chirilsin")), "daqiqa"));
+        return x;
+    }
+
+    private static JSONArray asosiy() throws Exception {
         return new JSONArray()
                 .put(elon("musiqa_qoy", "Telefonda musiqa yoki video qo'yadi. Faqat Gojo so'raganda.", new JSONObject()
                         .put("qidiruv", maydon("STRING", "Nima qo'yish kerak, masalan: lofi hip hop, BTS Dynamite"))
@@ -120,6 +130,17 @@ final class Asbob {
                     qosh(c, "keiXato", new JSONObject().put("x", x).put("t", t), "t", 60);
                     return "yozildi";
                 }
+            }
+            if ("ekran_xotira".equals(nom)) {
+                if (!Iz.yoniq(c)) return "xato: ekran xotirasi o'chiq";
+                String s = Iz.oqi(c, a.optInt("daqiqa_oldin", 5), a.optInt("oraliq", 6));
+                return s.isEmpty() ? "o'sha paytda hech narsa yozilmagan (ekran o'chiq, bosh ekran yoki maxfiy ilova ochiq bo'lgan)" : s;
+            }
+            if ("ekran_unut".equals(nom)) {
+                int d = a.optInt("daqiqa", 0);
+                if (d <= 0) return "xato: necha daqiqaligini so'ra";
+                Iz.unut(c, d);
+                return "oxirgi " + d + " daqiqa o'chirildi";
             }
             return "xato: bunday amal yo'q";
         } catch (Exception e) { return "xato: " + e.getMessage(); }

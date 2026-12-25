@@ -141,7 +141,7 @@ final class Jonli {
         if (shakl0 == 4 || shakl0 == 5) {
             JSONArray t = new JSONArray();
             if (shakl0 == 4) t.put(new JSONObject().put("googleSearch", new JSONObject()));
-            s.put("tools", t.put(new JSONObject().put("functionDeclarations", Asbob.elonlar())));
+            s.put("tools", t.put(new JSONObject().put("functionDeclarations", Asbob.elonlar(hm))));
         }
         return new JSONObject().put("setup", s);
     }
@@ -252,6 +252,16 @@ final class Jonli {
                 for (int i = 0; i < f.length(); i++) {
                     JSONObject x = f.getJSONObject(i);
                     String nom = x.optString("name"), n = Asbob.bajar(hm, nom, x.optJSONObject("args"));
+                    if ("ekran_xotira".equals(nom) && !n.startsWith("xato")) {
+                        byte[] r = Iz.rasm(x.optJSONObject("args") == null ? 5 : x.optJSONObject("args").optInt("daqiqa_oldin", 5));
+                        WebSocket w0 = ws;
+                        if (r != null && w0 != null) {
+                            w0.send(new JSONObject().put("realtimeInput", new JSONObject().put("video", new JSONObject()
+                                    .put("data", Base64.encodeToString(r, Base64.NO_WRAP)).put("mimeType", "image/jpeg"))).toString());
+                            Ekran.unut();        // keyingi gapda hozirgi ekran qaytadan yuborilsin
+                            n = "Hozirgina kelgan rasm o'sha paytdagi ekran (hozirgi ekran emas).\n" + n;
+                        }
+                    }
                     if (Asbob.oynaOchadi(nom) && !n.startsWith("xato")) yakun = System.currentTimeMillis();
                     o.put(new JSONObject().put("id", x.optString("id")).put("name", nom).put("response", new JSONObject().put("result", n)));
                 }

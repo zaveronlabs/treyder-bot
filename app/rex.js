@@ -146,6 +146,13 @@ function rexVaqtMatn(at) {
   return (k(d) === k(new Date()) ? "bugun" : k(d) === k(new Date(Date.now() + 864e5)) ? "ertaga" : d.getDate() + "." + String(d.getMonth() + 1).padStart(2, "0")) + " " + t;
 }
 
+function rexIz() {
+  let l = []; try { l = JSON.parse(NATIVE.ekranIz()); } catch (e) {}
+  return `<details><summary>Eslab qolganlari (${l.length ? "oxirgi " + l.length : "hozircha bo'sh"})</summary>
+    ${l.map((x) => `<div class="rexfakt"><span><small class="muted">${esc(rexVaqtMatn(x.a))}</small><br><b>${esc(x.i)}</b>${x.m ? ` · ${esc(x.m)}` : ""}${x.t ? `<br><small class="muted">${esc(x.t.slice(0, 110))}${x.t.length > 110 ? "…" : ""}</small>` : ""}</span></div>`).join("")}
+    ${l.length ? `<button class="btn ghost" id="rexizt" type="button">Hammasini unutsin</button>` : ""}</details>`;
+}
+
 // Kei ekranni ko'rishi
 function rexEkranCard(h, tg, r) {
   if (h.ekranHolat === undefined) return "";
@@ -155,7 +162,8 @@ function rexEkranCard(h, tg, r) {
     ${h.ekran && x === "xizmat" ? r("ekranx", false, "Yodla qulfi xizmatini yoqish", "Ro'yxatdan «Yodla qulfi»ni top va yoq.") : ""}
     ${h.ekran && x === "qayta" ? r("ekranx", false, "Xizmatni bir marta o'chirib yoqish", "Yangi ruxsat kuchga kirishi uchun: «Yodla qulfi»ni o'chir, keyin qayta yoq.") : ""}
     ${h.ekran && !x ? `<button class="btn ghost" id="rexek" type="button">Sinab ko'rish</button><div id="rexeko" style="display:flex;gap:12px;align-items:center"></div>` : ""}
-    <span class="muted small">Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi. Bank ilovalari, SMS va parol yozayotgan paytingda yuborilmaydi.</span>`}</section>`;
+    ${h.ekran && !x && h.ekranXotira !== undefined ? tg("ekranXotira", !!h.ekranXotira, "🧠 Eslab qolsin", "«5 daqiqa oldin nima qildim?» desang, aytib beradi.") + (h.ekranXotira ? rexIz() : "") : ""}
+    <span class="muted small">Rasm faqat suhbat paytida olinadi va javob uchun Google'ga yuboriladi. Bank ilovalari, SMS va parol yozayotgan paytingda yuborilmaydi.${h.ekranXotira ? " Xotira telefoningda 24 soat turadi va faqat o'zing so'raganingda ishlatiladi. Yozishmalarning matni yozilmaydi." : ""}</span>`}</section>`;
 }
 
 let REX_TAB = "suhbat";
@@ -309,11 +317,13 @@ function rexView() {
     if (k === "batareya" || k === "xiaomi") { NATIVE.ustozRuxsat && NATIVE.ustozRuxsat(k); return; }
     if (k === "musiqada") { NATIVE.hamrohSozla(JSON.stringify({ musiqada: !h.musiqada })); return rexView(); }
     if (k === "ekran") { NATIVE.hamrohSozla(JSON.stringify({ ekran: !h.ekran })); return rexView(); }
+    if (k === "ekranXotira") { NATIVE.hamrohSozla(JSON.stringify({ ekranXotira: !h.ekranXotira })); return rexView(); }
     if (k === "ekranx") { NATIVE.qulfRuxsat && NATIVE.qulfRuxsat("xizmat"); return; }
     if (k === "uzx") { NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: h.uzXizmat === "neuron" ? "" : "neuron" })); return rexView(); }
     if (k === "kei") { NATIVE.hamrohSozla(JSON.stringify({ kei: !(h.kei !== false) })); return rexView(); }
     NATIVE.hamrohRuxsat(k);
   });
+  if ($("rexizt")) $("rexizt").onclick = () => { NATIVE.ekranIzTozala(); rexView(); lateToast("Hammasi unutildi"); };
   if ($("rexek")) $("rexek").onclick = () => {
     const v = NATIVE.ekranSinov(), el = $("rexeko");
     el.innerHTML = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? `<img src="${v}" alt="Kei ko'rayotgan ekran" style="width:120px;border-radius:12px;border:2px solid var(--ink)"><span class="muted small">Kei hozir shuni ko'rdi ✓</span>` : `<span class="small" style="color:#d9534f">⚠ ${esc(v)}</span>`;
