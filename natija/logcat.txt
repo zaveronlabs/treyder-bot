@@ -1,19 +1,11 @@
-12-25 18:27:49.599   521   521 W AccessibilityManagerService:  wait for adding window timeout: 17
-12-25 18:27:49.644   521   608 D ActivityManager: freezing 2087 com.android.providers.calendar
-12-25 18:27:49.692  1502  1615 I KeyboardDefManager: KeyboardDefManager.lambda$loadKeyboardDef$2():382 parsing keyboard def from xml failed or task was canceled.
+12-25 18:36:38.823   518   518 W AccessibilityManagerService:  wait for adding window timeout: 18
+12-25 18:36:38.823   518   518 I PackageWatchdog: Syncing health check requests for packages: {}
+12-25 18:36:38.823   518   518 D ExplicitHealthCheckController: Getting health check supported packages
 --
-12-25 18:28:14.117   521  2141 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-25 18:28:14.119  1459  3435 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
-12-25 18:28:14.124   521  2648 D CoreBackPreview: Window{70121ff u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvok
+12-25 18:36:54.761   518  2474 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-25 18:36:54.766   518   537 I ServiceWatcher: [fused] connected to {com.google.android.gms/com.google.android.location.fused.FusedLocationService}
+12-25 18:36:54.766   518  2185 I LocationManagerService: fused provider loaded extra attribution tags: [activity_recognition_provider, awareness_provider, current_semantic_location, fused_location_pro
 --
-12-25 18:28:16.153   521   521 W Looper  : Slow dispatch took 100ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@24ebebd> m=0
-12-25 18:28:16.247  1406  4574 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService finished executing. cause:5 result: 3 elapsed_millis: 242 uptime_mill
-12-25 18:28:16.421  3704  3758 D EGL_emulation: app_time_stats: avg=60.26ms min=31.81ms max=279.97ms count=17
---
-12-25 18:28:25.144   521  1113 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
-12-25 18:28:25.159  3704  3704 I SINOVOYIN: 37.10 [dunyo] sakradi x=-580
-12-25 18:28:25.165  1067  4248 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.datetime.LocationProviderStatusPreferenceController
---
-12-25 18:29:36.898  3704  3720 V MediaProjection: Dispatch stop to 1 callbacks.
-12-25 18:29:36.909  3704  3704 I SINOVOYIN: kadr 2400 vaqt 111 o'lcham 1920x864
-12-25 18:29:36.914  3704  3704 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7037fd4
+12-25 18:38:15.265  3737  4798 V MediaProjection: Dispatch stop to 1 callbacks.
+12-25 18:38:15.268  3737  3737 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6881823
+12-25 18:38:15.269   518   912 D CoreBackPreview: Window{b0a08e4 u0 uz.zaveron.yodla}: Setting back callback null
