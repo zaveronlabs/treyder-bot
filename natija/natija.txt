@@ -30,13 +30,16 @@ Ekranda: Settings
 7. Notifications, Notification history, conversations
 8. (nomsiz tugma, pastda markazda)
 
-[2774 ms]
+[3148 ms]
 TAMOM
 === 05 ekran_bos {"matn":"Search settings"}
 Bosildi: Search settings
-Ekranda: 
+Ekranda: com.google.android.settings.intelligence
+1. Back
+2. [yozish joyi] Search settings
+3. (matn) Search settings
 
-[1506 ms]
+[1745 ms]
 TAMOM
 === 06 ekran_yoz {"matn":"battery","qidir":true}
 Qidirildi: battery
@@ -45,28 +48,34 @@ Ekranda: com.google.android.settings.intelligence
 2. [yozish joyi] battery
 3. Clear text
 
-[2608 ms]
+[2071 ms]
 TAMOM
 === 07 ekran_bos {"matn":"battery percentage"}
-Bosildi: Battery percentage, Battery
-Ekranda: Settings
-1. (matn) Battery
-2. Navigate up
-3. (matn) 100 %
-4. (matn) Charged
-5. Battery usage, View usage since last full charge
-6. Battery Saver, Off
-7. Battery percentage, Show battery percentage in status bar
-8.  (o'chiq)
-9. (matn) Remaining battery life is approximate and can change based on usage
+xato: "battery percentage" ekranda yo'q
+Ekranda: com.google.android.settings.intelligence
+1. Back
+2. [yozish joyi] battery
+3. Clear text
 
-[1827 ms]
+[34 ms]
 TAMOM
 === 08 telefon_tugma {"tugma":"bosh_ekran"}
 Bosildi: bosh_ekran
-Ekranda: 
+Ekranda: Pixel Launcher
+1. (nomsiz tugma, tepada markazda)
+2. Fri, Dec 25
+3. (matn) Home
+4. Phone
+5. Messages
+6. Yodla
+7. Chrome
+8. Camera
+9. Search
+10. Google app
+11. Voice search
+12. Google Lens
 
-[1178 ms]
+[1297 ms]
 TAMOM
 === 09 ekran_yoz {"matn":"Akmal"}
 Yozildi: Akmal (hali yuborilmagan)
@@ -84,21 +93,44 @@ Ekranda: Contacts
 11. [yozish joyi] Mobile
 12. Show dropdown menu (o'chiq)
 
-[1193 ms]
+[1232 ms]
 TAMOM
 === 10 ekran_bos {"matn":"Save"}
 TASDIQ KERAK, hali bosilmadi: "Save" tugmasi, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
-[60 ms]
+[28 ms]
 TAMOM
+  Window #2 Window{7bcd56c u0 uz.zaveron.yodla}:
+    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=true
+  Window #3 Window{20dff6f u0 NotificationShade}:
+--
+  Window #5 Window{dd8e6ee u0 uz.zaveron.yodla}:
+    mPolicyVisibility=false mLegacyPolicyVisibilityAfterAnim=false mAppOpVisibility=true parentHidden=false mPermanentlyHidden=false mHiddenWhileSuspended=false mForceHideNonSystemOverlayWindow=true
+    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+--
+  Window #13 Window{a695609 u0 uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}:
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false
+    mForceSeamlesslyRotate=false seamlesslyRotate: pending=null    isOnScreen=false
+  Window #14 Window{df6e295 u0 com.android.systemui.wallpapers.ImageWallpaper}:
 === 11 ekran_bos {"x":650,"y":540}
 TASDIQ KERAK, hali bosilmadi: nomsiz tugma, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
-[68 ms]
+[29 ms]
 TAMOM
 === 12 ekran_bos {"matn":"Save"}
 TASDIQ KERAK, hali bosilmadi: "Save" tugmasi, yozilgan matn: "Akmal". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
-[59 ms]
+[12 ms]
 TAMOM
 === 13 ekran_bos {"matn":"Save"}
-TASDIQ KERAK, hali bosilmadi: Gojo aniq "ha" demadi. Yana bir marta so'ra va kut.
-[2064 ms]
-TAMOM
+Bosildi: Save
+Ekranda: Pixel Launcher
+1. (nomsiz tugma, tepada markazda)
+2. Fri, Dec 25
+3. (matn) Home
+4. Phone
+5. Messages
+6. Yodla
+7. Chrome
+8. Camera
+9. Search
+10. Google app
