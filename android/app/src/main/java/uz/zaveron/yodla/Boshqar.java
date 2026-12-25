@@ -58,11 +58,14 @@ final class Boshqar {
     private static volatile int soni = 0;
     private static String kutK = null;           // tasdiq kutayotgan amal
     private static long kutAt = 0;
+    private static int bosilgan = 0;             // ekrandagi Ha (1) yoki Yo'q (-1) tugmasi
     private static final StringBuilder kutGap = new StringBuilder();
     private static final Object QULF = new Object();
 
     static void yangiSuhbat() { gapirdi = false; soni = 0; bekor(); }
-    static void bekor() { synchronized (QULF) { kutK = null; kutGap.setLength(0); } }
+    static void bekor() { synchronized (QULF) { if (kutK != null) Hamroh.soraYop(); kutK = null; kutGap.setLength(0); bosilgan = 0; } }
+
+    static void ovozKeldi() { gapirdi = true; soni = 0; }
 
     static void eshitdim(String t) {
         if (t == null || Jonli.toza(t).isEmpty()) return;
@@ -86,16 +89,18 @@ final class Boshqar {
         long t0 = System.currentTimeMillis();
         synchronized (QULF) {
             if (!k.equals(kutK) || t0 - kutAt > 180000) {
-                kutK = k; kutAt = t0; kutGap.setLength(0);
-                return "TASDIQ KERAK, hali bosilmadi: " + nima + ". Gojo'dan shuni qilaymi deb so'ra va javobini kut.";
+                kutK = k; kutAt = t0; kutGap.setLength(0); bosilgan = 0;
+                Hamroh.soraOyna(nima, x -> { synchronized (QULF) { if (k.equals(kutK)) bosilgan = x ? 1 : -1; } });
+                return "TASDIQ KERAK, hali bosilmadi: " + nima + ". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).";
             }
         }
-        while (System.currentTimeMillis() - t0 < 1200) {        // yozuvi ovozdan biroz kech keladi
-            synchronized (QULF) { if (rozimi(kutGap.toString()) != 0) break; }
+        while (System.currentTimeMillis() - t0 < 2000) {        // yozuvi ovozdan biroz kech keladi
+            synchronized (QULF) { if (bosilgan != 0 || rozimi(kutGap.toString()) != 0) break; }
             uxla(100);
         }
         synchronized (QULF) {
-            int r = rozimi(kutGap.toString());
+            int r = bosilgan != 0 ? bosilgan : rozimi(kutGap.toString());
+            if (r != 0) Hamroh.soraYop();
             if (r > 0) { kutK = null; kutGap.setLength(0); return null; }
             if (r < 0) { kutK = null; kutGap.setLength(0); return "xato: Gojo rozi bo'lmadi, bosilmadi"; }
             return "TASDIQ KERAK, hali bosilmadi: Gojo aniq \"ha\" demadi. Yana bir marta so'ra va kut.";
@@ -104,10 +109,10 @@ final class Boshqar {
 
     static final Pattern XAVFLI = Pattern.compile(U + "(send|yubor|jo.?nat|отправ|юбор|жўнат|delete|remove|o.?chir|удал|ўчир|buy|purchase|sotib|купить|харид|xarid|pay|to.?la|to.?lov|оплат|subscrib|obuna|обуна|тўла|тасдиқ|сотиб|тозала|эълон|подпис|order|buyurtma|заказ|checkout|call|dial|qo.?ng.?iroq|video ?call|позвон|вызов|вызвать|звонок|қўнғироқ|post|publish|tweet|joyla|chop et|e.?lon|опублик|share|ulash|bo.?lish|поделит|forward|reply|javob yoz|ответ|confirm|tasdiq|подтверд|accept|agree|allow|roziman|qabul|ruxsat|принять|соглас|разреш|install|o.?rnat|установ|uninstall|log ?out|sign ?out|chiqish|hisobdan|выйти|block|blokla|заблок|report|shikoyat|пожал|leave|tark et|покинуть|clear|erase|tozala|очист|reset|tashla|сброс|donate|transfer|o.?tkaz|перев[ео]|submit|topshir|save|saqla|сохран|join|qo.?shil|вступ)");
 
-    static boolean xavfli(String yorliq) { return yorliq.length() <= 60 && XAVFLI.matcher(yorliq.toLowerCase(Locale.ROOT).replace('`', '\'')).find(); }
+    static boolean xavfli(String yorliq) { return yorliq.length() <= 40 && XAVFLI.matcher(yorliq.toLowerCase(Locale.ROOT).replace('`', '\'')).find(); }
 
     // ---------- ekran ----------
-    static final class El { AccessibilityNodeInfo n; String y = ""; Rect r = new Rect(); boolean yozuv; }
+    static final class El { AccessibilityNodeInfo n; String y = ""; Rect r = new Rect(); boolean yozuv, matn; }
     private static List<El> oxirgi = new ArrayList<>();
     private static AccessibilityNodeInfo surgich;
     private static int korildi;
@@ -126,8 +131,11 @@ final class Boshqar {
         } catch (Exception e) { }
         if (Ekran.maxfiy(q)) return "xato: maxfiy oyna ochiq (bank, SMS, parol yoki bildirishnomalar), buni Gojo o'zi qiladi";
         try {
+            int ust = 0;
+            for (AccessibilityWindowInfo w : q.getWindows()) if (w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) ust = Math.max(ust, w.getLayer());
             for (AccessibilityWindowInfo w : q.getWindows()) {
-                if (w.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
+                // faqat oldindagi oyna: Xiaomi yon paneli kabi orqadagi oynalar ishni to'xtatib qo'ymasin
+                if (w.getType() != AccessibilityWindowInfo.TYPE_APPLICATION || !w.isActive() && !w.isFocused() && w.getLayer() < ust) continue;
                 AccessibilityNodeInfo r = w.getRoot();
                 String p = r == null || r.getPackageName() == null ? "" : r.getPackageName().toString().toLowerCase(Locale.ROOT);
                 if (p.equals(c.getPackageName())) return "xato: Yodla ichida bosa olmaysan (dars uchun dars_och bor)";
@@ -180,11 +188,13 @@ final class Boshqar {
         if (n == null || ++korildi > 1500 || chuqur > 60 || !n.isVisibleToUser()) return;
         if (n.isPassword()) parol = true;
         if (n.isScrollable() && surgich == null) surgich = n;
-        boolean bosiladi = n.isClickable() || n.isEditable() || n.isCheckable();
+        // Telegram kabi ilovalar qatorni "bosiladigan" deb belgilamaydi, lekin bosish amalini beradi
+        boolean bosiladi = n.isClickable() || n.isEditable() || n.isCheckable() || n.getActionList().contains(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
         String y = oz(n);
         if (bosiladi || !ichida && !y.isEmpty()) {
             El e = new El();
-            e.n = bosiladi ? n : null;
+            e.n = n;
+            e.matn = !bosiladi;
             e.yozuv = n.isEditable();
             if (bosiladi && !e.yozuv && y.isEmpty()) { StringBuilder s = new StringBuilder(); ichi(n, s, 0); y = qisqa(s, 140); }
             if (n.isCheckable()) y += n.isChecked() ? " (yoqilgan)" : " (o'chiq)";
@@ -215,9 +225,8 @@ final class Boshqar {
         int balandlik = c.getResources().getDisplayMetrics().heightPixels;
         for (El e : l) {
             if (s.length() > 4200 || r.size() >= 70) { s.append("(davomi bor, pastga sur)\n"); break; }
-            if (e.n == null) { s.append("- ").append(e.y).append('\n'); continue; }
             r.add(e);
-            s.append(r.size()).append(". ").append(e.yozuv ? "[yozish joyi] " : "").append(e.y.isEmpty() ? "(nomsiz tugma, " + joy(e.r, c.getResources().getDisplayMetrics().widthPixels, balandlik) + ")" : e.y).append('\n');
+            s.append(r.size()).append(". ").append(e.yozuv ? "[yozish joyi] " : e.matn ? "(matn) " : "").append(e.y.isEmpty() ? "(nomsiz tugma, " + joy(e.r, c.getResources().getDisplayMetrics().widthPixels, balandlik) + ")" : e.y).append('\n');
         }
         oxirgi = r;
         return s.toString();
@@ -235,7 +244,8 @@ final class Boshqar {
     static String keyin(Context c, String nima) {
         uxla(700);
         String t = tosiqsiz(c), old = null;
-        for (int i = 0; i < 6 && !t.equals(old); i++) { old = t; uxla(350); t = tosiqsiz(c); }
+        // ekran tinchiguncha kutadi; hali bo'sh yoki yuklanayotgan bo'lsa, ko'proq
+        for (int i = 0; i < 6 && !t.equals(old) || i < 9 && t.startsWith("Ekranda") && oxirgi.size() < 2; i++) { old = t; uxla(350); t = tosiqsiz(c); }
         return nima + "\n" + t;
     }
 
@@ -290,8 +300,13 @@ final class Boshqar {
 
     // yozib qo'yilgan, hali yuborilmagan matn (yuborish tugmasini nomsiz bo'lsa ham tanish uchun)
     private static String qoralama() {
-        for (El e : oxirgi) if (e.yozuv && e.n.getText() != null && e.n.getText().length() > 0 && !(Build.VERSION.SDK_INT >= 26 && e.n.isShowingHintText())) return qisqa(e.n.getText(), 200);
+        for (El e : oxirgi) if (e.yozuv && e.n.getText() != null && e.n.getText().length() > 0 && !qidiruvmi(e.n) && !(Build.VERSION.SDK_INT >= 26 && e.n.isShowingHintText())) return qisqa(e.n.getText(), 200);
         return "";
+    }
+
+    private static boolean qidiruvmi(AccessibilityNodeInfo n) {
+        String s = (Build.VERSION.SDK_INT >= 26 && n.getHintText() != null ? n.getHintText() : "") + " " + (n.getContentDescription() == null ? "" : n.getContentDescription());
+        return QIDIRUV.matcher(s.toLowerCase(Locale.ROOT)).find();
     }
 
     private static String bos(Context c, Qulf q, JSONObject a) {
@@ -332,10 +347,11 @@ final class Boshqar {
             if (t != null) return t;
         } else bekor();
         boolean ok = false;
-        if (e != null && !joydan) ok = e.n.performAction(uzoq ? AccessibilityNodeInfo.ACTION_LONG_CLICK : AccessibilityNodeInfo.ACTION_CLICK);
+        if (e != null && !joydan && !e.matn) ok = e.n.performAction(uzoq ? AccessibilityNodeInfo.ACTION_LONG_CLICK : AccessibilityNodeInfo.ACTION_CLICK);
         if (!ok) ok = barmoq(q, r.centerX(), r.centerY(), r.centerX(), r.centerY(), uzoq ? 700 : 60);
         if (!ok) return "xato: bosilmadi" + (imoBor(q) ? "" : " (Yodla qulfi xizmatini bir marta o'chirib yoqish kerak)");
-        return keyin(c, "Bosildi: " + (y.isEmpty() ? "tanlangan joy" : y));
+        String natija = keyin(c, "Bosildi: " + (y.isEmpty() ? "tanlangan joy" : y));
+        return natija.endsWith("\n" + hozir) ? "Bosildi, lekin ekran o'zgarmadi: " + natija.substring(9) : natija;
     }
 
     static boolean imoBor(Qulf q) {
@@ -418,7 +434,8 @@ final class Boshqar {
             for (El e : oxirgi) {
                 String y = e.y.toLowerCase(Locale.ROOT);
                 if (y.length() < 12 || !VIDEO.matcher(y).find() || REKLAMA.matcher(y).find()) continue;
-                return e.n.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                if (!e.matn && e.n.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return true;
+                return barmoq(q, e.r.centerX(), e.r.centerY(), e.r.centerX(), e.r.centerY(), 60);
             }
         } catch (Exception e) { }
         return false;

@@ -49,6 +49,8 @@ jobs:
           cp -r $K/Kei_basic.2048 app/kei/model/
           python3 -c "import json;j=json.load(open('$K/Kei_basic.model3.json'));fr=j['FileReferences'];fr.pop('Motions',None);fr.pop('MotionSync',None);json.dump(j,open('app/kei/model/Kei_basic.model3.json','w'))"
           ls -la app/kei/lib app/kei/model
+      - name: Ovoz tanuvchi model
+        run: bash tools/ovozim/yasa.sh app/ovozim.onnx
       - name: APK yig'ish
         env:
           VERSIYA: ${{ github.run_number }}

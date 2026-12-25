@@ -164,6 +164,45 @@ function rexHeyYangila() {
   $("rexhh").textContent = !d.on ? "Hozir eshitmayapti (Kei band yoki o'chiq)." : d.ball >= 50 ? "Eshitdi!" : "«Hey Kei» deb ko'r, chiziq to'lishi kerak.";
 }
 
+// "Faqat mening ovozim": Kei begonalarni eshitmaydi
+const REX_OV_MATN = ["Salom Kei, bugun ishdan charchab keldim.", "Kechqurun choy ichib, birga dars qilamiz.", "Menga bitta yaxshi musiqa qo'yib ber.", "Ertaga ertalab soat yettida uyg'otib yubor.", "Bir kun Koreyaga borib, Seulni aylanaman."];
+let REX_OV = "";
+function rexOvozim() { try { return JSON.parse(NATIVE.ovozimHolat()) || {}; } catch (e) { return {}; } }
+function rexOvozimCard(tg, grid) {
+  if (!NATIVE.ovozimHolat) return "";
+  const o = rexOvozim();
+  const ich = o.yozyapti ? `${REX_OV === "sinov" ? `<b>Istagan gapingni ayt…</b>` : `<span class="muted small">Shularni odatdagidek ovozda o'qi. Chiziq to'lmasa, boshidan o'qiyver:</span><div class="rexhey">${REX_OV_MATN.map((x) => `<div>${esc(x)}</div>`).join("")}</div>`}
+      <div class="rexpb"><i id="rexob" style="width:${o.foiz || 0}%"></i></div><button class="btn ghost" id="rexobk" type="button">Bekor qilish</button>`
+    : !o.bor ? `<button class="btn main" id="rexoo" type="button">Ovozimni o'rgat</button>`
+    : `${tg("ovozim", !!o.yoniq, "🔐 Faqat mening ovozim", "Boshqalar va televizor gapirsa, eshitmaydi.")}
+      ${o.yoniq ? grid("rov", [["0", "Yumshoq"], ["1", "O'rtacha"], ["2", "Qattiq"]], String(o.qattiq), 3) : ""}
+      <div class="row2"><button class="btn ghost" id="rexoo" type="button">Qayta o'rgatish</button><button class="btn main" id="rexos" type="button">Sinab ko'r</button></div>`;
+  const s = (o.sinov || "").split(" ");
+  return `<section class="card" id="rexov"><b>Ovozingni tanisin</b>${o.bor || o.yozyapti ? "" : `<span class="muted small">Yarim daqiqa gapirasan, keyin Kei suhbatda faqat seni eshitadi.</span>`}
+    ${ich}
+    ${s[1] ? `<span>${s[0] === "ha" ? "✅ Bu sensan" : "🚫 Bu ovoz seniki emas"} <small class="muted">(o'xshashlik ${esc(s[1])}, chegara ${esc(s[2])})</small></span>` : ""}
+    ${o.xato && !o.yozyapti ? `<span class="muted small">⚠ ${esc(o.xato)}</span>` : ""}
+    <span class="muted small">Ovozing izi faqat telefoningda turadi. Model: WeSpeaker CAM++ (CC BY 4.0).${o.bor ? " Seni eshitmay qolsa, «Yumshoq»ni tanla." : ""}</span>${o.bor && !o.yozyapti ? `<button class="btn ghost" id="rexoch" type="button">Ovozimni unutsin</button>` : ""}</section>`;
+}
+function rexOvozimBind(tg, grid) {
+  const qayta = () => { const el = $("rexov"); if (el) { el.outerHTML = rexOvozimCard(tg, grid); rexOvozimBind(tg, grid); } };
+  const bosh = (t) => { REX_OV = t; NATIVE.ovozimYoz(t === "sinov"); setTimeout(qayta, 120); };
+  if ($("rexoo")) $("rexoo").onclick = () => (rexH().mik ? bosh("organ") : NATIVE.hamrohRuxsat("mik"));
+  if ($("rexos")) $("rexos").onclick = () => bosh("sinov");
+  if ($("rexobk")) $("rexobk").onclick = () => { NATIVE.ovozimBekor(); setTimeout(qayta, 300); };
+  if ($("rexoch")) $("rexoch").onclick = () => { NATIVE.ovozimOchir(); qayta(); };
+  const t = document.querySelector('#rexov [data-rx="ovozim"]');
+  if (t) t.onclick = () => { NATIVE.hamrohSozla(JSON.stringify({ ovozim: !rexOvozim().yoniq })); qayta(); };
+  document.querySelectorAll("#rexov [data-rov]").forEach((b) => { b.onclick = () => { NATIVE.hamrohSozla(JSON.stringify({ ovozimQat: +b.dataset.rov })); qayta(); }; });
+}
+function rexOvozimYangila(tg, grid) {
+  const b = $("rexob"); if (!b) return;
+  const o = rexOvozim();
+  if (o.yozyapti) { b.style.width = (o.foiz || 0) + "%"; return; }
+  $("rexov").outerHTML = rexOvozimCard(tg, grid); rexOvozimBind(tg, grid);
+  if (!o.xato && REX_OV === "organ" && o.bor) lateToast("Ovozingni eslab qoldim ✓");
+}
+
 function rexIz() {
   let l = []; try { l = JSON.parse(NATIVE.ekranIz()); } catch (e) {}
   return `<details><summary>Eslab qolganlari (${l.length ? "oxirgi " + l.length : "hozircha bo'sh"})</summary>
@@ -193,8 +232,9 @@ function rexBoshqarCard(h, tg, r) {
     ${tg("boshqar", !!h.boshqar, "👆 Telefonimni boshqarsin", "«Telegramni och», «pastga sur», «qidiruvga lofi deb yoz» desang, o'zi qiladi.")}
     ${h.boshqar && x === "xizmat" ? r("ekranx", false, "Yodla qulfi xizmatini yoqish", "Ro'yxatdan «Yodla qulfi»ni top va yoq.") : ""}
     ${h.boshqar && x === "qayta" ? r("ekranx", false, "Xizmatni bir marta o'chirib yoqish", "Yangi ruxsat kuchga kirishi uchun: «Yodla qulfi»ni o'chir, keyin qayta yoq.") : ""}
+    ${h.asbobXato ? `<details class="rexd"><summary>⚠ Amallar ulanmadi</summary><span class="muted small" style="white-space:pre-wrap">${esc(h.asbobXato)}</span></details>` : ""}
     ${h.fonda === false ? r("fonda", false, "«Fonda oynalarni ochish» ruxsati", "Busiz Xiaomi musiqa va ilovalarni ochishga qo'ymaydi.") : ""}
-    <span class="muted small">Yuborish, o'chirish, sotib olish va qo'ng'iroqdan oldin har safar «ha» deyishingni kutadi. Bank, SMS, parol va ruxsat oynalariga tegmaydi, dars va uyqu qulfi paytida ishlamaydi. Boshqarayotganda ekrandagi yozuvlar Google'ga yuboriladi. To'xtatish uchun Kei'ni bos.</span>
+    <span class="muted small">Yuborish, o'chirish, sotib olish va qo'ng'iroqdan oldin har safar so'raydi: «ha» deysan yoki ekrandagi «Ha»ni bosasan. Bank, SMS, parol va ruxsat oynalariga tegmaydi, dars va uyqu qulfi paytida ishlamaydi. Boshqarayotganda ekrandagi yozuvlar (kerak bo'lsa rasmi ham) Google'ga yuboriladi. To'xtatish uchun Kei'ni bos.</span>
     ${l.length ? `<details><summary>Oxirgi ishlari</summary>${l.map((a) => `<div class="rexfakt"><span><small class="muted">${esc(rexVaqtMatn(a.at))}</small><br>${/^xato/.test(a.t) ? "⚠️ " : ""}${esc(a.t.replace(/^xato: /, ""))}</span></div>`).join("")}</details>` : ""}</section>`;
 }
 
@@ -276,6 +316,7 @@ function rexView() {
         ${tg("musiqada", !!h.musiqada, "Musiqa va video paytida ham", "O'chiq bo'lsa, xalaqit bermaydi.")}` : ""}
         ${tg("pufak", h.pufak && !h.yashirin, "Ekranda ko'rinib tursin", "O'chirsang, faqat bildirishnomadagi «Gapirish» qoladi.")}</section>
       ${rexHeyCard(h, tg, grid)}
+      ${rexOvozimCard(tg, grid)}
       ${rexEkranCard(h, tg, r)}${rexBoshqarCard(h, tg, r)}
       <section class="card"><b>Ismi</b><div class="rexrow"><input class="rexin" id="rexi" type="text" maxlength="16" value="${ism}"><button class="btn ghost" id="rexis" type="button">Saqlash</button></div></section>
       ${ruxCard}
@@ -380,6 +421,7 @@ function rexView() {
   on("[data-rfe]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ xarakter: e.currentTarget.dataset.rfe })); rexView(); });
   on("[data-rxh]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ heySez: +e.currentTarget.dataset.rxh })); rexView(); });
   if ($("rexhb")) every(rexHeyYangila, 400);
+  if ($("rexov")) { rexOvozimBind(tg, grid); every(() => rexOvozimYangila(tg, grid), 300); }
   if ($("rexizt")) $("rexizt").onclick = () => { NATIVE.ekranIzTozala(); rexView(); lateToast("Hammasi unutildi"); };
   if ($("rexek")) $("rexek").onclick = () => {
     const v = NATIVE.ekranSinov(), el = $("rexeko");

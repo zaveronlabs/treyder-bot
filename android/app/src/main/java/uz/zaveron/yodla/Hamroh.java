@@ -111,7 +111,9 @@ public class Hamroh extends Service {
         else if (!kerak && chaqiruv != null) { chaqiruv.tugat(); chaqiruv = null; }
     }
 
-    boolean chaqiruvMumkin() { return holat == TINCH && jonli == null && mikOk; }
+    static boolean band() { Hamroh x = men; return x != null && (x.jonli != null || x.holat != TINCH); }
+
+    boolean chaqiruvMumkin() { return holat == TINCH && jonli == null && mikOk && !Ovozim.yozyapti; }
 
     // "Hey Kei" eshitildi: qisqa titrab, suhbatni boshlaydi
     void chaqirildi() {
@@ -337,6 +339,71 @@ public class Hamroh extends Service {
         if (x != null) x.h.post(x::sahifaJoyi);
     }
 
+    // Qaytarib bo'lmaydigan ish oldidan ekranda Ha / Yo'q (ovoz noto'g'ri eshitilsa ham aniq bo'lsin). Faqat haqiqiy barmoq bosadi
+    interface Javob { void keldi(boolean ha); }
+    private android.widget.LinearLayout sora;
+    private WindowManager.LayoutParams lpSora;
+    private WindowManager wmSora;
+    private final Runnable soraYopR = this::soraYop0;
+
+    static void soraYop() { Hamroh x = men; if (x != null) x.h.post(x.soraYopR); }
+
+    private void soraYop0() {
+        h.removeCallbacks(soraYopR);
+        if (sora != null) { try { wmSora.removeView(sora); } catch (Exception e) { } sora = null; }
+    }
+
+    static void soraOyna(final String nima, final Javob j) {
+        final Hamroh x = men;
+        if (x != null) x.h.post(() -> x.soraOyna0(nima, j));
+    }
+
+    private void soraOyna0(String nima, Javob j) {
+        soraYop0();
+        try {
+            // ba'zi ilovalar (Kontaktlar, Sozlamalar) oddiy qalqib chiquvchi oynalarni yashiradi, qulf xizmatinikini yashira olmaydi
+            final Qulf qx = Qulf.men;
+            android.widget.LinearLayout l = new android.widget.LinearLayout(this);
+            l.setOrientation(android.widget.LinearLayout.VERTICAL);
+            l.setPadding(dp(18), dp(16), dp(18), dp(16));
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(0xFFFFFFFF); g.setCornerRadius(dp(20)); g.setStroke(dp(2), 0xFF111111);
+            l.setBackground(g);
+            TextView t = new TextView(this);
+            t.setTextColor(0xFF111111);
+            t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            t.setMaxLines(5);
+            t.setText(ism(this) + " shuni bosaymi?\n" + nima);
+            l.addView(t);
+            android.widget.LinearLayout q = new android.widget.LinearLayout(this);
+            q.setPadding(0, dp(12), 0, 0);
+            for (final boolean ha : new boolean[]{false, true}) {
+                TextView b = new TextView(this);
+                b.setText(ha ? "Ha" : "Yo'q");
+                b.setGravity(Gravity.CENTER);
+                b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+                b.setTypeface(null, android.graphics.Typeface.BOLD);
+                b.setTextColor(ha ? 0xFFFFFFFF : 0xFF111111);
+                GradientDrawable bg = new GradientDrawable();
+                bg.setColor(ha ? 0xFF16A34A : 0xFFE5E7EB); bg.setCornerRadius(dp(14));
+                b.setBackground(bg);
+                b.setFilterTouchesWhenObscured(true);
+                b.setOnClickListener(v -> { j.keldi(ha); soraYop0(); Jonli jj = jonli; if (jj != null) jj.bildir(ha ? "(Gojo ekrandagi \"Ha\" tugmasini bosdi. O'sha amalni hozir yana chaqir.)" : "(Gojo \"Yo'q\" ni bosdi. U ishni qilma, bir og'iz ayt.)"); });
+                android.widget.LinearLayout.LayoutParams p = new android.widget.LinearLayout.LayoutParams(0, dp(48), 1);
+                if (ha) p.leftMargin = dp(10);
+                q.addView(b, p);
+            }
+            l.addView(q);
+            lpSora = new WindowManager.LayoutParams(Math.min(dp(330), getResources().getDisplayMetrics().widthPixels - dp(32)), WindowManager.LayoutParams.WRAP_CONTENT, qx != null ? WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY : turi(),
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
+            lpSora.gravity = Gravity.CENTER;
+            wmSora = qx != null ? (WindowManager) qx.getSystemService(WINDOW_SERVICE) : wm;
+            wmSora.addView(l, lpSora);
+            sora = l;
+            h.postDelayed(soraYopR, 60000);
+        } catch (Exception e) { sora = null; }
+    }
+
     // Kei ekranni bosayotganda o'z oynasi barmoqni to'sib qolmasin
     static void otkaz(int ms) {
         final Hamroh x = men;
@@ -353,6 +420,7 @@ public class Hamroh extends Service {
         int f = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
         try {
             if (pufak != null && lp != null) { if (on || sahifada || darsPast > 0) lp.flags |= f; else lp.flags &= ~f; wm.updateViewLayout(pufak, lp); }
+            if (on && sora != null) soraYop0();        // Kei o'z savoliga o'zi javob bosa olmaydi
             if (izoh != null && lpIzoh != null) { if (on) lpIzoh.flags |= f; else lpIzoh.flags &= ~f; wm.updateViewLayout(izoh, lpIzoh); }
         } catch (Exception e) { }
     }
@@ -633,6 +701,7 @@ public class Hamroh extends Service {
         if (u != null && !u.isEmpty()) { izohKorsat(u, 7000); keiMatn(u); }
     }
     void jonliTugadi(String sabab) {
+        Boshqar.bekor();
         jonli = null;
         inglizRejim = false;
         holatQoy(TINCH);
@@ -855,6 +924,7 @@ public class Hamroh extends Service {
             }
             if (!gap && tinglash) return null;
             if (pcm.size() < 16000) return null;
+            if (!Ovozim.mos(this, pcm.toByteArray())) { izohKorsat("Bu ovoz seniki emasga o'xshadi, eshitmadim", 3000); return null; }
             return wav(pcm.toByteArray(), sr);
         } catch (Exception e) { return null; }
         finally { if (ar != null) try { ar.stop(); ar.release(); } catch (Exception e) { } }

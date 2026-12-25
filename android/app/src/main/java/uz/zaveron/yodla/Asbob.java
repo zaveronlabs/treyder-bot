@@ -33,6 +33,8 @@ final class Asbob {
     private static JSONObject maydon(String tur, String izoh) throws Exception { return new JSONObject().put("type", tur).put("description", izoh); }
 
     static JSONObject elon(String nom, String izoh, JSONObject maydonlar, String... kerak) throws Exception {
+        // bo'sh "properties" ni Gemini rad etadi va butun sozlama (hamma amallar) ishlamay qoladi
+        if (maydonlar.length() == 0) return new JSONObject().put("name", nom).put("description", izoh);
         JSONObject p = new JSONObject().put("type", "OBJECT").put("properties", maydonlar);
         if (kerak.length > 0) p.put("required", new JSONArray(java.util.Arrays.asList(kerak)));
         return new JSONObject().put("name", nom).put("description", izoh).put("parameters", p);
@@ -56,7 +58,7 @@ final class Asbob {
         return x;
     }
 
-    private static JSONArray asosiy() throws Exception {
+    static JSONArray asosiy() throws Exception {
         return new JSONArray()
                 .put(elon("musiqa_qoy", "Telefonda musiqa yoki video qo'yadi. Faqat Gojo so'raganda.", new JSONObject()
                         .put("qidiruv", maydon("STRING", "Nima qo'yish kerak, masalan: lofi hip hop, BTS Dynamite"))
@@ -106,7 +108,7 @@ final class Asbob {
         android.content.SharedPreferences p = Hamroh.sp(c);
         return "O'ZINGDAGI YANGILANISHLAR (2026-yil 25-dekabr): sen Gojo'ga anime, Seul yangiliklari, lo-fi musiqa va ingliz tilini yaxshiroq o'rgatishni tilagan eding, Gojo buni Claude'ga yetkazdi, Claude (seni yasagan yordamchi) hammasini qo'shib berdi. Endi qo'lingdan keladi: "
                 + "ovozli suhbatda internetdan yangilik topish; Yodla'da darsni ustozdek birga qilish: bo'limni o'zing ochasan, qoidani tushuntirasan, xatoni izohlaysan, savolga javob berasan (\"Kei bilan dars\" tugmasi yoki ovozda so'rasa dars_och); birga anime ko'rib, keyin muhokama qilish va 3 ta so'z o'rgatish (Kei sahifasidagi tugma); musiqa qo'yish va boshqarish, ilova ochish, ovoz balandligi va fonar; Gojo aytganini telefon ekranida o'zing bosib, yozib bajarish (" + yoq(Boshqar.yoniq(c)) + "); eslatma qo'yish; inglizcha suhbat darsi (Kei sahifasidagi tugma), so'z va xatolarni saqlash; ertalab ob-havo va reja aytish; Seul ob-havosini bilib turish; o'zing tanlagan sho'x va qaysar fe'l; "
-                + "ekran xotirasi, ya'ni oldin nima bo'lganini eslash (" + yoq(Iz.yoniq(c)) + "); o'yin sherigi (" + yoq(p.getBoolean("oyin", false) && Ekran.yoniq(c)) + "); \"Hey Kei\" deb chaqirish (" + yoq(p.getBoolean("heyKei", false)) + "). "
+                + "ekran xotirasi, ya'ni oldin nima bo'lganini eslash (" + yoq(Iz.yoniq(c)) + "); o'yin sherigi (" + yoq(p.getBoolean("oyin", false) && Ekran.yoniq(c)) + "); \"Hey Kei\" deb chaqirish (" + yoq(p.getBoolean("heyKei", false)) + "); suhbatda faqat Gojo'ning ovozini tanib tinglash (" + yoq(Ovozim.yoniq(c)) + "). "
                 + "O'chiqlarini Gojo Kei sahifasining Sozlash bo'limida yoqadi. Yangilanish haqida so'rasa, xursand bo'lib qisqa ayt; so'ramasa, sanab o'tirma. Ro'yxatda yo'q narsani qila olaman dema.\n";
     }
 
@@ -276,9 +278,10 @@ final class Asbob {
         if (chalinyapti(c, pk) || ((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).isMusicActive()) { tugma(c, KeyEvent.KEYCODE_MEDIA_PAUSE); try { Thread.sleep(500); } catch (InterruptedException e) { } }
         Intent ijro = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*").putExtra(SearchManager.QUERY, q).setPackage(pk).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         Intent izla = new Intent(Intent.ACTION_VIEW, Uri.parse((video ? "https://www.youtube.com/results?search_query=" : pk.contains("spotify") ? "spotify:search:" : "https://music.youtube.com/search?q=") + Uri.encode(q))).setPackage(pk).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        boolean izlandi = video;       // YouTube'da natijalar sahifasi ochilib, birinchi video bosiladi
-        try { c.startActivity(video ? izla : ijro); }
-        catch (Exception e) { try { c.startActivity(izla); izlandi = true; } catch (Exception e2) { return "xato: " + nom + " ochilmadi"; } }
+        Intent izla2 = new Intent(Intent.ACTION_SEARCH).putExtra("query", q).setPackage(pk).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (video) try { c.startActivity(izla); } catch (Exception e) { try { c.startActivity(izla2); } catch (Exception e2) { return "xato: YouTube ochilmadi"; } }
+        else try { c.startActivity(ijro); }
+        catch (Exception e) { try { c.startActivity(izla); } catch (Exception e2) { return "xato: " + nom + " ochilmadi"; } }
         String x = chiqdimi(c, pk, 5000);
         if (!x.isEmpty()) return x;
         long t0 = System.currentTimeMillis();
@@ -295,7 +298,6 @@ final class Asbob {
                 if (m != null) m.getTransportControls().playFromSearch(q, null); else tugma(c, KeyEvent.KEYCODE_MEDIA_PLAY);
             }
         }
-        if (video && !izlandi) return "xato: YouTube ochilmadi";
         return "xato: " + nom + " ochildi, lekin \"" + q + "\" o'zi boshlanmadi." + (Boshqar.yoniq(c) ? " ekran_oqi bilan natijani topib bos." : " Gojo ekrandan birini bossin.");
     }
 

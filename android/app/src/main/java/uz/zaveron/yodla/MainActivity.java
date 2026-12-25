@@ -312,7 +312,7 @@ public class MainActivity extends Activity {
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
-                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("oyin", p.getBoolean("oyin", false)).put("xarakter", p.getString("xarakter", "shox")).put("heyKei", p.getBoolean("heyKei", false)).put("heyDoim", p.getBoolean("heyDoim", false)).put("heySez", p.getInt("heySez", 1)).put("heySoni", p.getInt("heySoni", 0)).put("heyXato", p.getString("heyXato", "")).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("boshqar", p.getBoolean("boshqar", false)).put("boshqarHolat", Qulf.men == null ? "xizmat" : Boshqar.imoBor(Qulf.men) ? "" : "qayta").put("fonda", !Boolean.FALSE.equals(Asbob.fondaOchish(MainActivity.this))).put("amallar", Asbob.royxat(MainActivity.this, "amalLog")).put("animeBor", true).put("anime", Anime.yoniq).put("animeDaq", Anime.daqiqa()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
+                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("oyin", p.getBoolean("oyin", false)).put("xarakter", p.getString("xarakter", "shox")).put("heyKei", p.getBoolean("heyKei", false)).put("heyDoim", p.getBoolean("heyDoim", false)).put("heySez", p.getInt("heySez", 1)).put("heySoni", p.getInt("heySoni", 0)).put("heyXato", p.getString("heyXato", "")).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("boshqar", p.getBoolean("boshqar", false)).put("boshqarHolat", Qulf.men == null ? "xizmat" : Boshqar.imoBor(Qulf.men) ? "" : "qayta").put("fonda", !Boolean.FALSE.equals(Asbob.fondaOchish(MainActivity.this))).put("asbobXato", p.getString("asbobXato", "")).put("amallar", Asbob.royxat(MainActivity.this, "amalLog")).put("animeBor", true).put("anime", Anime.yoniq).put("animeDaq", Anime.daqiqa()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
                         .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25)).put("musiqada", p.getBoolean("musiqada", false))
                         .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
                         .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
@@ -331,6 +331,15 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> js("window.rexNeuronOvozlar&&window.rexNeuronOvozlar(" + org.json.JSONObject.quote(r) + ")"));
             }).start();
         }
+        // "Faqat mening ovozim": o'rganish, sinash, o'chirish
+        @JavascriptInterface
+        public String ovozimHolat() { return Ovozim.holat(MainActivity.this); }
+        @JavascriptInterface
+        public void ovozimYoz(boolean sinov) { Ovozim.yoz(MainActivity.this, sinov, null); }
+        @JavascriptInterface
+        public void ovozimBekor() { Ovozim.bekor(); }
+        @JavascriptInterface
+        public void ovozimOchir() { Ovozim.ochir(MainActivity.this); }
         // telefonda ishlaydigan o'zbekcha ovoz: holati va yuklab olish
         @JavascriptInterface
         public String uzOvozHolat() { return UzOvoz.holat(MainActivity.this); }
@@ -401,6 +410,8 @@ public class MainActivity extends Activity {
                 if (j.has("xarakter")) e.putString("xarakter", j.getString("xarakter"));
                 if (j.has("heyDoim")) e.putBoolean("heyDoim", j.getBoolean("heyDoim"));
                 if (j.has("heySez")) e.putInt("heySez", j.getInt("heySez"));
+                if (j.has("ovozim")) e.putBoolean("ovozim", j.getBoolean("ovozim"));
+                if (j.has("ovozimQat")) e.putInt("ovozimQat", j.getInt("ovozimQat"));
                 if (j.has("heyKei")) { e.putBoolean("heyKei", j.getBoolean("heyKei")).putString("heyXato", "").commit(); if (p0("yoniq")) Hamroh.buyruq(MainActivity.this, "chaqiruv", null); }
                 if (j.has("boshqar")) e.putBoolean("boshqar", j.getBoolean("boshqar"));
                 if (j.has("oyin")) e.putBoolean("oyin", j.getBoolean("oyin"));

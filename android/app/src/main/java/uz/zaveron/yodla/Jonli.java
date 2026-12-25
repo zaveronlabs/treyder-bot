@@ -28,7 +28,7 @@ import okio.ByteString;
 final class Jonli {
     static final String[] MODELLAR = {"gemini-3.8-live", "gemini-3.1-flash-live-preview", "gemini-2.5-flash-native-audio-preview-12-2025"};
     static final String URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
-    static final int[] SHAKLLAR = {4, 5, 0, 3, 1, 2};  // sozlama shakllari: 4 = internet va amallar bilan, 5 = faqat amallar, 0 = to'liq, 3 = gap tugashini sezish sozlamasisiz, qolganlari eski modellar uchun
+    static final int[] SHAKLLAR = {4, 5, 6, 0, 3, 1, 2};  // sozlama shakllari: 4 = internet va amallar bilan, 5 = faqat amallar, 6 = faqat asosiy amallar, 0 = to'liq, 3 = gap tugashini sezish sozlamasisiz, qolganlari eski modellar uchun
     static final int SUKUT_MS = 25000;          // shuncha jimlikdan keyin suhbat o'zi yopiladi
     static final long MAKS_MS = 9 * 60000L;    // bitta suhbat eng ko'pi
 
@@ -83,7 +83,10 @@ final class Jonli {
         ekran = Ekran.yoniq(hm) && !dars;        // darsda sahifa matni yuboriladi, rasm shart emas
         StringBuilder xatolar = new StringBuilder();
         // yangi imkoniyatlar (internet, amallar) qo'shilgach, eski shakl bir marta qayta tanlanadi
-        if (p.getInt("jonliV", 0) < 2) ss = -1;
+        // (3: bo'sh parametrli amal sabab Kei amallarsiz shaklda qolib ketgan edi). Amalsiz qolgan bo'lsa, 3 soatda bir qayta sinaladi
+        if (p.getInt("jonliV", 0) < 3) ss = -1;
+        if (ss >= 0 && ss < 4 && System.currentTimeMillis() - p.getLong("asbobSinov", 0) > 3 * 3600000L) ss = -1;
+        StringBuilder asbobXato = new StringBuilder();
         boolean qidiruvYoq = System.currentTimeMillis() - p.getLong("qidiruvYoq", 0) < 12 * 3600000L;   // internetdan qidirish limiti tugagan
         if (qidiruvYoq && ss == 4) ss = 5;
         // avval oldin ishlagani, keyin qolganlari
@@ -100,7 +103,9 @@ final class Jonli {
             if (m.equals(oxirgiModel) && xato.contains("model")) continue;   // bu model umuman yo'q
             String r = ulan(kalit, m, s, ovoz, tizim);
             if (r == null) {
-                p.edit().putString("jonliModel", m).putInt("jonliShakl", qidiruvYoq && s == 5 ? 4 : s).putInt("jonliV", 2).putString("jonliXato", "").apply();
+                p.edit().putString("jonliModel", m).putInt("jonliShakl", qidiruvYoq && s == 5 ? 4 : s).putInt("jonliV", 3).putString("jonliXato", "").apply();
+                if (s >= 4 && s <= 5) p.edit().putString("asbobXato", "").apply();
+                else if (asbobXato.length() > 0) p.edit().putString("asbobXato", (s == 6 ? "Amallarning bir qismi ishlaydi. " : "Bu modelda amallar ishlamayapti. ") + asbobXato).putLong("asbobSinov", System.currentTimeMillis()).apply();
                 shakl = s;
                 ishgaTushir(birinchiGap);
                 return true;
@@ -108,9 +113,10 @@ final class Jonli {
             oxirgiModel = m;
             xato = r;
             xatolar.append("• jonli ").append(m).append('/').append(s).append(": ").append(r).append('\n');
+            if (s >= 4) asbobXato.append(m).append('/').append(s).append(": ").append(r).append('\n');
             String k = r.toLowerCase(Locale.ROOT);
             if (k.contains("api key") || k.contains("api_key") || k.contains("permission") || k.contains("prepay") || k.contains("billing") || k.contains("unauth")) break;
-            if ((s == 4 || s == 5) && !k.contains("not found")) xato = "";       // model asbobni bilmasa, asbobsiz sinaladi
+            if (s >= 4 && !k.contains("not found")) xato = "";       // model asbobni bilmasa, asbobsiz sinaladi
             else if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
         }
         p.edit().putString("xato", xatolar.toString().trim()).putString("jonliXato", xatolar.toString().trim()).apply();
@@ -124,7 +130,8 @@ final class Jonli {
     private volatile long yakun = 0;             // ilova yoki musiqa ochildi: gapi tugagach suhbat yopiladi
 
     private JSONObject setup(String m, int shakl0, String ovoz, String tizim) throws Exception {
-        final int shakl = shakl0 == 4 || shakl0 == 5 ? 0 : shakl0;
+        final int shakl = shakl0 >= 4 ? 0 : shakl0;
+        if (shakl0 < 4) tizim += "MUHIM: hozir funksiyalar ulanmagan. Musiqa, ilova, eslatma yoki ekranni boshqarish so'ralsa, qildim dema: \"hozir bu ishim ishlamayapti\" deb rostini ayt.\n";
         JSONObject sp = new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", ovoz)));
         JSONObject si = new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", tizim)));
         JSONObject s = new JSONObject().put("model", "models/" + m).put("systemInstruction", si);
@@ -144,10 +151,10 @@ final class Jonli {
         } else {
             s.put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")));
         }
-        if (shakl0 == 4 || shakl0 == 5) {
+        if (shakl0 >= 4) {
             JSONArray t = new JSONArray();
             if (shakl0 == 4) t.put(new JSONObject().put("googleSearch", new JSONObject()));
-            s.put("tools", t.put(new JSONObject().put("functionDeclarations", Asbob.elonlar(hm, dars))));
+            s.put("tools", t.put(new JSONObject().put("functionDeclarations", shakl0 == 6 ? Asbob.asosiy() : Asbob.elonlar(hm, dars))));
         }
         return new JSONObject().put("setup", s);
     }
@@ -264,7 +271,7 @@ final class Jonli {
                     if (ekranda || "ilova_och".equals(nom)) yakun = 0;       // ish hali davom etyapti
                     n = ekranda ? (dars ? "xato: darsda ekranni boshqarib bo'lmaydi" : Boshqar.bajar(hm, nom, x.optJSONObject("args"))) : Asbob.bajar(hm, nom, x.optJSONObject("args"));
                     Asbob.yozib(hm, nom, n);
-                    if (ekranda && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.yoniq(hm)) {      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
+                    if (ekranda && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.holat().isEmpty()) {      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
                         byte[] r = Ekran.ol(1024, 60);
                         if (r != null) { rasmYubor(r); n += "\nEkran rasmi ham yuborildi: ro'yxatda yo'q narsani x, y bilan bos."; }
                     }
@@ -488,6 +495,8 @@ final class Jonli {
             at.play();
         } catch (Exception e) { at = null; }
         new Thread(this::karnay, "kei-karnay").start();
+        Ovozim.bekor();
+        Ovozim.isit(hm);
         new Thread(this::mikrofon, "kei-mik").start();
         if (nr) new Thread(this::ttsIsh, "kei-tts").start();
         if (birinchiGap != null) matnYubor(birinchiGap);
@@ -501,6 +510,9 @@ final class Jonli {
                     .put("turnComplete", true)).toString());
         } catch (Exception e) { return false; }
     }
+
+    // ekrandagi tugma bosilgani haqida xabar
+    void bildir(String m) { if (tirik) { oxirgiFaol = System.currentTimeMillis(); matnYubor(m); } }
 
     // dars sahifasidan xabar: Kei hozirgi gapini to'xtatib, shunga javob beradi
     boolean xabar(String m) {
@@ -569,6 +581,9 @@ final class Jonli {
             int gapli = 0, sokin = 0;           // ketma-ket bo'laklar: gap va undan keyingi jimlik
             java.util.ArrayDeque<byte[]> oldin = new java.util.ArrayDeque<>();
             boolean ochiq = true;               // dars rejimida: mikrofon hozir yozyaptimi
+            // "Faqat mening ovozim": boshqa odam yoki televizor ovozi serverga umuman ketmaydi
+            Ovozim.Darvoza dv = Ovozim.yoniq(hm) ? new Ovozim.Darvoza(hm) : null;
+            long begonaAytildi = 0;
             while (tirik) {
                 if (dars) {
                     boolean kerak = mikOchiq() && !modelGapir;
@@ -593,6 +608,19 @@ final class Jonli {
                 // Kei gapirayotganda o'z ovozini eshitib qolmasligi uchun jimlik yuboriladi
                 byte[] yubor = modelGapir ? jim : b;
                 boolean qayta = false;
+                java.util.List<byte[]> dvChiq = null;
+                boolean begona = false;
+                if (dv != null) {
+                    if (modelGapir) dv.tozala();
+                    else {
+                        int eski = dv.holat;
+                        dvChiq = dv.qadam(java.util.Arrays.copyOf(b, n), rms > Math.max(fon * 1.8, 230));
+                        begona = dv.holat == Ovozim.YOPIQ;
+                        if (dv.holat == Ovozim.OCHIQ && eski != Ovozim.OCHIQ && gapli >= 8) Boshqar.ovozKeldi();
+                        if (begona && eski != Ovozim.YOPIQ && System.currentTimeMillis() - begonaAytildi > 20000) { begonaAytildi = System.currentTimeMillis(); hm.izohKorsat("Bu ovoz seniki emasga o'xshadi, eshitmadim", 3000); }
+                    }
+                }
+                boolean meniki = dv == null || dv.holat == Ovozim.OCHIQ;
                 if (modelGapir) { gapli = sokin = 0; oldin.clear(); }
                 else {
                     // fon shovqini: tez pasayadi, sekin ko'tariladi (ko'cha yoki ventilyator ovoziga ham moslashadi)
@@ -600,13 +628,14 @@ final class Jonli {
                     boolean baland = rms > (gapda ? Math.max(fon * 1.7, 220) : Math.max(fon * 2.5, 400));
                     fon = rms < fon ? fon * 0.8 + rms * 0.2 : Math.min(rms, fon * 1.005);
                     if (baland) {
-                        oxirgiFaol = System.currentTimeMillis();
+                        if (!begona) oxirgiFaol = System.currentTimeMillis();     // begona gap suhbatni ochiq ushlab turmaydi
                         gapli++;
-                        if (dars && gapli >= 4) mikOch(5000);     // gapirib turganda yopilib qolmasin
+                        if (dars && gapli >= 4 && !begona) mikOch(5000);     // gapirib turganda yopilib qolmasin
                         qayta = sokin > 10;     // jimlikdan keyin gap davom etdi: so'z boshi kesilmasin
                         sokin = 0;
-                        if (gapli >= 4 && modelBosh == 0) gapOxiri = oxirgiFaol;
-                        if (gapli >= 4 && oxirgiFaol - ekranVaqt > 4000) ekranYubor();
+                        if (gapli >= 4 && modelBosh == 0 && !begona) gapOxiri = oxirgiFaol;
+                        if (gapli == 8 && meniki) Boshqar.ovozKeldi();      // yozuvi kechikib kelsa ham, Gojo gapirgani aniq
+                        if (gapli >= 4 && meniki && oxirgiFaol - ekranVaqt > 4000) ekranYubor();
                     } else if (gapli >= 4) {
                         // gapdan keyingi shovqin o'rniga toza jimlik ketadi: server gap tugaganini darhol tushunadi
                         if (++sokin > 10) yubor = jim;
@@ -615,6 +644,10 @@ final class Jonli {
                 }
                 WebSocket w = ws;
                 if (w == null) break;
+                if (dv != null && !modelGapir) {
+                    if (dvChiq == null) { yubor(w, jim, n); oldin.clear(); continue; }
+                    if (dvChiq.size() > 1) { for (byte[] o : dvChiq) yubor(w, o, o.length); oldin.clear(); continue; }
+                }
                 if (qayta) for (byte[] o : oldin) yubor(w, o, o.length);
                 oldin.addLast(java.util.Arrays.copyOf(b, n));
                 if (oldin.size() > 4) oldin.pollFirst();
