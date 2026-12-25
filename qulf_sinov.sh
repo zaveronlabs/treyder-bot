@@ -14,9 +14,10 @@ k() { n=$((n+1)); local id=$(printf "%02d" $n); local b=$(printf '%s' "$2" | bas
   for i in $(seq 40); do R=$(adb shell cat /sdcard/Android/data/$P/files/$id.txt 2>/dev/null); case "$R" in *TAMOM*) break;; esac; sleep 0.7; done
   echo "=== $id $1 $2" >> $F; echo "$R" | head -${3:-14} | cut -c1-200 >> $F; }
 s() { adb exec-out screencap -p > natija/$1.png; }
-adb shell wm size 1080x2400; adb shell wm density 420; sleep 3
+adb shell wm size 1080x2400; adb shell wm density 420; sleep 3; adb shell wm size >> $F
 k yoq x; sleep 4
 adb shell appops set $P PROJECT_MEDIA allow
+adb shell wm size 1080x2400; sleep 2; adb shell wm size >> $F; adb shell dumpsys window displays | grep -m3 -E 'init=|cur=' >> $F
 adb logcat -c
 adb shell am start -n $P/.SinovOyin >/dev/null; sleep 5
 k oyin boshla; sleep 12; s oyin1; k oyin holat
