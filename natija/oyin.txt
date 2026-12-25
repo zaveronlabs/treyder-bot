@@ -1,116 +1,105 @@
 --------- beginning of main
-12-25 18:36:46.573  3737  3737 I SINOVOYIN: 8.23 [dunyo] to'p tashlandi kuch=1.21
-12-25 18:36:46.583  3737  3737 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 0
-12-25 18:36:47.940  3737  3737 I SINOVOYIN: 9.67 [dunyo] sakradi x=-244
-12-25 18:36:47.941  3737  3737 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 1
-12-25 18:36:48.606  3737  3737 I SINOVOYIN: 10.39 [dunyo] to'p tushdi x=-276
-12-25 18:36:48.606  3737  3737 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 2
-12-25 18:36:48.885  3737  3737 I SINOVOYIN: 10.69 [dunyo] podacha tegmadi dx=-142 dy=261
-12-25 18:36:48.888  3737  3737 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 3
-12-25 18:36:50.648  3737  3737 I SINOVOYIN: kadr 300 vaqt 12 o'lcham 1920x864
-12-25 18:36:53.002  3737  3737 I SINOVOYIN: 14.99 [dunyo] to'p tashlandi kuch=0.97
-12-25 18:36:53.004  3737  3737 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 3
-12-25 18:36:55.258  3737  3737 I SINOVOYIN: 17.15 [dunyo] to'p tushdi x=-335
-12-25 18:36:55.258  3737  3737 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 3
-12-25 18:36:59.405  3737  3737 I SINOVOYIN: 21.50 [dunyo] to'p tashlandi kuch=0.69
-12-25 18:36:59.405  3737  3737 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 3
-12-25 18:37:00.113  3737  3737 I SINOVOYIN: 22.23 [dunyo] sakradi x=-577
-12-25 18:37:00.117  3737  3737 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 4
-12-25 18:37:01.314  3737  3737 I SINOVOYIN: 23.51 [dunyo] podacha tegmadi dx=0 dy=177
-12-25 18:37:01.314  3737  3737 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 6
-12-25 18:37:01.598  3737  3737 I SINOVOYIN: 23.66 [dunyo] to'p tushdi x=-416
-12-25 18:37:01.598  3737  3737 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 6
-12-25 18:37:03.733  3737  3737 I SINOVOYIN: kadr 600 vaqt 26 o'lcham 1920x864
-12-25 18:37:04.724  3737  3737 I SINOVOYIN: 27.02 [dunyo] to'p tashlandi kuch=0.87
-12-25 18:37:04.724  3737  3737 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 6
-12-25 18:37:05.462  3737  3737 I SINOVOYIN: 27.79 [dunyo] sakradi x=-580
-12-25 18:37:05.462  3737  3737 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 7
-12-25 18:37:06.537  3737  3737 I SINOVOYIN: 28.93 [dunyo] podacha tegmadi dx=35 dy=131
-12-25 18:37:06.543  3737  3737 I SINOVOYIN: HISOB podacha 0/3 zarba 0/0 blok 0/0 ikki barmoq 9
-12-25 18:37:06.764  3737  3737 I SINOVOYIN: 29.18 [dunyo] to'p tushdi x=-416
-12-25 18:37:06.764  3737  3737 I SINOVOYIN: HISOB podacha 0/3 zarba 0/0 blok 0/0 ikki barmoq 9
-12-25 18:37:09.987  3737  3737 I SINOVOYIN: 32.54 [dunyo] to'p tashlandi kuch=0.84
-12-25 18:37:09.987  3737  3737 I SINOVOYIN: HISOB podacha 0/3 zarba 0/0 blok 0/0 ikki barmoq 9
-12-25 18:37:10.782  3737  3737 I SINOVOYIN: 33.35 [dunyo] sakradi x=-580
-12-25 18:37:10.782  3737  3737 I SINOVOYIN: HISOB podacha 0/3 zarba 0/0 blok 0/0 ikki barmoq 10
-12-25 18:37:12.033  3737  3737 I SINOVOYIN: 34.68 [dunyo] podacha tegmadi dx=16 dy=255
-12-25 18:37:12.033  3737  3737 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 12
-12-25 18:37:12.079  3737  3737 I SINOVOYIN: 34.70 [dunyo] to'p tushdi x=-416
-12-25 18:37:12.081  3737  3737 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 12
-12-25 18:37:15.409  3737  3737 I SINOVOYIN: 38.16 [dunyo] to'p tashlandi kuch=0.75
-12-25 18:37:15.409  3737  3737 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 12
-12-25 18:37:16.077  3737  3737 I SINOVOYIN: 38.85 [dunyo] sakradi x=-577
-12-25 18:37:16.077  3737  3737 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 13
-12-25 18:37:16.961  3737  3737 I SINOVOYIN: kadr 900 vaqt 39 o'lcham 1920x864
-12-25 18:37:17.184  3737  3737 I SINOVOYIN: 40.05 [dunyo] podacha tegmadi dx=6 dy=120
-12-25 18:37:17.185  3737  3737 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 15
-12-25 18:37:17.457  3737  3737 I SINOVOYIN: 40.32 [dunyo] to'p tushdi x=-416
-12-25 18:37:17.457  3737  3737 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 15
-12-25 18:37:20.855  3737  3737 I SINOVOYIN: 43.86 [dunyo] to'p tashlandi kuch=0.90
-12-25 18:37:20.856  3737  3737 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 15
-12-25 18:37:21.584  3737  3737 I SINOVOYIN: 44.58 [dunyo] sakradi x=-542
-12-25 18:37:21.584  3737  3737 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 16
-12-25 18:37:22.693  3737  3737 I SINOVOYIN: 45.78 [dunyo] podacha tegmadi dx=-20 dy=134
-12-25 18:37:22.693  3737  3737 I SINOVOYIN: HISOB podacha 0/6 zarba 0/0 blok 0/0 ikki barmoq 18
-12-25 18:37:22.906  3737  3737 I SINOVOYIN: 46.02 [dunyo] to'p tushdi x=-409
-12-25 18:37:22.906  3737  3737 I SINOVOYIN: HISOB podacha 0/6 zarba 0/0 blok 0/0 ikki barmoq 18
-12-25 18:37:26.135  3737  3737 I SINOVOYIN: 49.37 [dunyo] to'p tashlandi kuch=0.71
-12-25 18:37:26.136  3737  3737 I SINOVOYIN: HISOB podacha 0/6 zarba 0/0 blok 0/0 ikki barmoq 18
-12-25 18:37:26.983  3737  3737 I SINOVOYIN: 50.24 [dunyo] sakradi x=-552
-12-25 18:37:26.983  3737  3737 I SINOVOYIN: HISOB podacha 0/6 zarba 0/0 blok 0/0 ikki barmoq 19
-12-25 18:37:27.978  3737  3737 I SINOVOYIN: 51.33 [dunyo] podacha tegmadi dx=-11 dy=149
-12-25 18:37:27.980  3737  3737 I SINOVOYIN: HISOB podacha 0/7 zarba 0/0 blok 0/0 ikki barmoq 21
-12-25 18:37:28.193  3737  3737 I SINOVOYIN: 51.53 [dunyo] to'p tushdi x=-416
-12-25 18:37:28.193  3737  3737 I SINOVOYIN: HISOB podacha 0/7 zarba 0/0 blok 0/0 ikki barmoq 21
-12-25 18:37:29.987  3737  3737 I SINOVOYIN: kadr 1200 vaqt 53 o'lcham 1920x864
-12-25 18:37:31.426  3737  3737 I SINOVOYIN: 54.90 [dunyo] to'p tashlandi kuch=0.75
-12-25 18:37:31.426  3737  3737 I SINOVOYIN: HISOB podacha 0/7 zarba 0/0 blok 0/0 ikki barmoq 21
-12-25 18:37:32.084  3737  3737 I SINOVOYIN: 55.59 [dunyo] sakradi x=-605
-12-25 18:37:32.084  3737  3737 I SINOVOYIN: HISOB podacha 0/7 zarba 0/0 blok 0/0 ikki barmoq 22
-12-25 18:37:33.212  3737  3737 I SINOVOYIN: 56.82 [dunyo] podacha tegmadi dx=50 dy=130
-12-25 18:37:33.212  3737  3737 I SINOVOYIN: HISOB podacha 0/8 zarba 0/0 blok 0/0 ikki barmoq 24
-12-25 18:37:33.438  3737  3737 I SINOVOYIN: 57.06 [dunyo] to'p tushdi x=-416
-12-25 18:37:33.438  3737  3737 I SINOVOYIN: HISOB podacha 0/8 zarba 0/0 blok 0/0 ikki barmoq 24
-12-25 18:37:36.587  3737  3737 I SINOVOYIN: 60.31 [dunyo] to'p tashlandi kuch=0.74
-12-25 18:37:36.587  3737  3737 I SINOVOYIN: HISOB podacha 0/8 zarba 0/0 blok 0/0 ikki barmoq 24
-12-25 18:37:37.366  3737  3737 I SINOVOYIN: 61.14 [dunyo] sakradi x=-580
-12-25 18:37:37.367  3737  3737 I SINOVOYIN: HISOB podacha 0/8 zarba 0/0 blok 0/0 ikki barmoq 25
-12-25 18:37:38.578  3737  3737 I SINOVOYIN: 62.44 [dunyo] podacha tegmadi dx=15 dy=249
-12-25 18:37:38.579  3737  3737 I SINOVOYIN: HISOB podacha 0/9 zarba 0/0 blok 0/0 ikki barmoq 27
-12-25 18:37:38.613  3737  3737 I SINOVOYIN: 62.47 [dunyo] to'p tushdi x=-416
-12-25 18:37:38.613  3737  3737 I SINOVOYIN: HISOB podacha 0/9 zarba 0/0 blok 0/0 ikki barmoq 27
-12-25 18:37:41.841  3737  3737 I SINOVOYIN: 65.79 [dunyo] to'p tashlandi kuch=0.81
-12-25 18:37:41.841  3737  3737 I SINOVOYIN: HISOB podacha 0/9 zarba 0/0 blok 0/0 ikki barmoq 27
-12-25 18:37:42.572  3737  3737 I SINOVOYIN: kadr 1500 vaqt 66 o'lcham 1920x864
-12-25 18:37:42.572  3737  3737 I SINOVOYIN: 66.55 [dunyo] sakradi x=-573
-12-25 18:37:42.572  3737  3737 I SINOVOYIN: HISOB podacha 0/9 zarba 0/0 blok 0/0 ikki barmoq 28
-12-25 18:37:43.707  3737  3737 I SINOVOYIN: 67.76 [dunyo] podacha tegmadi dx=0 dy=159
-12-25 18:37:43.707  3737  3737 I SINOVOYIN: HISOB podacha 0/10 zarba 0/0 blok 0/0 ikki barmoq 30
-12-25 18:37:43.897  3737  3737 I SINOVOYIN: 67.95 [dunyo] to'p tushdi x=-416
-12-25 18:37:43.897  3737  3737 I SINOVOYIN: HISOB podacha 0/10 zarba 0/0 blok 0/0 ikki barmoq 30
-12-25 18:37:47.185  3737  3737 I SINOVOYIN: 71.41 [dunyo] to'p tashlandi kuch=0.79
-12-25 18:37:47.186  3737  3737 I SINOVOYIN: HISOB podacha 0/10 zarba 0/0 blok 0/0 ikki barmoq 30
-12-25 18:37:48.134  3737  3737 I SINOVOYIN: 72.36 [dunyo] sakradi x=-577
-12-25 18:37:48.138  3737  3737 I SINOVOYIN: HISOB podacha 0/10 zarba 0/0 blok 0/0 ikki barmoq 31
-12-25 18:37:49.164  3737  3737 I SINOVOYIN: 73.47 [dunyo] podacha tegmadi dx=53 dy=216
-12-25 18:37:49.164  3737  3737 I SINOVOYIN: HISOB podacha 0/11 zarba 0/0 blok 0/0 ikki barmoq 33
-12-25 18:37:49.259  3737  3737 I SINOVOYIN: 73.57 [dunyo] to'p tushdi x=-416
-12-25 18:37:49.260  3737  3737 I SINOVOYIN: HISOB podacha 0/11 zarba 0/0 blok 0/0 ikki barmoq 33
-12-25 18:37:52.514  3737  3737 I SINOVOYIN: 76.92 [dunyo] to'p tashlandi kuch=0.82
-12-25 18:37:52.514  3737  3737 I SINOVOYIN: HISOB podacha 0/11 zarba 0/0 blok 0/0 ikki barmoq 33
-12-25 18:37:53.337  3737  3737 I SINOVOYIN: 77.79 [dunyo] sakradi x=-559
-12-25 18:37:53.340  3737  3737 I SINOVOYIN: HISOB podacha 0/11 zarba 0/0 blok 0/0 ikki barmoq 34
-12-25 18:37:54.530  3737  3737 I SINOVOYIN: 79.08 [dunyo] to'p tushdi x=-416
-12-25 18:37:54.530  3737  3737 I SINOVOYIN: HISOB podacha 0/11 zarba 0/0 blok 0/0 ikki barmoq 35
-12-25 18:37:54.862  3737  3737 I SINOVOYIN: 79.38 [dunyo] podacha tegmadi dx=-14 dy=150
-12-25 18:37:54.862  3737  3737 I SINOVOYIN: HISOB podacha 0/12 zarba 0/0 blok 0/0 ikki barmoq 35
-12-25 18:37:55.608  3737  3737 I SINOVOYIN: kadr 1800 vaqt 80 o'lcham 1920x864
-12-25 18:37:57.657  3737  3737 I SINOVOYIN: 82.29 [dunyo] to'p tashlandi kuch=0.71
-12-25 18:37:57.660  3737  3737 I SINOVOYIN: HISOB podacha 0/12 zarba 0/0 blok 0/0 ikki barmoq 35
-12-25 18:37:58.312  3737  3737 I SINOVOYIN: 83.01 [dunyo] sakradi x=-570
-12-25 18:37:58.312  3737  3737 I SINOVOYIN: HISOB podacha 0/12 zarba 0/0 blok 0/0 ikki barmoq 36
-12-25 18:37:59.563  3737  3737 I SINOVOYIN: 84.27 [dunyo] podacha tegmadi dx=0 dy=161
-12-25 18:37:59.563  3737  3737 I SINOVOYIN: HISOB podacha 0/13 zarba 0/0 blok 0/0 ikki barmoq 38
-12-25 18:37:59.681  3737  3737 I SINOVOYIN: 84.45 [dunyo] to'p tushdi x=-416
-12-25 18:37:59.691  3737  3737 I SINOVOYIN: HISOB podacha 0/13 zarba 0/0 blok 0/0 ikki barmoq 38
-12-25 18:38:07.372  3737  3737 I SINOVOYIN: kadr 2100 vaqt 92 o'lcham 1920x864
+12-25 18:46:27.314  3331  3331 I SINOVOYIN: 8.15 [dunyo] to'p tashlandi kuch=1.10
+12-25 18:46:27.314  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 0
+12-25 18:46:28.863  3331  3331 I SINOVOYIN: 9.71 [dunyo] sakradi x=-192
+12-25 18:46:28.865  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 1
+12-25 18:46:29.422  3331  3331 I SINOVOYIN: 10.32 [dunyo] to'p tushdi x=-276
+12-25 18:46:29.423  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 2
+12-25 18:46:32.814  3331  3331 I SINOVOYIN: kadr 300 vaqt 13 o'lcham 1920x864
+12-25 18:46:33.841  3331  3331 I SINOVOYIN: 14.95 [dunyo] to'p tashlandi kuch=1.10
+12-25 18:46:33.841  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 3
+12-25 18:46:35.984  3331  3331 I SINOVOYIN: 17.11 [dunyo] to'p tushdi x=-362
+12-25 18:46:35.984  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 3
+12-25 18:46:41.281  3331  3331 I SINOVOYIN: 21.76 [dunyo] to'p tashlandi kuch=1.25
+12-25 18:46:41.281  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 3
+12-25 18:46:42.060  3331  3331 I SINOVOYIN: 22.62 [dunyo] sakradi x=-342
+12-25 18:46:42.060  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 5
+12-25 18:46:43.307  3331  3331 I SINOVOYIN: 23.92 [dunyo] to'p tushdi x=-363
+12-25 18:46:43.307  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 6
+12-25 18:46:46.609  3331  3331 I SINOVOYIN: 27.35 [dunyo] to'p tashlandi kuch=0.69
+12-25 18:46:46.612  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 6
+12-25 18:46:47.238  3331  3331 I SINOVOYIN: 27.99 [dunyo] sakradi x=-581
+12-25 18:46:47.241  3331  3331 I SINOVOYIN: HISOB podacha 0/0 zarba 0/0 blok 0/0 ikki barmoq 7
+12-25 18:46:48.390  3331  3331 I SINOVOYIN: 29.22 [dunyo] podacha tegmadi dx=-6 dy=101
+12-25 18:46:48.393  3331  3331 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 9
+12-25 18:46:48.723  3331  3331 I SINOVOYIN: 29.51 [dunyo] to'p tushdi x=-416
+12-25 18:46:48.727  3331  3331 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 9
+12-25 18:46:49.309  3331  3331 I SINOVOYIN: kadr 600 vaqt 30 o'lcham 1920x864
+12-25 18:46:52.235  3331  3331 I SINOVOYIN: 33.14 [dunyo] to'p tashlandi kuch=0.95
+12-25 18:46:52.245  3331  3331 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 9
+12-25 18:46:52.764  3331  3331 I SINOVOYIN: 33.69 [dunyo] sakradi x=-570
+12-25 18:46:52.764  3331  3331 I SINOVOYIN: HISOB podacha 0/1 zarba 0/0 blok 0/0 ikki barmoq 10
+12-25 18:46:54.241  3331  3331 I SINOVOYIN: 35.25 [dunyo] podacha tegmadi dx=0 dy=133
+12-25 18:46:54.243  3331  3331 I SINOVOYIN: 35.30 [dunyo] to'p tushdi x=-407
+12-25 18:46:54.243  3331  3331 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 11
+12-25 18:46:57.969  3331  3331 I SINOVOYIN: 39.03 [dunyo] to'p tashlandi kuch=1.09
+12-25 18:46:57.969  3331  3331 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 11
+12-25 18:46:58.844  3331  3331 I SINOVOYIN: 39.95 [dunyo] sakradi x=-569
+12-25 18:46:58.845  3331  3331 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 12
+12-25 18:47:00.018  3331  3331 I SINOVOYIN: 41.19 [dunyo] to'p tushdi x=-391
+12-25 18:47:00.019  3331  3331 I SINOVOYIN: HISOB podacha 0/2 zarba 0/0 blok 0/0 ikki barmoq 13
+12-25 18:47:00.335  3331  3331 I SINOVOYIN: 41.55 [dunyo] podacha tegmadi dx=20 dy=147
+12-25 18:47:00.335  3331  3331 I SINOVOYIN: HISOB podacha 0/3 zarba 0/0 blok 0/0 ikki barmoq 13
+12-25 18:47:04.171  3331  3331 I SINOVOYIN: 45.41 [dunyo] to'p tashlandi kuch=0.97
+12-25 18:47:04.171  3331  3331 I SINOVOYIN: HISOB podacha 0/3 zarba 0/0 blok 0/0 ikki barmoq 13
+12-25 18:47:04.735  3331  3331 I SINOVOYIN: 45.99 [dunyo] sakradi x=-610
+12-25 18:47:04.735  3331  3331 I SINOVOYIN: HISOB podacha 0/3 zarba 0/0 blok 0/0 ikki barmoq 14
+12-25 18:47:05.943  3331  3331 I SINOVOYIN: 47.30 [dunyo] podacha tegmadi dx=20 dy=100
+12-25 18:47:05.943  3331  3331 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 16
+12-25 18:47:06.214  3331  3331 I SINOVOYIN: 47.57 [dunyo] to'p tushdi x=-416
+12-25 18:47:06.217  3331  3331 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 16
+12-25 18:47:07.696  3331  3331 I SINOVOYIN: kadr 900 vaqt 49 o'lcham 1920x864
+12-25 18:47:09.679  3331  3331 I SINOVOYIN: 51.09 [dunyo] to'p tashlandi kuch=0.65
+12-25 18:47:09.679  3331  3331 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 16
+12-25 18:47:10.291  3331  3331 I SINOVOYIN: 51.78 [dunyo] sakradi x=-573
+12-25 18:47:10.291  3331  3331 I SINOVOYIN: HISOB podacha 0/4 zarba 0/0 blok 0/0 ikki barmoq 17
+12-25 18:47:11.405  3331  3331 I SINOVOYIN: 52.93 [dunyo] podacha tegmadi dx=-5 dy=95
+12-25 18:47:11.405  3331  3331 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 19
+12-25 18:47:11.682  3331  3331 I SINOVOYIN: 53.25 [dunyo] to'p tushdi x=-416
+12-25 18:47:11.682  3331  3331 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 19
+12-25 18:47:15.073  3331  3331 I SINOVOYIN: 56.73 [dunyo] to'p tashlandi kuch=0.77
+12-25 18:47:15.079  3331  3331 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 19
+12-25 18:47:15.781  3331  3331 I SINOVOYIN: 57.48 [dunyo] sakradi x=-505
+12-25 18:47:15.782  3331  3331 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 20
+12-25 18:47:17.110  3331  3331 I SINOVOYIN: 58.89 [dunyo] to'p tushdi x=-383
+12-25 18:47:17.111  3331  3331 I SINOVOYIN: HISOB podacha 0/5 zarba 0/0 blok 0/0 ikki barmoq 22
+12-25 18:47:17.165  3331  3331 I SINOVOYIN: 58.97 [dunyo] podacha tegmadi dx=-28 dy=210
+12-25 18:47:17.165  3331  3331 I SINOVOYIN: HISOB podacha 0/6 zarba 0/0 blok 0/0 ikki barmoq 22
+12-25 18:47:20.457  3331  3331 I SINOVOYIN: 62.32 [dunyo] to'p tashlandi kuch=0.69
+12-25 18:47:20.457  3331  3331 I SINOVOYIN: HISOB podacha 0/6 zarba 0/0 blok 0/0 ikki barmoq 22
+12-25 18:47:21.316  3331  3331 I SINOVOYIN: 63.21 [dunyo] sakradi x=-468
+12-25 18:47:21.316  3331  3331 I SINOVOYIN: HISOB podacha 0/6 zarba 0/0 blok 0/0 ikki barmoq 23
+12-25 18:47:22.514  3331  3331 I SINOVOYIN: 64.48 [dunyo] podacha tegmadi dx=-88 dy=278
+12-25 18:47:22.514  3331  3331 I SINOVOYIN: 64.48 [dunyo] to'p tushdi x=-416
+12-25 18:47:22.515  3331  3331 I SINOVOYIN: HISOB podacha 0/7 zarba 0/0 blok 0/0 ikki barmoq 25
+12-25 18:47:23.589  3331  3331 I SINOVOYIN: kadr 1200 vaqt 65 o'lcham 1920x864
+12-25 18:47:25.908  3331  3331 I SINOVOYIN: 68.00 [dunyo] to'p tashlandi kuch=0.88
+12-25 18:47:25.915  3331  3331 I SINOVOYIN: HISOB podacha 0/7 zarba 0/0 blok 0/0 ikki barmoq 25
+12-25 18:47:26.450  3331  3331 I SINOVOYIN: 68.58 [dunyo] sakradi x=-546
+12-25 18:47:26.450  3331  3331 I SINOVOYIN: HISOB podacha 0/7 zarba 0/0 blok 0/0 ikki barmoq 26
+12-25 18:47:27.476  3331  3331 I SINOVOYIN: 69.63 [dunyo] PODACHA TEGDI dx=11 dy=-25
+12-25 18:47:27.476  3331  3331 I SINOVOYIN: HISOB podacha 1/8 zarba 0/0 blok 0/0 ikki barmoq 28
+12-25 18:47:30.359  3331  3331 I SINOVOYIN: 72.66 [dunyo] blok sakradi
+12-25 18:47:30.359  3331  3331 I SINOVOYIN: HISOB podacha 1/8 zarba 0/0 blok 0/0 ikki barmoq 28
+12-25 18:47:30.800  3331  3331 I SINOVOYIN: 73.16 [dunyo] BLOK TUTDI 0.50
+12-25 18:47:30.800  3331  3331 I SINOVOYIN: HISOB podacha 1/8 zarba 0/0 blok 1/1 ikki barmoq 28
+12-25 18:47:31.264  3331  3331 I SINOVOYIN: 73.62 [dunyo] to'p tushdi x=158
+12-25 18:47:31.269  3331  3331 I SINOVOYIN: HISOB podacha 1/8 zarba 0/0 blok 1/1 ikki barmoq 28
+12-25 18:47:34.740  3331  3331 I SINOVOYIN: 77.20 [dunyo] to'p tashlandi kuch=1.05
+12-25 18:47:34.740  3331  3331 I SINOVOYIN: HISOB podacha 1/8 zarba 0/0 blok 1/1 ikki barmoq 28
+12-25 18:47:35.344  3331  3331 I SINOVOYIN: 77.82 [dunyo] sakradi x=-570
+12-25 18:47:35.345  3331  3331 I SINOVOYIN: HISOB podacha 1/8 zarba 0/0 blok 1/1 ikki barmoq 29
+12-25 18:47:36.791  3331  3331 I SINOVOYIN: 79.30 [dunyo] podacha tegmadi dx=-7 dy=167
+12-25 18:47:36.791  3331  3331 I SINOVOYIN: HISOB podacha 1/9 zarba 0/0 blok 1/1 ikki barmoq 31
+12-25 18:47:36.839  3331  3331 I SINOVOYIN: 79.36 [dunyo] to'p tushdi x=-413
+12-25 18:47:36.839  3331  3331 I SINOVOYIN: HISOB podacha 1/9 zarba 0/0 blok 1/1 ikki barmoq 31
+12-25 18:47:39.069  3331  3331 I SINOVOYIN: kadr 1500 vaqt 81 o'lcham 1920x864
+12-25 18:47:40.091  3331  3331 I SINOVOYIN: 82.74 [dunyo] to'p tashlandi kuch=0.94
+12-25 18:47:40.093  3331  3331 I SINOVOYIN: HISOB podacha 1/9 zarba 0/0 blok 1/1 ikki barmoq 31
+12-25 18:47:40.775  3331  3331 I SINOVOYIN: 83.44 [dunyo] sakradi x=-516
+12-25 18:47:40.775  3331  3331 I SINOVOYIN: HISOB podacha 1/9 zarba 0/0 blok 1/1 ikki barmoq 32
+12-25 18:47:41.925  3331  3331 I SINOVOYIN: 84.65 [dunyo] podacha tegmadi dx=-41 dy=128
+12-25 18:47:41.925  3331  3331 I SINOVOYIN: HISOB podacha 1/10 zarba 0/0 blok 1/1 ikki barmoq 34
+12-25 18:47:42.183  3331  3331 I SINOVOYIN: 84.90 [dunyo] to'p tushdi x=-404
+12-25 18:47:42.186  3331  3331 I SINOVOYIN: HISOB podacha 1/10 zarba 0/0 blok 1/1 ikki barmoq 34
+12-25 18:47:50.992  3331  3331 I SINOVOYIN: kadr 1800 vaqt 94 o'lcham 1920x864

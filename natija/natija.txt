@@ -18,11 +18,11 @@ Override size: 864x1920
     init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=864x1920 340dpi cur=864x1920 app=864x1920 rng=864x813-1920x1869
 === 02 barmoq x
 
-joystik 1s  => yuborildi 13, bekor 0
-tugma 1s  => yuborildi 14, bekor 0
-joystik + 3 bosish  => yuborildi 18, bekor 0
-joystik burilish  => yuborildi 14, bekor 0
-tugma ushlab joystik  => yuborildi 13, bekor 0
+joystik 1s  => yuborildi 14, bekor 0
+tugma 1s  => yuborildi 11, bekor 0
+joystik + 3 bosish  => yuborildi 16, bekor 0
+joystik burilish  => yuborildi 16, bekor 0
+tugma ushlab joystik  => yuborildi 11, bekor 0
 TAMOM
 === 03 oyin boshla
 boshla: 
@@ -41,69 +41,69 @@ oynayapti=true men=true joriy=uz.zaveron.yodla
 TAMOM
 === 07 oyin holat
 oynayapti=false men=true joriy=uz.zaveron.yodla
-2 daqiqa: 12 podacha, 12 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 105 ms, kechikish 127 ms, uzilish 0.
+2 daqiqa: 11 podacha, 11 zarba, 2 blok, 0 qabul. Sekundiga 8 kadr, ko'rish 93 ms, kechikish 111/336 ms, uzilish 0.
 TAMOM
 === 08 oyin toxta
-2 daqiqa: 12 podacha, 12 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 105 ms, kechikish 127 ms, uzilish 0.
-2 daqiqa: 12 podacha, 12 zarba, 0 blok, 0 qabul. Sekundiga 11 kadr, ko'rish 105 ms, kechikish 127 ms, uzilish 0.
-2.03 podacha
-3.23 bizda 1-teginish
-3.33 podachaga sakrash
-3.94 kuchlanish
-4.38 zarba
-7.33 podacha
-8.77 podachaga sakrash
-8.78 bizda 1-teginish
-9.11 bizda 2-teginish
-9.36 kuchlanish
-9.70 zarba
-12.56 podacha
-13.88 bizda 1-teginish
-13.94 podachaga sakrash
-14.51 kuchlanish
-15.07 zarba
-18.01 podacha
-19.36 bizda 1-teginish
-19.36 podachaga sakrash
-19.96 kuchlanish
-20.38 zarba
-23.33 podacha
-24.69 bizda 1-teginish
-24.82 podachaga sakrash
-25.44 kuchlanish
-25.85 zarba
-28.71 podacha
-30.11 bizda 1-teginish
-30.11 podachaga sakrash
-30.44 bizda 1-teginish
-30.67 kuchlanish
-31.13 zarba
-34.01 podacha
-35.34 podachaga sakrash
-35.43 bizda 1-teginish
-35.88 kuchlanish
-36.37 zarba
-39.23 podacha
-40.43 bizda 1-teginish
-40.52 podachaga sakrash
-41.06 kuchlanish
-41.70 zarba
-44.41 podacha
-45.76 bizda 1-teginish
-45.76 podachaga sakrash
-46.31 kuchlanish
-46.86 zarba
-49.71 podacha
-51.21 bizda 1-teginish
-51.21 podachaga sakrash
-51.87 kuchlanish
-52.37 zarba (vaqt bo'yicha)
-55.08 podacha
-56.44 bizda 1-teginish
-56.44 podachaga sakrash
-57.01 kuchlanish
-57.74 zarba
-60.27 podacha
-12-25 18:37:59.691  3737  3737 I SINOVOYIN: HISOB podacha 0/13 zarba 0/0 blok 0/0 ikki barmoq 38
-12-25 18:37:55.608  3737  3737 I SINOVOYIN: kadr 1800 vaqt 80 o'lcham 1920x864
-12-25 18:38:07.372  3737  3737 I SINOVOYIN: kadr 2100 vaqt 92 o'lcham 1920x864
+2 daqiqa: 11 podacha, 11 zarba, 2 blok, 0 qabul. Sekundiga 8 kadr, ko'rish 93 ms, kechikish 111/336 ms, uzilish 0.
+2 daqiqa: 11 podacha, 11 zarba, 2 blok, 0 qabul. Sekundiga 8 kadr, ko'rish 93 ms, kechikish 111/336 ms, uzilish 0.
+2.13 podacha
+3.43 podachaga sakrash
+4.05 kuchlanish
+4.65 zarba (vaqt bo'yicha)
+7.84 podacha
+9.13 podachaga sakrash
+9.26 bizda 1-teginish
+9.61 kuchlanish
+10.23 zarba (vaqt bo'yicha)
+13.45 podacha
+14.66 podachaga sakrash
+14.97 bizda 1-teginish
+15.18 kuchlanish
+15.27 bizda 2-teginish
+15.73 zarba (vaqt bo'yicha)
+19.02 podacha
+20.63 podachaga sakrash
+21.20 kuchlanish
+21.67 zarba (vaqt bo'yicha)
+25.23 podacha
+26.50 podachaga sakrash
+27.09 kuchlanish
+27.72 zarba (vaqt bo'yicha)
+30.88 podacha
+32.25 podachaga sakrash
+32.35 bizda 1-teginish
+32.76 kuchlanish
+33.25 zarba
+36.28 podacha
+37.62 podachaga sakrash
+38.23 kuchlanish
+38.80 zarba (vaqt bo'yicha)
+41.73 podacha
+43.08 podachaga sakrash
+43.60 kuchlanish
+44.30 zarba
+47.25 podacha
+48.52 podachaga sakrash
+48.69 bizda 1-teginish
+48.95 bizda 2-teginish
+49.08 kuchlanish
+49.46 zarba
+50.84 ularda 1-teginish
+51.56 blokka tayyor
+51.68 blok
+51.80 ularda 2-teginish
+52.31 blokka tayyor
+52.54 blok
+55.91 podacha
+57.35 bizda 1-teginish
+57.35 podachaga sakrash
+57.80 bizda 1-teginish
+57.92 kuchlanish
+58.46 zarba
+61.35 podacha
+62.66 podachaga sakrash
+63.24 kuchlanish
+63.80 zarba (vaqt bo'yicha)
+12-25 18:47:42.186  3331  3331 I SINOVOYIN: HISOB podacha 1/10 zarba 0/0 blok 1/1 ikki barmoq 34
+12-25 18:47:39.069  3331  3331 I SINOVOYIN: kadr 1500 vaqt 81 o'lcham 1920x864
+12-25 18:47:50.992  3331  3331 I SINOVOYIN: kadr 1800 vaqt 94 o'lcham 1920x864

@@ -1,11 +1,15 @@
-12-25 18:36:38.823   518   518 W AccessibilityManagerService:  wait for adding window timeout: 18
-12-25 18:36:38.823   518   518 I PackageWatchdog: Syncing health check requests for packages: {}
-12-25 18:36:38.823   518   518 D ExplicitHealthCheckController: Getting health check supported packages
+12-25 18:46:19.251   519   519 W AccessibilityManagerService:  wait for adding window timeout: 19
+12-25 18:46:19.256   519   610 I RoleService: Granting default roles...
+12-25 18:46:19.256  1097  1097 D b/254119092: TaskbarManager#mComponentCallbacks.onConfigurationChanged: {1.0 310mcc260mnc [en_US] ldltr sw407dp w904dp h383dp 340dpi nrml long land finger qwerty/v/v -
 --
-12-25 18:36:54.761   518  2474 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-25 18:36:54.766   518   537 I ServiceWatcher: [fused] connected to {com.google.android.gms/com.google.android.location.fused.FusedLocationService}
-12-25 18:36:54.766   518  2185 I LocationManagerService: fused provider loaded extra attribution tags: [activity_recognition_provider, awareness_provider, current_semantic_location, fused_location_pro
+12-25 18:46:19.559   519   519 W AccessibilityManagerService:  wait for adding window timeout: 20
+12-25 18:46:19.563   519   821 W Looper  : Slow dispatch took 164ms android.perm h=android.os.Handler c=<recycled PooledLambda@c576493> m=0
+12-25 18:46:19.565  1546  1613 W putmethod.latin: Long monitor contention with owner Light-P0-1 (1612) at android.content.res.XmlBlock android.content.res.AssetManager.openXmlBlockAsset(int, java.lang
 --
-12-25 18:38:15.265  3737  4798 V MediaProjection: Dispatch stop to 1 callbacks.
-12-25 18:38:15.268  3737  3737 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6881823
-12-25 18:38:15.269   518   912 D CoreBackPreview: Window{b0a08e4 u0 uz.zaveron.yodla}: Setting back callback null
+12-25 18:46:35.626   519  2606 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-25 18:46:35.640   519   532 D CoreBackPreview: Window{517f716 u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvok
+12-25 18:46:35.663  3254  3396 D TrafficStats: tagSocket(123) with statsTag=0x1809, statsUid=-1
+--
+12-25 18:47:58.463  3331  3395 V MediaProjection: Dispatch stop to 1 callbacks.
+12-25 18:47:58.470   519  2682 I InputManager: Not applying additional properties for display 2 because the pointer is currently targeting display 0.
+12-25 18:47:58.473  3331  3331 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@815cdab
