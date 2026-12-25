@@ -6,16 +6,32 @@ permissions:
   contents: write
   actions: read
 jobs:
-  orgat:
+  yarat:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { s: [0,1,2,3,4,5,6,7,8,9] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q edge-tts && timeout 300 python3 hey/yarat.py ${{ matrix.s }} 10 kop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'qo${{ matrix.s }}', path: kl, retention-days: 3 }
+  orgat:
+    needs: yarat
+    if: always()
+    strategy: { fail-fast: false, matrix: { rejim: [sinov, yakuniy] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/download-artifact@v4
         with: { path: kl, run-id: 51760158697, github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v4
+        with: { path: kl }
       - name: Orgatish
+        env: { REJIM: '${{ matrix.rejim }}' }
         run: |
           (sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true) &
           pip install -q numpy onnxruntime onnx && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
@@ -24,10 +40,10 @@ jobs:
           curl -sSfL -o val.npy https://huggingface.co/datasets/davidscripka/openwakeword_features/resolve/main/validation_set_features.npy &
           curl -sSL -o uzun.mp3 https://raw.githubusercontent.com/${{ github.repository }}/yodla/app/ovozlar.mp3 &
           wait; ls -la *.onnx val.npy uzun.mp3; mkdir -p natija; sha256sum mel.onnx emb.onnx > natija/oww.txt; ls -la *.onnx >> natija/oww.txt
-          python3 hey/orgat.py 2>&1 | tee natija/orgat.txt
+          python3 hey/orgat.py 2>&1 | tee natija/orgat_$REJIM.txt
       - name: Saqlash
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898325+github-actions[bot]@users.noreply.github.com"
-          git add natija && git commit -qm "natija [skip ci]" && git pull -q --rebase && git push
+          git add natija && git commit -qm "natija [skip ci]"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 2; done

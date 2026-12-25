@@ -7,6 +7,8 @@ LAT={'uz':['Hey Key','Hey, Key!','Hey Key?'],'tr':['Hey Key','Hey, Key!'],'az':[
 YAQIN=["Hey, kel!","Kel, ketdik.","Keyin kelaman.","Hey, kim bor?","Okey, tushundim.","Okey.","Hey, qayerdasan?","Kechir, eshitmadim.","Kecha keldim.","Hey, qiz!","Kel, keyingisini ko'ramiz.","Heykal oldida turibman.","Hech kim yo'q.","Hey, kechikyapsan!","He, keldingmi?","Ha, keyin.","Hay, keling endi.","Hey, bola!","Hey, do'stim, qalaysan?","Key, mayli.","Kim keldi?","Kelgin bu yoqqa.","Hey, ke!","Ke, o'ynaymiz.","Xey, qara!","Hey, telefoning jiringlayapti."]
 ODDIY=["Bugun ishda juda charchadim, uyga borib dam olaman.","Ob-havo yaxshi, kechqurun futbol o'ynaymiz.","Telefonni ber, bitta qo'ng'iroq qilaman.","Onam osh qilyapti, tezroq kelinglar deyapti.","Ertaga soat to'qqizda uchrashamiz.","Bu qo'shiq menga juda yoqadi, balandroq qil.","Kutib tur, hozir chiqaman.","Necha pul bo'ldi? Qimmat ekan.","Dars qilishim kerak, imtihon yaqin.","Yuklarni omborga tashib bo'ldikmi?","Avtobus kech qoldi, piyoda ketdim.","Koreyaga borsam, albatta Seulni aylanaman.","Kinoni ko'rdingmi? Oxiri juda zo'r tugadi.","Choy damlab qo'ydim, ichasanmi?","Yo'q, men bunday deganim yo'q.","Ukam maktabdan keldi, qorni och.","O'yinda yana yutqazdim, internet sekin.","Rahmat, juda katta yordam berding.","Hammasi joyida, xavotir olma.","Mashinani qayerga qo'yding?","Kech bo'ldi, uxlash kerak.","Ikki kilo olma va bitta non oling.","Eshikni yop, sovuq kiryapti.","U kelmasa ham mayli, o'zimiz ketamiz.","Akam yangi telefon sotib oldi."]
 INGL=["Okay, let's go.","Hey, can you help me?","Hey guys, welcome back.","The key is on the table.","Hey, OK, I get it.","Say it again, okay?","They came late today.","Hey Kate, how are you?","Hey, Kevin!","Hey Siri.","Okay Google.","He came home.","Hey kid, stop.","A cake, please.","Hey, take care."]
+KOP=YAQIN+["Hey","Hey!","Key","Kei","Kel","Keyin","Okey, okey.","Ha, key.","Hey, hey!","Hay-hay!","Hey sen!","Hey, kecha qayerda eding?","Hey, kelyapsanmi?","He, key!","Xey, keling!","Hey, ketdik.","Nega kelmading?","Mayli, keyin gaplashamiz.","Qani, kel bu yoqqa.","Bekor ketdik-ey.","E, qo'y-ey.","Ey, Karim!","Hey, Kamol!","Hey, Kamila!","Hey, qani?","Ey, xudo.","Hoy, kim u?","Shey, haligi.","Hech gap emas.","Olti, yetti, sakkiz.","Kecha kech keldi, keyin ketdi.","Hey, Kerim aka!","Voy, sekin!","Hey, sekinroq.","Hey, qo'y endi."]
+NV2=['uz-UZ-MadinaNeural','uz-UZ-SardorNeural','tr-TR-AhmetNeural','tr-TR-EmelNeural','az-AZ-BabekNeural','az-AZ-BanuNeural','id-ID-ArdiNeural','id-ID-GadisNeural','es-ES-AlvaroNeural','es-MX-DaliaNeural','it-IT-DiegoNeural','it-IT-ElsaNeural','pl-PL-MarekNeural','pl-PL-ZofiaNeural','fi-FI-HarriNeural','fi-FI-NooraNeural','hr-HR-SreckoNeural','ro-RO-AlinaNeural','et-EE-KertNeural','sq-AL-IlirNeural','ms-MY-OsmanNeural','en-US-AndrewMultilingualNeural','en-US-AvaMultilingualNeural','de-DE-FlorianMultilingualNeural']
 async def main():
     os.makedirs('kl',exist_ok=True)
     V=sorted(v['ShortName'] for v in await edge_tts.list_voices())
@@ -24,7 +26,10 @@ async def main():
             for m in ODDIY: ish.append(('n',v,m,r.randrange(-10,25),0))
     for v in ['en-US-AndrewNeural','en-US-AvaNeural','en-GB-RyanNeural','en-IN-NeerjaNeural']:
         for m in INGL: ish.append(('n',v,m,r.randrange(-15,25),0))
-    ish=[(i,x) for i,x in enumerate(ish) if i%N==S]
+    if len(sys.argv)>3:
+        ish=[('n',v,m,r.randrange(-20,35),r.randrange(-20,20)) for v in NV2 for m in KOP for _ in range(2 if v[:2]=='uz' else 1)]+[('n',v,m,r.randrange(-15,30),0) for v in NV2[2:6]+['kk-KZ-DauletNeural'] for m in ODDIY]
+        ish=[('n',)+x[1:] for x in ish]
+    ish=[(i+(50000 if len(sys.argv)>3 else 0),x) for i,x in enumerate(ish) if i%N==S]
     sem=asyncio.Semaphore(5); yoq=0; info={}
     async def bir(i,x):
         nonlocal yoq
