@@ -141,6 +141,11 @@ function rexVaqt(h, usul) {
   return (t ? `<span class="muted small">${t}</span>` : "") + (h.jonliXato && h.jonli !== false ? `<details class="rexd"><summary>⚠ Jonli suhbat ulanmadi, sekin yo'l ishlayapti</summary><span class="muted small" style="white-space:pre-wrap">${esc(h.jonliXato)}</span></details>` : "");
 }
 
+function rexVaqtMatn(at) {
+  const d = new Date(at), k = (x) => x.toDateString(), t = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  return (k(d) === k(new Date()) ? "bugun" : k(d) === k(new Date(Date.now() + 864e5)) ? "ertaga" : d.getDate() + "." + String(d.getMonth() + 1).padStart(2, "0")) + " " + t;
+}
+
 // Kei ekranni ko'rishi
 function rexEkranCard(h, tg, r) {
   if (h.ekranHolat === undefined) return "";
@@ -185,7 +190,11 @@ function rexView() {
       ${h.kalit && !h.yoniq ? `<button class="btn main" id="rexon" type="button">${ism}ni yoqish</button>` : ""}
       ${h.kalit ? ruxCard : ""}
       ${h.kalit ? `<section class="card"><div class="rexchat" id="rexchat">${rexChat(h)}</div>
-        <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button" aria-label="Yuborish">➤</button><button class="btn main rexsq" id="rexg" type="button" aria-label="Gapirish">🎙</button></div></section>` : ""}
+        <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button" aria-label="Yuborish">➤</button><button class="btn main rexsq" id="rexg" type="button" aria-label="Gapirish">🎙</button></div>
+        ${jon && h.sozlar ? `<button class="btn ghost" id="rexin" type="button">🇬🇧 Inglizcha gaplashamiz</button>` : ""}</section>` : ""}
+      ${(h.eslatmalar || []).length ? `<details class="card"><summary><b>⏰ Eslatmalar (${h.eslatmalar.length})</b></summary>${h.eslatmalar.map((x, i) => `<div class="rexfakt"><span><small class="muted">${x.har ? "har kuni, " : ""}${esc(rexVaqtMatn(x.at))}</small><br>${esc(x.t)}</span><button class="yg" data-ro="eslatmalar:${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
+      ${(h.sozlar || []).length ? `<details class="card"><summary><b>📚 Kei o'rgatgan so'zlar (${h.sozlar.length})</b></summary>${h.sozlar.map((x, i) => [x, i]).reverse().map(([x, i]) => `<div class="rexfakt"><span><b>${esc(x.en)}</b> — ${esc(x.uz)}${x.m ? `<br><small class="muted">${esc(x.m)}</small>` : ""}</span><button class="yg" data-ro="keiSoz:${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
+      ${(h.xatolar || []).length ? `<details class="card"><summary><b>✏️ Inglizcha xatolarim (${h.xatolar.length})</b></summary>${h.xatolar.map((x, i) => [x, i]).reverse().map(([x, i]) => `<div class="rexfakt"><span><s class="muted">${esc(x.x)}</s><br><b>${esc(x.t)}</b></span><button class="yg" data-ro="keiXato:${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
       ${(h.kundalik || []).length ? `<details class="card"><summary><b>📔 ${ism} kundaligi</b></summary>${h.kundalik.slice(-6).reverse().map((x) => `<div class="rexfakt"><span><small class="muted">${esc(x.d)}</small><br>${esc(x.t)}</span></div>`).join("")}</details>` : ""}
       ${(h.xotira || []).length ? `<details class="card"><summary><b>🧠 Sen haqingda bilganlari (${h.xotira.length})</b></summary>${h.xotira.map((x, i) => `<div class="rexfakt"><span>${esc(x)}</span><button class="yg" data-ru="${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
       <details class="card"><summary><b>❔ Qanday ishlatiladi</b></summary><span class="muted small">${jon ? "Ekrandagi qahramonni bir marta bos va gapir. U gapirayotganda bossang, jim bo'ladi. Jim turganda bossang, suhbat tugaydi." : "Qahramonni bos va gapir. Yana bossang, gaping tugaydi."} Uzoq bossang, shu sahifa ochiladi. Pastga tashlasang, yashirinadi.</span></details>
@@ -288,6 +297,8 @@ function rexView() {
   on("[data-ru2]", (e) => { const v = e.currentTarget.dataset.ru2; NATIVE.hamrohSozla(JSON.stringify({ uzXizmat: v })); if (v === "uz" && !rexUz().tayyor) NATIVE.uzOvozYukla(); rexView(); });
   if ($("rexgs")) $("rexgs").onclick = () => { if (!NATIVE.ovozSinov) return; lateToast("Ovoz kelyapti..."); NATIVE.ovozSinov(usul, h.jonliOvoz || ""); };
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
+  if ($("rexin")) $("rexin").onclick = () => { if (!h.mik) return NATIVE.hamrohRuxsat("mik"); if (!h.yoniq) return lateToast("Avval Kei'ni yoq"); NATIVE.hamrohIngliz(); lateToast("Hozir boshlaymiz..."); };
+  on("[data-ro]", (e) => { const [t, i] = e.currentTarget.dataset.ro.split(":"); NATIVE.hamrohOchir(t, +i); rexView(); });
   on("[data-ru]", (e) => { NATIVE.hamrohUnut(+e.currentTarget.dataset.ru); rexView(); });
   on("[data-rx]", (e) => {
     const k = e.currentTarget.dataset.rx;

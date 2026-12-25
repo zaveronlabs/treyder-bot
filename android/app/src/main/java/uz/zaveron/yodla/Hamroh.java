@@ -128,6 +128,7 @@ public class Hamroh extends Service {
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         oldinga();
         h.post(tikR);
+        Asbob.rejala(this);
         try {
             ekranR = new android.content.BroadcastReceiver() {
                 @Override public void onReceive(Context c, Intent i) {
@@ -151,6 +152,8 @@ public class Hamroh extends Service {
         else if ("yoz".equals(a)) { String m = i.getStringExtra("matn"); if (m != null && !m.trim().isEmpty()) yozdi(m.trim()); }
         else if ("pufak".equals(a)) { sp(this).edit().putBoolean("pufak", true).putBoolean("yashirin", false).apply(); pufakniYangila(); }
         else if ("toxtat".equals(a)) { sp(this).edit().putBoolean("yoniq", false).apply(); stopSelf(); }
+        else if ("ingliz".equals(a)) inglizBoshla();
+        else if ("eslat".equals(a)) eslat();
         else if ("sinov".equals(a)) ish.execute(this::ovozSinovi);
         return START_STICKY;
     }
@@ -503,6 +506,38 @@ public class Hamroh extends Service {
 
     // ---------- jonli suhbat (Gemini Live) ----------
     private volatile Jonli jonli;
+    volatile boolean inglizRejim = false;        // inglizcha suhbat darsi
+
+    private void inglizBoshla() {
+        Jonli jj = jonli; if (jj != null) jj.tugat(null);
+        if (holat == OYLAYAPTI) return;
+        if (!mikRuxsat()) { izohKorsat("Mikrofonga ruxsat kerak.", 5000); return; }
+        ovozniToxtat();
+        ish.execute(() -> {
+            inglizRejim = true;
+            if (!jonliBoshla("(Gojo inglizcha suhbat darsini boshladi. Greet him warmly in simple English in one short sentence and ask one interesting question.)")) {
+                inglizRejim = false;
+                holatQoy(TINCH);
+                izohKorsat("Jonli suhbat ulanmadi. Internetni tekshirib, qaytadan bos.", 6000);
+            }
+        });
+    }
+
+    // eslatma vaqti keldi: internetsiz ham ishlashi uchun tayyor gap o'qiladi
+    private void eslat() {
+        final String t = Asbob.kelganlar(this);
+        if (t.isEmpty()) return;
+        izohKorsat("⏰ " + t, 15000);
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        if (jonli != null || am != null && am.getMode() != AudioManager.MODE_NORMAL) return;      // gaplashayotganda faqat yozuv chiqadi
+        ish.execute(() -> {
+            List<String[]> q = new ArrayList<>();
+            q.add(new String[]{"uz", "Gojo, eslatib qo'yay: " + t + "."});
+            gapir(q);
+            holatQoy(TINCH);
+            fokusQaytar();
+        });
+    }
 
     void ogDaraja(double d) { ogQoy(d); }
     void jonliHolat(int x) { holatQoy(x); }
@@ -513,6 +548,7 @@ public class Hamroh extends Service {
     }
     void jonliTugadi(String sabab) {
         jonli = null;
+        inglizRejim = false;
         holatQoy(TINCH);
         fokusQaytar();
         if (sabab != null) izohKorsat(sabab, 5000);
@@ -533,7 +569,7 @@ public class Hamroh extends Service {
         holatQoy(OYLAYAPTI);
         izohKorsat("…", 0);
         fokusOl();
-        Jonli j = new Jonli(this);
+        Jonli j = new Jonli(this, inglizRejim);
         jonli = j;
         String tz = Aql.tizim(this, this, true);
         String gap = birinchiGap != null ? birinchiGap : Aql.chaqirdi(this);
@@ -661,6 +697,7 @@ public class Hamroh extends Service {
             izohKorsat(javob, 0);
             gapir(qism);
             izohKorsat(javob, 6000);
+            amallar(j.optJSONArray("amallar"));
         } catch (Aql.Xato e) {
             izohKorsat(e.getMessage(), 8000);
             hodisa("xato", e.getMessage());
@@ -670,6 +707,17 @@ public class Hamroh extends Service {
         }
         holatQoy(TINCH);
         fokusQaytar();
+    }
+
+    private void amallar(JSONArray a) {
+        for (int i = 0; a != null && i < Math.min(3, a.length()); i++) {
+            JSONObject x = a.optJSONObject(i);
+            if (x == null) continue;
+            JSONObject args;
+            try { args = new JSONObject(x.optString("args", "{}")); } catch (Exception e) { args = new JSONObject(); }
+            String n = Asbob.bajar(this, x.optString("nom"), args);
+            if (n.startsWith("xato")) izohKorsat("⚠ " + n.substring(5).trim(), 5000);
+        }
     }
 
     // ---------- ovoz chiqarish ----------
@@ -1035,6 +1083,11 @@ public class Hamroh extends Service {
                 if (!os.isEmpty()) s.append("OXIRGI SUHBATINGIZ (davomi sifatida gaplash, qaytarma):\n").append(os);
             }
             if (Ekran.yoniq(c)) s.append(Ekran.QOIDA);
+            s.append(Asbob.qoida(c));
+            if (jonli) {
+                s.append("INTERNET: yangilik, ob-havo, narx, sana, Seul, anime, k-pop kabi o'zgarib turadigan narsa so'ralsa, googleSearch bilan qidirib, topganingni 1-2 gapda ayt. Topolmasang, to'qib chiqarma.\n");
+                if (hm != null && hm.inglizRejim) s.append(Asbob.ingliz(c));
+            } else s.append("Amal bajarish kerak bo'lsa, amallar ro'yxatiga {nom: funksiya nomi, args: JSON matn} qo'sh; kerak bo'lmasa bo'sh qoldir. Bu yerda internetdan qidira olmaysan: yangi narsa so'ralsa, seni bosib ovozda so'rashini ayt.\n");
             s.append("HOZIRGI VAZIYAT:\n").append(vaziyat(hm, c));
             return s.toString();
         }
@@ -1205,6 +1258,9 @@ public class Hamroh extends Service {
                             .put("properties", new JSONObject().put("til", new JSONObject().put("type", "STRING"))
                                     .put("matn", new JSONObject().put("type", "STRING")))
                             .put("required", new JSONArray().put("til").put("matn"))))
+                    .put("amallar", new JSONObject().put("type", "ARRAY").put("items", new JSONObject().put("type", "OBJECT")
+                            .put("properties", new JSONObject().put("nom", new JSONObject().put("type", "STRING")).put("args", new JSONObject().put("type", "STRING")))
+                            .put("required", new JSONArray().put("nom").put("args"))))
                     .put("esla", new JSONObject().put("type", "STRING")))
                     .put("required", new JSONArray().put("qismlar"));
             JSONObject tana = new JSONObject()
@@ -1232,6 +1288,9 @@ public class Hamroh extends Service {
                             .put("properties", new JSONObject().put("til", new JSONObject().put("type", "string"))
                                     .put("matn", new JSONObject().put("type", "string")))
                             .put("required", new JSONArray().put("til").put("matn"))))
+                    .put("amallar", new JSONObject().put("type", "array").put("items", new JSONObject().put("type", "object")
+                            .put("properties", new JSONObject().put("nom", new JSONObject().put("type", "string")).put("args", new JSONObject().put("type", "string")))
+                            .put("required", new JSONArray().put("nom").put("args"))))
                     .put("esla", new JSONObject().put("type", "string")))
                     .put("required", new JSONArray().put("qismlar"));
             JSONObject ia = new JSONObject()

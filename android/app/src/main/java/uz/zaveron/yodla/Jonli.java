@@ -28,7 +28,7 @@ import okio.ByteString;
 final class Jonli {
     static final String[] MODELLAR = {"gemini-3.8-live", "gemini-3.1-flash-live-preview", "gemini-2.5-flash-native-audio-preview-12-2025"};
     static final String URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
-    static final int[] SHAKLLAR = {0, 3, 1, 2};  // sozlama shakllari: 0 = to'liq, 3 = gap tugashini sezish sozlamasisiz, qolganlari eski modellar uchun
+    static final int[] SHAKLLAR = {4, 5, 0, 3, 1, 2};  // sozlama shakllari: 4 = internet va amallar bilan, 5 = faqat amallar, 0 = to'liq, 3 = gap tugashini sezish sozlamasisiz, qolganlari eski modellar uchun
     static final int SUKUT_MS = 25000;          // shuncha jimlikdan keyin suhbat o'zi yopiladi
     static final long MAKS_MS = 9 * 60000L;    // bitta suhbat eng ko'pi
 
@@ -62,7 +62,7 @@ final class Jonli {
     private final StringBuilder jumla = new StringBuilder();
     private final java.util.List<byte[]> gBuf = new java.util.ArrayList<>();
 
-    Jonli(Hamroh hm) { this.hm = hm; }
+    Jonli(Hamroh hm, boolean ingliz) { this.hm = hm; this.ingliz = ingliz; }
 
     // ulanadi (ishchi oqimda chaqiriladi). true = suhbat boshlandi
     boolean boshla(String ovoz, String tizim, String birinchiGap) {
@@ -77,18 +77,26 @@ final class Jonli {
         UzOvoz.isit(hm);
         ekran = Ekran.yoniq(hm);
         StringBuilder xatolar = new StringBuilder();
+        // yangi imkoniyatlar (internet, amallar) qo'shilgach, eski shakl bir marta qayta tanlanadi
+        if (p.getInt("jonliV", 0) < 2) ss = -1;
+        boolean qidiruvYoq = System.currentTimeMillis() - p.getLong("qidiruvYoq", 0) < 12 * 3600000L;   // internetdan qidirish limiti tugagan
+        if (qidiruvYoq && ss == 4) ss = 5;
         // avval oldin ishlagani, keyin qolganlari
         java.util.List<Object[]> urin = new java.util.ArrayList<>();
+        java.util.LinkedHashSet<String> modellar = new java.util.LinkedHashSet<>();
+        if (!tanlov.isEmpty()) modellar.add(tanlov);
+        if (!sm.isEmpty()) modellar.add(sm);
+        modellar.addAll(java.util.Arrays.asList(MODELLAR));
         if (!sm.isEmpty() && ss >= 0) urin.add(new Object[]{sm, ss});
-        if (!tanlov.isEmpty()) for (int s : SHAKLLAR) if (s != ss) urin.add(new Object[]{tanlov, s});
-        for (String m : MODELLAR) for (int s : SHAKLLAR) if (!(m.equals(sm) && s == ss) && !m.equals(tanlov)) urin.add(new Object[]{m, s});
+        for (String m : modellar) for (int s : SHAKLLAR) if (!(m.equals(sm) && s == ss) && !(qidiruvYoq && s == 4)) urin.add(new Object[]{m, s});
         String oxirgiModel = null;
         for (Object[] u : urin) {
             String m = (String) u[0]; int s = (Integer) u[1];
             if (m.equals(oxirgiModel) && xato.contains("model")) continue;   // bu model umuman yo'q
             String r = ulan(kalit, m, s, ovoz, tizim);
             if (r == null) {
-                p.edit().putString("jonliModel", m).putInt("jonliShakl", s).putString("jonliXato", "").apply();
+                p.edit().putString("jonliModel", m).putInt("jonliShakl", qidiruvYoq && s == 5 ? 4 : s).putInt("jonliV", 2).putString("jonliXato", "").apply();
+                shakl = s;
                 ishgaTushir(birinchiGap);
                 return true;
             }
@@ -97,20 +105,26 @@ final class Jonli {
             xatolar.append("• jonli ").append(m).append('/').append(s).append(": ").append(r).append('\n');
             String k = r.toLowerCase(Locale.ROOT);
             if (k.contains("api key") || k.contains("api_key") || k.contains("permission") || k.contains("prepay") || k.contains("billing") || k.contains("unauth")) break;
-            if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
+            if ((s == 4 || s == 5) && !k.contains("not found")) xato = "";       // model asbobni bilmasa, asbobsiz sinaladi
+            else if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
         }
         p.edit().putString("xato", xatolar.toString().trim()).putString("jonliXato", xatolar.toString().trim()).apply();
         yop();
         return false;
     }
 
-    private JSONObject setup(String m, int shakl, String ovoz, String tizim) throws Exception {
+    private volatile int shakl = 0;
+    private final boolean ingliz;                // inglizcha suhbat darsi: o'ylashga ko'proq vaqt
+    private volatile long yakun = 0;             // ilova yoki musiqa ochildi: gapi tugagach suhbat yopiladi
+
+    private JSONObject setup(String m, int shakl0, String ovoz, String tizim) throws Exception {
+        final int shakl = shakl0 == 4 || shakl0 == 5 ? 0 : shakl0;
         JSONObject sp = new JSONObject().put("voiceConfig", new JSONObject().put("prebuiltVoiceConfig", new JSONObject().put("voiceName", ovoz)));
         JSONObject si = new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", tizim)));
         JSONObject s = new JSONObject().put("model", "models/" + m).put("systemInstruction", si);
         // gap tugaganini tezroq bilsin (odatdagisi ~0.8 soniya kutadi)
         if (shakl == 0 || shakl == 1) s.put("realtimeInputConfig", new JSONObject().put("automaticActivityDetection", new JSONObject()
-                .put("endOfSpeechSensitivity", "END_SENSITIVITY_HIGH").put("prefixPaddingMs", 200).put("silenceDurationMs", 550)));
+                .put("endOfSpeechSensitivity", "END_SENSITIVITY_HIGH").put("prefixPaddingMs", 200).put("silenceDurationMs", ingliz ? 1100 : 550)));
         // rasmli suhbat xotirani tez to'ldiradi: eskisi siqib boriladi, suhbat uzilib qolmasin
         if (ekran && (shakl == 0 || shakl == 1)) s.put("contextWindowCompression", new JSONObject().put("slidingWindow", new JSONObject()));
         if (shakl == 0 || shakl == 3) {
@@ -123,6 +137,11 @@ final class Jonli {
             s.put("inputAudioTranscription", new JSONObject()).put("outputAudioTranscription", new JSONObject());
         } else {
             s.put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")));
+        }
+        if (shakl0 == 4 || shakl0 == 5) {
+            JSONArray t = new JSONArray();
+            if (shakl0 == 4) t.put(new JSONObject().put("googleSearch", new JSONObject()));
+            s.put("tools", t.put(new JSONObject().put("functionDeclarations", Asbob.elonlar())));
         }
         return new JSONObject().put("setup", s);
     }
@@ -143,6 +162,8 @@ final class Jonli {
                     natija[0] = kod + " " + (sabab == null ? "" : sabab);
                     w.close(1000, null);
                     l.countDown();
+                    if (tayyor[0] && Jonli.this.shakl == 4 && natija[0].toLowerCase(Locale.ROOT).matches("(?s).*(quota|exhaust|grounding|search).*"))
+                        Hamroh.sp(hm).edit().putLong("qidiruvYoq", System.currentTimeMillis()).apply();
                     if (tayyor[0]) tugat(kod == 1000 ? null : "Suhbat uzildi: " + natija[0]);
                 }
                 @Override public void onFailure(WebSocket w, Throwable e, Response res) {
@@ -165,6 +186,8 @@ final class Jonli {
             if (j.has("setupComplete")) { tayyor[0] = true; l.countDown(); return; }
             if (j.has("error")) { natija[0] = j.optJSONObject("error") != null ? j.getJSONObject("error").optString("message") : j.optString("error"); l.countDown(); return; }
             if (j.has("goAway")) { tugat(null); return; }
+            JSONObject tc = j.optJSONObject("toolCall");
+            if (tc != null) { asboblar(tc.optJSONArray("functionCalls")); return; }
             JSONObject sc = j.optJSONObject("serverContent");
             if (sc == null) return;
             JSONObject it = sc.optJSONObject("inputTranscription");
@@ -217,6 +240,26 @@ final class Jonli {
                 }
             }
         } catch (Exception e) { }
+    }
+
+    // model so'ragan amallar: bajarib, natijasini qaytaramiz (u shu javobni kutib turadi)
+    private void asboblar(final JSONArray f) {
+        if (f == null || f.length() == 0) return;
+        oxirgiFaol = System.currentTimeMillis();
+        new Thread(() -> {
+            try {
+                JSONArray o = new JSONArray();
+                for (int i = 0; i < f.length(); i++) {
+                    JSONObject x = f.getJSONObject(i);
+                    String nom = x.optString("name"), n = Asbob.bajar(hm, nom, x.optJSONObject("args"));
+                    if (Asbob.oynaOchadi(nom) && !n.startsWith("xato")) yakun = System.currentTimeMillis();
+                    o.put(new JSONObject().put("id", x.optString("id")).put("name", nom).put("response", new JSONObject().put("result", n)));
+                }
+                WebSocket w = ws;
+                if (w != null) w.send(new JSONObject().put("toolResponse", new JSONObject().put("functionResponses", o)).toString());
+                oxirgiFaol = System.currentTimeMillis();
+            } catch (Exception e) { }
+        }, "kei-asbob").start();
     }
 
     // "<noise>", "[laughter]" kabi belgilar yozuvga tushmasin
@@ -421,10 +464,12 @@ final class Jonli {
                     modelGapir = false;
                     hm.ogDaraja(0);
                     oxirgiFaol = System.currentTimeMillis();
+                    if (yakun > 0) { tugat(null); break; }
                     hm.jonliHolat(Hamroh.TINGLAYAPTI);
                 }
                 long now = System.currentTimeMillis();
-                if (!modelGapir && now - oxirgiFaol > SUKUT_MS) { tugat(null); break; }
+                if (yakun > 0 && !modelGapir && now - yakun > 7000) { tugat(null); break; }
+                if (!modelGapir && now - oxirgiFaol > (ingliz ? 50000 : SUKUT_MS)) { tugat(null); break; }
                 if (now - boshi > MAKS_MS && !modelGapir) { tugat(null); break; }
             } catch (InterruptedException e) { break; }
         }
