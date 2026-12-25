@@ -5,31 +5,38 @@ on:
 permissions:
   contents: write
 jobs:
-  r:
+  yarat:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    strategy:
-      fail-fast: false
-      matrix: { toplam: ['kay', 'kay+k', 'hammasi'] }
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { s: [0,1,2,3,4,5] } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - name: Hey Kei sinovi
+      - run: pip install -q edge-tts && timeout 420 python3 hey/yarat.py ${{ matrix.s }} 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'kl${{ matrix.s }}', path: kl, retention-days: 3 }
+  orgat:
+    needs: yarat
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: kl }
+      - name: Orgatish
         run: |
-          pip install -q sherpa-onnx edge-tts numpy sentencepiece pypinyin click
-          (sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true)
-          mkdir -p m && curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01.tar.bz2 | tar xj -C m
-          curl -sSL -o uzun.mp3 https://raw.githubusercontent.com/${{ github.repository }}/yodla/app/ovozlar.mp3 || true
-          gh api repos/k2-fsa/sherpa-onnx/releases/latest --jq '.tag_name, (.assets[]|select(.name|test("aar$"))|"\(.name) \(.size) \(.digest)")' > natija/aar.txt; curl -s -m 15 'https://api.open-meteo.com/v1/forecast?latitude=41.31&longitude=69.28&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FTashkent&forecast_days=1' >> natija/aar.txt; echo >> natija/aar.txt
-          sha256sum m/*/* | tee -a natija/aar.txt
-          python3 hey/sinov.py 2>&1 | tee 'natija/hey_${{ matrix.toplam }}.txt'
-        env: { GH_TOKEN: '${{ github.token }}', TOPLAM: '${{ matrix.toplam }}' }
+          (sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || true) &
+          pip install -q numpy onnxruntime onnx && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          B=https://github.com/dscripka/openWakeWord/releases/download/v0.5.1
+          curl -sSfL -o mel.onnx $B/melspectrogram.onnx & curl -sSfL -o emb.onnx $B/embedding_model.onnx &
+          curl -sSfL -o val.npy https://huggingface.co/datasets/davidscripka/openwakeword_features/resolve/main/validation_set_features.npy &
+          curl -sSL -o uzun.mp3 https://raw.githubusercontent.com/${{ github.repository }}/yodla/app/ovozlar.mp3 &
+          wait; ls -la *.onnx val.npy uzun.mp3; mkdir -p natija; sha256sum mel.onnx emb.onnx > natija/oww.txt; ls -la *.onnx >> natija/oww.txt
+          python3 hey/orgat.py 2>&1 | tee natija/orgat.txt
       - name: Saqlash
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898325+github-actions[bot]@users.noreply.github.com"
-          rm -f natija/aar_*; mv natija/aar.txt "natija/aar_$TOPLAM.txt"; git add natija/hey_* natija/aar_*; git commit -qm "natija [skip ci]"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 2; done
-        env: { TOPLAM: '${{ matrix.toplam }}' }
+          git add natija && git commit -qm "natija [skip ci]" && git pull -q --rebase && git push
