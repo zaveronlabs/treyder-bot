@@ -1,0 +1,13 @@
+nightly
+{"latitude":41.300526,"longitude":69.34003,"generationtime_ms":0.34415721893310547,"utc_offset_seconds":18000,"timezone":"Asia/Tashkent","timezone_abbreviation":"GMT+5","elevation":449.0,"current_units":{"time":"iso8601","interval":"seconds","temperature_2m":"°C","weather_code":"wmo code"},"current":{"time":"2026-12-25T13:45","interval":900,"temperature_2m":-1.1,"weather_code":0},"daily_units":{"time":"iso8601","temperature_2m_max":"°C","temperature_2m_min":"°C","precipitation_probability_max":"%","weather_code":"wmo code"},"daily":{"time":["2026-12-25"],"temperature_2m_max":[-1.0],"temperature_2m_min":[-10.2],"precipitation_probability_max":[0],"weather_code":[3]}}
+74e42d37d63acd2366b042151d576fcc0c4917a41de339414a37f1e79f4e80e2  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/README.md
+c8a2a0129c4ab8e463164c142f82d25649661b122c8cd0b7aab5c9e80b90ad24  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/bpe.model
+e40ff43297abe815e8898494c17e71bba2152d9d40fa3eb803f75d0f7533329a  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx
+f61ebd3eed3773a44d088d53dfae92dbb6aec4839f4dcaee2d402414741663a3  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.onnx
+1e721676515bcd42a186979733981213c66c80db680e1cc582dfedf3be76e678  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx
+063fbc1aeae8a9b574607a331a00e60371846ef9eaa3c1d9ea48176665dfc693  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.onnx
+eae9da0c7e1e6c6a3f4cc42d167899c388f6c6701b94cb96320e4f55df79624c  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx
+0d7a37e749d8055223029318d6ffae82db1dae2d315d0892a68ba5dad17c1d2d  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.onnx
+b1740c4925d7c83337de2cffa04e8d35450fab2af8f583e65c54aad6257c4bd6  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/keywords.txt
+f8d067c3c84bcf9240988b17bd28ce7a21e86f5ad9c01a4f1d6e052f9c38053d  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/keywords_raw.txt
+fd2ded4050a55d2b1578870ba8697d02371980217806b7558bd0a5cc60f3ba53  m/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/tokens.txt
