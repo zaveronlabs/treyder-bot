@@ -1,0 +1,22 @@
+name: Kim gapiryapti
+on:
+  push:
+    branches: [ovoz-sinov]
+    paths: ['kim/**', '.github/workflows/kim.yml']
+permissions: { contents: write, actions: read }
+jobs:
+  olch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: kl, run-id: 51760158697, github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v4
+        with: { path: kl, run-id: 51762743474, github-token: '${{ github.token }}' }
+      - run: |
+          (which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)) >/dev/null 2>&1
+          pip install -q numpy onnxruntime && timeout 600 python3 kim/olch.py kl 2>&1 | tail -40
+      - run: |
+          git config user.name sinov; git config user.email sinov@users.noreply.github.com
+          git add natija && git commit -q -m "natija [skip ci]" && git pull -q --rebase && git push -q
