@@ -10,6 +10,7 @@ public class SinovR extends BroadcastReceiver {
             String r;
             try {
                 if ("gap".equals(nom)) { Boshqar.eshitdim(a); r = "ok"; }
+                else if ("oyin".equals(nom)) { Oyinchi.sinovPaket = c.getPackageName(); r = a.equals("holat") ? "oynayapti=" + Oyinchi.oynayapti + " men=" + (Oyinchi.men != null) + " joriy=" + Qulf.joriyIlova + "\n" + Oyinchi.hisobot : a.equals("toxta") ? "" : "boshla: " + Oyinchi.boshla(c); if (a.equals("toxta")) { Oyinchi.toxta(true); Thread.sleep(1500); r = Oyinchi.hisobot + "\n" + new String(java.nio.file.Files.readAllBytes(new java.io.File(c.getFilesDir(), "oyin.txt").toPath())); } }
                 else if ("yangi".equals(nom)) { Boshqar.yangiSuhbat(); r = "ok"; }
                 else if ("elon".equals(nom)) { org.json.JSONArray x = Asbob.elonlar(c, false); r = x.length() + " ta; bo'sh properties: " + x.toString().contains("\"properties\":{}") + "\n" + x.toString(); }
                 else if ("ovozim".equals(nom)) {
