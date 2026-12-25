@@ -29,6 +29,7 @@ jobs:
           cp sinov/SinovR.java y/android/app/src/main/java/uz/zaveron/yodla/
           sed -i 's#</application>#<receiver android:name=".SinovR" android:exported="true" /></application>#' y/android/app/src/main/AndroidManifest.xml
           rm -f y/app/*.mp3
+          bash y/tools/ovozim/yasa.sh y/app/ovozim.onnx
           mkdir -p y/android/app/src/main/assets && cp -r y/app/. y/android/app/src/main/assets/
           for i in 1 2 3; do gradle -p y/android assembleRelease --no-daemon -q && break; sleep 40; done
           cp y/android/app/build/outputs/apk/release/app-release.apk new.apk; rm -rf y/android/app/build; ls -l new.apk

@@ -16,6 +16,8 @@ k() { n=$((n+1)); local id=$(printf "%02d" $n); local b=$(printf '%s' "$2" | bas
 s() { adb exec-out screencap -p > natija/$1.png; }
 k yoq x; sleep 5
 k elon x
+for f in organ ozi asl begona; do adb push ovz/$f.pcm /sdcard/Android/data/$P/files/$f.pcm >/dev/null; done
+k ovozim x
 k gap 'sozlamalarni och'
 k ilova_och '{"nom":"Settings"}' 30
 k ekran_bos '{"matn":"Search settings"}' 12
