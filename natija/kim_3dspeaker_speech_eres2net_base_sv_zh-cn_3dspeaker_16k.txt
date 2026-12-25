@@ -1,0 +1,11 @@
+-rw-r--r-- 1 runner runner 39593762 Dec 25 16:28 a.onnx
+f1ee61be04000b50392a63442e5dd9feaea7e81dddd494d3647cf1c3d88a1498  a.onnx
+{'framework': '3d-speaker', 'language': 'Chinese', 'url': 'https://www.modelscope.cn/models/iic/speech_eres2net_base_sv_zh-cn_3dspeaker_16k', 'comment': 'This model is from iic/speech_eres2net_base_sv_zh-cn_3dspeaker_16k', 'sample_rate': '16000', 'output_dim': '512', 'normalize_samples': '1', 'feature_normalize_type': 'global-mean'} [('x', ['N', 'T', 80])] ['embedding'] 13
+Traceback (most recent call last):
+  File "/home/runner/work/treyder-bot/treyder-bot/kim/yig.py", line 11, in <module>
+    else: a=version_converter.convert_version(a,v)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/onnx/version_converter.py", line 40, in convert_version
+    converted_model_str = C.convert_version(model_str, target_version)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: /project/onnx/version_converter/BaseConverter.h:66: adapter_lookup: Assertion `false` failed: No Adapter From Version $15 for Pow
