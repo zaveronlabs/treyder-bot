@@ -49,7 +49,7 @@ final class OyinJamoa {
         if (j != null) for (Object[] a : j) qabul((Integer) a[0], (String) a[1], (Double) a[2], torW, torBilinadi);
         if (!match) { kishi.n = 0; if (t - old > .4) odam.clear(); return; }
         if (t - old > .4 || Math.abs(z.siljish) >= 43) odam.clear();                 // kamera boshqa joyga sakradi
-        kishi.kor(p, z.polY);
+        kishi.kor(p, z.taxminiy ? -1 : z.polY); if (kishi.n > 0) z.ismQatori(kishi.qator);
         double d = Math.min(.3, Math.max(.001, t - old)); old = t;
         moslash(z.kamera, t, d, z.torBor ? z.torX : -1);
         for (Odam o : odam) if (torBilinadi && o.nom != null && o.kor == t && Math.abs(o.x - torW) > 45) { if (o.x < torW) o.nom.chap++; else o.nom.ong++; }

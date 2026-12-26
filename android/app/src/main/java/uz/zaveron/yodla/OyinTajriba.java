@@ -9,7 +9,7 @@ import java.util.Locale;
  * eski holatlarni topib, o'shalardan javob chiqaradi. Hammasi telefonda, faqat raqamlar saqlanadi.
  */
 final class OyinTajriba {
-    static final char PODACHA = 'P', SAKRASH = 'S', BLOK = 'B', QABUL = 'Q', TANLOV = 'T', YURISH = 'Y', HUJUM = 'H', NATIJA = 'N';
+    static final char PODACHA = 'P', SAKRASH = 'S', BLOK = 'B', QABUL = 'Q', TANLOV = 'T', YURISH = 'Y', HUJUM = 'H', NATIJA = 'N', QIYMAT = 'Z';
     static final class Namuna { char tur; String men = "", raqib = ""; double[] c, o; double w = 1; boolean asos; }
     /** Javob: o'rtacha natija va u nechta o'xshash holatga tayanishi. */
     static final class Javob { double[] o; double kuch; }
@@ -83,6 +83,13 @@ final class OyinTajriba {
     synchronized double foyda(String kalit, double boshi, double ishonch) {
         for (Namuna n : hamma) if (n.tur == NATIJA && n.raqib.equals(toza(kalit))) return (n.o[0] + boshi * ishonch) / (n.o[1] + ishonch);
         return boshi;
+    }
+
+    // ---- o'z tuzatishlari (vaqt va joy): keyingi safar noldan boshlamaydi ----
+    synchronized double qiymat(String k) { for (Namuna n : hamma) if (n.tur == QIYMAT && n.raqib.equals(k)) return n.o[0]; return 0; }
+    synchronized void qiymat(String k, double v) {
+        for (Namuna n : hamma) if (n.tur == QIYMAT && n.raqib.equals(k)) { if (Math.abs(n.o[0] - v) > .0005) { n.o[0] = v; ozgardi = true; } return; }
+        if (v != 0) qosh(QIYMAT, "", k, new double[]{0}, new double[]{v}, 1);
     }
 
     synchronized int soni(char tur, String raqib) { int s = 0; for (Namuna n : hamma) if (!n.asos && n.tur == tur && (raqib == null || n.raqib.equals(toza(raqib)))) s++; return s; }

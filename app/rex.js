@@ -256,10 +256,11 @@ function rexSpike(h) {
   const bilim = `<div class="rexfakt"><span><b>🧠 ${soni ? `Sendan ${soni} ta harakat o'rgandi` : "Hali seni o'ynayotganingni ko'rmagan"}</b>${kim.map((x) => `<br><small class="muted"><b>${esc(x[0])}</b>: ${esc(x[2])}</small>`).join("")}</span></div>`;
   const oxirgi = h.spikeHisobot ? `<details><summary>Oxirgi o'yini</summary><div class="rexfakt"><span>${esc(h.spikeHisobot)}</span></div></details>` : "";
   const past = `${oxirgi}<div class="row2"><button class="btn ghost" id="rexspn" type="button">Yozuvni nusxalash</button>${soni ? `<button class="btn ghost" id="rexspu" type="button">O'rganganini unutsin</button>` : ""}</div>`;
-  if (h.spikeOn) return `${bilim}<div class="rexfakt"><span><b>🏐 Kei o'yinda</b><br><small class="muted">O'yindagi yumaloq tugma: 👁 seni kuzatyapti, 🏐 o'zi o'ynayapti. Bossang almashadi, bosib tursang chiqib ketadi.</small></span></div>
+  if (h.spikeOn) return `${bilim}<div class="rexfakt"><span><b>🏐 Kei o'yinda</b><br><small class="muted">O'yindagi yumaloq tugma: 👁 seni kuzatyapti, 🎯 mashq qilyapti, 🏐 o'zi o'ynayapti. Bossang almashadi, bosib tursang chiqib ketadi.</small></span></div>
     <div class="row2"><button class="btn ghost" id="rexspx" type="button">Tugatish</button><button class="btn main" id="rexsp" type="button">O'yinga o'tish</button></div>${past}`;
-  return `${bilim}<div class="row2"><button class="btn main" id="rexspk" type="button">👁 Men o'ynayman</button><button class="btn ghost" id="rexsp" type="button">🏐 Kei o'ynasin</button></div>
-    <span class="muted small">Avval bir-ikki match o'zing o'yna, Kei qachon nima bosganingni va raqiblar qanday o'ynashini yozib oladi. Keyin unga ber. Android ruxsat so'rasa «Boshlash»ni bos. Kadrlar telefondan chiqmaydi. Faqat kompyuterga qarshi o'yinda ishlat.</span>${past}`;
+  return `${bilim}<button class="btn main" id="rexspm" type="button">🎯 Podacha mashqi</button>
+    <div class="row2"><button class="btn ghost" id="rexspk" type="button">👁 Men o'ynayman</button><button class="btn ghost" id="rexsp" type="button">🏐 Kei o'ynasin</button></div>
+    <span class="muted small">1) Mashq zalida 👁 ni yoqib, o'zing 5-6 marta podacha ur. 2) 🎯 ni yoq, endi Kei uradi va har safar o'zini to'g'rilaydi. 3) Yaxshi tega boshlasa, matchda 🏐 ni yoq. Android ruxsat so'rasa «Boshlash»ni bos. Kadrlar telefondan chiqmaydi. Faqat kompyuterga qarshi o'yinda ishlat.</span>${past}`;
 }
 
 let REX_TAB = "suhbat";
@@ -408,7 +409,8 @@ function rexView() {
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
   if ($("rexin")) $("rexin").onclick = () => { if (!h.mik) return NATIVE.hamrohRuxsat("mik"); if (!h.yoniq) return lateToast("Avval Kei'ni yoq"); NATIVE.hamrohIngliz(); lateToast("Hozir boshlaymiz..."); };
   if ($("rexkd")) $("rexkd").onclick = () => kdBoshla("navbatdagi");
-  if ($("rexsp")) $("rexsp").onclick = () => { const x = NATIVE.oyinchi(h.spikeOn && h.spikeKuzat ? "kuzat" : "boshla"); if (x) lateToast(x.replace(/^xato: /, "")); };
+  if ($("rexsp")) $("rexsp").onclick = () => { const x = NATIVE.oyinchi(h.spikeOn ? ({ 1: "kuzat", 3: "mashq" })[h.spikeRejim] || "boshla" : "boshla"); if (x) lateToast(x.replace(/^xato: /, "")); };
+  if ($("rexspm")) $("rexspm").onclick = () => { const x = NATIVE.oyinchi("mashq"); if (x) lateToast(x.replace(/^xato: /, "")); };
   if ($("rexspk")) $("rexspk").onclick = () => { const x = NATIVE.oyinchi("kuzat"); if (x) lateToast(x.replace(/^xato: /, "")); };
   if ($("rexspn")) $("rexspn").onclick = () => { const x = NATIVE.oyinchi("jurnal"); if (!x) return lateToast("Hali o'yin yozuvi yo'q"); NATIVE.nusxa(x); lateToast("Nusxalandi, Claude'ga tashlasang xatosini topadi"); };
   if ($("rexspu")) $("rexspu").onclick = () => { if (!confirm("Kei sendan o'rgangan o'yinni unutsinmi?")) return; NATIVE.oyinchi("unut"); rexView(); };

@@ -38,12 +38,13 @@ import java.util.Locale;
 /**
  * Kei The Spike'da: ekranni sekundiga ~30 marta ko'radi (kadrlar faqat xotirada, hech qayerga yuborilmaydi).
  *  KUZAT: Gojo o'ynaydi, Kei qarab o'rganadi, hech narsa bosmaydi;
+ *  MASHQ: faqat podacha va oddiy zarba, har urishdan keyin o'zini to'g'rilaydi;
  *  OYNA:  Kei Qulf xizmati orqali barmoq o'rniga bosadi.
  * O'rgangani (faqat raqamlar va personaj ismlari) telefondagi faylda turadi. Faqat shu o'yin ochiq turganda ishlaydi.
  */
 public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzildi {
     static volatile Oyinchi men;
-    static final int TOXTA = 0, KUZAT = 1, OYNA = 2;
+    static final int TOXTA = 0, KUZAT = 1, OYNA = 2, MASHQ = 3;
     static volatile int rejim; static volatile boolean oynayapti;      // oynayapti: ekranga qarab turibdi (KUZAT yoki OYNA)
     private static volatile int niyat = OYNA;                           // ruxsatdan keyin qaysi rejim
     static volatile String hisobot = "";
@@ -77,9 +78,8 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
     private static boolean ochiqmi(String p) { return p.equals(Qulf.joriyIlova) || p.equals(Boshqar.oldinda()); }
 
     /** "" = boshlandi (yoki ruxsat oynasi chiqdi), aks holda nima yetishmasligi. */
-    static String boshla(Context c) { return boshla(c, false); }
-    static String boshla(Context c, boolean kuzat) {
-        final int r = kuzat ? KUZAT : OYNA;
+    static String boshla(Context c) { return boshla(c, OYNA); }
+    static String boshla(Context c, int r) {
         if (Build.VERSION.SDK_INT < 26) return "xato: bu telefonda ishlamaydi";
         Qulf q = Qulf.men;
         if (q == null) return "xato: avval \"Yodla qulfi\" maxsus imkoniyati yoqilishi kerak (Kei, Sozlash, Telefon)";
@@ -149,24 +149,24 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
         h.postDelayed(qara, 1000);
     }
 
-    private int oxRejim = OYNA;
+    private int oxRejim = OYNA, oxOyin = OYNA;
     private void oyna(int r) {
         if (vd == null || r == rejim) return;
         if (r != TOXTA && Qulf.men != null && Qulf.men.qulfda()) { xabar("Hozir dars yoki uyqu vaqti"); return; }
         final int old = rejim; rejim = r; oynayapti = r != TOXTA; pauza = System.currentTimeMillis(); chetda = 0;
-        if (r != TOXTA) oxRejim = r;
-        if (old == OYNA) { qol.joystik(false, 0, 0, 0, 0); qol.qoy(); }
+        if (r != TOXTA) oxRejim = r; if (r >= OYNA) oxOyin = r;
+        if (old >= OYNA) { qol.joystik(false, 0, 0, 0, 0); qol.qoy(); }
         if (r == TOXTA) { vd.setSurface(null); oh.post(() -> { yozib(); saqla(); }); }
         else {
             oh.post(() -> {                                              // miya bilan faqat o'z oqimida ishlaymiz
                 if (old == TOXTA) { miya.yangi(); kadrlar = 0; ms = kech = 0; t0 = 0; ishladi = false; } else { miya.uzildi(); }
-                miya.kuzat = r == KUZAT; yoz(r == KUZAT ? "--- kuzataman" : "--- o'ynayman"); if (old != TOXTA) saqla();
+                miya.kuzat = r == KUZAT; miya.mashq = r == MASHQ; yoz(r == KUZAT ? "--- kuzataman" : r == MASHQ ? "--- mashq" : "--- o'ynayman"); if (old != TOXTA) saqla();
             });
             if (old == TOXTA) vd.setSurface(ir.getSurface());
-            xabar(r == KUZAT ? "👁 Sen o'yna, men qarab o'rganaman" : "🏐 Men o'ynayman");
+            xabar(r == KUZAT ? "👁 Sen o'yna, men qarab o'rganaman" : r == MASHQ ? "🎯 Podacha mashq qilaman" : "🏐 Men o'ynayman");
         }
         if ((old != TOXTA) != oynayapti) Hamroh.oyinda(oynayapti);
-        if (tugma != null) { tugma.setText(r == KUZAT ? "👁" : r == OYNA ? "🏐" : "▶"); tugma.setAlpha(r != TOXTA ? .6f : .95f); }
+        if (tugma != null) { tugma.setText(r == KUZAT ? "👁" : r == MASHQ ? "🎯" : r == OYNA ? "🏐" : "▶"); tugma.setAlpha(r != TOXTA ? .6f : .95f); }
     }
 
     // ---- o'rgangani ----
@@ -236,7 +236,7 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
         float dp = getResources().getDisplayMetrics().density;
         tugma = new TextView(q); tugma.setText("▶"); tugma.setTextSize(16); tugma.setTextColor(Color.WHITE); tugma.setGravity(Gravity.CENTER);
         GradientDrawable g = new GradientDrawable(); g.setShape(GradientDrawable.OVAL); g.setColor(0xcc6a5acd); tugma.setBackground(g);
-        tugma.setOnClickListener(v -> oyna(rejim == KUZAT ? OYNA : rejim == OYNA ? KUZAT : oxRejim));      // ko'rish <-> o'ynash
+        tugma.setOnClickListener(v -> oyna(rejim == KUZAT ? oxOyin : rejim >= OYNA ? KUZAT : oxRejim));      // ko'rish <-> o'ynash
         tugma.setOnLongClickListener(v -> { xabar("Kei o'yindan chiqdi"); stopSelf(); return true; });
         int s = Math.round(40 * dp);
         lp = new WindowManager.LayoutParams(s, s, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
@@ -256,14 +256,16 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
     @Override public void qoy() { qol.qoy(); }
     @Override public void ayt(String s) {
         if (s.equals("podacha")) podachalar++; else if (s.startsWith("zarba") && !s.contains("sakrash")) zarbalar++; else if (s.startsWith("blok") && (s.length() == 4 || s.charAt(4) == ':')) bloklar++; else if (s.equals("qabul")) qabullar++;
+        if (s.startsWith("podacha natijasi: ") && rejim == MASHQ) { String x = "🎯 " + miya.mashqTegdi + "/" + miya.mashqBor + ": " + s.substring(18, s.lastIndexOf('[')).trim(); h.post(() -> { if (toast != null) toast.cancel(); toast = Toast.makeText(this, x, Toast.LENGTH_SHORT); toast.show(); }); }
         yoz(s);
     }
+    private Toast toast;
     private void yoz(String s) { synchronized (jurnal) { if (jurnal.size() > 900) jurnal.poll(); jurnal.add(String.format(Locale.ROOT, "%.2f %s", hozir - t0, s)); } }
 
     @Override public void uzildi() {
-        if (rejim != OYNA) return;
+        if (rejim < OYNA) return;
         uzilgan = true; long now = System.currentTimeMillis();
-        if (now - oxUzil < 4000) h.post(() -> { if (rejim == OYNA) { oyna(KUZAT); xabar("Mayli, o'zing o'yna, men qarab o'rganaman 👁"); } });
+        if (now - oxUzil < 4000) h.post(() -> { if (rejim >= OYNA) { oyna(KUZAT); xabar("Mayli, o'zing o'yna, men qarab o'rganaman 👁"); } });
         oxUzil = now;
     }
 
@@ -272,6 +274,7 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
         if (kadrlar < 30) return;
         StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "%.0f daqiqa. ", Math.ceil(s / 60)));
         if (podachalar + miya.zarbaTegdi + miya.zarbaOtdi + bloklar + qabullar > 0) b.append(String.format(Locale.ROOT, "Kei: %d podacha, to'pga %d/%d marta tegdi, %d blok, %d qabul. ", podachalar, miya.zarbaTegdi, miya.zarbaTegdi + miya.zarbaOtdi, bloklar, qabullar));
+        if (miya.mashqBor > 0) b.append(String.format(Locale.ROOT, "Podacha %d tadan %d tasi tegdi. ", miya.mashqBor, miya.mashqTegdi));
         if (miya.korilgan > 0) b.append("Seni kuzatib ").append(miya.korilgan).append(" ta harakat ko'rdi. ");
         String kim = miya.jamoa.tanilgan(); if (!kim.isEmpty()) b.append("Tanigani: ").append(kim).append(". ");
         OyinOqi o = oqi;

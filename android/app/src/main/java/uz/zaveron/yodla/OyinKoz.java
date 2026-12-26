@@ -44,7 +44,7 @@ final class OyinKoz {
         pol(); surish(); tor(); men(); toplar(); nur(); belgi(); halqa(); tugmalar();
     }
 
-    void qayta() { eskiBor = false; kamera = 0; }
+    void qayta() { eskiBor = false; kamera = 0; maslahat = -1; }
 
     private static int r(int c) { return c >> 16 & 255; }
     private static int g(int c) { return c >> 8 & 255; }
@@ -64,6 +64,11 @@ final class OyinKoz {
     }
     boolean tun;                   // zal qorong'imi
 
+    boolean oynaBor;               // o'yin tugmalari ko'rinib turibdi
+    boolean taxminiy; private int polYoq; private double maslahat = -1;
+    /** Ismlar qatori: podachada kamera uzoqroq (pol + 84), o'yinda yaqinroq (pol + 105). */
+    void ismQatori(int q) { if (q < 400 || q > 462) return; double v = q - Math.max(80, Math.min(108, 84 + (q - 412) * .64)); maslahat = maslahat < 0 ? v : maslahat + (v - maslahat) * .3; }
+
     private void pol() {
         int[] ovoz = new int[H];
         for (int x = 130; x < W - 10; x += 12) {
@@ -82,8 +87,14 @@ final class OyinKoz {
             int v = ovoz[y - 1] + ovoz[y] + ovoz[y + 1];
             if (v > eng) { eng = v; qayer = y; }
         }
-        polY = eng >= 14 ? qayer : -1;
-        if (polY > 0) {
+        polY = eng >= 14 ? qayer : -1; boolean edi = taxminiy; taxminiy = false;
+        if (polY > 0) polYoq = 0; else if (oynaBor) polYoq++;
+        // Boshqa rangli zal: pol chizig'ini ismlar qatoridan bilamiz, u ham bo'lmasa odatdagi joyida deb olamiz
+        if (polY < 0 && polYoq > 45) {
+            taxminiy = true; if (!edi) { eskiBor = false; tun = false; pol = maslahat > 0 ? maslahat : 333; }
+            if (maslahat > 0) pol += (maslahat - pol) * .25;
+            polY = (int) Math.round(pol);
+        } else if (polY > 0) {
             double a = 0, s = 0;
             for (int y = Math.max(0, qayer - 3); y <= qayer + 3; y++) { a += ovoz[y] * y; s += ovoz[y]; }
             pol = a / s;

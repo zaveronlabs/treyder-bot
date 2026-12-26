@@ -50,6 +50,7 @@ final class Asbob {
                 .put(elon("dars_tugat", "Dars rejimini yopadi. Gojo darsni to'xtatmoqchi bo'lsa chaqir.", new JSONObject()));
         if (Ekran.yoniq(c)) x.put(elon("anime_boshla", "Birga anime yoki video ko'rishni boshlaydi: jim qarab turasan. Gojo birga ko'raylik desa chaqir.", new JSONObject()));
         if (Oyinchi.oyinPaket(c) != null) x.put(elon("oyin_oyna", "The Spike voleybol o'yinini Gojo o'rniga o'zing o'ynaysan (faqat kompyuterga qarshi o'yinda). Gojo \"o'zing o'yna\", \"Spike o'yna\" desa chaqir.", new JSONObject()))
+                .put(elon("oyin_mashq", "The Spike'ning mashq zalida podacha va oddiy zarbani mashq qilasan. Gojo \"mashq qil\", \"podachani o'rgan\" desa chaqir.", new JSONObject()))
                 .put(elon("oyin_kor", "The Spike'da Gojo o'zi o'ynaydi, sen qarab o'rganasan. Gojo \"men o'ynayman, qarab o'rgan\" desa chaqir.", new JSONObject()))
                 .put(elon("oyin_toxta", "The Spike'ni o'ynashdan (yoki kuzatishdan) to'xtaysan, boshqaruv Gojo'ga qaytadi.", new JSONObject()));
         if (Anime.yoniq) x.put(elon("anime_tugat", "Birga ko'rish tugadi: ko'rilgan qism mazmuni va 3 ta so'z qaytadi.", new JSONObject()));
@@ -169,9 +170,14 @@ final class Asbob {
                     if (!Ekran.yoniq(c)) return "xato: avval Kei sahifasining Sozlash bo'limida \"Ekranimni ko'rsin\" yoqilishi kerak";
                     Anime.boshla();
                     return "boshlandi. Bir og'iz \"qo'yaver, qarayapman\" de va jim bo'l; tugaganini u aytadi yoki o'zing sezasan";
+                case "oyin_mashq": {
+                    if (Hamroh.darsRejim) return "xato: hozir dars ketyapti";
+                    String x = Oyinchi.boshla(c, Oyinchi.MASHQ);
+                    return x.isEmpty() ? "boshlanyapti. Ruxsat oynasi chiqsa Gojo \"Boshlash\"ni bosadi. O'yinning mashq zalida podacha urib, har safar o'zingni to'g'rilaysan. Bir gap ayt va jim bo'l" : x;
+                }
                 case "oyin_kor": {
                     if (Hamroh.darsRejim) return "xato: hozir dars ketyapti";
-                    String x = Oyinchi.boshla(c, true);
+                    String x = Oyinchi.boshla(c, Oyinchi.KUZAT);
                     return x.isEmpty() ? "boshlanyapti. Ruxsat oynasi chiqsa Gojo \"Boshlash\"ni bosadi. U o'ynaydi, sen jim qarab o'rganasan. Bir gap ayt va jim bo'l" : x;
                 }
                 case "oyin_oyna": {
