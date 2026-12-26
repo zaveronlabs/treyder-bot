@@ -68,6 +68,18 @@ public class SinovR extends BroadcastReceiver {
                     java.lang.reflect.Method tz = Class.forName("uz.zaveron.kei.Hamroh$Aql").getDeclaredMethod("tizim", H, Context.class, boolean.class); tz.setAccessible(true);
                     r += "\n" + tz.invoke(null, null, c, true);
                     java.lang.reflect.Method cq = Class.forName("uz.zaveron.kei.Hamroh$Aql").getDeclaredMethod("chaqirdi", Context.class); cq.setAccessible(true);
+                    // aqlli miya uchun sozlama xabari va o'ylash belgisi
+                    try { Class<?> JJ = Class.forName("uz.zaveron.kei.Jonli"); java.lang.reflect.Constructor<?> jk = JJ.getDeclaredConstructor(H, boolean.class); jk.setAccessible(true);
+                    java.lang.reflect.Field mf = H.getDeclaredField("men"); mf.setAccessible(true); Object men0 = mf.get(null); for (int t = 0; t < 20 && men0 == null; t++) { if (t == 0) { java.lang.reflect.Method bo = H.getDeclaredMethod("boshla", Context.class); bo.setAccessible(true); bo.invoke(null, c); } Thread.sleep(500); men0 = mf.get(null); }
+                    Object jo = jk.newInstance(men0, false);
+                    java.lang.reflect.Method js = JJ.getDeclaredMethod("setup", String.class, int.class, String.class, String.class), hb = JJ.getDeclaredMethod("holatBelgi", org.json.JSONObject.class), oy = JJ.getDeclaredMethod("oylayapti");
+                    js.setAccessible(true); hb.setAccessible(true); oy.setAccessible(true);
+                    org.json.JSONObject se = ((org.json.JSONObject) js.invoke(jo, "gemini-3.8-live-extended-thinking", 4, "Charon", "T")).getJSONObject("setup");
+                    int nb = se.toString().split("NON_BLOCKING", -1).length - 1, fn = se.getJSONArray("tools").getJSONObject(1).getJSONArray("functionDeclarations").length();
+                    String es = ((org.json.JSONObject) js.invoke(jo, "gemini-3.8-live", 4, "Charon", "T")).toString();
+                    hb.invoke(jo, new org.json.JSONObject("{\"serverContent\":{\"turnComplete\":true,\"interactionStatus\":\"IN_PROGRESS\"}}")); Object o1 = oy.invoke(jo);
+                    hb.invoke(jo, new org.json.JSONObject("{\"interactionStatus\":\"IDLE\"}")); Object o2 = oy.invoke(jo);
+                    r += "\nFIKR amal " + fn + " nonblocking " + nb + " gc " + se.getJSONObject("generationConfig") + " eskida " + (es.contains("NON_BLOCKING") || es.contains("thinkingConfig")) + " holat " + o1 + "/" + o2; } catch (Throwable e) { r += "\nFIKR XATO " + e + " " + e.getCause(); }
                     String jv = (String) tz.invoke(null, null, c, false); r += "\nMATNLI YO'L: " + jv.length() + " harf, amallar " + jv.contains("amallar ro'yxatiga");
                     r += "\nCHAQIRDI1: " + cq.invoke(null, c);
                     String eski = p.getString("tarix", "[]");
