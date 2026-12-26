@@ -1,0 +1,30 @@
+name: Ovoz tusi
+on:
+  push:
+    branches: [ovoz-sinov]
+    paths: ['tus/**']
+permissions:
+  contents: write
+jobs:
+  chiqar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q onnx onnxruntime==1.23.2 librosa soundfile huggingface_hub
+          git clone -q --depth 1 https://github.com/myshell-ai/OpenVoice; echo > OpenVoice/openvoice/__init__.py
+          mkdir -p natija/tus; set -o pipefail; python3 tus/chiqar.py 2>&1 | grep -v Warning | tail -40 | tee natija/tus/log.txt
+          cp OpenVoice/LICENSE LICENSE-OpenVoice.txt; sha256sum tus_* | tee -a natija/tus/log.txt; ls -l tus_* | tee -a natija/tus/log.txt; cp tus_belgi.json natija/tus/
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release view kei-ovoz >/dev/null 2>&1 || gh release create kei-ovoz --prerelease --target ovoz-sinov --title "Kei: ovoz tusi fayllari" --notes "OpenVoice V2 (MyShell, MIT litsenziya) telefon uchun ONNX ko'rinishida. Ovozlar aslida yo'q odamlarniki."
+          gh release upload kei-ovoz tus_a_16.onnx tus_b_16.onnx tus_c_16.onnx LICENSE-OpenVoice.txt --clobber
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898325+github-actions[bot]@users.noreply.github.com"
+          git add natija && git commit -qm "natija tus [skip ci]"; for i in $(seq 8); do git pull -q --rebase && git push -q && break; sleep 3; done
