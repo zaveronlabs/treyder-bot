@@ -50,6 +50,16 @@ public class SinovR extends BroadcastReceiver {
                     p.edit().putInt("zulTur", 0).putBoolean("zulmat", true).commit();
                     java.lang.reflect.Method tz = Class.forName("uz.zaveron.kei.Hamroh$Aql").getDeclaredMethod("tizim", H, Context.class, boolean.class); tz.setAccessible(true);
                     r += "\n" + tz.invoke(null, null, c, true);
+                    java.lang.reflect.Method cq = Class.forName("uz.zaveron.kei.Hamroh$Aql").getDeclaredMethod("chaqirdi", Context.class); cq.setAccessible(true);
+                    String jv = (String) tz.invoke(null, null, c, false); r += "\nMATNLI YO'L: " + jv.length() + " harf, amallar " + jv.contains("amallar ro'yxatiga");
+                    r += "\nCHAQIRDI1: " + cq.invoke(null, c);
+                    String eski = p.getString("tarix", "[]");
+                    p.edit().putString("tarix", "[{\"r\":\"m\",\"t\":\"Voy, keldingmi\",\"at\":" + System.currentTimeMillis() + "},{\"r\":\"m\",\"t\":\"Eshitaman, boss.\",\"z\":true,\"at\":" + System.currentTimeMillis() + "}]").commit();
+                    String j2 = (String) tz.invoke(null, null, c, true); r += "\nCHAQIRDI2: " + cq.invoke(null, c) + "\nBELGI zul: " + (j2.contains("Kei: Voy") && j2.contains("Sen: Eshitaman"));
+                    p.edit().putInt("zulTur", 1).commit(); r += "\nULTRON: " + ((String) tz.invoke(null, null, c, true)).substring(0, 60);
+                    p.edit().putInt("zulTur", 0).putBoolean("zulmat", false).commit(); j2 = (String) tz.invoke(null, null, c, true);
+                    r += "\nBELGI kei: " + (j2.contains("Sen: Voy") && j2.contains("Zulmat: Eshitaman")) + "\nKEI: " + j2 + "\nKEI CHAQIRDI: " + cq.invoke(null, c);
+                    p.edit().putBoolean("zulmat", true).putString("tarix", eski).commit();
                 }
                 else if ("gap".equals(nom)) { Boshqar.eshitdim(a); r = "ok"; }
                 else if ("sp".equals(nom)) { String[] q = a.split("="); p.edit().putBoolean(q[0], "1".equals(q[1])).commit(); r = "ok"; }
