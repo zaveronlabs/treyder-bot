@@ -1,11 +1,11 @@
-12-26 11:21:25.632   512   536 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 1037 but it is not
-12-26 11:21:26.067   716   716 W BatteryControllerGoogle: java.lang.SecurityException: Failed to find provider com.google.android.flipendo.api for user 0; expected to find a valid ContentProvider for this authority
-12-26 11:21:26.067   716   716 W BatteryControllerGoogle: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
-12-26 11:21:26.067   716   716 W BatteryControllerGoogle: 	at android.os.Parcel.createException(Parcel.java:3041)
-12-26 11:21:26.067   716   716 W BatteryControllerGoogle: 	at android.os.Parcel.readException(Parcel.java:3024)
-12-26 11:21:26.067   716   716 W BatteryControllerGoogle: 	at android.os.Parcel.readException(Parcel.java:2966)
-12-26 11:21:30.107   716   716 E BatteryInfoBroadcast: java.lang.SecurityException: Failed to find provider com.google.android.apps.turbo.estimated_time_remaining for user 0; expected to find a valid ContentProvider for this authority
-12-26 11:21:30.107   716   716 E BatteryInfoBroadcast: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
-12-26 11:21:30.107   716   716 E BatteryInfoBroadcast: 	at android.os.Parcel.createException(Parcel.java:3041)
-12-26 11:21:30.107   716   716 E BatteryInfoBroadcast: 	at android.os.Parcel.readException(Parcel.java:3024)
-12-26 11:21:30.107   716   716 E BatteryInfoBroadcast: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-26 11:33:42.756   512   536 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 1037 but it is not
+12-26 11:33:42.885   712   712 W BatteryControllerGoogle: java.lang.SecurityException: Failed to find provider com.google.android.flipendo.api for user 0; expected to find a valid ContentProvider for this authority
+12-26 11:33:42.885   712   712 W BatteryControllerGoogle: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
+12-26 11:33:42.885   712   712 W BatteryControllerGoogle: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-26 11:33:42.885   712   712 W BatteryControllerGoogle: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-26 11:33:42.885   712   712 W BatteryControllerGoogle: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-26 11:33:49.505   712   712 E BatteryInfoBroadcast: java.lang.SecurityException: Failed to find provider com.google.android.apps.turbo.estimated_time_remaining for user 0; expected to find a valid ContentProvider for this authority
+12-26 11:33:49.505   712   712 E BatteryInfoBroadcast: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
+12-26 11:33:49.505   712   712 E BatteryInfoBroadcast: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-26 11:33:49.505   712   712 E BatteryInfoBroadcast: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-26 11:33:49.505   712   712 E BatteryInfoBroadcast: 	at android.os.Parcel.readException(Parcel.java:2966)
