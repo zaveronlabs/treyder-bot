@@ -1,4 +1,5 @@
 # Gapiring Edge v2 ning erkak ovozi (m1) bilan namunalar: qaysi ohang sokin va sovuqqon chiqadi
+# tokenizers 0.21: yangisida encode yo'q
 import hashlib, glob, os, numpy as np, soundfile as sf
 from gapiring import Gapiring
 G = "Xush kelibsan, boss. Barcha tizimlar tayyor. Soat sakkizda darsing bor. Buyruq ber, qolganini o'zim bajaraman."
