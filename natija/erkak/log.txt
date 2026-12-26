@@ -1,11 +1,35 @@
-[0;93m2026-12-26 15:56:20.894729941 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  3.30it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:01,  3.41it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:01<00:00,  4.60it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:01<00:00,  5.45it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.39it/s]
-rasmiy_jiddiy 8.4
-rasmiy_sokin 8.4
-rasmiy_sekin 10.96
-operator_jiddiy 7.84
-yordamchi_jiddiy 7.76
-kitob 10.16
-charchagan 11.2
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:00,  7.16it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:01,  4.18it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00,  7.32it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  6.46it/s]
+assistant_formal neutral 0 [120. 149. 217.] keng 1.81 sek 9.9
+assistant_formal neutral 1 [120. 149. 217.] keng 1.81 sek 9.9
+assistant_formal neutral 2 [120. 149. 217.] keng 1.81 sek 9.9
+assistant_formal neutral 3 [120. 149. 217.] keng 1.81 sek 9.9
+assistant_formal warm 0 [126. 152. 232.] keng 1.84 sek 9.4
+assistant_formal warm 1 [126. 152. 232.] keng 1.84 sek 9.4
+assistant_formal warm 2 [126. 152. 232.] keng 1.84 sek 9.4
+assistant_formal warm 3 [126. 152. 232.] keng 1.84 sek 9.4
+assistant_formal empathetic 0 [113. 147. 185.] keng 1.63 sek 10.4
+assistant_formal empathetic 1 [113. 147. 185.] keng 1.63 sek 10.4
+assistant_formal empathetic 2 [113. 147. 185.] keng 1.63 sek 10.4
+assistant_formal empathetic 3 [113. 147. 185.] keng 1.63 sek 10.4
+assistant warm 0 [112. 145. 202.] keng 1.81 sek 8.6
+assistant warm 1 [112. 145. 202.] keng 1.81 sek 8.6
+assistant warm 2 [112. 145. 202.] keng 1.81 sek 8.6
+assistant warm 3 [112. 145. 202.] keng 1.81 sek 8.6
+assistant cheerful 0 [124. 154. 207.] keng 1.67 sek 8.6
+assistant cheerful 1 [124. 154. 207.] keng 1.67 sek 8.6
+assistant cheerful 2 [124. 154. 207.] keng 1.67 sek 8.6
+assistant cheerful 3 [124. 154. 207.] keng 1.67 sek 8.6
+operator warm 0 [110. 140. 183.] keng 1.66 sek 9.5
+operator warm 1 [110. 140. 183.] keng 1.66 sek 9.5
+operator warm 2 [110. 140. 183.] keng 1.66 sek 9.5
+operator warm 3 [110. 140. 183.] keng 1.66 sek 9.5
+narrator tale 0 [ 98. 121. 198.] keng 2.02 sek 15.4
+narrator tale 1 [ 98. 121. 198.] keng 2.02 sek 15.4
+narrator tale 2 [ 98. 121. 198.] keng 2.02 sek 15.4
+narrator tale 3 [ 98. 121. 198.] keng 2.02 sek 15.4
+narrator article 0 [105. 133. 167.] keng 1.6 sek 10.2
+narrator article 1 [105. 133. 167.] keng 1.6 sek 10.2
+narrator article 2 [105. 133. 167.] keng 1.6 sek 10.2
+narrator article 3 [105. 133. 167.] keng 1.6 sek 10.2
 266240
 d0414c245e37d8a03d8a4a797485aad28a7b02cb88b915cdbaf42be923f7b759  m1.bin
