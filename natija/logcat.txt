@@ -1,10 +1,4 @@
-12-26 18:27:47.486   519  1705 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
-12-26 18:27:49.747  5445  5485 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
-12-26 18:27:49.747  5445  5485 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-26 18:27:49.747  5445  5484 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
-12-26 18:27:49.747  5445  5484 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
-12-26 18:27:49.749   519  1733 D ConnectivityService: requestNetwork for uid/pid:10193/5445 activeRequest: null callbackRequest: 147 [NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 1019
-12-26 18:29:20.106  5445  5461 E chromium: [ERROR:shared_image_manager.cc(217)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
-12-26 18:29:20.146   519   892 I ImeTracker: uz.zaveron.kei:89dc582e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-26 18:29:20.146   519   892 I ImeTracker: uz.zaveron.kei:89dc582e: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-26 18:30:22.798  1753  2620 W YouTubeMusic: 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:6)
+12-26 18:55:43.047  4801  4836 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-26 18:55:43.047  4801  4850 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-26 18:56:21.702   523  2691 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+12-26 18:58:02.623  5755  6087 E chromium: [ERROR:shared_image_manager.cc(217)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
