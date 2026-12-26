@@ -44,6 +44,12 @@ final class Tus {
         return true;
     }
 
+    // telefon ovozi ham shu yadrolarda hisoblanadi: ikkalasi birga ovozdan necha marta tez
+    static float tezlik(Context c, boolean telefonOvozi) {
+        float t = Hamroh.sp(c).getFloat("tusTez", 0), u = telefonOvozi ? Hamroh.sp(c).getFloat("uzTez", 0) : 0;
+        return t <= 0 ? 0 : u <= 0 ? t : 1 / (1 / t + 1 / u);
+    }
+
     static boolean sekin(Context c) { float t = Hamroh.sp(c).getFloat("tusTez", 0); return t > 0 && t < KERAK_TEZ; }
 
     static String holat(Context c) {
@@ -51,7 +57,7 @@ final class Tus {
             long jami = 0, bor = 0;
             for (String[] f : FAYL) { long n = Long.parseLong(f[1]); File x = UzOvoz.fayl(c, f[0]); jami += n; bor += x.length() == n ? n : new File(x.getPath() + ".part").length(); }
             return new JSONObject().put("tayyor", tayyor(c)).put("yuklanyapti", yuklanyapti).put("foiz", (int) (Math.min(bor, jami) * 100 / jami)).put("mb", (int) (jami / 1000000))
-                    .put("sekin", sekin(c)).put("tez", Hamroh.sp(c).getFloat("tusTez", 0)).put("xato", oxirgiXato).toString();
+                    .put("sekin", sekin(c)).put("tez", Hamroh.sp(c).getFloat("tusTez", 0)).put("birga", tezlik(c, UzOvoz.yoniq(c))).put("xato", oxirgiXato).toString();
         } catch (Exception e) { return "{}"; }
     }
 
@@ -123,10 +129,12 @@ final class Tus {
         SharedPreferences p = Hamroh.sp(c);
         int oq = p.getInt("tusOqim", 4);
         model = new Model(UzOvoz.fayl(c, FAYL[2][0]), UzOvoz.fayl(c, FAYL[1][0]), UzOvoz.fayl(c, FAYL[0][0]), oq);
-        float tz = ulch(model);
+        float tz = p.getFloat("tusTez", 0);
+        if (tz > 0) { ulch(model, 12, 1); return model; }       // tezligi ma'lum: faqat qizdirib qo'yamiz, suhbat kutib qolmaydi
+        tz = ulch(model, 96, 3);
         if (tz < 2.5 && !p.contains("tusOqim")) {                     // ba'zi telefonlarda ikki kuchli yadro to'rttadan tezroq: bir marta solishtiriladi
             Model m2 = new Model(UzOvoz.fayl(c, FAYL[2][0]), UzOvoz.fayl(c, FAYL[1][0]), UzOvoz.fayl(c, FAYL[0][0]), 2);
-            float t2 = ulch(m2);
+            float t2 = ulch(m2, 96, 3);
             if (t2 > tz) { model.close(); model = m2; tz = t2; oq = 2; } else m2.close();
         }
         p.edit().putFloat("tusTez", tz).putInt("tusOqim", oq).apply();
@@ -134,16 +142,16 @@ final class Tus {
     }
 
     // ovozdan necha marta tez (birinchi hisob doim sekin, u o'lchanmaydi)
-    private static float ulch(Model m) throws Exception {
-        int T = CHAP + 96 + CHET + ONG;
+    private static float ulch(Model m, int n, int marta) throws Exception {
+        int T = CHAP + n + CHET + ONG;
         float[] x = new float[T * 256 + 768], e = new float[192 * T], g = new float[256];
         double eng = 1e9;
-        for (int i = 0; i < 3; i++) { long t = System.nanoTime(); m.yur(x, e, T, g, g, CHAP, 96); if (i > 0) eng = Math.min(eng, (System.nanoTime() - t) / 1e9); }
-        return (float) (96 * 256 / 22050.0 / eng);
+        for (int i = 0; i < marta; i++) { long t = System.nanoTime(); m.yur(x, e, T, g, g, CHAP, n); if (i > 0) eng = Math.min(eng, (System.nanoTime() - t) / 1e9); }
+        return (float) (n * 256 / 22050.0 / eng);
     }
 
     private static synchronized void boshat() { Model m = model; model = null; if (m != null) synchronized (m) { m.close(); } }
-    static void keyinBoshat() { if (h != null) { h.removeCallbacks(BOSHAT); h.postDelayed(BOSHAT, 3 * 60000L); } }
+    static void keyinBoshat() { if (h != null) { h.removeCallbacks(BOSHAT); h.postDelayed(BOSHAT, 8 * 60000L); } }
 
     // suhbat boshlanishida xotiraga oladi, birinchi gap kutib qolmasin
     static void isit(Context c) {
@@ -177,8 +185,8 @@ final class Tus {
             Yur y = new Yur(m, src, son(belgilar.getJSONArray(Fon.tur(c) == 1 ? "ultron" : "jarvis")));
             if (src == null && !"mp3".equals(manba)) y.saqla = g -> { JSONArray a = new JSONArray(); try { for (float v : g) a.put(Math.round(v * 1e6) / 1e6); } catch (Exception e) { return; } Hamroh.sp(c).edit().putString("tusM_" + manba, a.toString()).apply(); };
             // telefon zo'rg'a ulgursa, gap o'rtasida uzilmasligi uchun boshida bir oz yig'ib olinadi
-            float tz = Hamroh.sp(c).getFloat("tusTez", 0);
-            y.zaxira = (int) (48000 * (tz >= 2.5f ? 0 : tz >= 1.7f ? 0.4 : tz >= 1.1f ? 1.2 : 2.5));
+            float tz = tezlik(c, "m1".equals(manba));
+            y.zaxira = (int) (48000 * (tz >= 1.3f ? 0 : tz >= 1 ? 0.3 : tz >= 0.8f ? 0.8 : 1.6));
             return y;
     }
 
@@ -199,6 +207,7 @@ final class Tus {
         private final Random r = new Random(7);
         private int en = 0;
         private int nechanchi = 0;
+        boolean shosh = false;
         int zaxira = 0;                                     // tovush chiqa boshlashidan oldin yig'iladigan bayt
         private java.io.ByteArrayOutputStream yig = new java.io.ByteArrayOutputStream();
         private float[] tanish = new float[0];              // manba noma'lum bo'lsa, uning boshidagi gaplari
@@ -213,9 +222,9 @@ final class Tus {
             if (src == null) { if (tanish.length < 22050 * 2) return new byte[0]; src = m.belgi(tanish, tanish.length); }
             java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
             while (true) {
-                int bor = (xn - 768) / 256 - CHAP - CHET - ONG, eng = nechanchi == 0 ? 24 : nechanchi == 1 ? 48 : 96;      // birinchi tovush tez chiqsin, keyin katta bo'lak tejamli
+                int ong = nechanchi == 0 ? 4 : ONG, bor = (xn - 768) / 256 - CHAP - CHET - ong, eng = nechanchi == 0 ? 12 : nechanchi == 1 || shosh ? 24 : nechanchi == 2 ? 48 : 96;      // birinchi tovush tez chiqsin, keyin katta bo'lak tejamli
                 if (bor < eng) break;
-                qadam(Math.min(bor, 96), o);
+                qadam(Math.min(bor, 96), ong, o);
             }
             if (yig == null) return o.toByteArray();
             yig.write(o.toByteArray());
@@ -235,7 +244,7 @@ final class Tus {
             if (src != null && qoldi > 0) {
                 float[] nol = new float[(CHET + ONG + 2) * 256 + 768];
                 float[] y = tanish; Saqla s = saqla; saqla = null; qosh(nol); saqla = s; tanish = y;
-                while (qoldi > 0) { int n = Math.min(qoldi, 96); qadam(n, o); qoldi -= n; }
+                while (qoldi > 0) { int n = Math.min(qoldi, 96); qadam(n, ONG, o); qoldi -= n; }
                 pcm(chiq.ber(new float[40]), o);
             }
             Arrays.fill(x, 0, Math.min(x.length, CHAP * 256 + 384), 0); xn = CHAP * 256 + 384; en = 0; nechanchi = 0; kir.tozala(); chiq.tozala();
@@ -248,8 +257,8 @@ final class Tus {
             if ((src == null || saqla != null) && tanish.length < 22050 * 8) { int k = tanish.length; tanish = Arrays.copyOf(tanish, k + f.length); System.arraycopy(f, 0, tanish, k, f.length); }
         }
 
-        private void qadam(int n, java.io.ByteArrayOutputStream o) throws Exception {
-            int T = CHAP + n + CHET + ONG;
+        private void qadam(int n, int ong, java.io.ByteArrayOutputStream o) throws Exception {
+            int T = CHAP + n + CHET + ong;
             if (eps.length < 192 * T) eps = Arrays.copyOf(eps, 192 * T);
             for (; en < T; en++) for (int i = 0; i < 192; i++) eps[en * 192 + i] = (float) r.nextGaussian() * 0.3f;
             float[] e = new float[192 * T];

@@ -172,12 +172,13 @@ final class UzOvoz {
             final float tezlik = p.getFloat("uzTez", 0);
             final boolean[] davom = {true};
             UzMiya m = ol(c);
+            final boolean tus = Hamroh.zulmat(c) && Tus.tayyor(c) && !Tus.sekin(c);        // zaxirani o'sha yer yig'adi
             final String zul = !Hamroh.zulmat(c) ? null : Fon.tur(c) == 1 ? UzMiya.JIDDIY : UzMiya.ILIQ;
             for (String b : bol(t)) {
                 if (!davom[0]) break;
                 final ByteArrayOutputStream y = new ByteArrayOutputStream();
                 // telefon ulgurmasa, uzilib qolmasligi uchun gapning faqat yetmaydigan qismi oldindan yig'iladi
-                final int kerak = tezlik > 0 && tezlik < 1.15f ? (int) (48000 * (b.length() / 14.0 * (1.15 - tezlik) + 0.1)) : 0;
+                final int kerak = !tus && tezlik > 0 && tezlik < 1.15f ? (int) (48000 * (b.length() / 14.0 * (1.15 - tezlik) + 0.1)) : 0;
                 final boolean[] boshlandi = {kerak == 0};
                 long t0 = System.nanoTime();
                 final Jimlik jm = new Jimlik();        // gaplar orasida uzoq to'xtalib qolmasin

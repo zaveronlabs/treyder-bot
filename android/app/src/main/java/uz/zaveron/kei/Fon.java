@@ -131,7 +131,12 @@ final class Fon {
         for (int i = 0; i < n; i++) kir[kn++] = b == null ? 0 : (short) ((b[2 * i] & 0xFF) | (b[2 * i + 1] << 8)) / 32768f;
     }
 
+    // tinish belgilarida uzoq to'xtab qolmasin: Gojo yoqtirgan namunalarda ham pauza shuncha
+    private Jimlik jim = new Jimlik(140);
+    // karnayda ovoz tugab qolay deganda kichikroq bo'lak bilan ham chiqaradi
+    void shoshil(boolean x) { if (tus != null) tus.shosh = x; }
     byte[] ishla(byte[] b) {
+        b = jim.ber(b);
         if (tus != null) try { return tus.ishla(b); } catch (Throwable e) { Tus.oxirgiXato = "Uzildi: " + e.getMessage(); tus = null; }
         return ishlaFon(b);
     }
@@ -139,6 +144,7 @@ final class Fon {
 
     // gap tugadi: so'nayotgan aks-sado
     byte[] tugat() {
+        jim = new Jimlik(140);
         if (tus != null) try { return tus.tugat(); } catch (Throwable e) { Tus.oxirgiXato = "Uzildi: " + e.getMessage(); tus = null; return new byte[0]; }
         qosh(null, temir ? SR * 7 / 10 : SR / 4); return chiq();
     }

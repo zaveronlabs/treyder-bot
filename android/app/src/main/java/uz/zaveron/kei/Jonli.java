@@ -526,18 +526,19 @@ final class Jonli {
     private void karnay() {
         final boolean zul = Hamroh.zulmat(hm);
         Fon fon = zul ? Fon.ol(hm) : null;
-        boolean dum = false;
+        boolean dum = false, chiqdi = false;
         int bosh = 0;
         int fonAvlod = avlod;
         while (tirik) {
             try {
-                byte[] b = navbat.poll(120, TimeUnit.MILLISECONDS);
+                byte[] b = navbat.poll(zul ? 40 : 120, TimeUnit.MILLISECONDS);
                 AudioTrack a = at;
                 if (fon != null) {
-                    if (fonAvlod != avlod) { fonAvlod = avlod; fon = Fon.ol(hm); dum = false; }
-                    if (b != null) { b = fon.ishla(b); dum = true; bosh = 0; }
-                    else if (dum && navbat.isEmpty() && (turnTugadi && ttsKut.get() <= 0 || ++bosh > 4)) { b = fon.tugat(); dum = false; }     // aks-sado asta so'nadi
+                    if (fonAvlod != avlod) { fonAvlod = avlod; fon = Fon.ol(hm); dum = false; chiqdi = false; }
+                    if (b != null) { fon.shoshil(qoldi(a) < 14400); b = fon.ishla(b); if (b.length > 0) chiqdi = true; dum = true; bosh = 0; }
+                    else if (dum && navbat.isEmpty() && (turnTugadi && ttsKut.get() <= 0 || ++bosh > (chiqdi && qoldi(a) < 8400 ? 5 : 15))) { b = fon.tugat(); dum = false; chiqdi = false; }     // aks-sado asta so'nadi
                 }
+                if (zul && fonAvlod != avlod) b = null;       // hisoblanayotganda Gojo gapni bo'lgan bo'lsa, eskisi aytilmaydi
                 if (b != null && a != null && zul) {
                     ogRejala(a, b);
                     yozildi += b.length / 2;

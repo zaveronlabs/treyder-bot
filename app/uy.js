@@ -188,7 +188,7 @@ const V = {
 // Jarvis va Ultronning o'z ovozi: alohida fayllar, bir marta yuklanadi
 function tusYukla(u) {
   if (u.sekin) return `<small>Telefon bu ovozlarni hisoblashga ulgurmadi (${(+u.tez).toFixed(1)}x), hozircha eski ovoz gapiradi.</small>`;
-  if (u.tayyor) return u.xato ? `<small>${esc(u.xato)}</small>` : "";
+  if (u.tayyor) return u.xato ? `<small>${esc(u.xato)}</small>` : u.birga ? `<small>Telefon tezligi: ${(+u.birga).toFixed(1)}x${u.birga < 1 ? ", gap orasida to'xtab qolishi mumkin" : ""}</small>` : "";
   return u.yuklanyapti ? `<div class="yol"><i style="width:${u.foiz || 0}%"></i></div><small>Yangi ovoz yuklanyapti: ${u.foiz || 0}%. Tugaguncha eski ovoz gapiradi.</small>`
     : `${u.xato ? `<small>${esc(u.xato)}</small>` : ""}<button class="asosiy" data-a="tusy">${u.foiz > 0 ? `Davom ettirish (${u.foiz}%)` : `Yangi ovozni yuklash (${u.mb || 70} MB, bir marta)`}</button>`;
 }

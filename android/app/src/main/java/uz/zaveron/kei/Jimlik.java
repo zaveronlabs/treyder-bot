@@ -5,7 +5,10 @@ package uz.zaveron.kei;
 final class Jimlik {
     private static final int OYNA = 240;             // 10 ms (24 kHz)
     private static final float CHEGARA = 0.006f;
-    private static final int BOSH = 4 * OYNA, ORTA = 26 * OYNA;
+    private static final int BOSH = 4 * OYNA;
+    private final int orta;                          // gap ichida va gaplar orasida qoladigan eng uzun jimlik
+    Jimlik() { this(260); }
+    Jimlik(int ms) { orta = ms / 10 * OYNA; }
     private float[] kut = new float[0];              // hali chiqarilmagan jimlik
     private boolean gapirdi = false;
 
@@ -22,7 +25,7 @@ final class Jimlik {
                 kut = y;
                 continue;
             }
-            float[] p = qisqa(kut, gapirdi ? ORTA : BOSH, !gapirdi);
+            float[] p = qisqa(kut, gapirdi ? orta : BOSH, !gapirdi);
             kut = new float[0];
             gapirdi = true;
             System.arraycopy(p, 0, o, n, p.length); n += p.length;
@@ -40,6 +43,16 @@ final class Jimlik {
         float[] p = qisqa(kut, kerak, false);
         kut = new float[0];
         return p;
+    }
+
+    // tayyor tovush oqimi uchun (16 bit)
+    byte[] ber(byte[] b) {
+        float[] f = new float[b.length / 2];
+        for (int i = 0; i < f.length; i++) f[i] = (short) ((b[2 * i] & 0xFF) | (b[2 * i + 1] << 8)) / 32768f;
+        f = ber(f);
+        byte[] o = new byte[f.length * 2];
+        for (int i = 0; i < f.length; i++) { int v = Math.max(-32768, Math.min(32767, Math.round(f[i] * 32768f))); o[2 * i] = (byte) v; o[2 * i + 1] = (byte) (v >> 8); }
+        return o;
     }
 
     // uzun jimlikning so'zga yopishgan tomonlari qoladi, o'rtasi olib tashlanadi
