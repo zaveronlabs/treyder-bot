@@ -19,91 +19,125 @@ Override size: 864x1920
 === 02 barmoq x
 
 joystik 1s  => yuborildi 14, bekor 0
-tugma 1s  => yuborildi 11, bekor 0
-joystik + 3 bosish  => yuborildi 16, bekor 0
-joystik burilish  => yuborildi 16, bekor 0
-tugma ushlab joystik  => yuborildi 11, bekor 0
+tugma 1s  => yuborildi 14, bekor 0
+joystik + 3 bosish  => yuborildi 17, bekor 0
+joystik burilish  => yuborildi 13, bekor 0
+tugma ushlab joystik  => yuborildi 12, bekor 0
 TAMOM
-=== 03 oyin boshla
-boshla: 
+=== 03 oyin kuzat
+kuzat: 
 TAMOM
 === 04 oyin holat
-oynayapti=true men=true joriy=uz.zaveron.yodla
+rejim=1 oynayapti=true men=true joriy=uz.zaveron.yodla bilim=8/
 
 TAMOM
 === 05 oyin holat
-oynayapti=true men=true joriy=uz.zaveron.yodla
+rejim=2 oynayapti=true men=true joriy=uz.zaveron.yodla bilim=8/
 
 TAMOM
 === 06 oyin holat
-oynayapti=true men=true joriy=uz.zaveron.yodla
+rejim=2 oynayapti=true men=true joriy=uz.zaveron.yodla bilim=8/
 
 TAMOM
 === 07 oyin holat
-oynayapti=false men=true joriy=uz.zaveron.yodla
-2 daqiqa: 11 podacha, 11 zarba, 2 blok, 0 qabul. Sekundiga 8 kadr, ko'rish 93 ms, kechikish 111/336 ms, uzilish 0.
+rejim=1 oynayapti=true men=true joriy=uz.zaveron.yodla bilim=28/
+
 TAMOM
 === 08 oyin toxta
-2 daqiqa: 11 podacha, 11 zarba, 2 blok, 0 qabul. Sekundiga 8 kadr, ko'rish 93 ms, kechikish 111/336 ms, uzilish 0.
-2 daqiqa: 11 podacha, 11 zarba, 2 blok, 0 qabul. Sekundiga 8 kadr, ko'rish 93 ms, kechikish 111/336 ms, uzilish 0.
-2.13 podacha
-3.43 podachaga sakrash
-4.05 kuchlanish
-4.65 zarba (vaqt bo'yicha)
-7.84 podacha
-9.13 podachaga sakrash
-9.26 bizda 1-teginish
-9.61 kuchlanish
-10.23 zarba (vaqt bo'yicha)
-13.45 podacha
-14.66 podachaga sakrash
-14.97 bizda 1-teginish
-15.18 kuchlanish
-15.27 bizda 2-teginish
-15.73 zarba (vaqt bo'yicha)
-19.02 podacha
-20.63 podachaga sakrash
-21.20 kuchlanish
-21.67 zarba (vaqt bo'yicha)
-25.23 podacha
-26.50 podachaga sakrash
-27.09 kuchlanish
-27.72 zarba (vaqt bo'yicha)
-30.88 podacha
-32.25 podachaga sakrash
-32.35 bizda 1-teginish
-32.76 kuchlanish
-33.25 zarba
-36.28 podacha
-37.62 podachaga sakrash
-38.23 kuchlanish
-38.80 zarba (vaqt bo'yicha)
-41.73 podacha
-43.08 podachaga sakrash
-43.60 kuchlanish
-44.30 zarba
-47.25 podacha
-48.52 podachaga sakrash
-48.69 bizda 1-teginish
-48.95 bizda 2-teginish
-49.08 kuchlanish
-49.46 zarba
-50.84 ularda 1-teginish
-51.56 blokka tayyor
-51.68 blok
-51.80 ularda 2-teginish
-52.31 blokka tayyor
-52.54 blok
-55.91 podacha
-57.35 bizda 1-teginish
-57.35 podachaga sakrash
-57.80 bizda 1-teginish
-57.92 kuchlanish
-58.46 zarba
-61.35 podacha
-62.66 podachaga sakrash
-63.24 kuchlanish
-63.80 zarba (vaqt bo'yicha)
-12-25 18:47:42.186  3331  3331 I SINOVOYIN: HISOB podacha 1/10 zarba 0/0 blok 1/1 ikki barmoq 34
-12-25 18:47:39.069  3331  3331 I SINOVOYIN: kadr 1500 vaqt 81 o'lcham 1920x864
-12-25 18:47:50.992  3331  3331 I SINOVOYIN: kadr 1800 vaqt 94 o'lcham 1920x864
+2 daqiqa. Kei: 12 podacha, to'pga 0/0 marta tegdi, 0 blok, 0 qabul. Seni kuzatib 11 ta harakat ko'rdi. Tanigani: Nishikawa (sen), Sanghyeon, Jangmi, Kwangin. Sekundiga 12 kadr, ko'rish 104 ms, kechiki
+2 daqiqa. Kei: 12 podacha, to'pga 0/0 marta tegdi, 0 blok, 0 qabul. Seni kuzatib 11 ta harakat ko'rdi. Tanigani: Nishikawa (sen), Sanghyeon, Jangmi, Kwangin. Sekundiga 12 kadr, ko'rish 104 ms, kechiki
+0.00 --- kuzataman
+1.13 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+2.65 = podacha men yo'q to'r yo'q to'p -472,-222 v98,-377 n7 biz0 ular0
+4.23 = havo men -559 to'p -375,-166 v100,463 n20 biz1 ular0 *Nishikawa-559
+5.88 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+7.38 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+9.06 = havo men -559 to'p -374,-160 v107,463 n4 biz0 ular0 *Nishikawa-560
+10.59 = yer men -560 to'p yo'q biz0 ular0 *Nishikawa-560
+12.12 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+13.77 = havo men -560 to'p -413,-296 v104,208 n12 biz1 ular0
+15.28 = yer men -560 to'p yo'q biz1 ular0 *Nishikawa-560
+16.95 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+18.60 = yer men -560 to'p yo'q biz0 ular0
+20.15 = havo men -559 to'p yo'q biz0 ular0 *Nishikawa-559 Sanghyeon-330 Jangmi61
+21.68 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+23.40 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+24.90 = havo men -560 to'p yo'q biz1 ular0
+26.45 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+28.10 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+29.77 = havo men -560 to'p -354,-52 v101,585 n7 biz1 ular0
+31.29 = podacha men -561 to'p yo'q biz0 ular0
+32.80 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+34.58 = yer men -560 to'p -439,-330 v101,-124 n7 biz1 ular0
+36.10 = yer men -560 to'p yo'q biz0 ular0 *Nishikawa-560
+37.63 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+39.48 = yer men -559 to'p -411,-296 v104,226 n7 biz1 ular0 *Nishikawa-559 Sanghyeon-329
+41.00 = yer men -560 to'p yo'q biz1 ular0
+42.02 --- o'ynayman
+42.51 = podacha men -589 to'p yo'q biz0 ular0 *Nishikawa-588 Sanghyeon-327
+42.59 podacha
+43.94 podachaga sakrash
+44.02 = yer men yo'q to'r yo'q to'p -525,-305 v108,-228 n8 biz0 ular0
+44.52 kuchlanish
+44.90 zarba
+45.55 = havo men -399 to'p yo'q biz1 ular0 Sanghyeon-330 *Nishikawa-401
+47.22 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+47.65 podacha
+48.75 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+48.93 podachaga sakrash
+49.47 kuchlanish
+49.95 zarba
+50.39 = havo men -405 to'p -401,13 v102,673 n19 biz1 ular0 *Nishikawa-406 Sanghyeon-330
+51.90 = podacha men -562 to'p yo'q biz0 ular0
+52.77 podacha
+53.40 = podacha men -638 to'p yo'q biz0 ular0 *Nishikawa-638
+54.05 podachaga sakrash
+54.54 kuchlanish
+54.92 = podacha men -638 to'p yo'q biz0 ular0 *Nishikawa-638
+55.12 zarba (vaqt bo'yicha)
+55.73 podacha
+56.54 = podacha men -638 to'p yo'q biz0 ular0 *Nishikawa-638
+57.07 podachaga sakrash
+57.58 kuchlanish
+58.10 zarba
+58.10 = yer men -349 to'p -345,-273 v103,293 n14 biz1 ular0 *Nishikawa-499
+59.62 = yer men -270 to'p yo'q biz0 ular0 Jangmi59
+61.01 podacha
+61.13 = podacha men -640 to'p yo'q biz0 ular0 *Nishikawa-640 Sanghyeon-330
+62.35 podachaga sakrash
+62.74 = yer men yo'q to'r yo'q to'p -528,-334 v106,-23 n4 biz0 ular0
+62.86 kuchlanish
+63.60 zarba (vaqt bo'yicha)
+64.25 = havo men -449 to'p yo'q biz0 ular0 *Nishikawa-450 Sanghyeon-330
+65.79 = podacha men -573 to'p yo'q biz0 ular0 *Nishikawa-573 Sanghyeon-329
+66.06 podacha
+67.30 = podacha men yo'q to'r yo'q to'p -582,-231 v99,-364 n5 biz0 ular0
+67.37 podachaga sakrash
+67.95 kuchlanish
+68.51 zarba (vaqt bo'yicha)
+68.80 = havo men -445 to'p -437,-74 v101,577 n20 biz1 ular0 Sanghyeon-329 *Nishikawa-446
+70.31 = podacha men -562 to'p yo'q biz0 ular0
+71.11 podacha
+71.88 = podacha men -640 to'p yo'q biz0 ular0 *Nishikawa-640 Sanghyeon-330
+72.45 podachaga sakrash
+73.32 kuchlanish
+73.70 zarba (vaqt bo'yicha)
+73.70 = yer men yo'q to'r yo'q to'p yo'q biz0 ular0
+75.24 = yer men -389 to'p yo'q biz0 ular0
+76.36 podacha
+76.79 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+77.66 podachaga sakrash
+78.22 kuchlanish
+78.39 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+78.78 zarba (vaqt bo'yicha)
+79.35 podacha
+79.92 = podacha men yo'q to'r yo'q to'p yo'q biz0 ular0
+80.69 podachaga sakrash
+81.23 kuchlanish
+=== 09 oyin holat
+rejim=0 oynayapti=false men=false joriy=uz.zaveron.yodla bilim=30/
+2 daqiqa. Kei: 12 podacha, to'pga 0/0 marta tegdi, 0 blok, 0 qabul. Seni kuzatib 11 ta harakat ko'rdi. Tanigani: Nishikawa (sen), Sanghyeon, Jangmi, Kwangin. Sekundiga 12 kadr, ko'rish 104 ms, kechiki
+TAMOM
+12-26 07:21:11.896  3810  3810 I SINOVOYIN: HISOB podacha 1/18 zarba 0/2 blok 0/3 ikki barmoq 38
+12-26 07:20:56.899  3810  3810 I SINOVOYIN: kadr 2700 vaqt 129 o'lcham 1920x864
+12-26 07:21:10.297  3810  3810 I SINOVOYIN: kadr 3000 vaqt 143 o'lcham 1920x864
