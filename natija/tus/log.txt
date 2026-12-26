@@ -1,0 +1,21 @@
+  WeightNorm.apply(module, name, dim)
+  def exp(mod, arg, f, i, o, d): torch.onnx.export(mod, arg, f, input_names=i, output_names=o, dynamic_axes=d, opset_version=17, dynamo=False)
+  warnings.warn(
+{"_version_": "v2", "data": {"sampling_rate": 22050, "filter_length": 1024, "hop_length": 256, "win_length": 1024, "n_speakers": 0}, "model": {"zero_g": true, "inter_channels": 192, "hidden_channels": 192, "filter_channels": 768, "n_heads": 2, "n_layers": 6, "kernel_size": 3, "p_dropout": 0.1, "resblock": "1", "resblock_kernel_sizes": [3, 7, 11], "resblock_dilation_sizes": [[1, 3, 5], [1, 3, 5], [1, 3, 5]], "upsample_rates": [8, 8, 2, 2], "upsample_initial_channel": 512, "upsample_kernel_sizes": [16, 16, 4, 4], "gin_channels": 256}}
+<All keys matched successfully>
+zero_g True
+farq a 0.0012083054 b 0.0007115528 c 0.00091326237
+d07518c04eb5d4f6f447b0696405df1177a56af410258ca20e4f8216ddc28ba9  tus_a.onnx
+7dbe656251582fb123c360f8f688e5ae5c722fd65ab226ae6ff4b2b1cca9ef2d  tus_a_16.onnx
+09abc2524d9a94f4c3cd103cbd33d309eb96893da9362f9b710737012bf45cbf  tus_b.onnx
+d191199f2c3d4ed7e020664bb50043e23eeddbc4cbca6c496ef56aeec0cdae9d  tus_b_16.onnx
+eb47f245da974946b7adec45e5fb7f8deec84007ce48068f3887a216220c4284  tus_belgi.json
+78ce6d2eee85ad33aa46432d50232e97df8e7285ae39aaaa961541a7699c7c25  tus_c.onnx
+ddb773d9fc82a56635796d2508a89a4db43c3b5adbdeec0c9a3b1af9915013b5  tus_c_16.onnx
+-rw-r--r-- 1 runner runner 74375066 Dec 26 18:43 tus_a.onnx
+-rw-r--r-- 1 runner runner 37343281 Dec 26 18:43 tus_a_16.onnx
+-rw-r--r-- 1 runner runner 57881713 Dec 26 18:43 tus_b.onnx
+-rw-r--r-- 1 runner runner 28989581 Dec 26 18:43 tus_b_16.onnx
+-rw-r--r-- 1 runner runner     8039 Dec 26 18:43 tus_belgi.json
+-rw-r--r-- 1 runner runner  7462803 Dec 26 18:43 tus_c.onnx
+-rw-r--r-- 1 runner runner  3738290 Dec 26 18:43 tus_c_16.onnx
