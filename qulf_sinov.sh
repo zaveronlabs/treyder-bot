@@ -1,39 +1,44 @@
 #!/bin/bash
 mkdir -p natija; rm -f natija/*
-P=uz.zaveron.yodla; F=natija/natija.txt; n=0
+Y=uz.zaveron.yodla; K=uz.zaveron.kei; F=natija/natija.txt; n=0
 adb shell settings put system screen_off_timeout 1800000; adb shell svc power stayon true
-adb install -r new.apk; echo "ORNATISH=$?" | tee $F
-adb shell pm grant $P android.permission.RECORD_AUDIO; adb shell pm grant $P android.permission.POST_NOTIFICATIONS
-adb shell appops set $P SYSTEM_ALERT_WINDOW allow
-adb shell pm list packages | grep -iE "youtube|music|contacts|messag|chrome|vending|calcul" | tee -a $F
-adb shell am start -n $P/.MainActivity >/dev/null; sleep 12
-adb shell settings put secure enabled_accessibility_services $P/$P.Qulf; adb shell settings put secure accessibility_enabled 1
-adb shell cmd notification allow_listener $P/$P.Quloq; sleep 4
-k() { n=$((n+1)); local id=$(printf "%02d" $n); local b=$(printf '%s' "$2" | base64 -w0)
-  adb shell am broadcast -n $P/.SinovR --es nom "$1" --es a "$b" --es id "$id" --include-stopped-packages >/dev/null
+adb shell wm size 1080x2400; adb shell wm density 420
+k() { n=$((n+1)); local P=$1 id=$(printf "%02d" $n) b=$(printf '%s' "$3" | base64 -w0)
+  adb shell am broadcast -n $P/.SinovR --es nom "$2" --es a "$b" --es id "$id" --include-stopped-packages >/dev/null
   for i in $(seq 40); do R=$(adb shell cat /sdcard/Android/data/$P/files/$id.txt 2>/dev/null); case "$R" in *TAMOM*) break;; esac; sleep 0.7; done
-  echo "=== $id $1 $2" >> $F; echo "$R" | head -${3:-14} | cut -c1-520 >> $F; }
+  echo "=== $id ${P##*.} $2 $3" >> $F; echo "$R" | head -${4:-14} | cut -c1-2500 >> $F; }
 s() { adb exec-out screencap -p > natija/$1.png; }
-adb shell wm size 864x1920; adb shell wm density 340; sleep 3; adb shell wm size >> $F
-k yoq x; sleep 4
-adb shell appops set $P PROJECT_MEDIA allow
-adb shell wm size 864x1920; sleep 2; adb shell wm size >> $F; adb shell dumpsys window displays | grep -m3 -E 'init=|cur=' >> $F
-adb logcat -c
-adb shell am start -n $P/.SinovOyin >/dev/null; sleep 5
-k barmoq x 60
-t() { adb shell input tap $1 61; }                                     # panel: 74, 176, 278
-k usul bosh; k usul holat; s oyin1
-t 278; sleep 1; t 176; sleep 1; k usul holat                              # video va boshlash
-for z in 1 2 3; do k usul kut; [ $z = 2 ] && s oyin2; [ $((z%2)) = 1 ] && t 74 || t 176; sleep 1; done
-k usul holat; t 278; sleep 5; s oyin3
-adb logcat -d -s KeiVideo:V MediaRecorder:V MPEG4Writer:W | tail -40 | cut -c1-260 > natija/video.txt; adb shell ls -la /sdcard/Movies/Kei/ >> $F 2>&1
-adb shell content query --uri content://media/external/video/media --projection _display_name:_size:duration:relative_path >> $F
-V=$(adb shell ls /sdcard/Movies/Kei/ | tail -1 | tr -d '\r'); adb pull "/sdcard/Movies/Kei/$V" natija/kei.mp4
-k oyin mashq; sleep 15; k oyin holat
-k oyin toxta 90
-k usul unut
-(sleep 2; adb shell am start -n $P/.MainActivity >/dev/null; sleep 8; s confirm; adb shell uiautomator dump /sdcard/u.xml >/dev/null; B=$(adb shell cat /sdcard/u.xml | grep -oE 'text="(Ha|HA)"[^>]*bounds="[^"]*"' | grep -oE '[0-9]+' | tail -4 | xargs); set -- $B; [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2))) &
-k confirm x; wait
-adb logcat -d -s SINOVOYIN | cut -c1-160 > natija/oyin.txt; grep HISOB natija/oyin.txt | tail -1 >> $F; grep kadr natija/oyin.txt | tail -2 >> $F
-adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|GestureDesc|MotionEventInjector|SecurityException|MediaProjection|AccessibilityManagerS|InputFilter|AccessibilityInputF" -A2 | cut -c1-200 | tail -200 > natija/logcat.txt
+b() { for z in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; X=$(adb shell cat /sdcard/u.xml | python3 -c "
+import sys,re
+for m in re.finditer(r'<node[^>]*>',sys.stdin.read()):
+    t=m.group(0); v=[__import__('html').unescape(x) for x in re.findall(r'(?:text|content-desc)=\"([^\"]*)\"',t)]
+    if any(x.lower().startswith(sys.argv[1].lower()) for x in v if x):
+        q=list(map(int,re.findall(r'\d+',re.search(r'bounds=\"([^\"]*)\"',t).group(1)))); print((q[0]+q[2])//2,(q[1]+q[3])//2); break
+" "$1"); [ -n "$X" ] && break; sleep 1.5; done; echo "bos '$1' -> $X" >> $F; [ -n "$X" ] && adb shell input tap $X; sleep ${2:-2}; }
+adb install -r yodla.apk; echo "YODLA=$?" >> $F
+adb shell pm grant $Y android.permission.RECORD_AUDIO; adb shell pm grant $Y android.permission.POST_NOTIFICATIONS; adb shell appops set $Y SYSTEM_ALERT_WINDOW allow
+adb shell am start -n $Y/.MainActivity >/dev/null; sleep 10; k $Y ek x; k $Y js 'typeof rexSync+" "+(rexSync(),1)'
+adb shell content call --uri content://uz.zaveron.yodla.kei --method ol 2>&1 | head -3 | cut -c1-300 >> $F
+adb install -r kei.apk; echo "KEI=$?" >> $F; adb logcat -c
+adb shell am start -n $K/.MainActivity >/dev/null; sleep 14; s 01birinchi
+k $K oqi x; k $Y oqi x
+b "Ruxsat berish" 3; s 02mikrofon; b "While using" 3; s 03bildirish; b "Ruxsat berish" 3; b "Allow" 3; s 04ustga
+adb shell appops set $K SYSTEM_ALERT_WINDOW allow; adb shell am start -n $K/.MainActivity >/dev/null; sleep 3; s 05quloq
+b "Keyinroq" 2; s 06batareya; b "Keyinroq" 3; sleep 6; s 07uy
+k $K js 'document.body.dataset.h+" "+document.getElementById("kei").contentWindow.KEI_OK+" "+innerWidth+"x"+innerHeight+" tanish="+document.getElementById("tanish").hidden'
+b "Sozlama" 2; s 08menyu; b "Imkoniyatlari" 2; s 09imkon; b "Orqaga" 1; b "Xotirasi" 2; s 10xotira
+b "Suhbatlarni" 3; s 11confirm; b "Ha" 2; k $K oqi x 3; b "Orqaga" 1; b "Orqaga" 1
+b "Oldingi suhbat" 2; s 12suhbat; adb shell input keyevent 4; sleep 1
+b "Yozib gaplashish" 3; s 13klaviatura; adb shell input text "salom"; adb shell input keyevent 66; sleep 6; s 14javob; adb shell input keyevent 4; sleep 1
+adb shell settings put secure enabled_accessibility_services $K/$K.Xizmat:$Y/$Y.Qulf; adb shell settings put secure accessibility_enabled 1; sleep 4
+adb shell input keyevent 3; sleep 5; s 15kichik; k $K gap "ekranimni ko'r"
+k $K ozingni_sozla '{"nima":"ekran","qiymat":"yoq"}'; sleep 2; s 16hayoq; b "Ha" 2; k $K ekranol x
+k $K ozingni_sozla '{"nima":"boshqarish","qiymat":"yoq"}'; sleep 2; b "Ha" 2; k $K ozingni_sozla '{"nima":"faqat_ovozim","qiymat":"yoq"}'; k $K ozingni_sozla '{"nima":"fel","qiymat":"shox"}'; k $K ozingni_sozla '{"nima":"ekran","qiymat":"yoq"}'
+k $K ilova_och '{"nom":"Settings"}'; sleep 4; k $K ekran_oqi '{}'; k $K ekran_bos '{"yozuv":"Display"}'; sleep 2; s 17settings
+k $K ozing_haqingda '{}'; k $K oqi x 3
+k $K dars_och '{"bolim":"oyin"}'; sleep 9; s 18dars; k $Y oqi x 4; k $Y js 'document.body.className+" | "+document.body.innerText.slice(0,200)'; k $Y js 'kdOchir()'; sleep 9; k $Y oqi x 4; s 19darsdan; k $Y js 'home(),document.getElementById("rexo")&&document.getElementById("rexo").innerText'; sleep 1; s 20yodla
+k $Y js 'document.getElementById("rexo").click()'; sleep 4; s 21qaytdi; adb shell dumpsys activity activities | grep -m1 topResumed >> $F
+adb shell am force-stop $K; adb shell am start -n $K/.MainActivity >/dev/null; sleep 9; s 22qayta
+adb shell reboot; adb wait-for-device; sleep 60; adb shell dumpsys activity services $K | grep -m3 ServiceRecord >> $F; s 23yongach
+adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|SecurityException|KEI ERR|chromium.*(Error|XATO)" -A4 | grep -iE "zaveron|FATAL|chromium|Exception" | cut -c1-260 | tail -80 > natija/logcat.txt
 cat $F

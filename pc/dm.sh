@@ -1,2 +1,0 @@
-unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; cd /tmp/oy; for x in ".06 .033 60 1 1.66 0" ".06 .033 60 1 1.66 1" ".10 .04 60 1 1.45 1" ".10 .04 60 1 1.9 2" ".06 .033 60 .85 1.66 1" ".06 .033 60 1.15 1.66 1"; do timeout 58 java -cp o uz.zaveron.yodla.DM $x & done; wait
-for x in ".30 .083 60 1 1.66 1" ".20 .083 60 1.1 1.66 1" ".15 .066 60 .9 1.66 2"; do timeout 58 java -cp o uz.zaveron.yodla.DM $x & done; wait

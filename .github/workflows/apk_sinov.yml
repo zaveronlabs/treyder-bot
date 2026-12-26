@@ -20,21 +20,30 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: actions/checkout@v4
         with: { ref: yodla-sinov, path: y }
+      - uses: actions/checkout@v4
+        with: { ref: kei-sinov, path: k }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
+      - name: Live2D
+        run: |
+          set -e
+          python3 - <<'P'
+          import re
+          y=open('k/.github/workflows/kei.yml').read(); i=y.index('          set -e'); j=y.index('      - name: Ovoz tanuvchi'); open('l2d.sh','w').write('\n'.join(l[10:] for l in y[i:j].splitlines()))
+          P
+          (cd k && bash ../l2d.sh); cp -r k/app/kei/lib k/app/kei/model y/app/kei/
+          bash k/tools/ovozim/yasa.sh k/app/ovozim.onnx; cp k/app/ovozim.onnx y/app/
       - name: Sinov APK (faqat shu yerda, sinov eshigi bilan)
         run: |
-          cp sinov/*.java y/android/app/src/main/java/uz/zaveron/yodla/
-          sed -i 's#</application>#<receiver android:name=".SinovR" android:exported="true" /><activity android:name=".SinovOyin" android:exported="true" android:taskAffinity="uz.sinov.oyin" android:screenOrientation="landscape" android:configChanges="orientation|screenSize|keyboardHidden|uiMode|screenLayout|smallestScreenSize" android:theme="@android:style/Theme.NoTitleBar.Fullscreen" /></application>#' y/android/app/src/main/AndroidManifest.xml
-          rm -f y/app/*.mp3
-          sed -i 's/abiFilters "arm64-v8a"/abiFilters "arm64-v8a", "x86_64"/' y/android/app/build.gradle; grep abiFilters y/android/app/build.gradle
-          bash y/tools/ovozim/yasa.sh y/app/ovozim.onnx
-          bash y/tools/oyin/yasa.sh y/app/oyin_oqi.onnx
-          mkdir -p y/android/app/src/main/assets && cp -r y/app/. y/android/app/src/main/assets/
-          for i in 1 2 3; do gradle -p y/android assembleRelease --no-daemon -q && break; sleep 40; done
-          cp y/android/app/build/outputs/apk/release/app-release.apk new.apk; rm -rf y/android/app/build; ls -l new.apk
+          yig() { P=$2; sed "s/PAKET/uz.zaveron.$P/" sinov/SinovR.java > $1/android/app/src/main/java/uz/zaveron/$P/SinovR.java
+            sed -i 's#</application>#<receiver android:name=".SinovR" android:exported="true" /></application>#' $1/android/app/src/main/AndroidManifest.xml
+            rm -f $1/app/*.mp3; sed -i 's/abiFilters "arm64-v8a"/abiFilters "x86_64"/' $1/android/app/build.gradle
+            mkdir -p $1/android/app/src/main/assets && cp -r $1/app/. $1/android/app/src/main/assets/
+            for i in 1 2 3; do gradle -p $1/android assembleRelease --no-daemon -q && break; sleep 20; done
+            cp $1/android/app/build/outputs/apk/release/app-release.apk $P.apk; rm -rf $1/android/app/build; ls -l $P.apk; }
+          yig y yodla; yig k kei
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}

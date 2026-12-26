@@ -1,4 +1,0 @@
---------- beginning of main
-12-26 09:25:48.364   466   498 E MPEG4Writer: Stop() called but track is not started or stopped
-12-26 09:25:48.414  4011  4011 W MediaRecorder: mediarecorder went away with unhandled events
-12-26 09:25:48.850  4011  6004 I KeiVideo: 295 kadr, 🎥 Video galereyada, Kei papkasida

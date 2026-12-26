@@ -1,1 +1,0 @@
-unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; cd /tmp/oy; i=0; for x in ".06 .02 12 1 1 .015" ".12 .033 12 1 1 .03" ".06 .017 12 .85 2 .02" ".2 .05 12 1 1 .03"; do i=$((i+1)); timeout 55 java -cp o uz.zaveron.yodla.TQ $x > tq$i.txt 2>&1 & done; wait; cat tq?.txt

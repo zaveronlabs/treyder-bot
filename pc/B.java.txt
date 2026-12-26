@@ -1,5 +1,0 @@
-package uz.zaveron.yodla;
-import java.io.*;
-public class B{public static void main(String[] a)throws Exception{double s0=Double.parseDouble(a[1]),t0=Double.parseDouble(a[2]),t1=Double.parseDouble(a[3]);DataInputStream in=new DataInputStream(new BufferedInputStream(System.in,1<<22));int N=OyinKoz.W*OyinKoz.H;byte[] b=new byte[N*3];OyinKoz k=new OyinKoz();OyinTop p=new OyinTop();int n=0;
- while(true){try{in.readFully(b);}catch(EOFException e){break;}double t=s0+n++/30.0;if(t>t1)break;for(int i=0;i<N;i++)k.p[i]=(b[i*3]&255)<<16|(b[i*3+1]&255)<<8|b[i*3+2]&255;k.kor();if(k.takror){System.out.println("takror");continue;}p.kadr(k,t);if(t<t0)continue;
-  StringBuilder s=new StringBuilder(String.format("%.2f kam=%.0f sil=%d pol=%.1f tor=%.0f torW=%.0f u%d n%d x=%.0f y=%.0f vx=%.0f vy=%.0f G=%.0f |",t,k.kamera,k.siljish,k.pol,k.torBor?k.torX:-1,k.torBor?k.torX+k.kamera:-1,p.uchish,p.nuqta(),p.x,p.y,p.vx,p.vy,p.G));for(int i=0;i<k.nTop;i++)if(k.topB[i]>.9)s.append(String.format(" %.0f,%.0f",k.topX[i]+k.kamera,k.topY[i]-k.pol));System.out.println(s);}}}
