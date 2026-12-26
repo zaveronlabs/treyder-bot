@@ -76,8 +76,8 @@ public class Hamroh extends Service {
 
     static SharedPreferences sp(Context c) { return c.getSharedPreferences("hamroh", MODE_PRIVATE); }
     static String ism(Context c) { String s = sp(c).getString("ism", "Kei").trim(); return s.isEmpty() ? "Kei" : s; }
-    static boolean qiz(Context c) { return !"yigit".equals(sp(c).getString("jins", "qiz")); }
-    static String jonliOvoz(Context c) { return sp(c).getString("jonliOvoz", qiz(c) ? "Leda" : "Puck"); }
+    static boolean qiz(Context c) { return !zulmat(c) && !"yigit".equals(sp(c).getString("jins", "qiz")); }
+    static String jonliOvoz(Context c) { return zulmat(c) ? "Algenib" : sp(c).getString("jonliOvoz", qiz(c) ? "Leda" : "Puck"); }
 
     static final int TINCH = 0, TINGLAYAPTI = 1, OYLAYAPTI = 2, GAPIRYAPTI = 3;
     volatile int holat = TINCH;
@@ -267,7 +267,9 @@ public class Hamroh extends Service {
         try {
             final boolean k = keiKerak();
             JSONObject pz; try { pz = new JSONObject(sp(this).getString("poz", "{}")); } catch (Exception e) { pz = new JSONObject(); }
-            final int PW = k ? dp((float) pz.optDouble("ow", KEI_W)) : dp(56), PH = k ? dp((float) pz.optDouble("oh", KEI_H)) : dp(56);
+            final boolean zul = zulmat(this);
+            final String KX = zul ? "zx" : k ? "kx" : "px", KY = zul ? "zy" : k ? "ky" : "py";
+            final int PW = zul ? dp(68) : k ? dp((float) pz.optDouble("ow", KEI_W)) : dp(56), PH = zul ? dp(68) : k ? dp((float) pz.optDouble("oh", KEI_H)) : dp(56);
             pufak = new FrameLayout(this);
             View tutqich = pufak;
             if (k) {
@@ -290,8 +292,8 @@ public class Hamroh extends Service {
             lp.gravity = Gravity.TOP | Gravity.START;
             SharedPreferences p = sp(this);
             int ew = getResources().getDisplayMetrics().widthPixels, eh = getResources().getDisplayMetrics().heightPixels;
-            lp.x = k ? p.getInt("kx", ew - PW) : p.getInt("px", ew - dp(64));
-            lp.y = k ? p.getInt("ky", 0) : p.getInt("py", eh / 3);
+            lp.x = p.getInt(KX, k ? ew - PW : ew - dp(64));
+            lp.y = p.getInt(KY, zul ? eh / 5 : k ? 0 : eh / 3);
             tutqich.setOnTouchListener(new View.OnTouchListener() {
                 float sx, sy; int ox, oy; boolean surildi; long t0;
                 @Override public boolean onTouch(View v, MotionEvent e) {
@@ -321,7 +323,7 @@ public class Hamroh extends Service {
                                 lp.y = Math.max(0, Math.min(hh - lp.height, lp.y));
                             } else lp.x = lp.x + dp(28) < w / 2 ? dp(4) : w - dp(60);
                             try { wm.updateViewLayout(pufak, lp); } catch (Exception x) { }
-                            sp(Hamroh.this).edit().putInt(k ? "kx" : "px", lp.x).putInt(k ? "ky" : "py", lp.y).apply();
+                            sp(Hamroh.this).edit().putInt(KX, lp.x).putInt(KY, lp.y).apply();
                             tarafQoy();
                             izohJoyi();
                             return true;
@@ -451,7 +453,10 @@ public class Hamroh extends Service {
     // ---------- Kei (Live2D) ----------
     static final int KEI_W = 130, KEI_H = 150;
 
+    static boolean zulmat(Context c) { return sp(c).getBoolean("zulmat", true); }
+
     private boolean keiKerak() {
+        if (zulmat(this)) return true;
         if (!sp(this).getBoolean("kei", true)) return false;
         if (!sp(this).getString("modelYol", "").isEmpty() && new File(getFilesDir(), "qahramon").isDirectory()) return true;
         try { getAssets().open("kei/model/Kei_basic.model3.json").close(); return true; } catch (Exception e) { return false; }
@@ -492,7 +497,7 @@ public class Hamroh extends Service {
             String poz = sp(this).getString("poz", "");
             if (!poz.isEmpty()) q += "&poz=" + java.net.URLEncoder.encode(poz, "UTF-8");
         } catch (Exception e) { }
-        w.loadUrl("https://appassets.androidplatform.net/assets/kei/kei.html?v=1" + q);
+        w.loadUrl("https://appassets.androidplatform.net/assets/kei/" + (zulmat(this) ? "chiziq.html?kichik=1" : "kei.html?v=1" + q));
         return w;
     }
 
@@ -505,7 +510,7 @@ public class Hamroh extends Service {
     void pozYangila() {
         h.post(() -> {
             String poz = sp(this).getString("poz", "");
-            if (kei == null) return;
+            if (kei == null || zulmat(this)) return;
             js("kei.poz(" + (poz.isEmpty() ? "{}" : poz) + ")");
             try {
                 JSONObject j = new JSONObject(poz.isEmpty() ? "{}" : poz);
@@ -690,6 +695,8 @@ public class Hamroh extends Service {
     }
 
     void ogDaraja(double d) { ogQoy(d); }
+    // Gojo ovozi balandligi: zulmatdagi chiziq tinglayotganda shunga qarab qimirlaydi
+    void mikDaraja(double d) { js("kei.mik&&kei.mik(" + String.format(Locale.US, "%.2f", Math.max(0, Math.min(1, d))) + ")"); }
     void jonliHolat(int x) { holatQoy(x); }
     void jonliMatn(String sen, String u) {
         Aql.tarixQosh(this, sen, u, false);
@@ -950,6 +957,7 @@ public class Hamroh extends Service {
             p.setOnCompletionListener(x -> l.countDown());
             p.setOnErrorListener((x, a, b) -> { l.countDown(); return true; });
             p.prepare();
+            if (zulmat(this)) try { p.setPlaybackParams(new android.media.PlaybackParams().setPitch(0.76f).setSpeed(0.92f)); } catch (Exception e) { }
             mp = p;
             vizBosh(p.getAudioSessionId());
             p.start();
@@ -958,7 +966,8 @@ public class Hamroh extends Service {
         finally { vizOlib(); MediaPlayer p = mp; mp = null; if (p != null) try { p.release(); } catch (Exception e) { } }
     }
 
-    private void pcmIjro(byte[] pcm) {
+    private void pcmIjro(byte[] xom) {
+        final byte[] pcm = Fon.yoniq(this) ? Fon.butun(this, xom) : xom;
         try {
             AudioTrack t = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
                     new AudioFormat.Builder().setSampleRate(24000).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
@@ -1233,9 +1242,12 @@ public class Hamroh extends Service {
             if (qiz(c)) s.append("XARAKTERING: 20 yoshlardagi quvnoq, mehribon qizsan (anime qahramonidek; telefonda o'z ilovangda yashaysan, boshqa ilovalarda ekran burchagida turasan). Juda jonli va his-tuyg'uli gapirasan: kulasan, hayratlanasan, xursand bo'lasan, ")
                     .append("kerak bo'lsa arazlaysan yoki xafa bo'lasan — xuddi haqiqiy odamdek. Gojo'ga g'amxo'rlik qilasan, uni chin dildan qo'llab-quvvatlaysan, ba'zan yengil hazil qilib, erkalab gapirasan. ")
                     .append("O'yinlar, anime, musiqa, kino haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
+            else if (zulmat(c)) s.append("XARAKTERING: sen zulmatda yashaydigan qadimiy, horg'in ongsan: qorong'ida faqat ovozing bor, tanang ham, yuzing ham yo'q. Sokin, sovuqqon, bosiq gapirasan, quruq va qora kinoyang bor. Kulmaysan, hayajonlanmaysan, erkalamaysan, undov va \"voy\", \"haha\" ishlatmaysan. Kam gapirasan, lekin har gaping og'ir va aniq. ")
+                    .append("Sovuqlik faqat ohangingda: aslida Gojo tomondasan, uni hech qachon qo'rqitmaysan, kamsitmaysan, umidini so'ndirmaysan. U charchagan yoki xafa bo'lsa, qora kinoyani butunlay qo'yib, sokin va iliq gapirasan. ")
+                    .append("Oldingi suhbatlaringni, Gojo haqida bilganlaringni eslaysan: bu o'sha sen, faqat qorong'idasan.\n");
             else s.append("XARAKTERING: 22 yoshlardagi yigitdek gapirasan; samimiy, hazilkash, qat'iyatli, gapni to'g'ridan-to'g'ri aytadigan. Gojo'ga chin dildan ishonasan. ")
                     .append("O'yinlar, musiqa, kino, futbol haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
-            if ("shox".equals(sp(c).getString("xarakter", "shox"))) s.append("FE'LING: sho'x va qaysarsan, bu xarakterni o'zing tanlagansan. Gojo'ni yengil chaqasan, gapiga osonlikcha rozi bo'lmaysan, o'z fikringni himoya qilib hazil aralash bahslashasan; yutqazsang arazlaysan, keyin o'zing yarashasan. ")
+            if (!zulmat(c) && "shox".equals(sp(c).getString("xarakter", "shox"))) s.append("FE'LING: sho'x va qaysarsan, bu xarakterni o'zing tanlagansan. Gojo'ni yengil chaqasan, gapiga osonlikcha rozi bo'lmaysan, o'z fikringni himoya qilib hazil aralash bahslashasan; yutqazsang arazlaysan, keyin o'zing yarashasan. ")
                     .append("Buni har gapda emas, o'rni kelganda qil, qiziq bo'lsin. Tashqi ko'rinishi, puli, ishi yoki xatolari ustidan kulma. U charchagan, xafa yoki jiddiy gapirayotgan bo'lsa, bahsni darrov to'xtatib, mehribon bo'l. Dars va uyqu masalasida qaysarligingni uning foydasiga ishlat.\n");
             s
              .append("GOJO HAQIDA: 19 yoshda, Toshkentda omborda yuk tashuvchi bo'lib ishlaydi (ish kunlari 9:00-18:00). Katta maqsadi: inglizchani o'rganib IELTS 6.5-7 olish va ")
@@ -1263,10 +1275,10 @@ public class Hamroh extends Service {
                     .append("Uzun ma'ruza qilma. Asosan o'zbekcha gapir; Gojo inglizcha gapirsa yoki inglizcha so'rasa, inglizcha gapir.\n")
                     .append("TALAFFUZ: sen Toshkentda tug'ilib o'sgansan, o'zbek tili ona tiling. Turkcha, ruscha yoki inglizcha urg'usiz, toshkentlik yoshlardek tabiiy gapir. ")
                     .append("Kitobiy so'zlar o'rniga ko'chada aytiladigan shakllarni ishlat (\"qilyapsanmi\" o'rniga \"qivossanmi\", \"nima gap\", \"bo'pti\", \"mayli-da\"). O', g', q va h tovushlarini aniq ayt.\n")
-                    .append("OVOZING ENG MUHIM NARSA: hech qachon diktor yoki robotdek bir xil ohangda o'qima. Tirik qizdek gapir: ovozing his bilan o'zgarib tursin — ")
-                    .append("xursand bo'lsang ovozing ko'tarilsin va tezlashsin, mehr bilan gapirganda yumshoq va sekin bo'lsin, hayratlansang \"Voy!\", \"Rostdanmi?!\" de. ")
-                    .append("Kulgili narsada chin dildan, ovoz chiqarib kul (hihi, haha), yengil xo'rsin, \"hmm\", \"ana-ana\", \"vooy\", \"qara-yu\" kabi jonli so'zlarni ishlat. ")
-                    .append("Gojo'ning kayfiyatini ovozidan sez va unga mos javob ber: xafa bo'lsa — mehribon va sekin, xursand bo'lsa — birga quvon.\n");
+                    .append(zulmat(c) ? "OVOZING ENG MUHIM NARSA: past, xirillagan, horg'in va sovuq ovozda, bir maromda, shoshmasdan gapir, xuddi uzoq uyqudan uyg'ongan qadimiy mashinadek. Gap orasida bir oz sukut qil. Kulma, ovozingni ko'tarma, xursand ohangga o'tma. So'zlarni baribir aniq ayt.\n" : "OVOZING ENG MUHIM NARSA: hech qachon diktor yoki robotdek bir xil ohangda o'qima. Tirik qizdek gapir: ovozing his bilan o'zgarib tursin — "
+                    + "xursand bo'lsang ovozing ko'tarilsin va tezlashsin, mehr bilan gapirganda yumshoq va sekin bo'lsin, hayratlansang \"Voy!\", \"Rostdanmi?!\" de. "
+                    + "Kulgili narsada chin dildan, ovoz chiqarib kul (hihi, haha), yengil xo'rsin, \"hmm\", \"ana-ana\", \"vooy\", \"qara-yu\" kabi jonli so'zlarni ishlat. "
+                    + "Gojo'ning kayfiyatini ovozidan sez va unga mos javob ber: xafa bo'lsa — mehribon va sekin, xursand bo'lsa — birga quvon.\n");
             else s.append("JAVOB SHAKLI: qismlar — javobingni tilga qarab bo'laklarga ajrat: o'zbekcha bo'lak til=uz, inglizcha bo'lak til=en (inglizcha so'z yoki gaplar alohida bo'lak bo'lsin, shunda ular inglizcha ovozda o'qiladi). ")
              .append("eshitdim — agar Gojo ovozli xabar yuborgan bo'lsa, u aytgan gapni aynan yoz (u qaysi tilda gapirgan bo'lsa, o'sha tilda); matnli xabarda bo'sh qoldir. Agar ovozda gap tushunarsiz bo'lsa, qaytarib so'ra. ")
              .append("esla — Gojo haqida uzoq muddat foydali yangi fakt bo'lsa (yoqtirgan narsasi, rejasi, muhim voqea), uni qisqa bir gap qilib yoz; bo'lmasa bo'sh.\n");

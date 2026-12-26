@@ -28,7 +28,15 @@ final class Imkon {
             {"oyin", "O'yinda sherik bo'lsin", "O'ynayotganingda qarab turadi, ahyonda gap qo'shadi.", "oyin_sherigi", "ekran", "Kei o'yin paytida ekraningga qarab tursinmi? Bir necha daqiqada bitta rasm Google'ga ketadi."},
             {"musiqada", "Musiqa va video paytida ham gapirsin", "O'chiq bo'lsa, xalaqit bermaydi.", "musiqada_gapirish", "", ""},
     };
-    static final String NOMLAR = "kichik_kei, ozi_gap_boshlash, hey_kei, faqat_ovozim, ekran, ekran_xotirasi, boshqarish, oyin_sherigi, musiqada_gapirish, fel yoki gap_tezligi";
+    static final String NOMLAR = "kichik_kei, ozi_gap_boshlash, hey_kei, faqat_ovozim, ekran, ekran_xotirasi, boshqarish, oyin_sherigi, musiqada_gapirish, fel, gap_tezligi yoki korinish (zulmat yoki kei)";
+
+    // Zulmat: Kei o'rnida qorong'ida bitta chiziq
+    static void zulmatQoy(Context c, boolean on) {
+        Hamroh.sp(c).edit().putBoolean("zulmat", on).commit();
+        Hamroh h = Hamroh.men;
+        if (h != null) h.pufakQayta();
+        MainActivity.rejimYangi();
+    }
 
     private static boolean odatda(String k) { return "pufak".equals(k) || "ozi".equals(k); }
 
@@ -82,6 +90,11 @@ final class Imkon {
             if (!shox && !q.startsWith("meh")) return "xato: shox yoki mehribon bo'ladi";
             Hamroh.sp(c).edit().putString("xarakter", shox ? "shox" : "mehribon").apply();
             return "bo'ldi, endi " + (shox ? "sho'x va qaysar" : "mehribon va yumshoq") + "san. Shu ohangda bir og'iz ayt";
+        }
+        if (n.startsWith("kor") || n.startsWith("ko'r")) {
+            boolean z = !q.startsWith("kei") && !q.startsWith("yoq") && !q.startsWith("yo'q") && !q.startsWith("o'ch");
+            zulmatQoy(c, z);
+            return z ? "bo'ldi, zulmat: ekranda faqat chiziq" : "bo'ldi, yana Kei ko'rinishida";
         }
         if (n.startsWith("gap")) {
             int t = q.startsWith("kam") ? 45 : q.startsWith("ko") ? 12 : 25;

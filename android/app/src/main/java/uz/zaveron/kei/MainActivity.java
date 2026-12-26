@@ -46,6 +46,9 @@ public class MainActivity extends Activity {
     // xizmatdan katta Kei'ga: og'iz, holat, kayfiyat
     static void keiJs(String kod) { yubor("window.keiga&&keiga(" + JSONObject.quote(kod) + ")"); }
 
+    // ko'rinish ovozda almashtirilganda sahifa ham almashadi
+    static void rejimYangi() { yubor("window.rejim&&rejim()"); }
+
     private static void yubor(String kod) {
         MainActivity a = faol;
         if (a != null) a.runOnUiThread(() -> a.js(kod));
@@ -220,7 +223,7 @@ public class MainActivity extends Activity {
                         .put("tarix", Hamroh.Aql.tarix(c)).put("xotira", Hamroh.Aql.xotira(c)).put("kundalik", Hamroh.Aql.kundalik(c))
                         .put("eslatmalar", Asbob.royxat(c, "eslatmalar")).put("sozlar", Asbob.royxat(c, "keiSoz")).put("xatolar", Asbob.royxat(c, "keiXato")).put("amallar", Asbob.royxat(c, "amalLog"))
                         .put("xato", p.getString("xato", "")).put("jonliXato", p.getString("jonliXato", "")).put("asbobXato", p.getString("asbobXato", ""))
-                        .put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
+                        .put("zulmat", Hamroh.zulmat(c)).put("qorongi", p.getInt("qorongi", 1)).put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
             } catch (Exception e) { return "{}"; }
         }
 
@@ -265,8 +268,9 @@ public class MainActivity extends Activity {
             switch (k) {
                 case "ism": case "xarakter": case "uzXizmat": case "jonliOvoz": case "uyPoz": e.putString(k, v); break;
                 case "poz": e.putString(k, v).commit(); { Hamroh h = Hamroh.men; if (h != null) h.pozYangila(); } return;
-                case "ozTez": case "heySez": case "ovozimQat": e.putInt(k, Integer.parseInt(v)); break;
+                case "ozTez": case "heySez": case "ovozimQat": case "qorongi": e.putInt(k, Integer.parseInt(v)); break;
                 case "heyDoim": e.putBoolean(k, "1".equals(v)); break;
+                case "zulmat": Imkon.zulmatQoy(c, "1".equals(v)); return;
                 default: return;
             }
             e.commit();
@@ -299,11 +303,14 @@ public class MainActivity extends Activity {
                     a.play();
                     final long[] jami = {0};
                     final long bosh = System.currentTimeMillis();
-                    final String gap = "Voy, Gojo, keldingmi? Haha, men seni kutib o'tirgandim! Qani, bugun ishda nimalar bo'ldi, gapirib ber.";
-                    GeminiOvoz.Oqim o = b -> { jami[0] += b.length; a.write(b, 0, b.length); return true; };
+                    final boolean zul = Hamroh.zulmat(c);
+                    final Fon fon = zul ? Fon.ol(c) : null;
+                    final String gap = zul ? "Men shu yerdaman, Gojo. Zulmat ichida. Shoshma, gapir, men eshityapman." : "Voy, Gojo, keldingmi? Haha, men seni kutib o'tirgandim! Qani, bugun ishda nimalar bo'ldi, gapirib ber.";
+                    GeminiOvoz.Oqim o = q -> { byte[] b = fon == null ? q : fon.ishla(q); jami[0] += b.length; a.write(b, 0, b.length); return true; };
                     boolean uz = "uz".equals(tur), ok = uz ? UzOvoz.ayt(c, gap, o) : GeminiOvoz.ayt(c, gap, ovoz, o);
                     if (uz) UzOvoz.keyinBoshat();
                     if (!ok) { String x = uz ? UzOvoz.oxirgiXato : GeminiOvoz.oxirgiXato; runOnUiThread(() -> js("ayt(" + JSONObject.quote(x.isEmpty() ? "Ovoz kelmadi" : x) + ")")); return; }
+                    if (fon != null) { byte[] b = fon.tugat(); jami[0] += b.length; a.write(b, 0, b.length); }
                     a.stop();     // qolgan ovozni oxirigacha chaladi
                     while (a.getPlaybackHeadPosition() < jami[0] / 2 && System.currentTimeMillis() - bosh < 40000) Thread.sleep(100);
                 } catch (Exception e) { }

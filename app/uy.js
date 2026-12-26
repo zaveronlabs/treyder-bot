@@ -9,11 +9,11 @@ function ayt(t) { const x = $("xabar"); x.textContent = t; x.classList.add("on")
 
 // ---------- osmon: tashqaridagi vaqtga qarab ----------
 function osmon() {
-  const s = new Date().getHours(), v = s < 5 || s >= 21 ? "tun" : s < 10 ? "tong" : s < 17 ? "kun" : "shom";
+  const z = !!h.zulmat, s = new Date().getHours(), v = z ? "zulmat" : s < 5 || s >= 21 ? "tun" : s < 10 ? "tong" : s < 17 ? "kun" : "shom";
   if (document.body.dataset.v === v) return;
   document.body.dataset.v = v;
   const c = getComputedStyle(document.body);
-  Kei.ranglar(c.getPropertyValue("--t1").trim(), c.getPropertyValue("--t2").trim(), v === "tun");
+  Kei.ranglar(c.getPropertyValue("--t1").trim(), c.getPropertyValue("--t2").trim(), v === "tun" || z);
 }
 
 // ---------- Kei'ning o'zi ----------
@@ -23,7 +23,7 @@ function keiChiz() {
   const q = new URLSearchParams({ uy: "1" });
   if (h.modelYol) q.set("m", "/qahramon/" + h.modelYol);
   if (h.uyPoz) q.set("poz", h.uyPoz);
-  F.src = "kei/kei.html?" + q;
+  F.src = h.zulmat ? "kei/chiziq.html" : "kei/kei.html?" + q;
   clearInterval(keiChiz.t);
   let n = 0;
   keiChiz.t = setInterval(() => {
@@ -46,7 +46,7 @@ function holatChiz() {
 window.hodisa = (o) => {
   h.holat = o.holat;
   holatChiz();
-  if (o.tur === "gap") gap("", o.m);
+  if (o.tur === "gap") { if (h.zulmat && h.holat !== 3 && o.m) ayt(o.m); gap("", o.m); }
   if (o.tur === "javob") { const m = J(() => o.m, {}); gap(m.sen, m.u); if (ochiq.at(-1) === "suhbat") chiz(); }
   if (o.tur === "xato" && o.m) ayt(o.m);
 };
@@ -66,7 +66,21 @@ function gapir() {
   keiga("kei.tegdi()");
   if (h.holat === 3) Kei.jim(); else Kei.gapir();
 }
-$("mik").onclick = $("tana").onclick = gapir;
+$("mik").onclick = gapir;
+// Zulmatda ekranda faqat chiziq: o'rtasi bosilsa gaplashadi, boshqa joyi bosilsa tugmalar birozga chiqadi
+$("tana").onclick = (e) => {
+  if (!h.zulmat || !e.clientY) return gapir();
+  if (Math.abs(e.clientY / innerHeight - .5) < .2) return gapir();
+  if (document.body.dataset.k) tugmaYop(); else tugmaOch();
+};
+function tugmaYop() { clearTimeout(tugmaOch.t); delete document.body.dataset.k; $("yoz").hidden = true; }
+function tugmaOch() { document.body.dataset.k = 1; clearTimeout(tugmaOch.t); tugmaOch.t = setTimeout(() => $("yoz").hidden && !ochiq.length ? tugmaYop() : tugmaOch(), 6000); }
+window.rejim = () => {
+  h = H(); osmon(); keiChiz(); $("gap").innerHTML = "";
+  if (!h.zulmat) return tugmaYop();
+  tugmaOch();
+  if (!localStorage.zulmatKo && h.tanishdi) { localStorage.zulmatKo = 1; ayt("O'rtasini bossang, gaplashadi. Chetini bossang, tugmalar chiqadi."); }
+};
 $("klav").onclick = () => { const y = $("yoz"); y.hidden = !y.hidden; if (!y.hidden) $("matn").focus(); };
 $("yoz").onsubmit = (e) => {
   e.preventDefault();
@@ -125,7 +139,7 @@ const V = {
         uz && !u.tayyor ? `<div class="ichki" id="uzy">${uzYukla(u)}</div>` : "",
         qator("soz:uzXizmat:", "Jonli ovoz", "Eng tez va hissiyotli, lekin aksenti bor", !h.uzXizmat ? `<span class="kerak" style="flex:none">Tanlangan</span>` : ""))
       + (uz && u.tayyor ? `<button class="oddiy" data-a="namuna">Namunani eshitish</button>` : "")
-      + quti(`<div class="ichki"><b>Jonli ovoz turi</b><small>${uz ? "Inglizcha gaplarni shu ovoz aytadi." : "Hamma gapini shu ovoz aytadi."}</small>${tanla("jonliOvoz", h.jonliOvoz, Object.entries(JONLI))}</div>`)
+      + (h.zulmat ? `<p class="izoh">Zulmat rejimida ovoz qorong'i va horg'in chiqadi. Kuchini «Ko'rinishi va fe'li»dan tanlaysan.</p>` : quti(`<div class="ichki"><b>Jonli ovoz turi</b><small>${uz ? "Inglizcha gaplarni shu ovoz aytadi." : "Hamma gapini shu ovoz aytadi."}</small>${tanla("jonliOvoz", h.jonliOvoz, Object.entries(JONLI))}</div>`))
       + `<p class="izoh">Telefon ovozi: Gapiring by Gapi (gapi.uz), an adaptation of Kyutai Pocket TTS, CC BY 4.0.</p>`;
   }],
 
@@ -154,9 +168,11 @@ const V = {
 
   korinish: ["Ko'rinishi va fe'li", () => {
     const p = Object.assign(h.modelYol ? { s: 1, x: .5, y: .5 } : { s: 1.35, x: .5, y: .44 }, J(() => h.uyPoz || "{}", {}));
-    return quti(`<div class="ichki"><b>Fe'li</b>${tanla("xarakter", h.xarakter, [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]])}</div>`)
-      + quti(`<div class="ichki"><b>Joylashuvi</b>${[["s", "Kattaligi", .4, 4], ["y", "Balandligi", 0, 1.2], ["x", "Chap yoki o'ng", 0, 1]].map(([k, n, a, b]) => `<label class="sur">${n}<input type="range" data-poz="${k}" min="${a}" max="${b}" step="0.01" value="${p[k]}"></label>`).join("")}<button class="oddiy" data-a="pozq">Asliga qaytarish</button></div>`)
-      + quti(qator("qahramon:tanla", "Boshqa qahramon o'rnatish", "Live2D zip faylini tanla"), h.modelYol ? qator("qahramon:kei", "Asl Kei'ga qaytish") : "")
+    return quti(`<div class="ichki"><b>Ekranda</b>${tanla("zulmat", h.zulmat ? 1 : 0, [[1, "Zulmat"], [0, "Kei"]])}<small>${h.zulmat ? "Qorong'ida faqat ovozga qarab qimirlaydigan chiziq." : "Kei'ning o'zi."}</small></div>`,
+        h.zulmat ? `<div class="ichki"><b>Ovozining qorong'iligi</b>${tanla("qorongi", h.qorongi, [[0, "Yengil"], [1, "O'rtacha"], [2, "Kuchli"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button></div>` : "")
+      + (h.zulmat ? "" : quti(`<div class="ichki"><b>Fe'li</b>${tanla("xarakter", h.xarakter, [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]])}</div>`))
+      + (h.zulmat ? "" : quti(`<div class="ichki"><b>Joylashuvi</b>${[["s", "Kattaligi", .4, 4], ["y", "Balandligi", 0, 1.2], ["x", "Chap yoki o'ng", 0, 1]].map(([k, n, a, b]) => `<label class="sur">${n}<input type="range" data-poz="${k}" min="${a}" max="${b}" step="0.01" value="${p[k]}"></label>`).join("")}<button class="oddiy" data-a="pozq">Asliga qaytarish</button></div>`)
+      + quti(qator("qahramon:tanla", "Boshqa qahramon o'rnatish", "Live2D zip faylini tanla"), h.modelYol ? qator("qahramon:kei", "Asl Kei'ga qaytish") : ""))
       + (h.qahramonXato ? quti(`<div class="ichki"><b>O'rnatilmadi</b><small>${esc(h.qahramonXato === "RUXSAT" ? "Telefon faylni bermadi. Boshqa oyna orqali tanlab ko'r yoki fayllarga ruxsat ber." : h.qahramonXato)}</small><button class="oddiy" data-a="qahramon:tanla2">Boshqa oyna orqali tanlash</button><button class="oddiy" data-a="rux:fayl">Fayllarga ruxsat berish</button></div>`) : "")
       + `<p class="izoh">Kei: This content uses sample data owned and copyrighted by Live2D Inc.</p>`;
   }],
@@ -210,6 +226,7 @@ const BOS = {
   anime: (a) => { if (a === "boshla") { const e = (h.imkon || []).find((x) => x.k === "ekran"); if (!e || !e.on || e.kerak) { ayt("Buning uchun «Ekranimni ko'rsin» yoqilishi kerak."); return och("imkon"); } } Kei.anime(a); ochiq = []; chiz(); if (a === "boshla") ayt("Animeni och. Tugagach, shu yerga qayt."); },
   imkon: imkonBos, yoq: () => { Kei.yoq(!h.yoniq); setTimeout(chiz, 150); },
   soz: (k, v) => { Kei.sozla(k, v); if (k === "uzXizmat" && v === "uz" && !J(() => Kei.uzOvozHolat(), {}).tayyor) Kei.uzOvozYukla(); chiz(); },
+  zulnam: () => { ayt("Ovoz kelyapti..."); if (h.uzXizmat === "uz" && J(() => Kei.uzOvozHolat(), {}).tayyor) Kei.ovozSinov("uz", ""); else Kei.ovozSinov("gemini", "Algenib"); },
   uzy: () => { Kei.uzOvozYukla(); setTimeout(chiz, 200); }, namuna: () => { ayt("Ovoz kelyapti..."); Kei.ovozSinov("uz", ""); },
   ov: (t) => { if (t === "bekor") Kei.ovozimBekor(); else if (t === "ochir") { if (!confirm("Kei ovozingni unutsinmi?")) return; Kei.ovozimOchir(); } else { if (!h.rux.mik) return ruxsatSora("mik"); ovTur = t; Kei.ovozimYoz(t === "sinov"); } setTimeout(chiz, 250); },
   sinov: () => { const x = Kei.ekranSinov(); $("ek").innerHTML = x.startsWith("data:") ? `<img class="ek" alt="Kei ko'rgan ekran" src="${x}">` : `<small>${esc(x)}</small>`; },
@@ -314,4 +331,5 @@ window.qaytdi = () => {
 };
 
 osmon(); holatChiz(); keiChiz();
+if (h.zulmat && h.tanishdi) rejim();
 if (!h.tanishdi || !h.kalit) tanish(); else qaytdi();

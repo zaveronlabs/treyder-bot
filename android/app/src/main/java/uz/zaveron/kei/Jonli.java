@@ -452,7 +452,7 @@ final class Jonli {
         synchronized (jumla) { jumla.setLength(0); }
         navbat.clear();
         AudioTrack a = at;
-        if (a != null) try { a.pause(); a.flush(); a.play(); } catch (Exception e) { }
+        if (a != null) try { a.pause(); a.flush(); yozildi = 0; a.play(); } catch (Exception e) { }
     }
 
     // mikrofon va karnay oqimlari
@@ -501,12 +501,44 @@ final class Jonli {
         oxirgiFaol = System.currentTimeMillis();
     }
 
+    // chiziq aynan eshitilayotgan ovozga mos qimirlashi uchun daraja 40 ms lik bo'laklarda, karnay navbati qancha bo'lsa shuncha kechiktirib yuboriladi
+    private volatile long yozildi;
+    private final android.os.Handler ogH = new android.os.Handler(android.os.Looper.getMainLooper());
+    private void ogRejala(AudioTrack a, byte[] b) {
+        long kut;
+        try { kut = (yozildi - (a.getPlaybackHeadPosition() & 0xFFFFFFFFL)) / 24; } catch (Exception e) { return; }
+        kut = Math.max(0, Math.min(700, kut));
+        final int av = avlod;
+        for (int s = 0, j = 0; s < b.length; s += 1920, j++) {
+            long q = 0; int n = 0;
+            for (int i = s; i + 1 < b.length && i < s + 1920; i += 2, n++) { int v = (short) ((b[i] & 0xFF) | (b[i + 1] << 8)); q += (long) v * v; }
+            final double d = n > 0 ? Math.sqrt(q / (double) n) / 32768.0 * 5.0 : 0;
+            ogH.postDelayed(() -> { if (tirik && av == avlod) hm.ogDaraja(d); }, kut + j * 40L);
+        }
+    }
+
     private void karnay() {
+        final boolean zul = Hamroh.zulmat(hm);
+        Fon fon = zul ? Fon.ol(hm) : null;
+        boolean dum = false;
+        int bosh = 0;
+        int fonAvlod = avlod;
         while (tirik) {
             try {
                 byte[] b = navbat.poll(120, TimeUnit.MILLISECONDS);
                 AudioTrack a = at;
-                if (b != null && a != null) {
+                if (fon != null) {
+                    if (fonAvlod != avlod) { fonAvlod = avlod; fon = Fon.ol(hm); dum = false; }
+                    if (b != null) { b = fon.ishla(b); dum = true; bosh = 0; }
+                    else if (dum && navbat.isEmpty() && (turnTugadi && ttsKut.get() <= 0 || ++bosh > 4)) { b = fon.tugat(); dum = false; }     // aks-sado asta so'nadi
+                }
+                if (b != null && a != null && zul) {
+                    ogRejala(a, b);
+                    yozildi += b.length / 2;
+                    a.write(b, 0, b.length);
+                    olchov();
+                    oxirgiOvoz = System.currentTimeMillis();
+                } else if (b != null && a != null) {
                     long q = 0; int n = 0;
                     for (int i = 0; i + 1 < b.length; i += 2) { int v = (short) ((b[i] & 0xFF) | (b[i + 1] << 8)); q += (long) v * v; n++; }
                     if (n > 0) hm.ogDaraja(Math.sqrt(q / (double) n) / 32768.0 * 5.0);
@@ -541,6 +573,7 @@ final class Jonli {
             byte[] b = new byte[1280];          // 40 ms
             byte[] jim = new byte[1280];
             double fon = 300;
+            final boolean zul = Hamroh.zulmat(hm);
             int gapli = 0, sokin = 0;           // ketma-ket bo'laklar: gap va undan keyingi jimlik
             java.util.ArrayDeque<byte[]> oldin = new java.util.ArrayDeque<>();
             // "Faqat mening ovozim": boshqa odam yoki televizor ovozi serverga umuman ketmaydi
@@ -552,6 +585,7 @@ final class Jonli {
                 long q = 0; int k = 0;
                 for (int i = 0; i + 1 < n; i += 2) { int v = (short) ((b[i] & 0xFF) | (b[i + 1] << 8)); q += (long) v * v; k++; }
                 double rms = k > 0 ? Math.sqrt(q / (double) k) : 0;
+                if (zul && !modelGapir) hm.mikDaraja((rms - fon * 1.5) / 5000);
                 // Kei gapirayotganda o'z ovozini eshitib qolmasligi uchun jimlik yuboriladi
                 byte[] yubor = modelGapir ? jim : b;
                 boolean qayta = false;
