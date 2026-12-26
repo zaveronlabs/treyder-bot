@@ -10,11 +10,11 @@ public class SinovDunyo {
     // to'p (x,y) dan ketib, s soniyadan keyin (x2,y2) da bo'ladi
     void ot(double x2, double y2, double s) { bvx = (x2 - bx) / s; bvy = (y2 - by - g * s * s / 2) / s; uchmoqda = true; keyT = t + s; }
     public void yangi() { holat = OyinKoz.PODACHA; holatT = t; mx = -560; my = -3; bx = mx + 12; by = -10; uchmoqda = false; podacha = false; tomon = teg = 0; sakT = bos1 = blokT = zT = -1; keyT = 9e9; ushla = false; nur = false; g = 620; }
-    public void past(int k) {                // o'ng tugma bosildi
+    public void past(int k) { bosiq = k;                // o'ng tugma bosildi
         if (holat == OyinKoz.PODACHA && k == 1 && !uchmoqda) { ushla = true; bos1 = t; }
         else if (holat == OyinKoz.TOR && k == 1) { ushla = true; }
         else if (holat == OyinKoz.YER && k == 2 && sakT < 0) { sakT = t; l("sakradi x=" + (int) mx); }
-        else if (holat == OyinKoz.HAVO && k == 2 && t - sakT > .8 && zT < 0) zT = t + .10;
+        else if (holat == OyinKoz.HAVO && (k == 2 || k == 1) && t - sakT > .8 * sakTez && zT < 0) zT = t + .05;
     }
     double zT = -1; public double blokEhtimol = .5;
     void urish() {
@@ -24,7 +24,7 @@ public class SinovDunyo {
         else if (ok) { zarba++; l("ZARBA TEGDI dx=" + (int) dx + " dy=" + (int) dy); ot(400, 70, .45); tomon = 1; teg = 0; nur = false; g = 620; } else { zarbaYoq++; l("zarba tegmadi dx=" + (int) dx + " dy=" + (int) dy); }
     }
     boolean podacha;
-    public void kotar(int k) {
+    public void kotar(int k) { bosiq = -1;
         if (holat == OyinKoz.PODACHA && ushla) { ushla = false; if (t - bos1 > .55) { podacha = true; bx = mx + 14; by = -20; uchmoqda = true; ot(mx + 175, -205, 1.66); keyT = 9e9; tk = t; l("to'p tashlandi kuch=" + String.format("%.2f", t - bos1)); } }
         else if (holat == OyinKoz.TOR && ushla) { ushla = false; blokT = t; l("blok sakradi"); }
     }
@@ -32,11 +32,12 @@ public class SinovDunyo {
         t += dt;
         if (holat == OyinKoz.PODACHA && podacha && t - tk > .45) holat = OyinKoz.YER;
         if (sakT >= 0) {
-            double d = t - sakT;
+            double d = (t - sakT) / sakTez;
             if (d < .15) mx += 600 * dt * (joy > 0 ? 1 : 0); else if (d > .55) { if (d > .61) holat = OyinKoz.HAVO; double q = d - .55; my = q < .6 ? -3 - 212 * Math.pow(q / .6, .55) : -215 + 700 * (q - .6) * (q - .6); mx += joy * 90 * dt; if (my > -3) { my = -3; sakT = -1; holat = OyinKoz.YER; } }
         } else if (blokT >= 0) { double d = t - blokT; holat = d > .1 ? OyinKoz.HAVO : holat; my = d < .1 ? -3 : d < .5 ? -3 - 172 * Math.pow((d - .1) / .4, .6) : -175 + 700 * (d - .5) * (d - .5); if (my > -3) { my = -3; blokT = -1; holat = OyinKoz.YER; } }
         else if (!(holat == OyinKoz.PODACHA)) { if (!ushla) mx = Math.max(-700, Math.min(-18, mx + joy * 700 * dt)); holat = mx > -40 && (tomon == 1 || ushla) ? OyinKoz.TOR : OyinKoz.YER; }
         else mx = Math.max(-640, Math.min(-500, mx + joy * 200 * dt));
+        for (int i = 0; i < 3; i++) { double w = tomon == 1 && teg == 2 && i == uradi ? uradiX : new double[]{60, 230, 420}[i]; double dd = w - rx[i]; rx[i] += Math.max(-500 * dt, Math.min(500 * dt, dd)); }
         if (uchmoqda) { bx += bvx * dt; by += bvy * dt + g * dt * dt / 2; bvy += g * dt; }
         if (zT > 0 && t >= zT) urish();
         if (t >= keyT) { keyT = 9e9; teginish(); }
@@ -44,15 +45,15 @@ public class SinovDunyo {
         if (yangiT > 0 && t > yangiT) { yangiT = -1; yangi(); }
         cam += ((bx - 800) - cam) * Math.min(1, 5 * dt);
     }
-    double yangiT = -1;
+    double yangiT = -1, uradiX; int uradi; public double[] ERTA = {.30, 0, .0}; public double sakTez = 1; public int[] urB = new int[3], urT = new int[3];
     void teginish() {
         if (tomon == 1) {
             teg++;
             if (teg == 1) { nur = false; g = 620; by = 40; ot(150 + r.nextInt(120), -110, 1.5); }
-            else if (teg == 2) { ot(90 + r.nextInt(220), -198, 1.15 + r.nextDouble() * .5); }
+            else if (teg == 2) { uradi = r.nextInt(3); double s = 1.15 + r.nextDouble() * .5; ot(90 + r.nextInt(220), -198, s); keyT = t + s - ERTA[uradi]; uradiX = bx + bvx * (s - ERTA[uradi]); }
             else { // raqib uradi
                 double d = blokT < 0 ? -1 : t - blokT; boolean ok = d > .18 && d < .75 && mx > -45;
-                if (ok) blok++; else blokYoq++;
+                if (ok) blok++; else blokYoq++; if (ok) urT[uradi]++; urB[uradi]++;
                 if (ok && r.nextDouble() < blokEhtimol) { l("BLOK TUTDI " + String.format("%.2f", d)); ot(160, 72, .45); tomon = 2; }
                 else { l((ok ? "blokdan o'tdi " : "blok kech/erta ") + String.format("%.2f", d)); tomon = 0; teg = 0; ot(-300 - r.nextInt(200), 40, .5); }
             }
@@ -93,10 +94,22 @@ public class SinovDunyo {
         if (py < -8) for (int j = 0; j < 9; j++) tort(px - j / 2 - 1, 2 + j, px + j / 2 + 2, 3 + j, 0xffffff);
         // tablo
         tort(365, 18, 600, 24, 0xffffff); tort(680, 18, 940, 24, 0x903040); for (int j = 0; j < 40; j++) tort(610, 20 + j, 670, 21 + j, 0xf0d818);
-        // tugmalar
-        tort(100, 450, 322, 534, 0x2c5f85);
-        String nq = OyinNaqsh.S[holat == OyinKoz.YER ? 0 : holat == OyinKoz.HAVO ? 1 : holat == OyinKoz.PODACHA ? 2 : 3];
-        tort(1018, 442, 1120, 544, 0x3a6a88); tort(1136, 442, 1238, 544, 0x3a6a88);
+        // tugmalar: haqiqiy o'yindagidek bosilgani to'qroq, joystik halqasi yonga suriladi
+        boolean pod = holat == OyinKoz.PODACHA, hv = holat == OyinKoz.HAVO;
+        for (int k = 0; k < 3; k++) if (!(hv && k == 0)) doira(OyinKoz.TX[k], 492, bosiq == k ? 52 : 55, bosiq == k ? .45 : .63);
+        for (int y0 = 450; y0 < 535; y0++) for (int x0 = 110; x0 < 314; x0++) xira(x0, y0, joy == 0 ? .63 : .5);
+        double[][] ar = {{169.5, 255}, {141.5, 208.5}, {216.5, 281.5}}; for (double v : ar[joy == 0 ? 0 : joy < 0 ? 1 : 2]) tort((int) Math.round(v) - 2, 486, (int) Math.round(v) + 3, 498, 0xc8d8e0);
+        String nq = OyinNaqsh.S[holat == OyinKoz.YER ? 0 : hv ? 1 : pod ? 2 : 3];
         for (int j = 0; j < 16; j++) for (int i = 0; i < 16; i++) { int v = 90 + (nq.charAt(j * 16 + i) - 0x180) * 45 / 100; v = Math.max(0, Math.min(255, v)); int cc = v << 16 | v << 8 | v; tort(OyinKoz.TX[1] - 32 + i * 4, OyinKoz.TY - 34 + j * 4, OyinKoz.TX[1] - 28 + i * 4, OyinKoz.TY - 30 + j * 4, cc); }
+        // ismlar: har birining eni har xil chiziqchalar, sinovdagi o'quvchi enidan taniydi
+        yx = new double[]{mx - c, -330 - c, rx[0] - c, rx[1] - c, rx[2] - c};
+        yozuv(mx - c, 48); for (int i = 0; i < rx.length; i++) if (tomon == 1 || true) { yozuv(rx[i] - c, 22 + i * 9); odam((int) (rx[i] - c), (int) (POL + ry[i])); }
+        yozuv(-330 - c, 58);
     }
+    public int bosiq = -1; public double[] rx = {60, 230, 420}, ry = {-3, -3, -3}; public static final String[] RI = {"Tez", "Baland", "Past"}; public static final int MEN_EN = 48, SHERIK_EN = 58;
+    void odam(int x, int y) { tort(x - 8, y + 20, x + 8, y + 34, 0xb02020); tort(x - 10, y + 34, x + 10, y + 62, 0x301018); tort(x - 7, y + 62, x + 7, y + 90, 0xc09070); }
+    public boolean yozuvsiz; public double[] yx = new double[5];
+    void yozuv(double x, int en) { if (yozuvsiz) return; int a = (int) Math.round(x - en / 2.0); for (int i = 0; i < en; i += 4) tort(a + i, POL + 97, Math.min(a + en, a + i + 2), POL + 107, 0x101410); tort(a, POL + 101, a + en, POL + 102, 0x101410); }
+    void xira(int x, int y, double f) { int v = p[y * W + x]; p[y * W + x] = (int) ((v >> 16 & 255) * f) << 16 | (int) ((v >> 8 & 255) * f) << 8 | (int) ((v & 255) * f); }
+    void doira(int x, int y, int r, double f) { for (int j = -r; j <= r; j++) for (int i = -r; i <= r; i++) if (i * i + j * j <= r * r) xira(x + i, y + j, f); }
 }

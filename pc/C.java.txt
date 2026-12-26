@@ -1,0 +1,10 @@
+package uz.zaveron.yodla;
+import java.io.*;import javax.imageio.*;import java.awt.image.*;
+/** yozuv bo'laklarini png qilib saqlaydi: papka */
+public class C{public static void main(String[] a)throws Exception{DataInputStream in=new DataInputStream(new BufferedInputStream(System.in,1<<22));int N=OyinKoz.W*OyinKoz.H;byte[] b=new byte[N*3];
+ OyinKoz k=new OyinKoz();OyinKishi o=new OyinKishi();OyinKirish q=new OyinKirish();int n=0;new File(a[0]).mkdirs();
+ while(true){try{in.readFully(b);}catch(EOFException e){break;}
+  for(int i=0;i<N;i++)k.p[i]=(b[i*3]&255)<<16|(b[i*3+1]&255)<<8|b[i*3+2]&255;
+  k.kor();q.kor(k.p);o.kor(k.p,k.polY);n++;if(!q.bor)continue;
+  for(int i=0;i<o.n;i++){int x0=Math.max(0,o.x0[i]-4),x1=Math.min(1279,o.x1[i]+4),y0=o.qator-9;BufferedImage r=new BufferedImage(x1-x0+1,20,1);for(int y=0;y<20;y++)for(int x=x0;x<=x1;x++)r.setRGB(x-x0,y,k.p[(y0+y)*1280+x]);ImageIO.write(r,"png",new File(a[0]+String.format("/%04d_%04d.png",n,x0)));}}
+}}

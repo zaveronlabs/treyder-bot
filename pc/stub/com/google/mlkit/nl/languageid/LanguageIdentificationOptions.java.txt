@@ -1,0 +1,1 @@
+package com.google.mlkit.nl.languageid;public class LanguageIdentificationOptions{public static class Builder{public Builder setConfidenceThreshold(float f){return this;}public LanguageIdentificationOptions build(){return null;}}}

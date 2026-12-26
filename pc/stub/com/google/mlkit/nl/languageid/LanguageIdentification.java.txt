@@ -1,0 +1,1 @@
+package com.google.mlkit.nl.languageid;public class LanguageIdentification{public static LanguageIdentifier getClient(LanguageIdentificationOptions o){return null;}}

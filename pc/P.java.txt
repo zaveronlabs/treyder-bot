@@ -1,0 +1,12 @@
+import java.io.*;import java.util.*;
+public class P{static final int W=1280;public static void main(String[] a)throws Exception{DataInputStream in=new DataInputStream(new BufferedInputStream(System.in,1<<22));byte[] b=new byte[W*166*3];int n=0;
+ while(true){try{in.readFully(b);}catch(EOFException e){break;}
+  StringBuilder s=new StringBuilder(String.format("%.2f ",n/30.0));
+  for(int k=0;k<3;k++){int cx=new int[]{949,1069,1187}[k],cy=492-410;int[] h=new int[256];int c=0;
+   for(int y=-34;y<=24;y++)for(int x=-32;x<=32;x++){int i=((cy+y)*W+cx+x)*3;int m=Math.min(b[i]&255,Math.min(b[i+1]&255,b[i+2]&255));h[m]++;c++;}
+   int q=0,p=255;while(q<c*.03){q+=h[p--];}
+   List<Integer> r=new ArrayList<>(),o=new ArrayList<>();
+   for(int d=0;d<48;d++){double t=d*Math.PI/24;if(Math.sin(t)>.5)continue;for(int z=0;z<2;z++){double R=z==0?47:60;int x=(int)(cx+R*Math.cos(t)),y=(int)(cy+R*Math.sin(t));if(y<0)continue;int i=(y*W+x)*3;int l=(b[i]&255)+(b[i+1]&255)*2+(b[i+2]&255);(z==0?r:o).add(l/4);}}
+   Collections.sort(r);Collections.sort(o);
+   s.append(String.format("| %d %d/%d ",p,r.get(r.size()/2),o.get(o.size()/2)));}
+  System.out.println(s);n++;}}}

@@ -1,0 +1,13 @@
+package uz.zaveron.yodla;
+import java.io.*;
+/** jamoa kuzatuvini tekshirish */
+public class T{public static void main(String[] a)throws Exception{DataInputStream in=new DataInputStream(new BufferedInputStream(System.in,1<<22));int N=OyinKoz.W*OyinKoz.H;byte[] b=new byte[N*3];
+ OyinKoz k=new OyinKoz();OyinKirish q=new OyinKirish();OyinJamoa j=new OyinJamoa();Oqi oq=new Oqi(j);j.oquvchi(oq);int n=0;double torW=0;boolean tb=false;int m=0,mt=0,mm=0,ml=0;
+ while(true){try{in.readFully(b);}catch(EOFException e){break;}double t=n++/30.0;
+  for(int i=0;i<N;i++)k.p[i]=(b[i*3]&255)<<16|(b[i*3+1]&255)<<8|b[i*3+2]&255;
+  k.kor();q.kor(k.p);if(k.torBor){torW=k.torX+k.kamera;tb=true;}
+  j.kadr(k.p,k,q.bor,t,torW,tb);if(k.menBor&&q.bor)j.belgi(k.menX+k.kamera,t);
+  if(q.bor){m++;if(k.torBor)mt++;if(k.menBor)mm++;OyinJamoa.Odam o=j.men();if(o!=null&&o.kor==t)ml++;}
+  if(n%15==0){StringBuilder s=new StringBuilder(String.format("%.2f pol=%d tor=%s men=%s[%s] hisob=%d:%d(%d,%d) %s |",t,k.polY,k.torBor?""+(int)k.torX:"-",k.menBor?""+(int)k.menX:"-",j.menNom==null?"?":j.menNom.ism,j.bizHisob,j.ularHisob,j.ochkoBiz,j.ochkoUlar,j.raqibJamoa));
+   for(OyinJamoa.Odam o:j.odam)s.append(" "+(o.nom==null?"?":o.nom.ism)+(o.kor==t?"":"*")+(int)(o.x-k.kamera));System.out.println(s);}}
+ System.out.println("match="+m+" tor="+mt+" men="+mm+" menYozuv="+ml);for(OyinJamoa.Nom x:j.nomlar)System.out.println(x.ism+" "+x.soni+" chap="+x.chap+" ong="+x.ong+" en="+(int)x.en);oq.yop();}}

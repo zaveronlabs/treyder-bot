@@ -1,0 +1,6 @@
+package uz.zaveron.yodla;
+import java.io.*;
+public class Oqi implements OyinJamoa.Oquvchi{Process p;DataOutputStream o;DataInputStream i;OyinJamoa j;
+ Oqi(OyinJamoa j)throws Exception{this.j=j;p=new ProcessBuilder("python3","/tmp/oy/oqi.py").redirectError(ProcessBuilder.Redirect.INHERIT).start();o=new DataOutputStream(new BufferedOutputStream(p.getOutputStream()));i=new DataInputStream(new BufferedInputStream(p.getInputStream()));}
+ public boolean oqi(int k,int[] r,int w,int h){try{o.writeInt(w);o.writeInt(h);byte[] b=new byte[w*h*3];for(int x=0;x<r.length;x++){b[x*3]=(byte)(r[x]>>16);b[x*3+1]=(byte)(r[x]>>8);b[x*3+2]=(byte)r[x];}o.write(b);o.flush();int n=i.readInt();float q=i.readFloat();byte[] s=new byte[n];i.readFully(s);j.oqildi(k,new String(s,"UTF-8"),q);return true;}catch(IOException e){throw new RuntimeException(e);}}
+ void yop()throws Exception{o.close();p.waitFor();}}

@@ -8,7 +8,20 @@ import android.view.*;
 public class SinovOyin extends Activity {
     final SinovDunyo d = new SinovDunyo(); final int[] p = new int[1280 * 576]; Bitmap b = Bitmap.createBitmap(1280, 576, Bitmap.Config.ARGB_8888);
     long old = 0; int joyId = -1, tugId = -1, tug = -1; float joyX; int kadr = 0, chiqdi = 0, kop = 0;
-    @Override protected void onCreate(Bundle s) { super.onCreate(s);
+    static final String[] ISM = {"Nishikawa", "Sanghyeon", "Jangmi", "Kwangin", "Nari"}; static volatile boolean avto; int aq = 0; double at;
+    // "Gojo" o'ynayapti: podacha uchun aniq vaqtli bosishlar
+    void avtoQadam() {
+        if (d.holat == OyinKoz.PODACHA && aq == 0 && d.t - d.holatT > 1.2) { d.past(1); at = d.t; aq = 1; }
+        else if (aq == 1 && d.t - at > .7) { d.kotar(1); at = d.t; aq = 2; }
+        else if (aq == 2 && d.t - at > .53) { d.past(2); at = d.t; aq = 3; }
+        else if (aq == 3 && d.t - at > .15) { d.kotar(2); aq = 4; }
+        else if (aq == 4 && d.t - at > .55) { d.past(2); aq = 5; }
+        else if (aq == 5 && d.t - at > .70) { d.kotar(2); aq = 6; }
+        else if (aq == 6 && d.t - at > 1.08) { d.past(2); aq = 7; }
+        else if (aq == 7 && d.t - at > 1.25) { d.kotar(2); aq = 8; }
+        else if (aq == 8 && d.t - at > 2) aq = 0;
+    }
+    @Override protected void onCreate(Bundle s) { super.onCreate(s); d.yozuvsiz = true;
         getWindow().getAttributes().layoutInDisplayCutoutMode = 1;
         View v = new View(this) {
             @Override protected void onDraw(Canvas c) {
@@ -16,6 +29,10 @@ public class SinovOyin extends Activity {
                 for (long i = 0; i < q; i += 5) d.qadam(.005);
                 d.chiz(p); for (int i = 0; i < p.length; i++) p[i] |= 0xff000000;
                 b.setPixels(p, 0, 1280, 0, 0, 1280, 576); c.drawBitmap(b, null, new Rect(0, 0, getWidth(), getHeight()), null);
+                c.save(); c.scale(getWidth() / 1280f, getHeight() / 576f); Paint k = new Paint(1); k.setTypeface(Typeface.DEFAULT_BOLD);
+                k.setTextAlign(Paint.Align.CENTER); k.setTextSize(13); k.setColor(0xff101010); for (int i = 0; i < 5; i++) c.drawText(ISM[i], (float) d.yx[i], SinovDunyo.POL + 107, k);
+                k.setColor(-1); c.drawRect(575, 38, 612, 66, k); c.drawRect(668, 38, 705, 66, k); k.setColor(0xff202020); k.setTextSize(20); c.drawText("" + (d.ace + d.zarba) % 25, 593.5f, 60, k); c.drawText("" + d.aceYoq % 25, 686.5f, 60, k);
+                c.restore(); if (avto) avtoQadam();
                 if (++kadr % 300 == 0) Log.i("SINOVOYIN", "kadr " + kadr + " vaqt " + (int) d.t + " o'lcham " + getWidth() + "x" + getHeight());
                 if (d.log.length() > chiqdi) { for (String x : d.log.substring(chiqdi).split("\n")) Log.i("SINOVOYIN", x); chiqdi = d.log.length(); Log.i("SINOVOYIN", "HISOB podacha " + d.ace + "/" + (d.ace + d.aceYoq) + " zarba " + d.zarba + "/" + (d.zarba + d.zarbaYoq) + " blok " + d.blok + "/" + (d.blok + d.blokYoq) + " ikki barmoq " + kop); }
                 postInvalidateOnAnimation();

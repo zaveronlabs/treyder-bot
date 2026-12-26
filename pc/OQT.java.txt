@@ -1,0 +1,5 @@
+package uz.zaveron.yodla;
+import java.io.*;import javax.imageio.*;import java.awt.image.*;import java.nio.file.*;
+public class OQT{public static void main(String[] a)throws Exception{OyinOqi o=new OyinOqi(Files.readAllBytes(Path.of("/tmp/oy/oqi.onnx")),(k,s,q)->{});double T=0;int n=0;
+ for(int v=1;v<5;v++){File[] f=new File("/tmp/oy/c"+v).listFiles();java.util.Arrays.sort(f);for(File x:f){BufferedImage m=ImageIO.read(x);int w=m.getWidth(),h=m.getHeight();int[] r=m.getRGB(0,0,w,h,null,0,w);long t=System.nanoTime();Object[] z=o.tani(r,w,h);if(n++>5)T+=System.nanoTime()-t;System.out.printf(java.util.Locale.ROOT,"c%d/%s\t%s\t%.2f%n",v,x.getName(),z[0],z[1]);}}
+ System.err.println("o'rtacha ms "+T/n/1e6);}}

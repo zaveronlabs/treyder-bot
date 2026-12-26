@@ -1,0 +1,1 @@
+package uz.zaveron.yodla;public class Miya{public interface C{void yubor(String j);}public Miya(String a,android.content.SharedPreferences p,C c){}public void boshla(String a,String b){}public void yoz(String s){}public void tarjima(String a,String b){}public void yop(){}public void toxta(){}public void yangi(String s){}}

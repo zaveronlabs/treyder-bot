@@ -1,0 +1,1 @@
+package com.google.mlkit.nl.languageid;public interface LanguageIdentifier{Vazifa<java.util.List<IdentifiedLanguage>> identifyPossibleLanguages(String s);void close();interface Vazifa<T>{Vazifa<T> addOnSuccessListener(java.util.function.Consumer<T> c);Vazifa<T> addOnFailureListener(java.util.function.Consumer<Exception> c);}}
