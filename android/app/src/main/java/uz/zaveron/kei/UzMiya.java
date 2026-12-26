@@ -34,12 +34,13 @@ final class UzMiya implements AutoCloseable {
     private final JSONObject meta;
     private final JSONArray boshHolat, dekHolat;
     private final int ldim, dim;
-    private final long[] ovozShakl;
-    private final float[] ovoz;
-    private OrtSession.Result ovozHolat;         // ovoz namunasi "eshitilgan" holat: bir marta hisoblanadi
+    private final File papka;
+    private String ovozNomi = "";
+    private OrtSession.Result ovozHolat;         // ovoz namunasi "eshitilgan" holat: ovoz almashgandagina qayta hisoblanadi
     private final Lugat lugat;
 
-    UzMiya(File papka, int oqimlar) throws Exception {
+    UzMiya(File papka, int oqimlar, String ovoz) throws Exception {
+        this.papka = papka;
         meta = new JSONObject(oqi(new File(papka, "bundle.json")));
         lugat = new Lugat(new JSONObject(oqi(new File(papka, "tokenizer.json"))));
         OrtSession.SessionOptions o = new OrtSession.SessionOptions();
@@ -54,11 +55,19 @@ final class UzMiya implements AutoCloseable {
         dekHolat = meta.getJSONArray("mimi_state_manifest");
         ldim = meta.getInt("latent_dim");
         dim = meta.getInt("conditioning_dim");
-        ovozShakl = shakl(meta.getJSONObject("voice_shapes").getJSONArray("f1"));
-        byte[] b = Files.readAllBytes(new File(papka, "f1.bin").toPath());
-        ovoz = new float[b.length / 4];
-        ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer().get(ovoz);
-        try (OnnxTensor bosh0 = bosh0(ldim); OnnxTensor v = f(ovoz, ovozShakl)) { ovozHolat = yur(bosh0, v, null); }
+        ovozTanla(ovoz);
+    }
+
+    // f1 = ayol, m1 = erkak ovozi
+    synchronized void ovozTanla(String nom) throws Exception {
+        if (nom.equals(ovozNomi)) return;
+        byte[] b = Files.readAllBytes(new File(papka, nom + ".bin").toPath());
+        float[] o = new float[b.length / 4];
+        ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer().get(o);
+        OrtSession.Result y;
+        try (OnnxTensor bosh0 = bosh0(ldim); OnnxTensor v = f(o, shakl(meta.getJSONObject("voice_shapes").getJSONArray(nom)))) { y = yur(bosh0, v, null); }
+        if (ovozHolat != null) ovozHolat.close();
+        ovozHolat = y; ovozNomi = nom;
     }
 
     private static String oqi(File f) throws Exception { return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8); }
@@ -193,7 +202,7 @@ final class UzMiya implements AutoCloseable {
     // ---------- matn ----------
     // uslublar: rol + ohang belgisi
     static final String ILIQ = "\u2462\u2473", QUVNOQ = "\u2462\u2474", HAMDARD = "\u2462\u2475", ODDIY = "\u2462\u2472",
-            HAZIL = "\u2461\u2466", DOST = "\u2461\u2465", QIZIQ = "\u2461\u2468";
+            HAZIL = "\u2461\u2466", DOST = "\u2461\u2465", QIZIQ = "\u2461\u2468", SOKIN = "\u2463\u2464", JIDDIY = "\u2463\u247B";
 
     static String tayyorla(String m, String uslub) {
         String t = m.replaceAll("[\u02bb\u02bc\u2018\u2019\u2032\u02b9`]", "'")

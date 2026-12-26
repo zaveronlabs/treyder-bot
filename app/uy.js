@@ -107,7 +107,7 @@ const V = {
       h.anime ? qator("anime:tugat", "Ko'rib bo'ldik", `${h.animeDaq} daqiqadan beri birga ko'ryapsiz. Bossang, gaplashasiz`) : qator("anime:boshla", "Birga anime ko'ramiz", "Jim qarab turadi, tugagach muhokama qilasiz"))
     + quti(qator("och:imkon", "Imkoniyatlari", "Nimalarni qila olishi"), qator("och:ovoz", "Ovozi", h.uzXizmat === "uz" ? "Telefon ovozi" : "Jonli ovoz"),
       qator("och:ovozim", "Mening ovozim", "Faqat seni eshitishi uchun"), qator("och:xotira", "Xotirasi", `Sen haqingda ${(h.xotira || []).length} ta narsa biladi`),
-      qator("och:korinish", "Ko'rinishi va fe'li", h.zulmat ? "Zulmat: " + ["Maxluq", "Mashina", "Shivir", "Ko'pchilik"][h.zulOvoz | 0] : h.xarakter === "shox" ? "Sho'x va qaysar" : "Mehribon"), qator("och:yordam", "Kalit va yordam"))
+      qator("och:korinish", "Ko'rinishi va fe'li", h.zulmat ? "Zulmat: " + ["Jarvis", "Ultron"][h.zulTur | 0] : h.xarakter === "shox" ? "Sho'x va qaysar" : "Mehribon"), qator("och:yordam", "Kalit va yordam"))
     + quti(kalitcha("yoq", h.yoniq, "Kei uyg'oq", "O'chirsang, uxlaydi: gapirmaydi va eshitmaydi"))],
 
   suhbat: ["Suhbatimiz", () => {
@@ -139,7 +139,7 @@ const V = {
         uz && !u.tayyor ? `<div class="ichki" id="uzy">${uzYukla(u)}</div>` : "",
         qator("soz:uzXizmat:", "Jonli ovoz", "Eng tez va hissiyotli, lekin aksenti bor", !h.uzXizmat ? `<span class="kerak" style="flex:none">Tanlangan</span>` : ""))
       + (uz && u.tayyor ? `<button class="oddiy" data-a="namuna">Namunani eshitish</button>` : "")
-      + (h.zulmat ? `<p class="izoh">Zulmat rejimida ovoz qorong'i va horg'in chiqadi. Kuchini «Ko'rinishi va fe'li»dan tanlaysan.</p>` : quti(`<div class="ichki"><b>Jonli ovoz turi</b><small>${uz ? "Inglizcha gaplarni shu ovoz aytadi." : "Hamma gapini shu ovoz aytadi."}</small>${tanla("jonliOvoz", h.jonliOvoz, Object.entries(JONLI))}</div>`))
+      + (h.zulmat ? `<p class="izoh">Zulmat rejimida erkak ovozi gapiradi. Jarvis yoki Ultronni «Ko'rinishi va fe'li»dan tanlaysan.</p>` : quti(`<div class="ichki"><b>Jonli ovoz turi</b><small>${uz ? "Inglizcha gaplarni shu ovoz aytadi." : "Hamma gapini shu ovoz aytadi."}</small>${tanla("jonliOvoz", h.jonliOvoz, Object.entries(JONLI))}</div>`))
       + `<p class="izoh">Telefon ovozi: Gapiring by Gapi (gapi.uz), an adaptation of Kyutai Pocket TTS, CC BY 4.0.</p>`;
   }],
 
@@ -169,7 +169,7 @@ const V = {
   korinish: ["Ko'rinishi va fe'li", () => {
     const p = Object.assign(h.modelYol ? { s: 1, x: .5, y: .5 } : { s: 1.35, x: .5, y: .44 }, J(() => h.uyPoz || "{}", {}));
     return quti(`<div class="ichki"><b>Ekranda</b>${tanla("zulmat", h.zulmat ? 1 : 0, [[1, "Zulmat"], [0, "Kei"]])}<small>${h.zulmat ? "Qorong'ida faqat ovozga qarab qimirlaydigan chiziq." : "Kei'ning o'zi."}</small></div>`,
-        h.zulmat ? `<div class="ichki"><b>Ovozi</b>${tanla("zulOvoz", h.zulOvoz, [[0, "Maxluq"], [1, "Mashina"], [2, "Shivir"], [3, "Ko'pchilik"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button></div>` : "")
+        h.zulmat ? `<div class="ichki"><b>Ovozi</b>${tanla("zulTur", h.zulTur, [[0, "Jarvis"], [1, "Ultron"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button></div>` : "")
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Fe'li</b>${tanla("xarakter", h.xarakter, [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]])}</div>`))
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Joylashuvi</b>${[["s", "Kattaligi", .4, 4], ["y", "Balandligi", 0, 1.2], ["x", "Chap yoki o'ng", 0, 1]].map(([k, n, a, b]) => `<label class="sur">${n}<input type="range" data-poz="${k}" min="${a}" max="${b}" step="0.01" value="${p[k]}"></label>`).join("")}<button class="oddiy" data-a="pozq">Asliga qaytarish</button></div>`)
       + quti(qator("qahramon:tanla", "Boshqa qahramon o'rnatish", "Live2D zip faylini tanla"), h.modelYol ? qator("qahramon:kei", "Asl Kei'ga qaytish") : ""))
@@ -226,7 +226,7 @@ const BOS = {
   anime: (a) => { if (a === "boshla") { const e = (h.imkon || []).find((x) => x.k === "ekran"); if (!e || !e.on || e.kerak) { ayt("Buning uchun «Ekranimni ko'rsin» yoqilishi kerak."); return och("imkon"); } } Kei.anime(a); ochiq = []; chiz(); if (a === "boshla") ayt("Animeni och. Tugagach, shu yerga qayt."); },
   imkon: imkonBos, yoq: () => { Kei.yoq(!h.yoniq); setTimeout(chiz, 150); },
   soz: (k, v) => { Kei.sozla(k, v); if (k === "uzXizmat" && v === "uz" && !J(() => Kei.uzOvozHolat(), {}).tayyor) Kei.uzOvozYukla(); chiz(); },
-  zulnam: () => { ayt("Ovoz kelyapti..."); if (h.uzXizmat === "uz" && J(() => Kei.uzOvozHolat(), {}).tayyor) Kei.ovozSinov("uz", ""); else Kei.ovozSinov("gemini", "Algenib"); },
+  zulnam: () => { ayt("Ovoz kelyapti..."); if (h.uzXizmat === "uz" && J(() => Kei.uzOvozHolat(), {}).tayyor) Kei.ovozSinov("uz", ""); else Kei.ovozSinov("gemini", h.zulTur ? "Algenib" : "Charon"); },
   uzy: () => { Kei.uzOvozYukla(); setTimeout(chiz, 200); }, namuna: () => { ayt("Ovoz kelyapti..."); Kei.ovozSinov("uz", ""); },
   ov: (t) => { if (t === "bekor") Kei.ovozimBekor(); else if (t === "ochir") { if (!confirm("Kei ovozingni unutsinmi?")) return; Kei.ovozimOchir(); } else { if (!h.rux.mik) return ruxsatSora("mik"); ovTur = t; Kei.ovozimYoz(t === "sinov"); } setTimeout(chiz, 250); },
   sinov: () => { const x = Kei.ekranSinov(); $("ek").innerHTML = x.startsWith("data:") ? `<img class="ek" alt="Kei ko'rgan ekran" src="${x}">` : `<small>${esc(x)}</small>`; },

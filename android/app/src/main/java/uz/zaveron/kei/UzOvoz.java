@@ -34,6 +34,8 @@ final class UzOvoz {
             {"flow_lm_flow_int8.onnx", "10048804", "7baffd61cf0e6e75995756526749e09c1a751aa6b254ca031c5c677408cc4703"},
             {"mimi_decoder_int8.onnx", "22599552", "7008df92f364372980819258bae820427ffb7ec6cf8c5b5f61e7be69e76a2af6"},
             {"flow_lm_main_int8.onnx", "76290641", "a5af4e0e4a4126b449179737209a38140ce2fb15d2810d98f90162c439dc0d75"}};
+    // "Zulmat" rejimidagi erkak ovozi: kichkina fayl, kerak bo'lganda o'zi yuklanadi
+    private static final String[] ERKAK = {"voices/m1.bin", "266240", "d0414c245e37d8a03d8a4a797485aad28a7b02cb88b915cdbaf42be923f7b759"};
     static volatile String oxirgiXato = "";
     private static volatile boolean yuklanyapti = false;
     private static UzMiya miya;
@@ -104,10 +106,16 @@ final class UzOvoz {
     // ---------- o'qish ----------
     private static synchronized UzMiya ol(Context c) throws Exception {
         H.removeCallbacks(BOSHAT);
+        String ovoz = "f1";
+        if (Hamroh.zulmat(c)) try {
+            if (fayl(c, ERKAK[0]).length() != Long.parseLong(ERKAK[1]))
+                bitta(c, new OkHttpClient.Builder().connectTimeout(6, TimeUnit.SECONDS).readTimeout(8, TimeUnit.SECONDS).build(), ERKAK);
+            ovoz = "m1";
+        } catch (Exception e) { oxirgiXato = "Erkak ovozi yuklanmadi: " + e.getMessage(); }       // internet yo'q: hozircha bor ovozda gapiradi
         if (miya == null) {
             try { android.system.Os.setenv("ORT_DISABLE_TELEMETRY", "1", true); } catch (Exception e) { }
-            miya = new UzMiya(papka(c), Hamroh.sp(c).getInt("uzOqim", 2));
-        }
+            miya = new UzMiya(papka(c), Hamroh.sp(c).getInt("uzOqim", 2), ovoz);
+        } else miya.ovozTanla(ovoz);
         return miya;
     }
 
@@ -163,6 +171,7 @@ final class UzOvoz {
             final float tezlik = p.getFloat("uzTez", 0);
             final boolean[] davom = {true};
             UzMiya m = ol(c);
+            final String zul = !Hamroh.zulmat(c) ? null : Fon.tur(c) == 1 ? UzMiya.JIDDIY : UzMiya.SOKIN;
             for (String b : bol(t)) {
                 if (!davom[0]) break;
                 final ByteArrayOutputStream y = new ByteArrayOutputStream();
@@ -171,7 +180,7 @@ final class UzOvoz {
                 final boolean[] boshlandi = {kerak == 0};
                 long t0 = System.nanoTime();
                 final Jimlik jm = new Jimlik();        // gaplar orasida uzoq to'xtalib qolmasin
-                int n = m.ayt(b, uslub(b), t0, a -> {
+                int n = m.ayt(b, zul != null ? zul : uslub(b), t0, a -> {
                     byte[] d = pcm(jm.ber(a));
                     if (d.length == 0) return davom[0];
                     if (!boshlandi[0]) {

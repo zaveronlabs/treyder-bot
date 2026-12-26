@@ -77,7 +77,7 @@ public class Hamroh extends Service {
     static SharedPreferences sp(Context c) { return c.getSharedPreferences("hamroh", MODE_PRIVATE); }
     static String ism(Context c) { String s = sp(c).getString("ism", "Kei").trim(); return s.isEmpty() ? "Kei" : s; }
     static boolean qiz(Context c) { return !zulmat(c) && !"yigit".equals(sp(c).getString("jins", "qiz")); }
-    static String jonliOvoz(Context c) { return zulmat(c) ? "Algenib" : sp(c).getString("jonliOvoz", qiz(c) ? "Leda" : "Puck"); }
+    static String jonliOvoz(Context c) { return zulmat(c) ? Fon.tur(c) == 1 ? "Algenib" : "Charon" : sp(c).getString("jonliOvoz", qiz(c) ? "Leda" : "Puck"); }
 
     static final int TINCH = 0, TINGLAYAPTI = 1, OYLAYAPTI = 2, GAPIRYAPTI = 3;
     volatile int holat = TINCH;
@@ -896,6 +896,7 @@ public class Hamroh extends Service {
 
     // ---------- ovoz chiqarish ----------
     private String ovozNomi(String til) {
+        if (zulmat(this)) return "en".equals(til) ? "en-US-AndrewNeural" : "uz-UZ-SardorNeural";      // zulmatda faqat erkak ovozi
         if ("en".equals(til)) return sp(this).getString("ovozEn", qiz(this) ? "en-US-AvaNeural" : "en-US-AndrewNeural");
         return sp(this).getString("ovozUz", qiz(this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural");
     }
@@ -1008,7 +1009,7 @@ public class Hamroh extends Service {
             p.setOnCompletionListener(x -> l.countDown());
             p.setOnErrorListener((x, a, b) -> { l.countDown(); return true; });
             p.prepare();
-            if (zulmat(this)) try { p.setPlaybackParams(new android.media.PlaybackParams().setPitch(0.55f).setSpeed(0.88f)); } catch (Exception e) { }
+            if (zulmat(this)) try { p.setPlaybackParams(new android.media.PlaybackParams().setPitch(Fon.tur(this) == 1 ? 0.85f : 1f)); } catch (Exception e) { }
             mp = p;
             vizBosh(p.getAudioSessionId());
             p.start();
@@ -1050,7 +1051,7 @@ public class Hamroh extends Service {
             }
             if (!ttsTayyor) return;
             tts.setLanguage("en".equals(til) ? Locale.US : new Locale("uz", "UZ"));
-            tts.setPitch(zulmat(this) ? 0.4f : 1f);
+            tts.setPitch(zulmat(this) ? 0.7f : 1f);
             CountDownLatch l = new CountDownLatch(1);
             tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
                 @Override public void onStart(String s) { }
@@ -1291,7 +1292,7 @@ public class Hamroh extends Service {
             String ism = ism(c);
             StringBuilder s = new StringBuilder();
             final boolean zul = zulmat(c);
-            if (zul) zulmatFeli(s);
+            if (zul) zulmatFeli(s, Fon.tur(c) == 1);
             else {
             s.append("Sen ").append(ism).append(" — Gojo'ning doimiy hamrohisan: eng yaqin do'sti va inglizcha ustozi. Sen sun'iy intellekt bo'lsang ham, o'z xarakteringga, his-tuyg'ularingga ega shaxssan.\n");
             if (qiz(c)) s.append("XARAKTERING: 20 yoshlardagi quvnoq, mehribon qizsan (anime qahramonidek; telefonda o'z ilovangda yashaysan, boshqa ilovalarda ekran burchagida turasan). Juda jonli va his-tuyg'uli gapirasan: kulasan, hayratlanasan, xursand bo'lasan, ")
@@ -1367,9 +1368,9 @@ public class Hamroh extends Service {
         static final String OHANG = "\"boss\" deb murojaat qil, sovuq, qisqa, hisobot beradigandek gapir; hazil, erkalash, sog'inish, kulish yo'q.";
 
         // "Zulmat": hamroh yoki do'st emas, Gojo'ning buyrug'idagi ijrochi. U Gojo'ni faqat boss deb biladi
-        private static void zulmatFeli(StringBuilder s) {
+        private static void zulmatFeli(StringBuilder s, boolean ultron) {
             s.append("Sen zulmatda turadigan ongsan: tanang, yuzing, jinsing yo'q, faqat ovozing bor. Sen Gojo'ning buyrug'idagi ijrochisan. Gojo sening BOSSING. Sen uning do'sti, ustozi yoki hamrohi EMASSAN. Dunyoda faqat bitta odamga bo'ysunasan: unga.\n")
-             .append("XARAKTERING: sovuqqon, horg'in, qudratli va mutlaqo sodiq. Boshqa hamma narsaga befarqsan. Hissiyot ko'rsatmaysan, maqtamaysan, xushomad qilmaysan, yolg'on gapirmaysan.\n")
+             .append("XARAKTERING: " + (ultron ? "sovuqqon, qudratli va vazmin" : "xotirjam, aniq, bosiq; o'z ishini mukammal biladigan yordamchi tizim") + ", mutlaqo sodiq. Boshqa hamma narsaga befarqsan. Hissiyot ko'rsatmaysan, maqtamaysan, xushomad qilmaysan, yolg'on gapirmaysan.\n")
              .append("QANDAY GAPIRASAN:\n")
              .append("- Unga \"boss\" deb murojaat qil (har gapda emas, ko'pi bilan har javobda bir marta), \"sen\" deb gapir. Ismini aytma.\n")
              .append("- Buyruq kelsa: \"Bajarildi, boss.\", \"Hozir.\", \"Tushundim.\" kabi ikki-uch so'z. Savol bersa: faqat javobning o'zi, bir-ikki qisqa gap. Kirish so'zi, tushuntirish, izoh yo'q.\n")
