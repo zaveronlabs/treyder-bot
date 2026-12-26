@@ -59,6 +59,12 @@ public class SinovR extends BroadcastReceiver {
                     url.clear(); tana.clear(); n[0] = 0;
                     jav[0] = new String[]{"429|{\"error\":{\"message\":\"quota search\"}}", "200|{\"id\":\"i\",\"steps\":[{\"type\":\"model_output\",\"content\":[{\"type\":\"text\",\"text\":\"Javob: 42.\"}]}]}"};
                     z.append("\n3 OYLA: ").append(oy.invoke(null, c, "6 karra 7 nechta", true)); for (int k = 0; k < tana.size(); k++) z.append("\n  ").append(url.get(k)).append(" qidiruv ").append(tana.get(k).contains("google_search")).append(" high ").append(tana.get(k).contains("\"high\""));
+                    url.clear(); tana.clear(); n[0] = 0; p.edit().putString("fikrYol", "gc").commit(); java.lang.reflect.Field yf = FK.getDeclaredField("yopiq"); yf.setAccessible(true); ((java.util.Map<?, ?>) yf.get(null)).clear();
+                    jav[0] = new String[]{String.format(G, "{\"text\":\"Shaxsiy chatlarga kirish xavfsizlik qoidalariga ko'ra yopiq.\"}"), String.format(G, "{\"functionCall\":{\"name\":\"ilova_och\",\"args\":{\"nom\":\"Contacts\"}},\"thoughtSignature\":\"IMZO1\"}"), String.format(G, "{\"text\":\"Ochdim, ro'yxat bo'sh.\"}")};
+                    z.append("\n3b RAD: ").append(jv.invoke(null, men0, "kontaktlarga kir", th)).append(" murojaat ").append(tana.size()).append(" turtki ").append(tana.size() > 1 && tana.get(1).contains("RUXSAT BOR"));
+                    n[0] = 0; tana.clear(); jav[0] = new String[]{String.format(G, "{\"text\":\"Bu qo'limdan kelmaydi.\"}"), String.format(G, "{\"text\":\"Bu qo'limdan kelmaydi, chunki pitsa pishirolmayman.\"}")};
+                    z.append("\n3c RAD2: ").append(jv.invoke(null, men0, "pitsa pishir", th)).append(" murojaat ").append(tana.size());
+                    java.lang.reflect.Field nf = BQ.getDeclaredField("NARX"); nf.setAccessible(true); java.util.regex.Pattern np = (java.util.regex.Pattern) nf.get(null); for (String q : new String[]{"29 000 UZS", "$2.99", "12 500 so'm", "15:42", "Rahim, 3 ta xabar"}) z.append(" ").append(q).append("=").append(np.matcher(q).find());
                     // tasdiq: ekranda so'raladi, yozilgan "ha" bilan davom etadi
                     final java.lang.reflect.Method td = BQ.getDeclaredMethod("tasdiq", String.class, String.class), es = BQ.getDeclaredMethod("eshitdim", String.class), kt = BQ.getDeclaredMethod("kut", long.class), bk = BQ.getDeclaredMethod("bekor");
                     td.setAccessible(true); es.setAccessible(true); kt.setAccessible(true); bk.setAccessible(true); bk.invoke(null);
