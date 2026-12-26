@@ -35,6 +35,7 @@ k $K ozingni_sozla '{"nima":"korinish","qiymat":"zulmat"}'; sleep 5; s 12zulmat;
 # yozma miya (telefonni boshqarish bilan)
 adb shell settings put secure enabled_accessibility_services $K/$K.Xizmat; adb shell settings put secure accessibility_enabled 1; sleep 4
 adb shell am start -n $K/.MainActivity >/dev/null; sleep 5; N=300 k $K qol x 120; s 14qol; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
+adb shell input keyevent 3; sleep 2; adb shell am start -a android.intent.action.MANAGE_APP_PERMISSIONS --es android.intent.extra.PACKAGE_NAME $Y >> $F 2>&1; sleep 6; s 15rux; k $K rux x 60; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
 [ -n "$OVOZ" ] && { adb push sinov/s.mp3 /sdcard/Android/data/$K/files/s.mp3 >> $F 2>&1; N=420 k $K zul x 400; for g in 0 1 2; do adb pull /sdcard/Android/data/$K/files/uz$g.pcm natija/ >> $F 2>&1; done ; }
 adb shell input keyevent 3; sleep 6; s 13kichik; adb shell pidof $K >> $F
 adb logcat -b events -d | grep -E "am_proc_died|am_kill|am_crash|wm_finish|am_proc_start" | grep -iE "zaveron|gms" | cut -c1-260 >> $F

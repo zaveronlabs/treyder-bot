@@ -96,6 +96,18 @@ public class SinovR extends BroadcastReceiver {
                     org.json.JSONArray t0 = new org.json.JSONArray(); java.lang.reflect.Method tzz = FK.getDeclaredMethod("tizim", H); tzz.setAccessible(true); String o2 = (String) tzz.invoke(null, men0);
                     z.append("\n5 O'CHIQ PAYTDA: ").append(o2.contains("TELEFONNI BOSHQARISH")).append(" yoqiqda: ").append(tz.contains("EKRANNI BOSHQARISH yoqilgan")).append(" jonli gap qolmagan: ").append(!tz.contains("JONLI SUHBAT:") && !tz.contains("JAVOB SHAKLI") && !tz.contains("googleSearch"));
                     r = z.toString(); }
+                else if ("rux".equals(nom)) {
+                    // ruxsat sahifasi ochiq turganda: o'qiydi, lekin "ha"siz bosmaydi
+                    Class<?> BQ = Class.forName("uz.zaveron.kei.Boshqar"); StringBuilder z = new StringBuilder();
+                    java.lang.reflect.Method bj = BQ.getDeclaredMethod("bajar", Context.class, String.class, org.json.JSONObject.class), yz = BQ.getDeclaredMethod("yozildi", String.class), od = BQ.getDeclaredMethod("oldinda"), bk = BQ.getDeclaredMethod("bekor"); bj.setAccessible(true); yz.setAccessible(true); od.setAccessible(true); bk.setAccessible(true);
+                    p.edit().putBoolean("boshqar", true).commit();
+                    for (boolean erk : new boolean[]{false, true}) {
+                        p.edit().putBoolean("erkin", erk).commit(); yz.invoke(null, "och");
+                        String o3 = String.valueOf(bj.invoke(null, c, "ekran_oqi", new org.json.JSONObject()));
+                        z.append("\nerkin=").append(erk).append(" ").append(od.invoke(null)).append(" ").append(o3.length() > 700 ? o3.substring(0, 700) : o3);
+                        java.util.regex.Matcher mm = java.util.regex.Pattern.compile("(?m)^(\\d+)\\. (?!\\(matn\\))").matcher(o3); int nn = 0; while (mm.find() && nn < 3) { nn++; z.append("\n  bos ").append(mm.group(1)).append(" -> ").append(bj.invoke(null, c, "ekran_bos", new org.json.JSONObject().put("raqam", Integer.parseInt(mm.group(1))))); bk.invoke(null); }
+                    }
+                    p.edit().remove("erkin").remove("boshqar").commit(); r = z.toString(); }
                 else if ("zul".equals(nom)) {
                     // mp3 ochilishi, yangi tomoq tezligi va fe'l matni (faqat sinovda)
                     Class<?> H = Class.forName("uz.zaveron.kei.Hamroh");
