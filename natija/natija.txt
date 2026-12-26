@@ -18,142 +18,123 @@ Override size: 864x1920
     init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=864x1920 340dpi cur=864x1920 app=864x1920 rng=864x813-1920x1869
 === 02 barmoq x
 
-joystik 1s  => yuborildi 15, bekor 0
-tugma 1s  => yuborildi 14, bekor 0
-joystik + 3 bosish  => yuborildi 22, bekor 0
-joystik burilish  => yuborildi 14, bekor 0
-tugma ushlab joystik  => yuborildi 12, bekor 0
+joystik 1s  => yuborildi 17, bekor 0
+tugma 1s  => yuborildi 15, bekor 0
+joystik + 3 bosish  => yuborildi 24, bekor 0
+joystik burilish  => yuborildi 17, bekor 0
+tugma ushlab joystik  => yuborildi 16, bekor 0
 TAMOM
 === 03 usul bosh
-usul:  => 5|0|0 eski fayl bormi: false
+usul:  => 6|0|0 eski fayl bormi: false
 TAMOM
 === 04 usul holat
-bosqich 2 Ko'rdim: 5 ta bosish, 3.3 soniya. ▶ bos, takrorlayman | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: | farq 0.000 kech 0.070 | rejim 4
+bosqich 2 Ko'rdim: 6 ta bosish, 3.3 soniya. ▶ bos, takrorlayman | usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: | farq 0.000 kech 0.070 | rejim 4
 TAMOM
 === 05 usul holat
-bosqich 4 Takrorlayapman... | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@0.15--101.69 | farq 0.000 kech 0.070 | rejim 4
+bosqich 4 Takrorlayapman... | usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: | farq 0.000 kech 0.070 | rejim 4
 TAMOM
 === 06 usul kut
-bosqich 5 O'xshadimi? (5-bosish 0.23 s erta) | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@0.08-0.69 2@1.17-1.54 0@1.54-1.61 2@1.75-2.29(to'p 124,-238) 2@2.39-2.67(to'p 190,52) 2@2.76-3.45 | farq -0.232 kech 0.147 | rejim 4
+bosqich 5 O'xshadimi? (bitta bosishim o'tmay qoldi) | usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@0.12-0.67 2@1.29-1.45(to'p 87,-327) 0@1.59-1.85(to'p 107,-333) 2@1.85-2.53(to'p 131,-324) 2@2.71-3.53(to'p 213,178) | farq -0.200 kech 0.194 | rejim 4
 TAMOM
 === 07 usul kut
-bosqich 5 O'xshadimi? (1-bosish 0.11 s kech) | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@0.01-0.78 2@1.25-1.40 2@1.89-2.07(to'p 131,-208) 2@2.24-2.50(to'p 167,-37) 2@2.88-3.39(to'p 231,136) | farq 0.110 kech 0.154 | rejim 4
+bosqich 5 O'xshadimi? (bitta bosishim o'tmay qoldi) | usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@-0.03-0.87 2@1.23-1.48 0@1.55-1.74(to'p 86,-311) 2@2.01-2.16(to'p 134,-314) 2@2.27-2.48(to'p 158,-264) 2@3.23-3.51(to'p 223,211) | farq 0.256 kech 0.167 | rejim 4
 TAMOM
 === 08 usul kut
-bosqich 5 O'xshadimi? (5-bosish 0.21 s erta) | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@0.02-0.66 2@1.24-1.43(to'p 73,-285) 2@1.76-1.97(to'p 127,-263) 2@2.04-2.08(to'p 156,-126) 2@2.27-2.50(to'p 179,27) 2@2.72-3.25 | farq -0.210 kech 0.172 | rejim 4
+bosqich 5 O'xshadimi? (5-bosish 0.21 s erta) | usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@0.07-0.65 2@1.25-1.34 0@1.40-1.58 2@1.67-1.84(to'p 124,-253) 2@1.96-2.01(to'p 154,-110) 2@2.10-2.35(to'p 167,-32) 2@2.69-3.23(to'p 226,112) | farq -0.212 kech 0.233 | rejim 4
 TAMOM
-=== 09 usul kut
-bosqich 5 O'xshadimi? (bitta bosishim o'tmay qoldi) | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@-0.03-0.67 2@1.23-1.57(to'p 78,-296) 2@1.84-2.12(to'p 139,-227) 2@2.45-3.40(to'p 199,118) 2@3.89-4.01 | farq 0.174 kech 0.147 | rejim 4
+=== 09 usul holat
+bosqich 4 Takrorlayapman... | usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@-0.11--116.32 | farq -0.212 kech 0.233 | rejim 4
 TAMOM
-=== 10 usul kut
-bosqich 5 O'xshadimi? (bitta bosishim o'tmay qoldi) | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@-0.02-0.63 2@1.22-1.52(to'p 81,-302) 2@1.82-2.17(to'p 140,-289) 2@2.31-3.38(to'p 187,57) | farq 0.149 kech 0.125 | rejim 4
-TAMOM
-=== 11 usul holat
-bosqich 4 Takrorlayapman... | usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@-0.01--131.99 | farq 0.149 kech 0.125 | rejim 4
-TAMOM
+ls: /sdcard/Movies/Kei/: No such file or directory
 No result found.
-=== 12 oyin mashq
+=== 10 oyin mashq
 mashq: 
 TAMOM
-=== 13 oyin holat
+=== 11 oyin holat
 rejim=3 oynayapti=true men=true joriy=uz.zaveron.yodla bilim=0/
 
 TAMOM
-=== 14 oyin toxta
-2 daqiqa. Kei: 4 podacha, to'pga 0/3 marta tegdi, 0 blok, 0 qabul. Podacha 3 tadan 0 tasi tegdi. Usul: ✓ 3, ✗ 2. Tanigani: Nishikawa (sen), Sanghyeon, Jangmi. Sekundiga 15 kadr, ko'rish 42 ms, kechikish 53/340 ms, ism o'qish 169 ta (145 ms), uzilish 0.
-2 daqiqa. Kei: 4 podacha, to'pga 0/3 marta tegdi, 0 blok, 0 qabul. Podacha 3 tadan 0 tasi tegdi. Usul: ✓ 3, ✗ 2. Tanigani: Nishikawa (sen), Sanghyeon, Jangmi. Sekundiga 15 kadr, ko'rish 42 ms, kechikish 53/340 ms, ism o'qish 169 ta (145 ms), uzilish 0.
+=== 12 oyin toxta
+1 daqiqa. Kei: 4 podacha, to'pga 0/3 marta tegdi, 0 blok, 0 qabul. Podacha 3 tadan 0 tasi tegdi. Usul: ✓ 2, ✗ 1. Tanigani: Nishikawa (sen), Sanghyeon, Jangmi. Sekundiga 17 kadr, ko'rish 43 ms, kechikish 54/232 ms, ism o'qish 166 ta (107 ms), uzilish 0.
+1 daqiqa. Kei: 4 podacha, to'pga 0/3 marta tegdi, 0 blok, 0 qabul. Podacha 3 tadan 0 tasi tegdi. Usul: ✓ 2, ✗ 1. Tanigani: Nishikawa (sen), Sanghyeon, Jangmi. Sekundiga 17 kadr, ko'rish 43 ms, kechikish 54/232 ms, ism o'qish 166 ta (107 ms), uzilish 0.
 0.00 --- usul
-0.24 = podacha men -553 to'p yo'q biz0 ular0 Nishikawa-551
-1.81 = podacha men -597 to'p yo'q biz0 ular0 Nishikawa-597
-3.34 = havo men -570 to'p yo'q biz0 ular0 *Nishikawa-570 Sanghyeon-340
-4.87 = podacha men -438 to'p yo'q biz0 ular0 *Nishikawa-558
-5.37 Ko'rdim: 5 ta bosish, 3.3 soniya. ▶ bos, takrorlayman
-5.37 usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: | farq 0.000 kech 0.070
-6.37 = podacha men -404 to'p yo'q biz0 ular0 *Nishikawa-402
-7.97 = podacha men -560 to'p yo'q biz0 ular0
-9.54 = podacha men -560 to'p yo'q biz0 ular0
-11.07 = yer men -600 to'p yo'q biz0 ular0 *Nishikawa-600
-12.58 = havo men -560 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330
-13.96 O'xshadimi? (5-bosish 0.23 s erta)
-13.96 usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@0.08-0.69 2@1.17-1.54 0@1.54-1.61 2@1.75-2.29(to'p 124,-238) 2@2.39-2.67(to'p 190,52) 2@2.76-3.45 | farq -0.232 kech 0.147
-14.20 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-559
-14.88 ✓ ✓ Shunday davom etaman
-15.75 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558 Sanghyeon-329
-17.29 = yer men -560 to'p -476,-307 v116,-227 n3 biz0 ular0
-18.82 = yer men -559 to'p -336,77 v-5,28 n3 biz0 ular0 *Nishikawa-560 Sanghyeon-329 Jangmi61
-19.98 O'xshadimi? (1-bosish 0.11 s kech)
-19.98 usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@0.01-0.78 2@1.25-1.40 2@1.89-2.07(to'p 131,-208) 2@2.24-2.50(to'p 167,-37) 2@2.88-3.39(to'p 231,136) | farq 0.110 kech 0.154
-20.34 = podacha men -561 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-329
-21.28 ✗ ✗ 1-bosishni ertaroq qilaman
-21.89 = podacha men -561 to'p yo'q biz0 ular0
-23.43 = podacha men -560 to'p -497,-256 v94,-318 n7 biz0 ular0 *Nishikawa-560 Sanghyeon-330
-24.97 = havo men -559 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330 Jangmi60
-26.39 O'xshadimi? (5-bosish 0.21 s erta)
-26.39 usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@0.02-0.66 2@1.24-1.43(to'p 73,-285) 2@1.76-1.97(to'p 127,-263) 2@2.04-2.08(to'p 156,-126) 2@2.27-2.50(to'p 179,27) 2@2.72-3.25 | farq -0.210 kech 0.172
-26.49 = podacha men -562 to'p yo'q biz0 ular0 *Nishikawa-561
-27.30 ✓ ✓ Shunday davom etaman
-28.02 = podacha men -562 to'p yo'q biz0 ular0 *Nishikawa-561 Sanghyeon-331
-29.57 = yer men -560 to'p -473,-311 v103,-159 n9 biz0 ular0 *Nishikawa-560 Sanghyeon-330
-31.17 = havo men -559 to'p yo'q biz0 ular0 *Nishikawa-559 Sanghyeon-330
-32.40 O'xshadimi? (bitta bosishim o'tmay qoldi)
-32.40 usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@-0.03-0.67 2@1.23-1.57(to'p 78,-296) 2@1.84-2.12(to'p 139,-227) 2@2.45-3.40(to'p 199,118) 2@3.89-4.01 | farq 0.174 kech 0.147
-32.69 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-559
-33.19 ✗ ✗ Bosishim o'tmagan edi, uzunroq bosaman
-34.24 = podacha men -560 to'p yo'q biz0 ular0
-35.75 = yer men -560 to'p -448,-335 v108,-25 n4 biz0 ular0 *Nishikawa-560 Sanghyeon-330
-37.29 = havo men -559 to'p yo'q biz0 ular0 *Nishikawa-559 Sanghyeon-330
-38.28 O'xshadimi? (bitta bosishim o'tmay qoldi)
-38.28 usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@-0.02-0.63 2@1.22-1.52(to'p 81,-302) 2@1.82-2.17(to'p 140,-289) 2@2.31-3.38(to'p 187,57) | farq 0.149 kech 0.125
-38.85 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558
-39.15 ✓ ✓ Shunday davom etaman
-40.38 = podacha men -560 to'p yo'q biz0 ular0
-41.94 = havo men -559 to'p -420,-310 v102,170 n13 biz0 ular0 *Nishikawa-560 Sanghyeon-330
-43.50 = yer men -560 to'p -337,82 v0,96 n6 biz0 ular0 *Nishikawa-560 Sanghyeon-330 Jangmi60
-44.20 O'xshadimi? (3-bosish 0.16 s erta)
-44.20 usul: 1@0.00-0.66 2@1.22-1.36 2@1.79-2.04 2@2.30-2.46 2@2.91-3.31 | meniki: 1@-0.00-0.67 2@1.24-1.62(to'p 74,-284) 2@1.75-1.89(to'p 128,-283) 2@2.23-2.49(to'p 174,-2) 2@2.77-3.30(to'p 229,138) | farq -0.155 kech 0.122
-45.03 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-559
-46.57 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558 Sanghyeon-329
-48.10 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558 Sanghyeon-329
-48.69 --- mashq
-48.74 podacha
-49.62 = podacha men -560 to'p yo'q biz0 ular0
-50.06 podachaga sakrash
-50.63 kuchlanish
-51.11 zarba
-51.16 = havo men -344 to'p -380,-184 v102,424 n8 biz0 ular0 *Nishikawa-329 Sanghyeon-331
-51.79 tegmadi (to'p -28, -37)
-51.79 podacha natijasi: tegmadi, erta bosdim, endi kechroq [0.05]
-52.69 = havo men -289 to'p -337,77 v-2,63 n3 biz0 ular0 Sanghyeon-329 Jangmi60
-53.84 podacha
-54.22 = podacha men -640 to'p yo'q biz0 ular0 *Nishikawa-640 Sanghyeon-330
-55.02 podachaga sakrash
-55.54 kuchlanish
-55.73 = yer men -435 to'p -434,-328 v138,63 n3 biz0 ular0 *Nishikawa-436 Sanghyeon-250
-56.00 zarba
-57.08 tegmadi (to'p 0, 0)
-57.08 podacha natijasi: tegmadi, to'pni ko'rmay qoldim, boshqacha vaqtda bosib ko'raman [-0.06]
-57.40 = yer men -427 to'p 287,-199 v-80,-161 n4 biz0 ular1 *Nishikawa-427
-58.83 podacha
-58.96 = podacha men -639 to'p yo'q biz0 ular0 *Nishikawa-639 Sanghyeon-328
-60.02 podachaga sakrash
-60.51 = yer men -470 to'p -473,-310 v99,-172 n7 biz1 ular0 *Nishikawa-470 Sanghyeon-250
-60.60 kuchlanish
-61.00 zarba
-61.93 tegmadi (to'p 57, 77)
-61.93 podacha natijasi: tegmadi, kech bosdim, endi ertaroq [-0.14]
-62.03 = havo men -469 to'p -416,77 v3,41 n4 biz0 ular0 *Nishikawa-469 Sanghyeon-330
-62.09 kutaman
-62.66 kutaman
-63.54 = podacha men -539 to'p yo'q biz0 ular0 Sanghyeon-330 *Nishikawa-545
-64.00 podacha
+0.32 = yer men -582 to'p yo'q biz0 ular0 ishikawa-578
+1.84 = podacha men -373 to'p yo'q biz0 ular0 *Nishikawa-371 Sanghyeon-141
+3.36 = yer men -631 to'p yo'q biz0 ular0 *Nishikawa-631 Sanghyeon-401
+4.87 = yer men -560 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330 Jangmi60
+6.40 Ko'rdim: 6 ta bosish, 3.3 soniya. ▶ bos, takrorlayman
+6.40 usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: | farq 0.000 kech 0.070
+6.40 = podacha men -562 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330
+7.93 = podacha men -562 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330
+9.69 = podacha men -562 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330
+11.26 = podacha men -560 to'p yo'q biz0 ular0
+13.08 = podacha men -560 to'p -518,-169 v108,-507 n4 biz0 ular0 *Nishikawa-560
+14.67 = havo men -559 to'p -402,-267 v95,274 n11 biz0 ular0 *Nishikawa-560 Sanghyeon-330 Jangmi60
+15.83 O'xshadimi? (bitta bosishim o'tmay qoldi)
+15.83 usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@0.12-0.67 2@1.29-1.45(to'p 87,-327) 0@1.59-1.85(to'p 107,-333) 2@1.85-2.53(to'p 131,-324) 2@2.71-3.53(to'p 213,178) | farq -0.200 kech 0.194
+16.22 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558
+16.34 ✓ ✓ Shunday davom etaman
+17.73 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558 Sanghyeon-329
+19.26 = yer men -560 to'p -426,-314 v99,150 n8 biz0 ular0 *Nishikawa-560 Sanghyeon-330
+20.76 = havo men -560 to'p -337,82 v-0,92 n8 biz0 ular0 *Nishikawa-560 Sanghyeon-330 Jangmi60
+21.31 O'xshadimi? (bitta bosishim o'tmay qoldi)
+21.31 usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@-0.03-0.87 2@1.23-1.48 0@1.55-1.74(to'p 86,-311) 2@2.01-2.16(to'p 134,-314) 2@2.27-2.48(to'p 158,-264) 2@3.23-3.51(to'p 223,211) | farq 0.256 kech 0.167
+22.34 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-559 Sanghyeon-328
+23.30 ✗ ✗ Bosishim o'tmagan edi, uzunroq bosaman
+23.84 = podacha men -560 to'p yo'q biz0 ular0
+25.38 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-560
+26.88 = havo men -561 to'p -356,-49 v102,625 n20 biz0 ular0 *Nishikawa-562 Sanghyeon-331 Jangmi59
+28.43 O'xshadimi? (5-bosish 0.21 s erta)
+28.43 usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@0.07-0.65 2@1.25-1.34 0@1.40-1.58 2@1.67-1.84(to'p 124,-253) 2@1.96-2.01(to'p 154,-110) 2@2.10-2.35(to'p 167,-32) 2@2.69-3.23(to'p 226,112) | farq -0.212 kech 0.233
+28.43 = podacha men -560 to'p yo'q biz0 ular0
+28.74 ✓ ✓ Shunday davom etaman
+29.96 = podacha men -560 to'p yo'q biz0 ular0
+31.48 = yer men -560 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330
+33.02 = havo men -559 to'p yo'q biz0 ular0 *Nishikawa-560 Sanghyeon-330 Jangmi60
+33.93 O'xshadimi? (bitta bosishim o'tmay qoldi)
+33.93 usul: 1@0.00-0.70 2@1.22-1.38 0@1.52-1.63 2@1.78-1.93 2@2.25-2.43 2@2.79-3.27 | meniki: 1@-0.05-0.78 0@1.70-1.81 2@1.84-2.07(to'p 126,-327) 2@2.31-2.57(to'p 172,-212) 2@2.83-3.42 | farq 0.232 kech 0.179
+34.54 = podacha men -560 to'p yo'q biz0 ular0
+36.04 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558 Sanghyeon-329
+37.59 = podacha men -560 to'p yo'q biz0 ular0 *Nishikawa-558 Sanghyeon-329
+38.26 --- mashq
+38.31 podacha
+39.11 = podacha men -560 to'p yo'q biz0 ular0
+39.51 podachaga sakrash
+40.08 kuchlanish
+40.48 zarba
+40.62 = havo men -368 to'p -398,-255 v101,300 n19 biz1 ular0 Sanghyeon-330 *Nishikawa-327
+41.26 tegmadi (to'p -25, -132)
+41.26 podacha natijasi: tegmadi, erta bosdim, endi kechroq [0.08]
+42.18 = yer men -299 to'p yo'q biz0 ular0 NBahijlayean-330 Jangmi60
+43.44 podacha
+43.70 = podacha men -640 to'p yo'q biz0 ular0 *Nishikawa-640 Sanghyeon-330
+44.68 podachaga sakrash
+45.25 kuchlanish
+45.25 = yer men -455 to'p -444,-334 v110,-2 n6 biz1 ular0 *Nishikawa-560 Sanghyeon-250
+45.89 zarba
+46.48 tegmadi (to'p 2, 139)
+46.48 podacha natijasi: tegmadi, kech bosdim, endi ertaroq [0.00]
+46.86 = havo men -404 to'p -417,80 v1,86 n6 biz0 ular0 Sanghyeon-330 *Nishikawa-404
+48.39 = podacha men -628 to'p yo'q biz0 ular0 *Nishikawa-628 Sanghyeon-330
+48.50 podacha
+49.74 podachaga sakrash
+49.97 = podacha men -544 to'p -528,-122 v65,-338 n3 biz0 ular0 *Nishikawa-544 Sanghyeon-250
+50.31 kuchlanish
+50.88 zarba
+51.47 = havo men -347 to'p -365,-106 v105,554 n16 biz0 ular0 *Nishikawa-347 Sanghyeon-250
+51.71 tegmadi (to'p -4, 15)
+51.71 podacha natijasi: tegmadi, kech bosdim, endi ertaroq [-0.04]
+51.84 kutaman
+52.98 = podacha men -561 to'p yo'q biz0 ular0 *Nishikawa-559
+53.79 podacha
 
 TAMOM
-=== 15 usul unut
+=== 13 usul unut
 usul=[] fayllar false false
 TAMOM
-=== 16 confirm x
+=== 14 confirm x
 confirm natijasi: "true"
 TAMOM
-12-26 09:11:48.334  3491  3491 I SINOVOYIN: HISOB podacha 1/11 zarba 0/0 blok 0/0 ikki barmoq 12
-12-26 09:11:32.061  3491  3491 I SINOVOYIN: kadr 1500 vaqt 69 o'lcham 1920x864
-12-26 09:11:46.221  3491  3491 I SINOVOYIN: kadr 1800 vaqt 84 o'lcham 1920x864
+12-26 09:18:20.074  3690  3690 I SINOVOYIN: HISOB podacha 0/9 zarba 0/0 blok 0/0 ikki barmoq 12
+12-26 09:18:00.885  3690  3690 I SINOVOYIN: kadr 1200 vaqt 51 o'lcham 1920x864
+12-26 09:18:14.982  3690  3690 I SINOVOYIN: kadr 1500 vaqt 66 o'lcham 1920x864
