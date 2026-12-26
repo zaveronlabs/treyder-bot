@@ -7,7 +7,7 @@ ha() { adb shell input tap 497 832; sleep 2; }      # Ha / Yo'q oynasidagi "Ha"
 j() { k $K js "$1; 1" 1; sleep ${2:-2}; }
 k() { n=$((n+1)); local P=$1 id=$(printf "%02d" $n) b=$(printf '%s' "$3" | base64 -w0)
   adb shell am broadcast -n $P/.SinovR --es nom "$2" --es a "$b" --es id "$id" --include-stopped-packages >/dev/null
-  for i in $(seq 40); do R=$(adb shell cat /sdcard/Android/data/$P/files/$id.txt 2>/dev/null); case "$R" in *TAMOM*) break;; esac; sleep 0.7; done
+  for i in $(seq ${N:-40}); do R=$(adb shell cat /sdcard/Android/data/$P/files/$id.txt 2>/dev/null); case "$R" in *TAMOM*) break;; esac; sleep 0.7; done
   echo "=== $id ${P##*.} $2 $3" >> $F; echo "$R" | head -${4:-14} | cut -c1-2500 >> $F; }
 s() { adb exec-out screencap -p > natija/$1.png; }
 b() { for z in 1 2 3; do adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; X=$(adb shell cat /sdcard/u.xml | python3 -c "
@@ -32,7 +32,7 @@ j 'och("menyu"),och("korinish")'; s 07sozlama; j 'orqaga(),orqaga()'
 adb shell input keyevent 3; sleep 6; s 08kichik; adb shell input tap 655 340; sleep 3; s 09kichikbos; sleep 5
 k $K ozingni_sozla '{"nima":"korinish","qiymat":"kei"}'; sleep 9; s 10kei_kichik; adb shell am start -n $K/.MainActivity >/dev/null; sleep 9; s 11kei
 k $K ozingni_sozla '{"nima":"korinish","qiymat":"zulmat"}'; sleep 5; s 12zulmat; k $K js 'document.getElementById("kei").src+" "+document.body.dataset.v'
-adb push sinov/s.mp3 /sdcard/Android/data/$K/files/s.mp3 >> $F 2>&1; k $K zul x 170; for g in 0 1 2; do adb pull /sdcard/Android/data/$K/files/uz$g.pcm natija/ >> $F 2>&1; done
+adb push sinov/s.mp3 /sdcard/Android/data/$K/files/s.mp3 >> $F 2>&1; N=200 k $K zul x 170; for g in 0 1 2; do adb pull /sdcard/Android/data/$K/files/uz$g.pcm natija/ >> $F 2>&1; done
 adb shell input keyevent 3; sleep 6; s 13kichik; adb shell pidof $K >> $F
 adb logcat -b events -d | grep -E "am_proc_died|am_kill|am_crash|wm_finish|am_proc_start" | grep -iE "zaveron|gms" | cut -c1-260 >> $F
 adb logcat -d | grep -iE "fonts.provider|emoji" | cut -c1-200 | tail -15 >> $F
