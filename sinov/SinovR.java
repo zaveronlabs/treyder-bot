@@ -32,8 +32,22 @@ public class SinovR extends BroadcastReceiver {
                     r = "mp3 " + (b == null ? "OCHILMADI" : b.length / 48 + " ms");
                     Class<?> F = Class.forName("uz.zaveron.kei.Fon");
                     java.lang.reflect.Method bt = F.getDeclaredMethod("butun", Context.class, byte[].class); bt.setAccessible(true);
-                    for (int g = 0; g < 4 && b != null; g++) { p.edit().putInt("zulOvoz", g).commit(); long t = System.currentTimeMillis(); byte[] o = (byte[]) bt.invoke(null, c, b); r += " | " + g + ": " + o.length / 48 + " ms ovoz, " + (System.currentTimeMillis() - t) + " ms ish"; }
-                    p.edit().putInt("zulOvoz", 0).commit();
+                    for (int g = 0; g < 2 && b != null; g++) { p.edit().putInt("zulTur", g).commit(); long t = System.currentTimeMillis(); byte[] o = (byte[]) bt.invoke(null, c, b); r += " | " + g + ": " + o.length / 48 + " ms ovoz, " + (System.currentTimeMillis() - t) + " ms ish"; }
+                    p.edit().putInt("zulTur", 0).commit();
+                    // haqiqiy telefon ovozi: model yuklanadi, erkak ovozi bilan gapiradi
+                    Class<?> U = Class.forName("uz.zaveron.kei.UzOvoz");
+                    java.lang.reflect.Method yu = U.getDeclaredMethod("yukla", Context.class), ta = U.getDeclaredMethod("tayyor", Context.class), ha = U.getDeclaredMethod("hammasi", Context.class, String.class);
+                    yu.setAccessible(true); ta.setAccessible(true); ha.setAccessible(true);
+                    java.lang.reflect.Field ox = U.getDeclaredField("oxirgiXato"); ox.setAccessible(true);
+                    yu.invoke(null, c);
+                    for (int t = 0; t < 120 && !(Boolean) ta.invoke(null, c); t++) Thread.sleep(500);
+                    for (int g = 0; g < 3; g++) {       // 0 Jarvis, 1 Ultron, 2 oddiy Kei (ayol ovozi buzilmaganmi)
+                        p.edit().putInt("zulTur", g % 2).putBoolean("zulmat", g < 2).commit();
+                        long t = System.currentTimeMillis(); byte[] o = (byte[]) ha.invoke(null, c, "Xush kelibsan, boss. Soat sakkizda darsing bor. Buyruq ber.");
+                        r += " | uz" + g + ": " + (o == null ? "YO'Q " + ox.get(null) : o.length / 48 + " ms ovoz, " + (System.currentTimeMillis() - t) + " ms ish");
+                        if (o != null) { if (g < 2) o = (byte[]) bt.invoke(null, c, o); java.nio.file.Files.write(new java.io.File(c.getExternalFilesDir(null), "uz" + g + ".pcm").toPath(), o); }
+                    }
+                    p.edit().putInt("zulTur", 0).putBoolean("zulmat", true).commit();
                     java.lang.reflect.Method tz = Class.forName("uz.zaveron.kei.Hamroh$Aql").getDeclaredMethod("tizim", H, Context.class, boolean.class); tz.setAccessible(true);
                     r += "\n" + tz.invoke(null, null, c, true);
                 }
