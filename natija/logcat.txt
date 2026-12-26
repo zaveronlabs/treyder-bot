@@ -1,4 +1,5 @@
-12-26 20:52:33.589  4672  4719 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 20:52:33.590  4672  4720 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 20:53:27.748   521   809 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
-12-26 20:54:50.586  5335  5353 E chromium: [ERROR:shared_image_manager.cc(217)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+12-26 21:04:09.347  5286  5316 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-26 21:04:09.347  5286  5317 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-26 21:04:09.347  5286  5317 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-26 21:04:09.347  5286  5316 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-26 21:04:17.937   521   926 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
