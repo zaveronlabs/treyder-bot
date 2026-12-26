@@ -119,6 +119,7 @@
   function joyla() {
     if (!m) return;
     const W = innerWidth, H = innerHeight;
+    if (!W || !H) return;
     m.anchor.set(POZ.ax, POZ.ay);
     const s = (W * POZ.s) / (m.width / Math.abs(m.scale.x));
     const chap = POZ.taraf === 'chap';
@@ -157,6 +158,8 @@
     app.stage.addChild(m);
     joyla();
     addEventListener('resize', joyla);
+    // rasm xotirasi yo'qolsa (telefon boshqa ilovaga berib yuborsa) Kei qaytadan chiziladi
+    document.getElementById('c').addEventListener('webglcontextlost', () => { console.log('KEI GL yoqoldi'); setTimeout(() => location.reload(), 400); });
     window.KEI_OK = 1;
     try { window.KeiNative && KeiNative.tayyor(); } catch (e) {}
   }
@@ -175,6 +178,8 @@
     qara(x, y) { qaraX = x; qaraY = y; },
     tegdi() { tegT = (performance.now() - t0) / 1000; },
     pauza(p) { if (!app) return; if (p) app.ticker.stop(); else app.ticker.start(); },
+    // ilovaga qaytilganda bo'sh qolgan sahnani qayta ochadi
+    uygot() { if (!app || !m) return; const W = innerWidth, H = innerHeight; if (!W || !H) return; app.renderer.resize(W, H - 1); app.renderer.resize(W, H); joyla(); app.ticker.start(); app.render(); },
     poz(o) { Object.assign(POZ, o || {}); joyla(); },
     params() { const r = []; try { const pm = cm.getModel().parameters; for (let i = 0; i < pm.count; i++) r.push(pm.ids[i] + ':' + pm.minimumValues[i] + '..' + pm.maximumValues[i]); } catch (e) { r.push('ERR ' + e.message); } return r; },
   };

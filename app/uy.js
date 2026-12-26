@@ -305,6 +305,7 @@ window.kochdi = (x) => {
 // ilovaga qaytilganda: vaqt, holat, berilgan ruxsatlar
 window.qaytdi = () => {
   osmon(); h = H(); holatChiz(); keiHolat();
+  for (const t of [250, 1500, 5000]) setTimeout(() => keiga("kei.uygot()"), t); // uzoq turib qaytganda sahna bo'sh qolmasin
   const k = Kei.kirish();
   if (k) { och("imkon"); const x = (h.imkon || []).find((y) => y.k === k); if (x && (!x.on || x.kerak)) imkonBos(k); return; }
   if (bitta) { const r = ruxlar().find((x) => x.k === qadam); if (!r || r.bor) tanishYop(); return chiz(); }

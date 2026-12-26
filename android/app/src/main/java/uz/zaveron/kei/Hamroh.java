@@ -1570,7 +1570,7 @@ public class Hamroh extends Service {
                     oxirgi = (iaYol ? "IA " : "") + m + " " + kod[0] + ": " + qisqa;
                     hammasi.append("• ").append(oxirgi).append('\n');
                     if (r.contains("API_KEY_INVALID") || r.contains("API key not valid") || r.contains("API key expired"))
-                        { p.edit().putString("xato", oxirgi).apply(); throw new Xato("Gemini kaliti ishlamadi (" + qisqa + "). " + ism(c) + " sahifasida kalitni qaytadan qo'y."); }
+                        { p.edit().putString("xato", oxirgi).apply(); throw new Xato("Gemini kaliti ishlamadi (" + qisqa + "). " + "Sozlama ichidagi «Kalit va yordam»da kalitni qaytadan qo'y."); }
                     if (kod[0] == 429) { limit = true; break; }
                     if (kod[0] == 400 && urinish == 0 && (r.toLowerCase(Locale.ROOT).contains("thinking"))) continue;
                     break;   // 404, 400, 403, 5xx: keyingi yo'l
