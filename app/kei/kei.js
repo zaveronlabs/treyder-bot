@@ -7,7 +7,7 @@
   const UY = Q.get('uy') === '1'; // o'z ilovasida: butun ekranda, to'g'ri qarab turadi
   const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong', fw: Q.has('fw') ? Number(Q.get('fw')) : null, teskari: Q.get('teskari') === '1' };
   if (BOSHQA) Object.assign(POZ, { s: num('s', 1.0), r: num('r', -12), x: num('x', 0.6), y: num('y', 0.45), ay: num('ay', 0.35) });
-  if (UY) Object.assign(POZ, { s: BOSHQA ? 1.0 : 1.7, r: 0, x: 0.5, y: 0.5, ax: 0.5, ay: BOSHQA ? 0.35 : 0.42 });
+  if (UY) Object.assign(POZ, { s: BOSHQA ? 1.0 : 1.35, r: 0, x: 0.5, y: BOSHQA ? 0.5 : null, ax: 0.5, ay: BOSHQA ? 0.35 : 0.42 });
   try { if (Q.get('poz')) Object.assign(POZ, JSON.parse(Q.get('poz'))); } catch (e) {}
   let app, m, cm, holat = 'tinch', og = 0, ogT = -9, ogK = 0, tegT = -9, qaraX = UY ? 0 : -0.35, qaraY = UY ? 0 : -0.15;
   const B = UY ? { ax: 0, ay: 0, az: 0 } : { ax: -14, ay: -10, az: 10 };
@@ -124,7 +124,7 @@
     const chap = POZ.taraf === 'chap';
     m.scale.set(chap ? -s : s, s);
     m.rotation = ((chap ? -POZ.r : POZ.r) * Math.PI) / 180;
-    m.x = W * (chap ? 1 - POZ.x : POZ.x); m.y = H * POZ.y;
+    m.x = W * (chap ? 1 - POZ.x : POZ.x); m.y = POZ.y === null ? H * 0.8 - (1 - POZ.ay) * W * POZ.s : H * POZ.y; // null: beli ekranning beshdan to'rt qismida tugaydi
   }
 
   function korinish() {
@@ -132,6 +132,8 @@
     if (Q.get('ramka') === '1') {
       document.body.style.cssText += ';border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#5eead4,#0f766e);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)';
       c.style.webkitMaskImage = c.style.maskImage = 'none';
+    } else if (UY && !BOSHQA) {
+      c.style.webkitMaskImage = c.style.maskImage = 'linear-gradient(to bottom,#000 58%,transparent 79%)';
     } else if (POZ.teskari) {
       c.style.webkitMaskImage = c.style.maskImage = 'linear-gradient(to top,#000 72%,transparent 98%)';
     }
@@ -139,7 +141,7 @@
 
   async function boshla() {
     korinish();
-    app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 3), autoDensity: true });
+    app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, UY ? 2 : 3), autoDensity: true });
     app.ticker.maxFPS = num('fps', UY ? 30 : 20);
     m = await PIXI.live2d.Live2DModel.from(MODEL, { autoInteract: false });
     cm = m.internalModel.coreModel;

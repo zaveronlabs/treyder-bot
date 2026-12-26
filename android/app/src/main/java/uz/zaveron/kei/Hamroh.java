@@ -372,7 +372,7 @@ public class Hamroh extends Service {
             l.setOrientation(android.widget.LinearLayout.VERTICAL);
             l.setPadding(dp(18), dp(16), dp(18), dp(16));
             GradientDrawable g = new GradientDrawable();
-            g.setColor(0xFFFFFFFF); g.setCornerRadius(dp(20)); g.setStroke(dp(2), 0xFF111111);
+            g.setColor(0xFFFFFFFF); g.setCornerRadius(dp(24));
             l.setBackground(g);
             TextView t = new TextView(this);
             t.setTextColor(0xFF111111);
@@ -390,7 +390,7 @@ public class Hamroh extends Service {
                 b.setTypeface(null, android.graphics.Typeface.BOLD);
                 b.setTextColor(ha ? 0xFFFFFFFF : 0xFF111111);
                 GradientDrawable bg = new GradientDrawable();
-                bg.setColor(ha ? 0xFF16A34A : 0xFFE5E7EB); bg.setCornerRadius(dp(14));
+                bg.setColor(ha ? 0xFFD2475F : 0xFFF4F0F8); bg.setCornerRadius(dp(24));
                 b.setBackground(bg);
                 b.setFilterTouchesWhenObscured(true);
                 b.setOnClickListener(v -> { j.keldi(ha); soraYop0(); Jonli jj = jonli; if (jj != null) jj.bildir(ha ? "(Gojo ekrandagi \"Ha\" tugmasini bosdi. O'sha amalni hozir yana chaqir.)" : "(Gojo \"Yo'q\" ni bosdi. U ishni qilma, bir og'iz ayt.)"); });
@@ -403,6 +403,7 @@ public class Hamroh extends Service {
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
             lpSora.gravity = Gravity.CENTER;
             wmSora = qx != null ? (WindowManager) qx.getSystemService(WINDOW_SERVICE) : wm;
+            l.setElevation(dp(8));
             wmSora.addView(l, lpSora);
             sora = l;
             h.postDelayed(soraYopR, 60000);

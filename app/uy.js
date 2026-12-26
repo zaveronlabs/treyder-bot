@@ -34,6 +34,7 @@ function keiChiz() {
   }, 200);
 }
 window.keiga = (kod) => { try { F.contentWindow.eval(kod); } catch (e) {} };
+// kutubxona hali yuklanayotganda kelgan holat yo'qolmaydi: tayyor bo'lgach keiHolat() o'zi qayta aytadi
 const NOMI = ["tinch", "tingla", "oyla", "gapir"];
 function keiHolat() { keiga(`kei.holat('${NOMI[h.holat || 0]}')`); }
 
@@ -152,7 +153,7 @@ const V = {
   }],
 
   korinish: ["Ko'rinishi va fe'li", () => {
-    const p = Object.assign(h.modelYol ? { s: 1, x: .5, y: .5 } : { s: 1.7, x: .5, y: .5 }, J(() => h.uyPoz || "{}", {}));
+    const p = Object.assign(h.modelYol ? { s: 1, x: .5, y: .5 } : { s: 1.35, x: .5, y: .44 }, J(() => h.uyPoz || "{}", {}));
     return quti(`<div class="ichki"><b>Fe'li</b>${tanla("xarakter", h.xarakter, [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]])}</div>`)
       + quti(`<div class="ichki"><b>Joylashuvi</b>${[["s", "Kattaligi", .4, 4], ["y", "Balandligi", 0, 1.2], ["x", "Chap yoki o'ng", 0, 1]].map(([k, n, a, b]) => `<label class="sur">${n}<input type="range" data-poz="${k}" min="${a}" max="${b}" step="0.01" value="${p[k]}"></label>`).join("")}<button class="oddiy" data-a="pozq">Asliga qaytarish</button></div>`)
       + quti(qator("qahramon:tanla", "Boshqa qahramon o'rnatish", "Live2D zip faylini tanla"), h.modelYol ? qator("qahramon:kei", "Asl Kei'ga qaytish") : "")
