@@ -36,8 +36,8 @@ public class SinovR extends BroadcastReceiver {
                     p.edit().putInt("zulTur", 0).commit();
                     // yangi ovoz fayllari: avval ularsiz (yuqorida), endi yuklab
                     Class<?> TU = Class.forName("uz.zaveron.kei.Tus");
-                    java.lang.reflect.Method tyu = TU.getDeclaredMethod("yukla", Context.class, boolean.class), tta = TU.getDeclaredMethod("tayyor", Context.class), tho = TU.getDeclaredMethod("holat", Context.class), toc = TU.getDeclaredMethod("och", Context.class, String.class);
-                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{tyu, tta, tho, toc}) q.setAccessible(true);
+                    java.lang.reflect.Method tyu = TU.getDeclaredMethod("yukla", Context.class, boolean.class), tta = TU.getDeclaredMethod("tayyor", Context.class), tho = TU.getDeclaredMethod("holat", Context.class), toc = TU.getDeclaredMethod("yasa", Context.class, Class.forName("uz.zaveron.kei.Tus$Model"), String.class), tol = TU.getDeclaredMethod("ol", Context.class);
+                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{tyu, tta, tho, toc, tol}) q.setAccessible(true);
                     tyu.invoke(null, c, true); for (int t = 0; t < 160 && !(Boolean) tta.invoke(null, c); t++) Thread.sleep(500);
                     r += "\nTUS " + tho.invoke(null, c);
                     // haqiqiy telefon ovozi: model yuklanadi, erkak ovozi bilan gapiradi
@@ -58,7 +58,7 @@ public class SinovR extends BroadcastReceiver {
                     for (int g = 0; g < 2; g++) {
                         p.edit().putInt("zulTur", g).putBoolean("zulmat", true).putFloat("tusTez", 9f).commit();
                         byte[] o = (byte[]) ha.invoke(null, c, "Xayrli kech, boss. Bitta dars qoldi. Hozir ochaymi?");
-                        long t = System.currentTimeMillis(); Object y = toc.invoke(null, c, "m1"); if (y == null) { p.edit().putFloat("tusTez", 9f).commit(); y = toc.invoke(null, c, "m1"); }
+                        long t = System.currentTimeMillis(); Object y = toc.invoke(null, c, tol.invoke(null, c), "m1");
                         if (y == null) { r += " | tus" + g + " YO'Q"; continue; }
                         java.io.ByteArrayOutputStream z = new java.io.ByteArrayOutputStream(); java.lang.reflect.Method yi = y.getClass().getDeclaredMethod("ishla", byte[].class), yt = y.getClass().getDeclaredMethod("tugat"); yi.setAccessible(true); yt.setAccessible(true); z.write((byte[]) yi.invoke(y, (Object) o)); z.write((byte[]) yt.invoke(y));
                         r += " | tus" + g + ": " + o.length / 48 + " -> " + z.size() / 48 + " ms, " + (System.currentTimeMillis() - t) + " ms ish";
