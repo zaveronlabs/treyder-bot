@@ -114,6 +114,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Tus.yukla(this, false);
         faol = this;
         if (Hamroh.sp(this).getBoolean("yoniq", false)) Hamroh.boshla(this);     // oldinda turganda mikrofon huquqi bilan qayta ulanadi
         Hamroh.sahifa(true);
@@ -291,6 +292,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void ovozimBekor() { Ovozim.bekor(); }
         @JavascriptInterface public void ovozimOchir() { Ovozim.ochir(c); }
         @JavascriptInterface public String uzOvozHolat() { return UzOvoz.holat(c); }
+        @JavascriptInterface public String tusHolat() { return Tus.holat(c); }
+        @JavascriptInterface public void tusYukla() { Tus.yukla(c, true); }
         @JavascriptInterface public void uzOvozYukla() { UzOvoz.yukla(c); }
         @JavascriptInterface
         public void ovozSinov(String tur, String ovoz) {
@@ -305,10 +308,11 @@ public class MainActivity extends Activity {
                     final long bosh = System.currentTimeMillis();
                     final boolean zul = Hamroh.zulmat(c);
                     final Fon fon = zul ? Fon.ol(c) : null;
-                    final String gap = zul ? "Eshitaman, boss. Men shu yerdaman, zulmat ichida. Buyruq ber, bajaraman." : "Voy, Gojo, keldingmi? Haha, men seni kutib o'tirgandim! Qani, bugun ishda nimalar bo'ldi, gapirib ber.";
+                    final String gap = zul ? "Xayrli kech, boss. Hamma tizim barqaror ishlayapti. Bitta dars qoldi. Hozir ochaymi?" : "Voy, Gojo, keldingmi? Haha, men seni kutib o'tirgandim! Qani, bugun ishda nimalar bo'ldi, gapirib ber.";
                     GeminiOvoz.Oqim o = q -> { byte[] b = fon == null ? q : fon.ishla(q); jami[0] += b.length; a.write(b, 0, b.length); return true; };
                     boolean uz = "uz".equals(tur), ok = uz ? UzOvoz.ayt(c, gap, o) : GeminiOvoz.ayt(c, gap, ovoz, o);
                     if (uz) UzOvoz.keyinBoshat();
+                    if (zul) Tus.keyinBoshat();
                     if (!ok) { String x = uz ? UzOvoz.oxirgiXato : GeminiOvoz.oxirgiXato; runOnUiThread(() -> js("ayt(" + JSONObject.quote(x.isEmpty() ? "Ovoz kelmadi" : x) + ")")); return; }
                     if (fon != null) { byte[] b = fon.tugat(); jami[0] += b.length; a.write(b, 0, b.length); }
                     a.stop();     // qolgan ovozni oxirigacha chaladi

@@ -8,7 +8,10 @@ import android.content.Context;
 final class Fon {
     static boolean yoniq(Context c) { return Hamroh.zulmat(c); }
     static int tur(Context c) { return Hamroh.sp(c).getInt("zulTur", 0); }
-    static Fon ol(Context c) { return new Fon(tur(c)); }
+    // gapni aslida kim aytyapti: tusini almashtirish uchun kerak
+    static Fon ol(Context c) { return ol(c, UzOvoz.yoniq(c) ? "m1" : NeuronOvoz.yoniq(c) ? "neuron" : Hamroh.jonliOvoz(c)); }
+    static Fon ol(Context c, String manba) { Fon f = new Fon(tur(c)); f.tus = Tus.och(c, manba); return f; }
+    private Tus.Yur tus;            // Gojo tanlagan ovoz. Fayllari hali kelmagan bo'lsa yoki telefon ulgurmasa null: eski usul ishlaydi
 
     private static final int SR = 24000;
     private final boolean temir;
@@ -128,13 +131,21 @@ final class Fon {
         for (int i = 0; i < n; i++) kir[kn++] = b == null ? 0 : (short) ((b[2 * i] & 0xFF) | (b[2 * i + 1] << 8)) / 32768f;
     }
 
-    byte[] ishla(byte[] b) { qosh(b, b.length / 2); return chiq(); }
+    byte[] ishla(byte[] b) {
+        if (tus != null) try { return tus.ishla(b); } catch (Throwable e) { Tus.oxirgiXato = "Uzildi: " + e.getMessage(); tus = null; }
+        return ishlaFon(b);
+    }
+    private byte[] ishlaFon(byte[] b) { qosh(b, b.length / 2); return chiq(); }
 
     // gap tugadi: so'nayotgan aks-sado
-    byte[] tugat() { qosh(null, temir ? SR * 7 / 10 : SR / 4); return chiq(); }
+    byte[] tugat() {
+        if (tus != null) try { return tus.tugat(); } catch (Throwable e) { Tus.oxirgiXato = "Uzildi: " + e.getMessage(); tus = null; return new byte[0]; }
+        qosh(null, temir ? SR * 7 / 10 : SR / 4); return chiq();
+    }
 
-    static byte[] butun(Context c, byte[] b) {
-        Fon f = ol(c); byte[] x = f.ishla(b), w = f.tugat(), o = java.util.Arrays.copyOf(x, x.length + w.length);
+    static byte[] butun(Context c, byte[] b) { return butun(ol(c), b); }
+    static byte[] butun(Fon f, byte[] b) {
+        byte[] x = f.ishla(b), w = f.tugat(), o = java.util.Arrays.copyOf(x, x.length + w.length);
         System.arraycopy(w, 0, o, x.length, w.length);
         return o;
     }

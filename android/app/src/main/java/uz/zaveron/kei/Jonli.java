@@ -76,6 +76,7 @@ final class Jonli {
         if (!tanlov.isEmpty() && !tanlov.equals(sm)) { sm = tanlov; ss = -1; }
         if (GeminiOvoz.yoniq(hm)) GeminiOvoz.isit(hm);
         UzOvoz.isit(hm);
+        Tus.isit(hm);
         ekran = Ekran.yoniq(hm);
         StringBuilder xatolar = new StringBuilder();
         // yangi imkoniyatlar (internet, amallar) qo'shilgach, eski shakl bir marta qayta tanlanadi
@@ -465,10 +466,13 @@ final class Jonli {
         Boshqar.yangiSuhbat();
         Ekran.unut();       // salomlashishda rasm yo'q: birinchi rasm Gojo gapira boshlaganda ketadi
         try {
+            // tus almashtirish bo'lak-bo'lak keladi: zulmatda karnayda ko'proq zaxira turadi, lekin chalish kechikmaydi
+            boolean zax = Hamroh.zulmat(hm) && android.os.Build.VERSION.SDK_INT >= 31;
             int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
             at = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
                     new AudioFormat.Builder().setSampleRate(24000).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
-                    Math.max(min, 24000), AudioTrack.MODE_STREAM, AudioManager.AUDIO_SESSION_ID_GENERATE);
+                    Math.max(min, zax ? 72000 : 24000), AudioTrack.MODE_STREAM, AudioManager.AUDIO_SESSION_ID_GENERATE);
+            if (zax) at.setStartThresholdInFrames(3600);
             at.play();
         } catch (Exception e) { at = null; }
         new Thread(this::karnay, "kei-karnay").start();
@@ -504,10 +508,12 @@ final class Jonli {
     // dumaloq aynan eshitilayotgan ovozga mos qimirlashi uchun daraja 40 ms lik bo'laklarda, karnay navbati qancha bo'lsa shuncha kechiktirib yuboriladi
     private volatile long yozildi;
     private final android.os.Handler ogH = new android.os.Handler(android.os.Looper.getMainLooper());
+    // karnayda hali chalinmagan namunalar
+    private long qoldi(AudioTrack a) { try { return a == null ? 0 : yozildi - (a.getPlaybackHeadPosition() & 0xFFFFFFFFL); } catch (Exception e) { return 0; } }
     private void ogRejala(AudioTrack a, byte[] b) {
         long kut;
         try { kut = (yozildi - (a.getPlaybackHeadPosition() & 0xFFFFFFFFL)) / 24; } catch (Exception e) { return; }
-        kut = Math.max(0, Math.min(700, kut));
+        kut = Math.max(0, Math.min(1600, kut));
         final int av = avlod;
         for (int s = 0, j = 0; s < b.length; s += 1920, j++) {
             long q = 0; int n = 0;
@@ -545,7 +551,7 @@ final class Jonli {
                     a.write(b, 0, b.length);
                     olchov();
                     oxirgiOvoz = System.currentTimeMillis();
-                } else if (modelGapir && turnTugadi && navbat.isEmpty() && ttsKut.get() <= 0 && System.currentTimeMillis() - oxirgiOvoz > 350) {
+                } else if (modelGapir && turnTugadi && navbat.isEmpty() && ttsKut.get() <= 0 && System.currentTimeMillis() - oxirgiOvoz > 350 && !(zul && qoldi(a) > 9600 && System.currentTimeMillis() - oxirgiOvoz < 2500)) {
                     modelGapir = false;
                     hm.ogDaraja(0);
                     oxirgiFaol = System.currentTimeMillis();
@@ -677,6 +683,7 @@ final class Jonli {
 
     private void yop() {
         UzOvoz.keyinBoshat();
+        Tus.keyinBoshat();
         WebSocket w = ws; ws = null;
         if (w != null) try { w.close(1000, null); } catch (Exception e) { }
         navbat.clear();

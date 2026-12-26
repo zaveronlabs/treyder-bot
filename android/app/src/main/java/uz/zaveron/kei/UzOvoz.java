@@ -43,7 +43,7 @@ final class UzOvoz {
     private static final Runnable BOSHAT = () -> new Thread(UzOvoz::boshat).start();
 
     private static File papka(Context c) { return new File(c.getFilesDir(), "uzovoz"); }
-    private static File fayl(Context c, String nom) { return new File(papka(c), nom.substring(nom.lastIndexOf('/') + 1)); }
+    static File fayl(Context c, String nom) { return new File(papka(c), nom.substring(nom.lastIndexOf('/') + 1)); }
 
     static boolean tayyor(Context c) {
         for (String[] f : FAYL) if (fayl(c, f[0]).length() != Long.parseLong(f[1])) return false;
@@ -78,14 +78,15 @@ final class UzOvoz {
         }, "uzovoz-yukla").start();
     }
 
-    private static void bitta(Context c, OkHttpClient cl, String[] f) throws Exception {
+    static void bitta(Context c, OkHttpClient cl, String[] f) throws Exception {
+        papka(c).mkdirs();
         File oxir = fayl(c, f[0]), qism = new File(oxir.getPath() + ".part");
         long hajm = Long.parseLong(f[1]);
         if (oxir.length() == hajm) return;
         if (qism.length() > hajm) qism.delete();
         long bor = qism.length();
         if (bor < hajm) {
-            Request.Builder rb = new Request.Builder().url(BAZA + f[0]).header("Accept-Encoding", "identity");
+            Request.Builder rb = new Request.Builder().url(f[0].startsWith("https:") ? f[0] : BAZA + f[0]).header("Accept-Encoding", "identity");
             if (bor > 0) rb.header("Range", "bytes=" + bor + "-");
             try (Response r = cl.newCall(rb.build()).execute()) {
                 if (!r.isSuccessful()) throw new java.io.IOException("server " + r.code());

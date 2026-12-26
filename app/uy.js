@@ -140,7 +140,7 @@ const V = {
         qator("soz:uzXizmat:", "Jonli ovoz", "Eng tez va hissiyotli, lekin aksenti bor", !h.uzXizmat ? `<span class="kerak" style="flex:none">Tanlangan</span>` : ""))
       + (uz && u.tayyor ? `<button class="oddiy" data-a="namuna">Namunani eshitish</button>` : "")
       + (h.zulmat ? `<p class="izoh">Zulmat rejimida erkak ovozi gapiradi. Jarvis yoki Ultronni «Ko'rinishi va fe'li»dan tanlaysan.</p>` : quti(`<div class="ichki"><b>Jonli ovoz turi</b><small>${uz ? "Inglizcha gaplarni shu ovoz aytadi." : "Hamma gapini shu ovoz aytadi."}</small>${tanla("jonliOvoz", h.jonliOvoz, Object.entries(JONLI))}</div>`))
-      + `<p class="izoh">Telefon ovozi: Gapiring by Gapi (gapi.uz), an adaptation of Kyutai Pocket TTS, CC BY 4.0.</p>`;
+      + `<p class="izoh">Telefon ovozi: Gapiring by Gapi (gapi.uz), an adaptation of Kyutai Pocket TTS, CC BY 4.0. Jarvis va Ultron ovozi: OpenVoice V2 (MyShell, MIT).</p>`;
   }],
 
   ovozim: ["Mening ovozim", () => {
@@ -169,7 +169,7 @@ const V = {
   korinish: ["Ko'rinishi va fe'li", () => {
     const p = Object.assign(h.modelYol ? { s: 1, x: .5, y: .5 } : { s: 1.35, x: .5, y: .44 }, J(() => h.uyPoz || "{}", {}));
     return quti(`<div class="ichki"><b>Ekranda</b>${tanla("zulmat", h.zulmat ? 1 : 0, [[1, "Zulmat"], [0, "Kei"]])}<small>${h.zulmat ? "Qorong'ida ovozga qarab to'lqinlanadigan dumaloq." : "Kei'ning o'zi."}</small></div>`,
-        h.zulmat ? `<div class="ichki"><b>Ovozi</b>${tanla("zulTur", h.zulTur, [[0, "Jarvis"], [1, "Ultron"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button></div>` : "")
+        h.zulmat ? `<div class="ichki"><b>Ovozi</b>${tanla("zulTur", h.zulTur, [[0, "Jarvis"], [1, "Ultron"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button><div id="tusy">${tusYukla(J(() => Kei.tusHolat(), {}))}</div></div>` : "")
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Fe'li</b>${tanla("xarakter", h.xarakter, [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]])}</div>`))
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Joylashuvi</b>${[["s", "Kattaligi", .4, 4], ["y", "Balandligi", 0, 1.2], ["x", "Chap yoki o'ng", 0, 1]].map(([k, n, a, b]) => `<label class="sur">${n}<input type="range" data-poz="${k}" min="${a}" max="${b}" step="0.01" value="${p[k]}"></label>`).join("")}<button class="oddiy" data-a="pozq">Asliga qaytarish</button></div>`)
       + quti(qator("qahramon:tanla", "Boshqa qahramon o'rnatish", "Live2D zip faylini tanla"), h.modelYol ? qator("qahramon:kei", "Asl Kei'ga qaytish") : ""))
@@ -185,6 +185,13 @@ const V = {
       + `<p class="izoh">Kei'ni yoki pastdagi tugmani bos va gapir. Gapirayotganda bossang, jim bo'ladi.</p>`;
   }],
 };
+// Jarvis va Ultronning o'z ovozi: alohida fayllar, bir marta yuklanadi
+function tusYukla(u) {
+  if (u.sekin) return `<small>Telefon bu ovozlarni hisoblashga ulgurmadi (${(+u.tez).toFixed(1)}x), hozircha eski ovoz gapiradi.</small>`;
+  if (u.tayyor) return u.xato ? `<small>${esc(u.xato)}</small>` : "";
+  return u.yuklanyapti ? `<div class="yol"><i style="width:${u.foiz || 0}%"></i></div><small>Yangi ovoz yuklanyapti: ${u.foiz || 0}%. Tugaguncha eski ovoz gapiradi.</small>`
+    : `${u.xato ? `<small>${esc(u.xato)}</small>` : ""}<button class="asosiy" data-a="tusy">${u.foiz > 0 ? `Davom ettirish (${u.foiz}%)` : `Yangi ovozni yuklash (${u.mb || 70} MB, bir marta)`}</button>`;
+}
 function uzYukla(u) { return u.yuklanyapti ? `<div class="yol"><i style="width:${u.foiz || 0}%"></i></div><small>Ovoz yuklanyapti: ${u.foiz || 0}%. Tugaguncha jonli ovoz gapiradi.</small>` : `${u.xato ? `<small>${esc(u.xato)}</small>` : ""}<button class="asosiy" data-a="uzy">${u.foiz > 0 ? `Davom ettirish (${u.foiz}%)` : `Yuklab olish (${u.mb || 117} MB, bir marta)`}</button>`; }
 
 function och(n) { if (ochiq.at(-1) !== n) ochiq.push(n); $("ich").scrollTop = 0; chiz(); if (n === "suhbat") $("ich").scrollTop = 1e7; }
@@ -205,6 +212,7 @@ function chiz() {
   }, 250);
   if (n === "ovozim" && $("ovb")) soat = setInterval(() => { const o = J(() => Kei.ovozimHolat(), {}); if (o.yozyapti && $("ovb")) $("ovb").style.width = (o.foiz || 0) + "%"; else chiz(); }, 300);
   if (n === "ovoz" && J(() => Kei.uzOvozHolat(), {}).yuklanyapti) soat = setInterval(() => { const u = J(() => Kei.uzOvozHolat(), {}); if (u.yuklanyapti && $("uzy")) $("uzy").innerHTML = uzYukla(u); else chiz(); }, 1000);
+  if (n === "korinish" && h.zulmat && J(() => Kei.tusHolat(), {}).yuklanyapti) soat = setInterval(() => { const u = J(() => Kei.tusHolat(), {}); if (u.yuklanyapti && $("tusy")) $("tusy").innerHTML = tusYukla(u); else chiz(); }, 1000);
 }
 $("orqa").onclick = yop;
 window.orqaga = () => { if (!$("tanish").hidden && !qadamMajbur) { tanishYop(); return 1; } if (ochiq.length) { yop(); return 1; } if (!$("yoz").hidden) { $("yoz").hidden = true; return 1; } return 0; };
@@ -227,7 +235,7 @@ const BOS = {
   imkon: imkonBos, yoq: () => { Kei.yoq(!h.yoniq); setTimeout(chiz, 150); },
   soz: (k, v) => { Kei.sozla(k, v); if (k === "uzXizmat" && v === "uz" && !J(() => Kei.uzOvozHolat(), {}).tayyor) Kei.uzOvozYukla(); chiz(); },
   zulnam: () => { ayt("Ovoz kelyapti..."); if (h.uzXizmat === "uz" && J(() => Kei.uzOvozHolat(), {}).tayyor) Kei.ovozSinov("uz", ""); else Kei.ovozSinov("gemini", h.zulTur ? "Algenib" : "Charon"); },
-  uzy: () => { Kei.uzOvozYukla(); setTimeout(chiz, 200); }, namuna: () => { ayt("Ovoz kelyapti..."); Kei.ovozSinov("uz", ""); },
+  tusy: () => { Kei.tusYukla(); setTimeout(chiz, 200); }, uzy: () => { Kei.uzOvozYukla(); setTimeout(chiz, 200); }, namuna: () => { ayt("Ovoz kelyapti..."); Kei.ovozSinov("uz", ""); },
   ov: (t) => { if (t === "bekor") Kei.ovozimBekor(); else if (t === "ochir") { if (!confirm("Kei ovozingni unutsinmi?")) return; Kei.ovozimOchir(); } else { if (!h.rux.mik) return ruxsatSora("mik"); ovTur = t; Kei.ovozimYoz(t === "sinov"); } setTimeout(chiz, 250); },
   sinov: () => { const x = Kei.ekranSinov(); $("ek").innerHTML = x.startsWith("data:") ? `<img class="ek" alt="Kei ko'rgan ekran" src="${x}">` : `<small>${esc(x)}</small>`; },
   izt: () => { Kei.izTozala(); chiz(); }, unut: (i) => { Kei.unut(+i); chiz(); }, och2: (t, i) => { Kei.ochir(t, +i); chiz(); },

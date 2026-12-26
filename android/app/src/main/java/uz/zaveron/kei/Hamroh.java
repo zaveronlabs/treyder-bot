@@ -1000,7 +1000,7 @@ public class Hamroh extends Service {
         try {
             File f = new File(getCacheDir(), "kei.mp3");
             try (FileOutputStream o = new FileOutputStream(f)) { o.write(mp3); }
-            if (zulmat(this)) { byte[] p = mp3Och(f); if (p != null) { pcmIjro(p); return; } }
+            if (zulmat(this)) { byte[] p = mp3Och(f); if (p != null) { pcmIjro(Fon.butun(Fon.ol(this, "mp3"), p), true); Tus.keyinBoshat(); return; } }
             CountDownLatch l = new CountDownLatch(1);
             ijroL = l;
             MediaPlayer p = new MediaPlayer();
@@ -1018,8 +1018,8 @@ public class Hamroh extends Service {
         finally { vizOlib(); MediaPlayer p = mp; mp = null; if (p != null) try { p.release(); } catch (Exception e) { } }
     }
 
-    private void pcmIjro(byte[] xom) {
-        final byte[] pcm = Fon.yoniq(this) ? Fon.butun(this, xom) : xom;
+    private void pcmIjro(byte[] xom) { boolean f = Fon.yoniq(this); pcmIjro(f ? Fon.butun(this, xom) : xom, true); if (f) Tus.keyinBoshat(); }
+    private void pcmIjro(final byte[] pcm, boolean tayyor) {
         try {
             AudioTrack t = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
                     new AudioFormat.Builder().setSampleRate(24000).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
