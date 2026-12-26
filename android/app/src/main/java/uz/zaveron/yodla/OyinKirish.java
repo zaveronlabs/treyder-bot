@@ -11,10 +11,10 @@ final class OyinKirish {
     /** Joystik: -1 chap, 0 o'rtada, 1 o'ng; 2 = ko'rinmayapti. */
     int joy = 2;
     /** Tugmalar ekranda turibdimi (match ichidamizmi). */
-    boolean bor;
+    boolean bor; private final double[] Q1 = new double[3], Q = new double[3];
 
     private static final int CY = 492;
-    private final int[] ich = new int[64], tash = new int[64];
+    private final int[] ich = new int[64], tash = new int[64], nis = new int[64];
     private static final double[][] J = {{169.5, 255}, {141.5, 208.5}, {216.5, 281.5}};
     private static final int[] JY = {0, -1, 1};
 
@@ -28,10 +28,17 @@ final class OyinKirish {
                 ich[a++] = yor(p, (int) (cx + 47 * c), (int) (CY + 47 * s));
                 tash[b++] = yor(p, (int) (cx + 60 * c), (int) (CY + 60 * s));
             }
-            java.util.Arrays.sort(ich, 0, a); java.util.Arrays.sort(tash, 0, b);
-            double q = (ich[a / 2] + 3) / (tash[b / 2] + 3.0);
-            // chegarada ikkilanmasin: oldingi holat biroz ustun
-            tug[k] = q > .84 ? YOQ : q < (tug[k] == BOSILGAN ? .59 : .55) ? BOSILGAN : BOSH;
+            for (int i = 0; i < a; i++) nis[i] = (ich[i] + 3) * 1000 / (tash[i] + 3);
+            java.util.Arrays.sort(ich, 0, a); java.util.Arrays.sort(tash, 0, b); java.util.Arrays.sort(nis, 0, a);
+            Q[k] = (ich[a / 2] + 3) / (tash[b / 2] + 3.0); Q1[k] = nis[a / 2] / 1000.0;
+        }
+        // Tugma shaffof qora doira: bo'shi fonni 0.65, bosilgani 0.50 baravar qiladi, yo'g'i 1.0. Boshqacha son chiqsa ekran chaqnagan: eskisi qoladi
+        for (int k = 0; k < 3; k++) {
+            boolean toza = true; for (int i = 0; i < 3; i++) if (i != k) { double v = Q[i]; toza &= v > .44 && v < .74 || v > .84 && v < 1.16; }
+            double q = Q[k];
+            if (q > .84) { if (q < 1.16) tug[k] = YOQ; }
+            else if (tug[k] == BOSILGAN) { if (q > .59) tug[k] = BOSH; }
+            else tug[k] = q > .44 && q < .55 && Q1[k] < .80 && toza ? (tug[k] == YOQ ? BOSH : BOSILGAN) : q < .57 && tug[k] != YOQ ? tug[k] : BOSH;
             if (tug[k] != YOQ) n++;
         }
         double eng = 11; int qi = -1;

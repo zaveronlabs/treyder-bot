@@ -39,12 +39,13 @@ import java.util.Locale;
  * Kei The Spike'da: ekranni sekundiga ~30 marta ko'radi (kadrlar faqat xotirada, hech qayerga yuborilmaydi).
  *  KUZAT: Gojo o'ynaydi, Kei qarab o'rganadi, hech narsa bosmaydi;
  *  MASHQ: faqat podacha va oddiy zarba, har urishdan keyin o'zini to'g'rilaydi;
+ *  TAQLID: Gojo bitta usulni ko'rsatadi, Kei takrorlaydi, Gojo ✓ yoki ✗ qo'yadi;
  *  OYNA:  Kei Qulf xizmati orqali barmoq o'rniga bosadi.
  * O'rgangani (faqat raqamlar va personaj ismlari) telefondagi faylda turadi. Faqat shu o'yin ochiq turganda ishlaydi.
  */
 public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzildi {
     static volatile Oyinchi men;
-    static final int TOXTA = 0, KUZAT = 1, OYNA = 2, MASHQ = 3;
+    static final int TOXTA = 0, KUZAT = 1, OYNA = 2, MASHQ = 3, TAQLID = 4;
     static volatile int rejim; static volatile boolean oynayapti;      // oynayapti: ekranga qarab turibdi (KUZAT yoki OYNA)
     private static volatile int niyat = OYNA;                           // ruxsatdan keyin qaysi rejim
     static volatile String hisobot = "";
@@ -55,6 +56,8 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
     private MediaProjection pr; private VirtualDisplay vd; private ImageReader ir;
     private OyinMiya miya; private Barmoqlar qol; private OyinTajriba taj; private volatile OyinOqi oqi; private volatile boolean yopildi; private long saqT;
     private String paket; private TextView tugma; private WindowManager.LayoutParams lp; private WindowManager wm;
+    private OyinPanel panel; private OyinVideo video; private Thread soat; private int oxBosqich;
+    private volatile OyinTaqlid taqlid;
     private float mas = 1, sx, sy;               // kadr -> ekran
     private volatile boolean uzilgan; private long oxUzil, chetda, pauza;
     private int kadrlar, podachalar, zarbalar, bloklar, qabullar; private double t0, ms, kech; private boolean ishladi;
@@ -116,7 +119,7 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
             if (Build.VERSION.SDK_INT >= 29) startForeground(77, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION); else startForeground(77, n);
             Intent d = i.getParcelableExtra("d");
             pr = ((MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE)).getMediaProjection(i.getIntExtra("kod", 0), d);
-            pr.registerCallback(new MediaProjection.Callback() { @Override public void onStop() { h.post(Oyinchi.this::stopSelf); } }, h);
+            pr.registerCallback(new MediaProjection.Callback() { @Override public void onStop() { h.post(() -> { if (!yopildi) { xabar("Boshqa ekran yozuvi Kei'ning ko'zini yopdi. Video kerak bo'lsa Kei'ning 🎥 tugmasini bos"); hisobot = "Boshqa ekran yozuvi yoqilgani uchun to'xtadi. Video uchun Kei panelidagi 🎥 ni bos."; } stopSelf(); }); } }, h);
             tayyorla();
         } catch (Throwable e) {
             hisobot = "Boshlanmadi: " + e.getClass().getSimpleName() + " " + e.getMessage();
@@ -132,8 +135,8 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
         float en = Math.max(d.widthPixels, d.heightPixels), bo = Math.min(d.widthPixels, d.heightPixels);
         mas = Math.max(en / OyinKoz.W, bo / OyinKoz.H);                 // rasm ichiga to'liq sig'adi, chetida bo'sh joy qolishi mumkin
         sx = (en - OyinKoz.W * mas) / 2; sy = (bo - OyinKoz.H * mas) / 2;
-        taj = new OyinTajriba();
-        taj.oqi(asos(this), true); taj.oqi(matn(fayl(this)), false); taj.ozgardi = false;
+        tozala1(this); taj = new OyinTajriba();
+        taj.oqi(matn(fayl(this)), false); taj.ozgardi = false;
         miya = new OyinMiya(this, taj); qol = new Barmoqlar(this);
         new Thread(() -> {                                              // ism o'qiydigan model yarim soniyacha yuklanadi
             try (java.io.InputStream in = getAssets().open("oyin_oqi.onnx")) {
@@ -141,6 +144,17 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
             } catch (Throwable e) { yoz("ism o'qigich ochilmadi: " + e); }
         }, "oyin-model").start();
         oqim = new HandlerThread("oyin", android.os.Process.THREAD_PRIORITY_DISPLAY); oqim.start(); oh = new Handler(oqim.getLooper());
+        OyinTaqlid tq = new OyinTaqlid(miya, new OyinTaqlid.Qol() {
+            public void yur(int d) { Oyinchi.this.yur(d); }
+            public void bos(int k, double s) { Oyinchi.this.bos(k, s); }
+            public void ushla(int k) { Oyinchi.this.ushla(k); }
+            public void qoy() { Oyinchi.this.qoy(); }
+        });
+        String us = matn(usulFayl(this)); if (!us.isEmpty()) tq.oqi(us); taqlid = tq;
+        soat = new Thread(() -> {                                       // bosish vaqti kadrga bog'liq bo'lmasin
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
+            while (!yopildi) { boolean b = rejim == TAQLID && tq.ishdami(); if (b) tq.tik(System.nanoTime() / 1e9); try { Thread.sleep(b ? 3 : 30); } catch (InterruptedException e) { return; } }
+        }, "oyin-soat"); soat.start();
         ir = ImageReader.newInstance(OyinKoz.W, OyinKoz.H, PixelFormat.RGBA_8888, 3);
         ir.setOnImageAvailableListener(this::kadr, oh);
         vd = pr.createVirtualDisplay("kei-oyin", OyinKoz.W, OyinKoz.H, 240, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, null, null, oh);
@@ -156,37 +170,85 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
         final int old = rejim; rejim = r; oynayapti = r != TOXTA; pauza = System.currentTimeMillis(); chetda = 0;
         if (r != TOXTA) oxRejim = r; if (r >= OYNA) oxOyin = r;
         if (old >= OYNA) { qol.joystik(false, 0, 0, 0, 0); qol.qoy(); }
-        if (r == TOXTA) { vd.setSurface(null); oh.post(() -> { yozib(); saqla(); }); }
+        if (old == TAQLID) taqlid.toxta();
+        if (r == TOXTA) { if (video != null) video.toxta(); vd.setSurface(null); oh.post(() -> { yozib(); saqla(); }); }
         else {
             oh.post(() -> {                                              // miya bilan faqat o'z oqimida ishlaymiz
                 if (old == TOXTA) { miya.yangi(); kadrlar = 0; ms = kech = 0; t0 = 0; ishladi = false; } else { miya.uzildi(); }
-                miya.kuzat = r == KUZAT; miya.mashq = r == MASHQ; yoz(r == KUZAT ? "--- kuzataman" : r == MASHQ ? "--- mashq" : "--- o'ynayman"); if (old != TOXTA) saqla();
+                miya.kuzat = r == KUZAT || r == TAQLID; miya.mashq = r == MASHQ; miya.taqlid = r == TAQLID ? taqlid : null; yoz(r == KUZAT ? "--- kuzataman" : r == MASHQ ? "--- mashq" : r == TAQLID ? "--- usul" : "--- o'ynayman"); if (old != TOXTA) saqla();
             });
             if (old == TOXTA) vd.setSurface(ir.getSurface());
-            xabar(r == KUZAT ? "👁 Sen o'yna, men qarab o'rganaman" : r == MASHQ ? "🎯 Podacha mashq qilaman" : "🏐 Men o'ynayman");
+            if (r != TAQLID) xabar(r == KUZAT ? "👁 Sen o'yna, men qarab o'rganaman" : r == MASHQ ? "🎯 Podacha mashq qilaman" : "🏐 Men o'ynayman");
         }
         if ((old != TOXTA) != oynayapti) Hamroh.oyinda(oynayapti);
         if (tugma != null) { tugma.setText(r == KUZAT ? "👁" : r == MASHQ ? "🎯" : r == OYNA ? "🏐" : "▶"); tugma.setAlpha(r != TOXTA ? .6f : .95f); }
+        panelQoy(r == TAQLID);
+    }
+
+    // ---- usul o'rgatish ----
+    static java.io.File usulFayl(Context c) { return new java.io.File(c.getFilesDir(), "oyin_usul.txt"); }
+    private void panelQoy(boolean bor) {
+        if (!bor) { if (panel != null) panel.yop(); panel = null; OyinKoz.panelX = OyinKoz.panelY = 0; h.removeCallbacks(panelYangi); return; }
+        if (panel != null || Qulf.men == null) return;
+        try { panel = new OyinPanel(Qulf.men, this::panelBos); } catch (Exception e) { yoz("panel " + e); return; }
+        OyinKoz.panelX = Math.round((panel.en - sx) / mas); OyinKoz.panelY = Math.round((panel.boy - sy) / mas);
+        if (tugma != null) tugma.setVisibility(android.view.View.GONE);
+        h.post(panelYangi);
+    }
+    private final Runnable panelYangi = new Runnable() {
+        @Override public void run() {
+            OyinTaqlid q = taqlid; if (panel == null || q == null) return;
+            panel.korsat(q.bosqich, q.xabar, video != null && video.yoniqmi()); h.postDelayed(this, 60);
+        }
+    };
+    private void panelBos(int a) {
+        OyinTaqlid q = taqlid; double t = System.nanoTime() / 1e9;
+        if (a == OyinPanel.QAYTA) { q.korsatish(); yoz("qayta ko'rsatadi"); }
+        else if (a == OyinPanel.BOSHLA) q.boshla(t);
+        else if (a == OyinPanel.TOXTA) q.toxta();
+        else if (a == OyinPanel.HA || a == OyinPanel.YOQ) { q.baho(a == OyinPanel.HA, t); yoz((a == OyinPanel.HA ? "✓ " : "✗ ") + q.xabar); usulSaqla(); }
+        else if (a == OyinPanel.VIDEO) videoBos();
+        else if (a == OyinPanel.CHIQ) { xabar("Kei o'yindan chiqdi"); stopSelf(); }
+    }
+    private void videoBos() {
+        if (video != null && video.yoniqmi()) { video.toxta(); return; }
+        final OyinVideo[] o = {null}; o[0] = new OyinVideo(this, s -> h.post(() -> { yoz(s + " " + o[0].xato); if (video == o[0]) video = null; Toast.makeText(getApplicationContext(), s, Toast.LENGTH_LONG).show(); }));
+        if (o[0].boshla()) video = o[0]; else { yoz("video " + o[0].xato); xabar("Video boshlanmadi"); }
+    }
+    private void usulSaqla() {
+        OyinTaqlid q = taqlid; if (q == null || !q.ozgardi) return; String s = q.matn(); java.io.File f = usulFayl(this), v = new java.io.File(getFilesDir(), "oyin_usul.yangi");
+        if (s.isEmpty()) return; try { java.nio.file.Files.write(v.toPath(), s.getBytes("UTF-8")); if (!v.renameTo(f)) yoz("usul saqlanmadi"); } catch (Exception e) { yoz("usul saqlanmadi " + e); }
+    }
+    /** "" = hali usul yo'q, aks holda "bosishlar|✓|✗". */
+    static String usul(Context c) {
+        Oyinchi x = men; OyinTaqlid q = x == null ? null : x.taqlid;
+        if (q == null) { q = new OyinTaqlid(null, null); if (!q.oqi(matn(usulFayl(c)))) return ""; }
+        return q.bormi() ? q.usul.size() + "|" + q.tasdiq + "|" + q.rad : "";
+    }
+    /** Gojo eski o'rganganlari o'chsin degan (26-dekabr): shu versiyada bir marta. */
+    static void tozala1(Context c) {
+        android.content.SharedPreferences p = c.getSharedPreferences("oyin", MODE_PRIVATE); if (p.getInt("toza", 0) >= 1) return;
+        fayl(c).delete(); if (!fayl(c).exists()) p.edit().putInt("toza", 1).apply();
     }
 
     // ---- o'rgangani ----
     static java.io.File fayl(Context c) { return new java.io.File(c.getFilesDir(), "oyin_tajriba.txt"); }
     private static String matn(java.io.File f) { try { return f.exists() ? new String(java.nio.file.Files.readAllBytes(f.toPath()), "UTF-8") : ""; } catch (Exception e) { return ""; } }
     private static byte[] baytlar(java.io.InputStream in) throws java.io.IOException { java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream(1 << 20); byte[] x = new byte[65536]; int n; while ((n = in.read(x)) > 0) b.write(x, 0, n); return b.toByteArray(); }
-    private static String asos(Context c) { try (java.io.InputStream in = c.getAssets().open("oyin_asos.txt")) { return new String(baytlar(in), "UTF-8"); } catch (Exception e) { return ""; } }
     private void saqla() {
         if (taj == null || !taj.ozgardi) return; taj.ozgardi = false; saqT = System.currentTimeMillis(); final String s = taj.yoz(false); final java.io.File f = fayl(this), v = new java.io.File(getFilesDir(), "oyin_tajriba.yangi");
         try { java.nio.file.Files.write(v.toPath(), s.getBytes("UTF-8")); if (!v.renameTo(f)) taj.ozgardi = true; } catch (Exception e) { yoz("saqlanmadi " + e); }
     }
     /** Kei sahifasi uchun: nechta harakat o'rgandi va raqiblar haqida nima biladi. */
     static String bilim(Context c) {
-        Oyinchi x = men; OyinTajriba t = x == null ? null : x.taj;
+        tozala1(c); Oyinchi x = men; OyinTajriba t = x == null ? null : x.taj;
         if (t == null) { t = new OyinTajriba(); t.oqi(matn(fayl(c)), false); }
         return t.tarif();
     }
     static void unut(Context c) {
         Oyinchi x = men; if (x != null && x.taj != null) { x.taj.unut(); x.taj.ozgardi = false; }
-        fayl(c).delete();
+        if (x != null && x.taqlid != null) x.taqlid.unut();
+        fayl(c).delete(); usulFayl(c).delete();
     }
     /** Xatoni topish uchun oxirgi o'yin yozuvi (faqat matn). */
     static String jurnal(Context c) { String s = matn(new java.io.File(c.getFilesDir(), "oyin.txt")); int i = s.indexOf('\n'); return s.length() < 24000 || i < 0 ? s : s.substring(0, i + 1) + "...\n" + s.substring(s.length() - 23000); }
@@ -206,13 +268,19 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
             if (uzilgan) { uzilgan = false; miya.uzildi(); }
             hozir = ts / 1e9; if (t0 == 0) t0 = hozir;
             synchronized (miya) { miya.kadr(hozir); }
+            OyinTaqlid tq = taqlid; OyinVideo vi = video;
+            if (rejim == TAQLID && tq.bosqich != oxBosqich) {
+                oxBosqich = tq.bosqich; if (oxBosqich == OyinTaqlid.TAYYOR || oxBosqich == OyinTaqlid.BAHO) { yoz(tq.xabar); yoz(tq.batafsil()); }
+                if (tq.ozgardi) usulSaqla();
+            }
+            if (vi != null) vi.kadr(p, hozir, miya, rejim == TAQLID ? tq.xabar : miya.holatMatn());
             double q = (System.nanoTime() - n0) / 1e6, k = (System.nanoTime() - ts) / 1e9;
             kadrlar++; ms += (q - ms) * (kadrlar < 20 ? .2 : .03); kech += (k - kech) * (kadrlar < 20 ? .2 : .03);
             if (miya.olchangan < 0) miya.kechik = Math.max(.03, Math.min(.16, kech + .03));     // ko'rish kechikishi + barmoq bo'lagi
             if (miya.holat != 0) ishladi = true;
             if (hozir - holT > 1.5 && miya.holat != 0) { holT = hozir; yoz(miya.holatMatn()); }
             if (miya.kuzat && taj.ozgardi && System.currentTimeMillis() - saqT > 60000) saqla();
-            if (hozir - Math.max(t0, miya.oxHolat) > 150) h.post(() -> { if (oynayapti) { oyna(TOXTA); xabar(ishladi ? "O'yin tugadi shekilli, to'xtadim 🏐" : "O'yin maydonini ko'rmayapman, match ichida ▶ ni bos"); } });
+            if (hozir - Math.max(t0, miya.oxHolat) > (rejim == TAQLID ? 600 : 150)) h.post(() -> { if (oynayapti) { oyna(TOXTA); xabar(ishladi ? "O'yin tugadi shekilli, to'xtadim 🏐" : "O'yin maydonini ko'rmayapman, match ichida ▶ ni bos"); } });
         } catch (Throwable e) { yoz("xato " + e); }
         finally { if (im != null) im.close(); }
     }
@@ -224,7 +292,8 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
             boolean shu = paket != null && ochiqmi(paket);
             if (shu) chetda = 0; else if (chetda == 0) chetda = now;
             if (!shu && oynayapti && now - chetda > 2500) oyna(TOXTA);
-            if (tugma != null) tugma.setVisibility(shu ? android.view.View.VISIBLE : android.view.View.GONE);
+            if (tugma != null) tugma.setVisibility(shu && panel == null ? android.view.View.VISIBLE : android.view.View.GONE);
+            if (panel != null) panel.korin(shu);
             if (!oynayapti && now - pauza > 15 * 60000L) { stopSelf(); return; }
             h.postDelayed(this, 1000);
         }
@@ -264,6 +333,7 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
 
     @Override public void uzildi() {
         if (rejim < OYNA) return;
+        if (rejim == TAQLID) { taqlid.uzildi(); return; }
         uzilgan = true; long now = System.currentTimeMillis();
         if (now - oxUzil < 4000) h.post(() -> { if (rejim >= OYNA) { oyna(KUZAT); xabar("Mayli, o'zing o'yna, men qarab o'rganaman 👁"); } });
         oxUzil = now;
@@ -275,6 +345,7 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
         StringBuilder b = new StringBuilder(String.format(Locale.ROOT, "%.0f daqiqa. ", Math.ceil(s / 60)));
         if (podachalar + miya.zarbaTegdi + miya.zarbaOtdi + bloklar + qabullar > 0) b.append(String.format(Locale.ROOT, "Kei: %d podacha, to'pga %d/%d marta tegdi, %d blok, %d qabul. ", podachalar, miya.zarbaTegdi, miya.zarbaTegdi + miya.zarbaOtdi, bloklar, qabullar));
         if (miya.mashqBor > 0) b.append(String.format(Locale.ROOT, "Podacha %d tadan %d tasi tegdi. ", miya.mashqBor, miya.mashqTegdi));
+        OyinTaqlid tq = taqlid; if (tq != null && tq.bormi()) b.append("Usul: ✓ ").append(tq.tasdiq).append(", ✗ ").append(tq.rad).append(". ");
         if (miya.korilgan > 0) b.append("Seni kuzatib ").append(miya.korilgan).append(" ta harakat ko'rdi. ");
         String kim = miya.jamoa.tanilgan(); if (!kim.isEmpty()) b.append("Tanigani: ").append(kim).append(". ");
         OyinOqi o = oqi;
@@ -287,7 +358,7 @@ public class Oyinchi extends Service implements OyinMiya.Barmoq, Barmoqlar.Uzild
     }
 
     @Override public void onDestroy() {
-        yopildi = true; boolean edi = oynayapti; rejim = TOXTA; oynayapti = false;
+        yopildi = true; panelQoy(false); if (video != null) video.toxta(); boolean edi = oynayapti; rejim = TOXTA; oynayapti = false;
         if (miya != null) synchronized (miya) { if (edi) yozib(); saqla(); }
         if (edi) Hamroh.oyinda(false);
         OyinOqi o = oqi; if (o != null) o.close();

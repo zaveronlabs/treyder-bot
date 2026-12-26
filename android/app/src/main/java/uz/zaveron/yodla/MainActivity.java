@@ -94,6 +94,17 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         web.addJavascriptInterface(new Kopik(), "YodlaNative");
+        web.setWebChromeClient(new android.webkit.WebChromeClient() {         // busiz confirm() oynasi chiqmaydi va "o'chirish" tugmalari ishlamaydi
+            private boolean oyna(String m, android.webkit.JsResult r, boolean savol) {
+                if (isFinishing()) { r.cancel(); return true; }
+                android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(MainActivity.this).setMessage(m)
+                        .setPositiveButton(savol ? "Ha" : "Yaxshi", (d, w) -> r.confirm()).setOnCancelListener(d -> r.cancel());
+                if (savol) b.setNegativeButton("Yo'q", (d, w) -> r.cancel());
+                b.show(); return true;
+            }
+            @Override public boolean onJsConfirm(WebView v, String u, String m, android.webkit.JsResult r) { return oyna(m, r, true); }
+            @Override public boolean onJsAlert(WebView v, String u, String m, android.webkit.JsResult r) { return oyna(m, r, false); }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -514,6 +525,8 @@ public class MainActivity extends Activity {
             if ("boshla".equals(amal)) return Oyinchi.boshla(MainActivity.this);
             if ("kuzat".equals(amal)) return Oyinchi.boshla(MainActivity.this, Oyinchi.KUZAT);
             if ("mashq".equals(amal)) return Oyinchi.boshla(MainActivity.this, Oyinchi.MASHQ);
+            if ("usul".equals(amal)) return Oyinchi.boshla(MainActivity.this, Oyinchi.TAQLID);
+            if ("usulHolat".equals(amal)) return Oyinchi.usul(MainActivity.this);
             if ("bilim".equals(amal)) return Oyinchi.bilim(MainActivity.this);
             if ("unut".equals(amal)) Oyinchi.unut(MainActivity.this);
             if ("toxta".equals(amal)) Oyinchi.toxta(true);

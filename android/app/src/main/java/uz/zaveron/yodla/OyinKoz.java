@@ -200,8 +200,9 @@ final class OyinKoz {
         bsx /= bn; bsy /= bn;
     }
 
+    static volatile int panelX, panelY;     // o'rgatish paneli chap tepada shu joygacha yopib turadi
     private static boolean uiJoy(int x, int y) {
-        return y < 78 && x > 340 && x < 950 || y < 92 && x > 1020 || x < 104 && y > 130 && y < 372
+        return x < panelX && y < panelY || y < 78 && x > 340 && x < 950 || y < 92 && x > 1020 || x < 104 && y > 130 && y < 372
             || y > 430 && x > 880 || y > 440 && x < 325;
     }
 
@@ -302,7 +303,7 @@ final class OyinKoz {
             if (r(c) > 198 && b(c) > 208 && g > 170 && b(c) - g > 7 && r(c) - g > 4) { sx += x; sy += y; n++; }
         }
         sx /= n; sy /= n;
-        if (sy < 15 || (sy > 78 || sx > 950) && uiJoy((int) sx, (int) sy) || nTop >= topX.length) return;
+        if (sy < 15 || sx < panelX && sy < panelY || (sy > 78 || sx > 950) && uiJoy((int) sx, (int) sy) || nTop >= topX.length) return;
         for (int i = 0; i < nTop; i++) if (Math.hypot(topX[i] - sx, topY[i] - sy) < 24) { topB[i] = 1.5; nurBor = true; return; }
         topX[nTop] = sx; topY[nTop] = sy; topB[nTop++] = 1.4; nurBor = true;
     }

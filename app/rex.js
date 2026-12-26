@@ -251,16 +251,19 @@ function rexAnime(h) {
 // Kei The Spike'da: Gojo o'ynasa qarab o'rganadi, keyin o'zi o'ynaydi
 function rexSpike(h) {
   if (!h.spike) return "";
+  const u = (NATIVE.oyinchi("usulHolat") || "").split("|"), usul = +u[0] || 0;
   const q = (NATIVE.oyinchi("bilim") || "").split("\n").filter(Boolean), soni = +q[0] || 0;
   const kim = q.slice(1).map((x) => x.split("|")).filter((x) => x.length > 2);
-  const bilim = `<div class="rexfakt"><span><b>🧠 ${soni ? `Sendan ${soni} ta harakat o'rgandi` : "Hali seni o'ynayotganingni ko'rmagan"}</b>${kim.map((x) => `<br><small class="muted"><b>${esc(x[0])}</b>: ${esc(x[2])}</small>`).join("")}</span></div>`;
+  const bosh = `<div class="rexfakt"><span><b>🏐 The Spike</b><br><small class="muted">${usul ? `Bitta usulingni biladi (${usul} ta bosish): ✓ ${+u[1] || 0}, ✗ ${+u[2] || 0}` : "Hali hech narsa bilmaydi. Bitta usulni o'zing ko'rsat"}</small></span></div>`;
   const oxirgi = h.spikeHisobot ? `<details><summary>Oxirgi o'yini</summary><div class="rexfakt"><span>${esc(h.spikeHisobot)}</span></div></details>` : "";
-  const past = `${oxirgi}<div class="row2"><button class="btn ghost" id="rexspn" type="button">Yozuvni nusxalash</button>${soni ? `<button class="btn ghost" id="rexspu" type="button">O'rganganini unutsin</button>` : ""}</div>`;
-  if (h.spikeOn) return `${bilim}<div class="rexfakt"><span><b>🏐 Kei o'yinda</b><br><small class="muted">O'yindagi yumaloq tugma: 👁 seni kuzatyapti, 🎯 mashq qilyapti, 🏐 o'zi o'ynayapti. Bossang almashadi, bosib tursang chiqib ketadi.</small></span></div>
-    <div class="row2"><button class="btn ghost" id="rexspx" type="button">Tugatish</button><button class="btn main" id="rexsp" type="button">O'yinga o'tish</button></div>${past}`;
-  return `${bilim}<button class="btn main" id="rexspm" type="button">🎯 Podacha mashqi</button>
-    <div class="row2"><button class="btn ghost" id="rexspk" type="button">👁 Men o'ynayman</button><button class="btn ghost" id="rexsp" type="button">🏐 Kei o'ynasin</button></div>
-    <span class="muted small">1) Mashq zalida 👁 ni yoqib, o'zing 5-6 marta podacha ur. 2) 🎯 ni yoq, endi Kei uradi va har safar o'zini to'g'rilaydi. 3) Yaxshi tega boshlasa, matchda 🏐 ni yoq. Android ruxsat so'rasa «Boshlash»ni bos. Kadrlar telefondan chiqmaydi. Faqat kompyuterga qarshi o'yinda ishlat.</span>${past}`;
+  const match = `<details><summary>Matchda o'zi o'ynasin (hali xom)</summary>
+    ${soni ? `<div class="rexfakt"><span><b>🧠 Kuzatib ${soni} ta harakat yozgan</b>${kim.map((x) => `<br><small class="muted"><b>${esc(x[0])}</b>: ${esc(x[2])}</small>`).join("")}</span></div>` : ""}
+    <div class="row2"><button class="btn ghost" id="rexspk" type="button">👁 Kuzatsin</button><button class="btn ghost" id="rexspm" type="button">🎯 Podacha mashqi</button></div>
+    <button class="btn ghost" id="rexsp" type="button">🏐 Kei o'ynasin</button></details>`;
+  const past = `${match}${oxirgi}<div class="row2"><button class="btn ghost" id="rexspn" type="button">Yozuvni nusxalash</button>${soni || usul ? `<button class="btn ghost" id="rexspu" type="button">O'rganganini o'chirish</button>` : ""}</div>`;
+  const asosiy = `<button class="btn main" id="rexspo" type="button">${h.spikeOn && h.spikeRejim === 4 ? "O'yinga o'tish" : usul ? "🎓 Usulni davom ettirish" : "🎓 Kei'ga usul o'rgataman"}</button>`;
+  return `${bosh}${asosiy}${h.spikeOn ? `<button class="btn ghost" id="rexspx" type="button">Kei'ni o'yindan chiqarish</button>` : ""}
+    <span class="muted small">O'yinda chap tepada tugmalar chiqadi. 1) Usulni bir marta o'zing bajar. 2) ▶ ni bos, Kei takrorlaydi. 3) O'xshasa ✓, o'xshamasa ✗. Videoga olish uchun telefonnikini emas, 🎥 ni bos. 🎓 qaytadan ko'rsatish, bosib tursang Kei chiqadi.</span>${past}`;
 }
 
 let REX_TAB = "suhbat";
@@ -409,11 +412,12 @@ function rexView() {
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
   if ($("rexin")) $("rexin").onclick = () => { if (!h.mik) return NATIVE.hamrohRuxsat("mik"); if (!h.yoniq) return lateToast("Avval Kei'ni yoq"); NATIVE.hamrohIngliz(); lateToast("Hozir boshlaymiz..."); };
   if ($("rexkd")) $("rexkd").onclick = () => kdBoshla("navbatdagi");
-  if ($("rexsp")) $("rexsp").onclick = () => { const x = NATIVE.oyinchi(h.spikeOn ? ({ 1: "kuzat", 3: "mashq" })[h.spikeRejim] || "boshla" : "boshla"); if (x) lateToast(x.replace(/^xato: /, "")); };
+  if ($("rexsp")) $("rexsp").onclick = () => { const x = NATIVE.oyinchi("boshla"); if (x) lateToast(x.replace(/^xato: /, "")); };
+  if ($("rexspo")) $("rexspo").onclick = () => { const x = NATIVE.oyinchi("usul"); if (x) lateToast(x.replace(/^xato: /, "")); };
   if ($("rexspm")) $("rexspm").onclick = () => { const x = NATIVE.oyinchi("mashq"); if (x) lateToast(x.replace(/^xato: /, "")); };
   if ($("rexspk")) $("rexspk").onclick = () => { const x = NATIVE.oyinchi("kuzat"); if (x) lateToast(x.replace(/^xato: /, "")); };
   if ($("rexspn")) $("rexspn").onclick = () => { const x = NATIVE.oyinchi("jurnal"); if (!x) return lateToast("Hali o'yin yozuvi yo'q"); NATIVE.nusxa(x); lateToast("Nusxalandi, Claude'ga tashlasang xatosini topadi"); };
-  if ($("rexspu")) $("rexspu").onclick = () => { if (!confirm("Kei sendan o'rgangan o'yinni unutsinmi?")) return; NATIVE.oyinchi("unut"); rexView(); };
+  if ($("rexspu")) $("rexspu").onclick = () => { if (!confirm("Kei o'yindan o'rgangan hamma narsa o'chsinmi?")) return; NATIVE.oyinchi("unut"); lateToast("O'chirildi"); rexView(); };
   if ($("rexspx")) $("rexspx").onclick = () => { NATIVE.oyinchi("toxta"); setTimeout(rexView, 500); };
   if ($("rexan")) $("rexan").onclick = () => { NATIVE.anime("boshla"); lateToast("Animeni qo'y, men ham qarab turaman 🍿"); setTimeout(rexView, 300); };
   if ($("rexat")) $("rexat").onclick = () => { NATIVE.anime("tugat"); lateToast("Hozir gaplashamiz..."); setTimeout(rexView, 600); };

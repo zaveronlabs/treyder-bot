@@ -24,6 +24,7 @@ final class OyinMiya {
     private final Barmoq b;
     boolean kuzat;                       // true: Gojo o'ynayapti, Kei o'rganyapti
     boolean mashq;                       // true: mashq zali: faqat podacha va tepaga tashlangan to'pni urish, har safar o'zini to'g'rilaydi
+    OyinTaqlid taqlid;                   // bo'lsa: faqat Gojo ko'rsatgan bitta usul takrorlanadi, boshqa hech narsa qilinmaydi
     int mashqBor, mashqTegdi;            // shu mashqda nechta podacha urdi, nechtasi tegdi
 
     int holat = OyinKoz.NOMALUM; double holatdan, oxHolat;
@@ -45,7 +46,10 @@ final class OyinMiya {
     void yangi() { mashqBor = mashqTegdi = 0; kutZ = -1; uzildi(); koz.qayta(); top.tozala(); torBilinadi = men = false; biz = ular = 0; holat = xom = 0; xomN = 0; oxHolat = 0; reja = -1; tanlov = null; jSak = jPod = null; }
 
     void kadr(double t) {
-        koz.kor(); if (koz.takror) { if (!kuzat) qaror(t); return; }
+        koz.kor(); if (koz.takror) {                  // manzara qotib turgan bo'lsa ham tugma bosilgan bo'lishi mumkin
+            if (taqlid != null) { kirish.kor(koz.p); taqlid.kadr(t); } else if (!kuzat) qaror(t);
+            return;
+        }
         kirish.kor(koz.p); koz.oynaBor = kirish.bor; top.kadr(koz, t);
         if (oldT > 0 && t > oldT && t - oldT < .3) davr += (t - oldT - davr) * .1;
         if (Math.abs(koz.siljish) >= 43 || oldT > 0 && t - oldT > .5) { torBilinadi = false; men = false; }      // kamera sakradi
@@ -53,6 +57,7 @@ final class OyinMiya {
         if (kirish.bor) { if (uiT > 0 && t - uiT > 6) { jamoa.yangi(); oB = oU = 0; qilingan.clear(); } uiT = t; }        // yangi match: raqiblar boshqa
         holatniTop(t); tomon(t);
         jamoa.kadr(koz.p, koz, kirish.bor, t, torW, torBilinadi && !torTaxmin);
+        if (taqlid != null) { joylar(t); taqlid.kadr(t); return; }
         joylar(t); teginish(t); bosishlar(t); natijalar(t);
         if (!kuzat) qaror(t);
     }
@@ -82,7 +87,7 @@ final class OyinMiya {
         if (koz.menBor) { x = koz.menX + koz.kamera; yy = koz.menY - koz.pol; bor = true; }
         if (y && (!bor || Math.abs(x - o.x) > 45)) { x = o.x; if (!bor || holat == OyinKoz.YER || holat == OyinKoz.TOR) yy = -3; bor = true; }     // belgi adashsa, ismimga ishonaman
         // podachada to'r ekranda bo'lmasligi mumkin: to'pga nisbatan o'rnim yetarli, to'rni taxmin qilib turaman
-        if (bor && !torBilinadi && !kuzat && (mashq || holat == OyinKoz.PODACHA || sakrash >= 0 && podachaniki)) { torW = x + 560; torBilinadi = torTaxmin = true; }
+        if (bor && !torBilinadi && (taqlid != null || !kuzat) && (taqlid != null || mashq || holat == OyinKoz.PODACHA || sakrash >= 0 && podachaniki)) { torW = x + 560; torBilinadi = torTaxmin = true; }
         if (bor && torBilinadi) {
             x -= torW; double d = t - menT;
             if (men && d > 0 && d < .2) { menV += ((yy - menY) / d - menV) * .5; menVX += (Math.max(-900, Math.min(900, (x - menX) / d)) - menVX) * .6; } else menV = menVX = 0;
@@ -90,6 +95,11 @@ final class OyinMiya {
         } else if (t - menT > .6) men = false;
     }
 
+    /** To'p menga nisbatan: c = {dx, dy, tushish tezligi}. */
+    boolean topgaNisbatan(double t, double[] c) {
+        if (!top.bor || !men || top.nuqta() < 3) return false;
+        c[0] = topX(t) - menX; c[1] = top.yDa(t) - menY; c[2] = top.vy + top.G * (t - top.t); return Math.abs(c[0]) < 900;
+    }
     private double topX(double t) { return top.xDa(t) - torW; }
 
     // ================= teginishlar va raqib odati =================
