@@ -24,6 +24,19 @@ public class SinovR extends BroadcastReceiver {
                     java.lang.reflect.Field fa = MainActivity.class.getDeclaredField("faol"), fl = MainActivity.class.getDeclaredField("web"); fa.setAccessible(true); fl.setAccessible(true);
                     final android.webkit.WebView w = (android.webkit.WebView) fl.get(fa.get(null)); final String[] j = {null};
                     w.post(() -> w.evaluateJavascript(a, v -> j[0] = String.valueOf(v))); for (int t = 0; t < 40 && j[0] == null; t++) Thread.sleep(200); r = String.valueOf(j[0]); }
+                else if ("zul".equals(nom)) {
+                    // mp3 ochilishi, yangi tomoq tezligi va fe'l matni (faqat sinovda)
+                    Class<?> H = Class.forName("uz.zaveron.kei.Hamroh");
+                    java.lang.reflect.Method m = H.getDeclaredMethod("mp3Och", java.io.File.class); m.setAccessible(true);
+                    byte[] b = (byte[]) m.invoke(null, new java.io.File(c.getExternalFilesDir(null), "s.mp3"));
+                    r = "mp3 " + (b == null ? "OCHILMADI" : b.length / 48 + " ms");
+                    Class<?> F = Class.forName("uz.zaveron.kei.Fon");
+                    java.lang.reflect.Method bt = F.getDeclaredMethod("butun", Context.class, byte[].class); bt.setAccessible(true);
+                    for (int g = 0; g < 4 && b != null; g++) { p.edit().putInt("zulOvoz", g).commit(); long t = System.currentTimeMillis(); byte[] o = (byte[]) bt.invoke(null, c, b); r += " | " + g + ": " + o.length / 48 + " ms ovoz, " + (System.currentTimeMillis() - t) + " ms ish"; }
+                    p.edit().putInt("zulOvoz", 0).commit();
+                    java.lang.reflect.Method tz = Class.forName("uz.zaveron.kei.Hamroh$Aql").getDeclaredMethod("tizim", H, Context.class, boolean.class); tz.setAccessible(true);
+                    r += "\n" + tz.invoke(null, null, c, true);
+                }
                 else if ("gap".equals(nom)) { Boshqar.eshitdim(a); r = "ok"; }
                 else if ("sp".equals(nom)) { String[] q = a.split("="); p.edit().putBoolean(q[0], "1".equals(q[1])).commit(); r = "ok"; }
                 else if ("ekranol".equals(nom)) { byte[] b = Ekran.ol(500, 60); r = b == null ? "xato " + Ekran.oxirgiXato : b.length + " bayt"; }

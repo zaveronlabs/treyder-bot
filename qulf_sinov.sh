@@ -32,6 +32,7 @@ j 'och("menyu"),och("korinish")'; s 07sozlama; j 'orqaga(),orqaga()'
 adb shell input keyevent 3; sleep 6; s 08kichik; adb shell input tap 655 340; sleep 3; s 09kichikbos; sleep 5
 k $K ozingni_sozla '{"nima":"korinish","qiymat":"kei"}'; sleep 9; s 10kei_kichik; adb shell am start -n $K/.MainActivity >/dev/null; sleep 9; s 11kei
 k $K ozingni_sozla '{"nima":"korinish","qiymat":"zulmat"}'; sleep 5; s 12zulmat; k $K js 'document.getElementById("kei").src+" "+document.body.dataset.v'
+adb push sinov/s.mp3 /sdcard/Android/data/$K/files/s.mp3 >> $F 2>&1; k $K zul x 90
 adb shell input keyevent 3; sleep 6; s 13kichik; adb shell pidof $K >> $F
 adb logcat -b events -d | grep -E "am_proc_died|am_kill|am_crash|wm_finish|am_proc_start" | grep -iE "zaveron|gms" | cut -c1-260 >> $F
 adb logcat -d | grep -iE "fonts.provider|emoji" | cut -c1-200 | tail -15 >> $F
