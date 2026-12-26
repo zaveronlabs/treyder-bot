@@ -12,18 +12,21 @@ java.lang.SecurityException: Faqat Kei
 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
 KEI=0
 === 03 kei oqi x
-eslatmalar=[{"at":1798321969448,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798285992700 (Long); tarix=[{"r":"u","t":"Salom","at":1798285969448},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285969579} (String); yoniq=true (Boolean); 
+eslatmalar=[{"at":1798322517031,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798286517031},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798286518128} (String); yoniq=true (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=true
 TAMOM
 === 04 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798285972481 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798285969448},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285969579} (String); yoniq=false (Boolean); 
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798286521695 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798286517031},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798286518128} (String); yoniq=false (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=false
 TAMOM
 === 05 kei js Kei.tanishdi(); 1
 1
 === 06 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+"false 721 1517 398 837 0 bor"
+TAMOM
+=== 07 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
 ISTISNO java.lang.NullPointerException: null receiver
 	at java.lang.reflect.Field.get(Native Method)
 	at uz.zaveron.kei.SinovR.lambda$onReceive$2(SinovR.java:25)
@@ -31,21 +34,46 @@ ISTISNO java.lang.NullPointerException: null receiver
 	at java.lang.Thread.run(Thread.java:1012)
 
 TAMOM
-=== 07 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
-"false 721 1517 398 837 0 bor"
-TAMOM
 === 08 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
 "false 721 1517 398 837 0 bor"
 TAMOM
 === 09 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
 "false 721 1517 398 837 0 bor"
 TAMOM
+u0_i9000      3830   985  242053656 117612 do_epoll_wait       0 S com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+u0_i9005      6619   985  242120644 214640 do_epoll_wait       0 S com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+PID 6589 -> 6589
 === 10 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
 "false 721 1517 398 837 0 bor"
 TAMOM
-=== 11 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
-"false 721 1517 398 837 0 bor"
-TAMOM
-=== 12 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
-"false 721 1517 398 837 0 bor"
-TAMOM
+12-26 12:01:19.539   522   538 I am_proc_died: [0,952,WebViewLoader-x86_64,-700,0]
+12-26 12:02:22.736   522   950 I am_kill : [0,4863,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5309]
+12-26 12:02:22.752   522   950 I am_kill : [0,4958,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-26 12:02:22.753   522   950 I wm_finish_activity: [0,261864670,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-26 12:02:22.805   522  2042 I am_proc_died: [0,4958,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-26 12:02:47.012   522  2850 I am_kill : [0,5323,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5696]
+12-26 12:02:47.014   522  2850 I am_kill : [0,5356,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-26 12:02:47.016   522  2850 I wm_finish_activity: [0,170379384,10,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-26 12:02:47.064   522  2752 I am_proc_died: [0,5356,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-26 12:02:58.561   522  2751 I am_kill : [0,5702,uz.zaveron.kei,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000
+12-26 12:02:58.607   522  1683 I am_proc_died: [0,5702,uz.zaveron.kei,0,2]
+12-26 12:02:58.608   522  1683 I am_kill : [0,5741,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,900,isolated not needed]
+12-26 12:02:58.609   522  1683 I wm_finish_activity: [0,163001087,11,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-26 12:02:58.634   522  2759 I am_proc_died: [0,5741,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,900,17]
+12-26 12:03:09.345   522  1009 I am_kill : [0,5910,uz.zaveron.kei,200,stop uz.zaveron.kei due to from pid 6372]
+12-26 12:03:32.895   522  2026 I am_kill : [0,6384,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 6583]
+12-26 12:03:32.895   522  2026 I am_kill : [0,6416,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed]
+12-26 12:03:32.896   522  2026 I wm_finish_activity: [0,31753883,12,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-26 12:03:32.931   522  2045 I am_proc_died: [0,6416,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,10]
+12-26 12:04:01.027   522  2753 I am_kill : [0,3830,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,905,isolated not needed]
+12-26 12:04:01.027   522  2026 I am_proc_died: [0,3830,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,905,19]
+12-26 12:04:01.080   522   593 I am_proc_died: [0,6619,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,900,17]
+12-26 12:02:05.844   522   552 I ActivityManager: Start proc 5054:com.google.android.webview/u0a134 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.Pheno
+12-26 12:02:31.287   135   135 I lowmemorykiller: lmkd data connection established
+12-26 12:02:31.333   135   135 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-26 12:02:31.333   135   135 I lowmemorykiller: Properties reinitilized
+12-26 12:02:31.333  5584  5584 I lowmemorykiller: lmkd updated properties successfully
+12-26 12:02:31.333   135   135 I lowmemorykiller: lmkd data connection dropped
+12-26 12:02:31.333   135   135 I lowmemorykiller: closing lmkd data connection
+12-26 12:04:01.026   135   135 W lowmemorykiller: Failed to open /proc/3830/oom_score_adj; errno=2: process 3830 might have been killed
+12-26 12:04:01.027   135   135 W lowmemorykiller: Failed to open /proc/3830/oom_score_adj; errno=2: process 3830 might have been killed

@@ -1,4 +1,6 @@
-12-26 11:53:20.814   523  2254 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
-12-26 11:53:43.885  6131  6163 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 11:53:43.885  6131  6173 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 11:53:43.888   523  2764 D ConnectivityService: requestNetwork for uid/pid:10193/6131 activeRequest: null callbackRequest: 153 [NetworkRequest [ REQUEST id=154, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 1019
+12-26 12:02:11.752   522  2752 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+12-26 12:04:01.016  3715  3715 E chromium: [ERROR:aw_browser_terminator.cc(156)] Renderer process (3830) crash detected (code -1).
+12-26 12:04:01.017  3715  3715 I ActivityThread: Schedule relaunch activity: uz.zaveron.yodla.MainActivity
+12-26 12:04:01.024   522   592 D CoreBackPreview: Window{6d49bb3 u0 uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}: Setting back callback null
+12-26 12:04:01.040  6589  6589 E chromium: [ERROR:aw_browser_terminator.cc(156)] Renderer process (6619) crash detected (code -1).
+12-26 12:04:01.058  6589  6589 I ActivityThread: Schedule relaunch activity: uz.zaveron.kei.MainActivity
