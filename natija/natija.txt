@@ -12,174 +12,40 @@ java.lang.SecurityException: Faqat Kei
 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
 KEI=0
 === 03 kei oqi x
-eslatmalar=[{"at":1798321277041,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798285277041},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285277144} (String); yoniq=true (Boolean); 
+eslatmalar=[{"at":1798321969448,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798285992700 (Long); tarix=[{"r":"u","t":"Salom","at":1798285969448},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285969579} (String); yoniq=true (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=true
 TAMOM
 === 04 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798285280268 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798285277041},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285277144} (String); yoniq=false (Boolean); 
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798285972481 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798285969448},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285969579} (String); yoniq=false (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=false
 TAMOM
-bos 'Ruxsat berish' -> 360 1304
-bos 'While using' -> 359 775
-bos 'Ruxsat berish' -> 360 1304
-=== 05 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");w.kei.uygot();const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
-"false 721 1517 398 837 11179 bor"
-TAMOM
-bos 'Keyinroq' -> 
-bos 'Keyinroq' -> 
-=== 06 kei js document.body.dataset.h+" "+document.getElementById("kei").contentWindow.KEI_OK+" "+innerWidth+"x"+innerHeight+" tanish="+document.getElementById("tanish").hidden
-"0 1 398x837 tanish=true"
-TAMOM
-=== 07 kei js (()=>{const w=document.getElementById("kei").contentWindow; if(!w.SN){w.SN=1;const f=()=>{w.SN++;w.requestAnimationFrame(f)};f()} return "kadr "+w.SN})()
-"kadr 2"
-TAMOM
-=== 08 kei js (()=>{const w=document.getElementById("kei").contentWindow; if(!w.SN){w.SN=1;const f=()=>{w.SN++;w.requestAnimationFrame(f)};f()} return "kadr "+w.SN})()
-"kadr 40"
-TAMOM
-bos 'Sozlama' -> 649 108
-bos 'Imkoniyatlari' -> 361 542
-=== 09 kei js orqaga(); 1
+=== 05 kei js Kei.tanishdi(); 1
 1
-=== 10 kei js och("xotira"); 1
-1
-bos 'Suhbatlarni' -> 361 757
-bos 'Ha' -> 592 855
-=== 11 kei oqi x
-eslatmalar=[{"at":1798321277041,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); kundalik=[] (String); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798285299236 (Long); tarix=[] (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285277144} (String); yoniq=true (Boolean); 
-uzovoz 3000000, qahramon 10, ovozim 772
-Hamroh=true
-=== 12 kei js orqaga(),orqaga(); 1
-1
-=== 13 kei js och("suhbat"); 1
-1
-=== 14 kei js orqaga(); 1
-1
-bos 'Yozib gaplashish' -> 182 1449
-=== 15 kei js orqaga(); 1
-1
-=== 16 kei js (()=>{const w=document.getElementById("kei").contentWindow; if(!w.SN){w.SN=1;const f=()=>{w.SN++;w.requestAnimationFrame(f)};f()} return "kadr "+w.SN})()
-"kadr 628"
-TAMOM
-=== 17 kei js (()=>{const w=document.getElementById("kei").contentWindow; if(!w.SN){w.SN=1;const f=()=>{w.SN++;w.requestAnimationFrame(f)};f()} return "kadr "+w.SN})()
-"kadr 673"
-TAMOM
-=== 18 kei js hodisa({tur:"holat",holat:3}),hodisa({tur:"javob",holat:3,m:JSON.stringify({sen:"Yangi uying yoqdimi?",u:"Voy, juda! Endi stolingda joy talashmayman. Qani, bugun ishda nimalar bo\u02bcldi, gapirib ber."})}); 1
-1
-=== 19 kei js hodisa({tur:"holat",holat:0}); 1
-1
-=== 20 kei gap ekranimni ko'r
-ok
-TAMOM
-=== 21 kei ozingni_sozla {"nima":"ekran","qiymat":"yoq"}
-ekranda Ha / Yo'q oynasi chiqdi. Gojo "Ha"ni bossa yoqiladi, hali yoqilmadi. Shuni bir og'iz ayt
-[1 ms]
-TAMOM
-=== 22 kei ekranol x
-7291 bayt
-TAMOM
-=== 23 kei ozingni_sozla {"nima":"boshqarish","qiymat":"yoq"}
-ekranda Ha / Yo'q oynasi chiqdi. Gojo "Ha"ni bossa yoqiladi, hali yoqilmadi. Shuni bir og'iz ayt
-[29 ms]
-TAMOM
-=== 24 kei ozingni_sozla {"nima":"faqat_ovozim","qiymat":"yoq"}
-yoqildi: Faqat mening ovozimni eshitsin
-[2 ms]
-TAMOM
-=== 25 kei ozingni_sozla {"nima":"fel","qiymat":"shox"}
-bo'ldi, endi sho'x va qaysarsan. Shu ohangda bir og'iz ayt
-[0 ms]
-TAMOM
-=== 26 kei ozingni_sozla {"nima":"ekran","qiymat":"yoq"}
-allaqachon yoqilgan: Ekranimni ko'rsin
-[1 ms]
-TAMOM
-=== 27 kei ilova_och {"nom":"Settings"}
-Settings ochildi
-Ekranda: Settings
-1. Profile picture, double tap to open Google Account
-2. (matn) Settings
-3. Search settings
-4. Network & internet, Mobile, Wi‑Fi, hotspot
-5. Connected devices, Bluetooth, pairing
-6. Apps, Assistant, recent apps, default apps
-7. Notifications, Notification history, conversations
-8. Battery, 100%
-9. Storage, 38% used - 4.95 GB free
-10. Sound & vibration, Volume, haptics, Do Not Disturb
+=== 06 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+ISTISNO java.lang.NullPointerException: null receiver
+	at java.lang.reflect.Field.get(Native Method)
+	at uz.zaveron.kei.SinovR.lambda$onReceive$2(SinovR.java:25)
+	at uz.zaveron.kei.SinovR$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.lang.Thread.run(Thread.java:1012)
 
-[2319 ms]
-=== 28 kei ekran_oqi {}
-Ekranda: Settings
-1. Profile picture, double tap to open Google Account
-2. (matn) Settings
-3. Search settings
-4. Network & internet, Mobile, Wi‑Fi, hotspot
-5. Connected devices, Bluetooth, pairing
-6. Apps, Assistant, recent apps, default apps
-7. Notifications, Notification history, conversations
-8. Battery, 100%
-9. Storage, 38% used - 4.95 GB free
-10. Sound & vibration, Volume, haptics, Do Not Disturb
-
-[43 ms]
 TAMOM
-=== 29 kei ekran_bos {"matn":"Display"}
-xato: "Display" ekranda yo'q
-Ekranda: Settings
-1. Profile picture, double tap to open Google Account
-2. (matn) Settings
-3. Search settings
-4. Network & internet, Mobile, Wi‑Fi, hotspot
-5. Connected devices, Bluetooth, pairing
-6. Apps, Assistant, recent apps, default apps
-7. Notifications, Notification history, conversations
-8. Battery, 100%
-9. Storage, 38% used - 4.95 GB free
-10. Sound & vibration, Volume, haptics, Do Not Disturb
-
-[19 ms]
-=== 30 kei oqi x
-boshqar=true (Boolean); ekran=true (Boolean); eslatmalar=[{"at":1798321277041,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); kundalik=[] (String); ovozim=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798285299236 (Long); tarix=[] (String); uzTez=1.25 (Float); xarakter=shox (String); xato=gemini-3.8-flash 400: API key not valid. Please pass a valid API key. (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285277144} (String); yoniq=true (Boolean); 
-uzovoz 3000000, qahramon 10, ovozim 772
-Hamroh=true
-=== 31 yodla js ustozIntro(),document.getElementById("ugo").click(),uOn()
-true
+=== 07 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+"false 721 1517 398 837 0 bor"
 TAMOM
-=== 32 kei dars_och {"bolim":"oyin"}
-Yodla ochilyapti, dars o'sha yerda boshlanadi. Bir og'iz omad tila va jim bo'l.
-[10 ms]
+=== 08 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+"false 721 1517 398 837 0 bor"
 TAMOM
-=== 33 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=true (Boolean); jonliXato=• jonli gemini-3.8-live/4: 1007 API key not valid. Please pass a valid.. (String); kalit=uzunligi 28 (String); kochdi=1798285280268 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798285277041},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xato=gemini-3.8-flash 400: API key not valid. Please pass a valid API key. (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285484330,"bugun":[],"mavzu":"1-kun: to be: am, is, are"} (String); yoniq=false (Boolean); 
-uzovoz 3000000, qahramon 10, ovozim 772
-Hamroh=true
+=== 09 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+"false 721 1517 398 837 0 bor"
 TAMOM
-=== 34 yodla js document.body.className+" | "+document.body.innerText.slice(0,200)
-"kdars | ←\n🎮 O'yin\nTO BE: AM, IS, ARE\n9 ta savol · ❤️❤️❤️\n3 marta xato qilsang, jonlar tugaydi va o'yin qaytadan boshlanadi\n🔥 Ketma-ket to'g'ri javob ko'proq ochko beradi\n⚡ 9 soniyada javob bersang, bonus\n⭐\n"
+=== 10 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+"false 721 1517 398 837 0 bor"
 TAMOM
-=== 35 yodla js kdYoq(false),document.body.className
-"kdars"
+=== 11 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+"false 721 1517 398 837 0 bor"
 TAMOM
-=== 36 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=true (Boolean); jonliXato=• jonli gemini-3.8-live/4: 1007 API key not valid. Please pass a valid.. (String); kalit=uzunligi 28 (String); kochdi=1798285280268 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798285505387 (Long); tarix=[{"r":"u","t":"Salom","at":1798285277041},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xato=gemini-3.8-flash 400: API key not valid. Please pass a valid API key. (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285484330,"bugun":[],"mavzu":"1-kun: to be: am, is, are"} (String); yoniq=false (Boolean); 
-uzovoz 3000000, qahramon 10, ovozim 772
-Hamroh=true
+=== 12 kei js (()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()
+"false 721 1517 398 837 0 bor"
 TAMOM
-=== 37 yodla js kdOchir()
-null
-TAMOM
-=== 38 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=true (Boolean); jonliXato=• jonli gemini-3.8-live/4: 1007 API key not valid. Please pass a valid.. (String); kalit=uzunligi 28 (String); kochdi=1798285280268 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798285505387 (Long); tarix=[{"r":"u","t":"Salom","at":1798285277041},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xato=gemini-3.8-flash 400: API key not valid. Please pass a valid API key. (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798285484330,"bugun":[],"mavzu":"1-kun: to be: am, is, are"} (String); yoniq=false (Boolean); 
-uzovoz 3000000, qahramon 10, ovozim 772
-Hamroh=false
-TAMOM
-=== 39 yodla js home(),document.getElementById("rexo")&&document.getElementById("rexo").innerText
-"K\nKei\nEndi o'z ilovasida yashaydi. Bossang, ochiladi."
-TAMOM
-=== 40 yodla js document.getElementById("rexo").click()
-null
-TAMOM
-    topResumedActivity=ActivityRecord{49429e u0 uz.zaveron.kei/.MainActivity t9}
-  * ServiceRecord{709a148 u0 uz.zaveron.kei/.Hamroh}

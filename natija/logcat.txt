@@ -1,11 +1,4 @@
-12-26 11:45:52.091   519   543 E AppOps  : java.lang.SecurityException: Specified package "android" under uid 1037 but it is not
-12-26 11:45:52.871   721   721 W BatteryControllerGoogle: java.lang.SecurityException: Failed to find provider com.google.android.flipendo.api for user 0; expected to find a valid ContentProvider for this authority
-12-26 11:45:52.871   721   721 W BatteryControllerGoogle: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
-12-26 11:45:52.871   721   721 W BatteryControllerGoogle: 	at android.os.Parcel.createException(Parcel.java:3041)
-12-26 11:45:52.871   721   721 W BatteryControllerGoogle: 	at android.os.Parcel.readException(Parcel.java:3024)
-12-26 11:45:52.871   721   721 W BatteryControllerGoogle: 	at android.os.Parcel.readException(Parcel.java:2966)
-12-26 11:45:58.126   721   721 E BatteryInfoBroadcast: java.lang.SecurityException: Failed to find provider com.google.android.apps.turbo.estimated_time_remaining for user 0; expected to find a valid ContentProvider for this authority
-12-26 11:45:58.126   721   721 E BatteryInfoBroadcast: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
-12-26 11:45:58.126   721   721 E BatteryInfoBroadcast: 	at android.os.Parcel.createException(Parcel.java:3041)
-12-26 11:45:58.126   721   721 E BatteryInfoBroadcast: 	at android.os.Parcel.readException(Parcel.java:3024)
-12-26 11:45:58.126   721   721 E BatteryInfoBroadcast: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-26 11:53:20.814   523  2254 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+12-26 11:53:43.885  6131  6163 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-26 11:53:43.885  6131  6173 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-26 11:53:43.888   523  2764 D ConnectivityService: requestNetwork for uid/pid:10193/6131 activeRequest: null callbackRequest: 153 [NetworkRequest [ REQUEST id=154, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 1019
