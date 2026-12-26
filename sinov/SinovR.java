@@ -73,6 +73,25 @@ public class SinovR extends BroadcastReceiver {
                         new Thread(() -> { try { Thread.sleep(2500); es.invoke(null, gap); } catch (Exception e) { } }).start();
                         z.append("\n4 TASDIQ ").append(gap).append(": ").append(b1).append(" -> ").append(kt.invoke(null, 8000L)).append(" -> ").append(td.invoke(null, "k1", "\"Send\" tugmasi")); bk.invoke(null); }
                     z.append("\n4 TASDIQ jim: ").append(String.valueOf(td.invoke(null, "k2", "x")).length() > 5).append(" -> ").append(kt.invoke(null, 1500L)); bk.invoke(null);
+                    // SMS, parda va ruxsat oynalari: "erkin" o'chiq va yoqiq holda; pul ilovalari doim yopiq
+                    java.lang.reflect.Method bj = BQ.getDeclaredMethod("bajar", Context.class, String.class, org.json.JSONObject.class), yz = null; bj.setAccessible(true);
+                    for (java.lang.reflect.Method q : BQ.getDeclaredMethods()) if (q.getName().equals("yozildi")) { yz = q; yz.setAccessible(true); }
+                    for (boolean erk : new boolean[]{false, true}) {
+                        p.edit().putBoolean("erkin", erk).commit();
+                        for (String oy1 : new String[]{"parda", "sms", "ruxsat"}) {
+                            if (yz != null) yz.invoke(null, yz.getParameterTypes().length == 0 ? new Object[0] : yz.getParameterTypes()[0] == String.class ? new Object[]{"och"} : new Object[]{c});
+                            String o1 = "";
+                            if (oy1.equals("parda")) o1 = String.valueOf(bj.invoke(null, c, "telefon_tugma", new org.json.JSONObject().put("tugma", "bildirishnomalar")));
+                            else { Intent it = oy1.equals("sms") ? c.getPackageManager().getLaunchIntentForPackage(String.valueOf(android.provider.Telephony.Sms.getDefaultSmsPackage(c))) : new Intent("android.settings.MANAGE_DEFAULT_APPS_SETTINGS"); if (it == null) { z.append("\n6 ").append(oy1).append(" ilova yo'q"); continue; } men0.getClass().getMethod("startActivity", Intent.class).invoke(men0, it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                            Thread.sleep(3500);
+                            String o3 = String.valueOf(bj.invoke(null, c, "ekran_oqi", new org.json.JSONObject())), o4 = oy1.equals("ruxsat") && erk ? String.valueOf(bj.invoke(null, c, "ekran_bos", new org.json.JSONObject().put("raqam", 2))) : "";
+                            z.append("\n6 erkin=").append(erk).append(" ").append(oy1).append(": ").append(o1.length() > 80 ? o1.substring(0, 80) : o1).append(" | ").append((o3.length() > 260 ? o3.substring(0, 260) : o3).replace("\n", " / ")).append(" | ").append(o4.length() > 160 ? o4.substring(0, 160) : o4);
+                            bk.invoke(null); bj.invoke(null, c, "telefon_tugma", new org.json.JSONObject().put("tugma", "bosh_ekran")); Thread.sleep(1500);
+                        }
+                    }
+                    p.edit().remove("erkin").commit();
+                    Class<?> EK = Class.forName("uz.zaveron.kei.Ekran"), XZ = Class.forName("uz.zaveron.kei.Xizmat"); java.lang.reflect.Field xm = XZ.getDeclaredField("men"); xm.setAccessible(true); java.lang.reflect.Method yp = EK.getDeclaredMethod("yopiq", XZ, String.class, boolean.class); yp.setAccessible(true);
+                    z.append("\n7 YOPIQ erkinda:"); for (String q : new String[]{"uz.kapitalbank.app", "uz.dida.payme", "air.com.ssdsoftwaresolutions.clickuz", "com.binance.dev", "uz.uzum.app", "org.telegram.messenger", "com.android.vending", "uz.mygov.app", "com.google.android.apps.messaging"}) z.append(" ").append(q).append("=").append(yp.invoke(null, xm.get(null), q, true));
                     p.edit().remove("boshqar").commit();
                     org.json.JSONArray t0 = new org.json.JSONArray(); java.lang.reflect.Method tzz = FK.getDeclaredMethod("tizim", H); tzz.setAccessible(true); String o2 = (String) tzz.invoke(null, men0);
                     z.append("\n5 O'CHIQ PAYTDA: ").append(o2.contains("TELEFONNI BOSHQARISH")).append(" yoqiqda: ").append(tz.contains("EKRANNI BOSHQARISH yoqilgan")).append(" jonli gap qolmagan: ").append(!tz.contains("JONLI SUHBAT:") && !tz.contains("JAVOB SHAKLI") && !tz.contains("googleSearch"));
