@@ -107,7 +107,7 @@ const V = {
       h.anime ? qator("anime:tugat", "Ko'rib bo'ldik", `${h.animeDaq} daqiqadan beri birga ko'ryapsiz. Bossang, gaplashasiz`) : qator("anime:boshla", "Birga anime ko'ramiz", "Jim qarab turadi, tugagach muhokama qilasiz"))
     + quti(qator("och:imkon", "Imkoniyatlari", "Nimalarni qila olishi"), qator("och:ovoz", "Ovozi", h.uzXizmat === "uz" ? "Telefon ovozi" : "Jonli ovoz"),
       qator("och:ovozim", "Mening ovozim", "Faqat seni eshitishi uchun"), qator("och:xotira", "Xotirasi", `Sen haqingda ${(h.xotira || []).length} ta narsa biladi`),
-      qator("och:korinish", "Ko'rinishi va fe'li", h.xarakter === "shox" ? "Sho'x va qaysar" : "Mehribon"), qator("och:yordam", "Kalit va yordam"))
+      qator("och:korinish", "Ko'rinishi va fe'li", h.zulmat ? "Zulmat: " + ["Maxluq", "Mashina", "Shivir", "Ko'pchilik"][h.zulOvoz | 0] : h.xarakter === "shox" ? "Sho'x va qaysar" : "Mehribon"), qator("och:yordam", "Kalit va yordam"))
     + quti(kalitcha("yoq", h.yoniq, "Kei uyg'oq", "O'chirsang, uxlaydi: gapirmaydi va eshitmaydi"))],
 
   suhbat: ["Suhbatimiz", () => {
