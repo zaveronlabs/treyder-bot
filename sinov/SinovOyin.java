@@ -8,7 +8,11 @@ import android.view.*;
 public class SinovOyin extends Activity {
     final SinovDunyo d = new SinovDunyo(); final int[] p = new int[1280 * 576]; Bitmap b = Bitmap.createBitmap(1280, 576, Bitmap.Config.ARGB_8888);
     long old = 0; int joyId = -1, tugId = -1, tug = -1; float joyX; int kadr = 0, chiqdi = 0, kop = 0;
-    static final String[] ISM = {"Nishikawa", "Sanghyeon", "Jangmi", "Kwangin", "Nari"}; static volatile boolean avto; int aq = 0; double at;
+    static final String[] ISM = {"Nishikawa", "Sanghyeon", "Jangmi", "Kwangin", "Nari"}; static volatile boolean avto, zal;
+    // yog'och polli mashq zali
+    static int boya(int c) { int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255; if (b > 190 && g > 140 && r > 85 || Math.max(r, Math.max(g, b)) < 45) return c;
+        if (b - r > 40 && b >= g + 18 || g - r > 18 && g - b > 12) { int y = (r + 2 * g + b) / 4; return Math.min(255, y * 27 / 20) << 16 | y * 19 / 20 << 8 | y * 11 / 20; } return c; }
+    int aq = 0; double at;
     // "Gojo" o'ynayapti: podacha uchun aniq vaqtli bosishlar
     void avtoQadam() {
         if (d.holat == OyinKoz.PODACHA && aq == 0 && d.t - d.holatT > 1.2) { d.past(1); at = d.t; aq = 1; }
@@ -27,7 +31,7 @@ public class SinovOyin extends Activity {
             @Override protected void onDraw(Canvas c) {
                 long n = SystemClock.uptimeMillis(); if (old == 0) old = n; long q = Math.min(200, n - old); old = n;
                 for (long i = 0; i < q; i += 5) d.qadam(.005);
-                d.chiz(p); for (int i = 0; i < p.length; i++) p[i] |= 0xff000000;
+                d.chiz(p); for (int i = 0; i < p.length; i++) p[i] = (zal ? boya(p[i]) : p[i]) | 0xff000000; d.mashqZal = zal;
                 b.setPixels(p, 0, 1280, 0, 0, 1280, 576); c.drawBitmap(b, null, new Rect(0, 0, getWidth(), getHeight()), null);
                 c.save(); c.scale(getWidth() / 1280f, getHeight() / 576f); Paint k = new Paint(1); k.setTypeface(Typeface.DEFAULT_BOLD);
                 k.setTextAlign(Paint.Align.CENTER); k.setTextSize(13); k.setColor(0xff101010); for (int i = 0; i < 5; i++) c.drawText(ISM[i], (float) d.yx[i], SinovDunyo.POL + 107, k);

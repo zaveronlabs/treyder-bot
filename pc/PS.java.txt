@@ -1,0 +1,9 @@
+package uz.zaveron.yodla;
+import java.io.*;import java.util.*;
+/** pol qatori statistikasi */
+public class PS{public static void main(String[] a)throws Exception{DataInputStream in=new DataInputStream(new BufferedInputStream(System.in,1<<22));int N=OyinKoz.W*OyinKoz.H;byte[] b=new byte[N*3];int n=0;
+ OyinMiya m=new OyinMiya(new OyinMiya.Barmoq(){public void yur(int d){}public void bos(int k,double s){}public void ushla(int k){}public void qoy(){}public void ayt(String s){}});m.kuzat=true;
+ TreeMap<String,Integer> H=new TreeMap<>();
+ while(true){try{in.readFully(b);}catch(EOFException e){break;}for(int i=0;i<N;i++)m.koz.p[i]=(b[i*3]&255)<<16|(b[i*3+1]&255)<<8|b[i*3+2]&255;m.kadr(++n/30.0+1);
+  if(m.kirish.bor){int q=m.jamoa.kishi.n>0?m.jamoa.kishi.qator:-1;H.merge("holat"+m.holat+" pol="+(m.koz.polY<0?"yoq":String.format("%03d",m.koz.polY/4*4)),1,Integer::sum);if(m.koz.polY>0&&q>0)H.merge("  farq h"+m.holat+" "+(q-m.koz.polY)/3*3,1,Integer::sum);}}
+ System.out.println("klip "+a[0]);for(var e:H.entrySet())if(e.getValue()>8)System.out.print(e.getKey()+":"+e.getValue()+"; ");System.out.println();}}

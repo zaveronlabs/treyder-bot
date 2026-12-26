@@ -1,0 +1,18 @@
+package uz.zaveron.yodla;
+import java.io.*;import java.util.*;
+/** boshqa rangli zal: ko'k -> yog'och rang; asl kadrdagi natija bilan solishtirish. arg: klip rang(1..3) */
+public class R{
+ static OyinMiya yasa(){OyinMiya m=new OyinMiya(new OyinMiya.Barmoq(){public void yur(int d){}public void bos(int k,double s){}public void ushla(int k){}public void qoy(){}public void ayt(String s){}});m.kuzat=true;return m;}
+ static int boya(int c,int t){int r=c>>16&255,g=c>>8&255,b=c&255;if(b>190&&g>140&&r>85||Math.max(r,Math.max(g,b))<45)return c;
+  if(b-r>40&&b>=g+18){int y=(r+2*g+b)/4;return t==1?rgb(y*1.35,y*.95,y*.55):t==2?rgb(y*.75,y*1.15,y*.8):rgb(y*1.0,y*.98,y*.95);}      // ko'k pol, hoshiya, ustun
+  if(g-r>18&&g-b>12){int y=(r+2*g+b)/4;return t==1?rgb(y*1.25,y*1.0,y*.7):t==2?rgb(y*1.3,y*.85,y*.7):rgb(y*.7,y*.9,y*1.35);}return c;}
+ static int rgb(double r,double g,double b){return cl(r)<<16|cl(g)<<8|cl(b);}static int cl(double v){return(int)Math.max(0,Math.min(255,v));}
+ public static void main(String[] a)throws Exception{int T=Integer.parseInt(a[1]);DataInputStream in=new DataInputStream(new BufferedInputStream(System.in,1<<22));int N=OyinKoz.W*OyinKoz.H;byte[] b=new byte[N*3];int n=0;OyinMiya m=yasa(),q=yasa();
+ int A=0,AB=0,qT=0,pB=0,mA=0,mB=0,mAB=0,tA=0,tB=0,tAB=0,P=0;double pf=0,ps=0,tf=0;int[] hh=new int[2];int K=0,JA=0,JB=0;
+ while(true){try{in.readFully(b);}catch(EOFException e){break;}for(int i=0;i<N;i++){int c=(b[i*3]&255)<<16|(b[i*3+1]&255)<<8|b[i*3+2]&255;m.koz.p[i]=c;q.koz.p[i]=boya(c,T);}
+  m.kadr(++n/30.0+1);q.kadr(n/30.0+1);if(!m.kirish.bor||n<150)continue;K++;
+  if(m.koz.polY>0){P++;if(q.koz.polY>0){pB++;double d=q.koz.pol-m.koz.pol;pf+=Math.abs(d);}}
+  if(m.top.bor){A++;if(q.top.bor){double d=Math.hypot(m.top.x-m.koz.kamera-q.top.x+q.koz.kamera,m.top.y+m.koz.pol-q.top.y-q.koz.pol);if(d<14)AB++;}}if(q.top.bor)qT++;
+  if(m.koz.menBor){mA++;if(q.koz.menBor&&Math.hypot(m.koz.menX-q.koz.menX,m.koz.menY-q.koz.menY)<12)mAB++;}
+  if(m.koz.torBor){tA++;if(q.koz.torBor&&Math.abs(q.koz.torX-m.koz.torX)<8)tAB++;else if(q.koz.torBor)tB++;}JA+=m.jamoa.kishi.n;JB+=q.jamoa.kishi.n;}
+ System.out.printf("klip %s rang %d: pol %d/%d (farq %.1f) | to'p %d/%d (jami %d) | men %d/%d | tor %d/%d, xato %d | ismlar %d/%d%n",a[0],T,pB,P,pf/Math.max(1,pB),AB,A,qT,mAB,mA,tAB,tA,tB,JB,JA);}}

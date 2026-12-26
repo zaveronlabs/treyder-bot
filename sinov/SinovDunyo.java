@@ -25,7 +25,7 @@ public class SinovDunyo {
     }
     boolean podacha;
     public void kotar(int k) { bosiq = -1;
-        if (holat == OyinKoz.PODACHA && ushla) { ushla = false; if (t - bos1 > .55) { podacha = true; bx = mx + 14; by = -20; uchmoqda = true; ot(mx + 175, -205, 1.66); keyT = 9e9; tk = t; l("to'p tashlandi kuch=" + String.format("%.2f", t - bos1)); } }
+        if (holat == OyinKoz.PODACHA && ushla) { ushla = false; if (t - bos1 > .55) { podacha = true; bx = mx + 14; by = -20; uchmoqda = true; ot(mx + 175, -205, otS); keyT = 9e9; tk = t; l("to'p tashlandi kuch=" + String.format("%.2f", t - bos1)); } }
         else if (holat == OyinKoz.TOR && ushla) { ushla = false; blokT = t; l("blok sakradi"); }
     }
     public void qadam(double dt) {
@@ -42,10 +42,11 @@ public class SinovDunyo {
         if (zT > 0 && t >= zT) urish();
         if (t >= keyT) { keyT = 9e9; teginish(); }
         if (uchmoqda && by > 74) { l("to'p tushdi x=" + (int) bx); uchmoqda = false; yangiT = t + 1.2; }
+        if (mashqZal && tomon == 1 && yangiT < 0) yangiT = t + 1.5;
         if (yangiT > 0 && t > yangiT) { yangiT = -1; yangi(); }
         cam += ((bx - 800) - cam) * Math.min(1, 5 * dt);
     }
-    double yangiT = -1, uradiX; int uradi; public double[] ERTA = {.30, 0, .0}; public double sakTez = 1; public int[] urB = new int[3], urT = new int[3];
+    double yangiT = -1, uradiX; int uradi; public double[] ERTA = {.30, 0, .0}; public boolean mashqZal; public double sakTez = 1, otS = 1.66; public int[] urB = new int[3], urT = new int[3];
     void teginish() {
         if (tomon == 1) {
             teg++;
