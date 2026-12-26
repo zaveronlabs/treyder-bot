@@ -4,10 +4,13 @@
   const num = (k, d) => (Q.has(k) ? Number(Q.get(k)) : d);
   const MODEL = Q.get('m') || 'model/Kei_basic.model3.json';
   const BOSHQA = Q.has('m');
+  const UY = Q.get('uy') === '1'; // o'z ilovasida: butun ekranda, to'g'ri qarab turadi
   const POZ = { s: num('s', 1.15), r: num('r', -28), x: num('x', 0.68), y: num('y', 0.40), ax: num('ax', 0.5), ay: num('ay', 0.42), taraf: Q.get('taraf') || 'ong', fw: Q.has('fw') ? Number(Q.get('fw')) : null, teskari: Q.get('teskari') === '1' };
   if (BOSHQA) Object.assign(POZ, { s: num('s', 1.0), r: num('r', -12), x: num('x', 0.6), y: num('y', 0.45), ay: num('ay', 0.35) });
+  if (UY) Object.assign(POZ, { s: BOSHQA ? 1.0 : 1.7, r: 0, x: 0.5, y: 0.5, ax: 0.5, ay: BOSHQA ? 0.35 : 0.42 });
   try { if (Q.get('poz')) Object.assign(POZ, JSON.parse(Q.get('poz'))); } catch (e) {}
-  let app, m, cm, holat = 'tinch', og = 0, ogT = -9, ogK = 0, tegT = -9, qaraX = -0.35, qaraY = -0.15;
+  let app, m, cm, holat = 'tinch', og = 0, ogT = -9, ogK = 0, tegT = -9, qaraX = UY ? 0 : -0.35, qaraY = UY ? 0 : -0.15;
+  const B = UY ? { ax: 0, ay: 0, az: 0 } : { ax: -14, ay: -10, az: 10 };
   const t0 = performance.now();
   const yoq = (a, b, k) => a + (b - a) * k;
   const S = { ax: 0, ay: 0, az: 0, bx: 0, ex: 0, ey: 0, kul: 0.5 };
@@ -58,16 +61,16 @@
       const uzoq = Math.random() < 0.3;
       Object.assign(D, { ax: T(-9, 9), ay: T(-6, 6), az: T(-7, 7), ex: uzoq ? T(-0.6, 0.6) : T(-0.12, 0.12), ey: uzoq ? T(-0.35, 0.4) : T(-0.08, 0.08), keyin: t + (uzoq ? T(0.8, 1.6) : T(1.8, 4.5)) });
     }
-    let ax = -14 + D.ax + 2 * Math.sin(t * 1.3), ay = -10 + D.ay, az = 10 + D.az + 2 * Math.sin(t * 0.9);
+    let ax = B.ax + D.ax + 2 * Math.sin(t * 1.3), ay = B.ay + D.ay, az = B.az + D.az + 2 * Math.sin(t * 0.9);
     let ex = qaraX + D.ex, ey = qaraY + D.ey, kul = 0.55, yum = 0.1;
     if (holat === 'tingla') {
       // quloq solib turadi, orada "ha-ha" deb bosh irg'aydi
       if (t > D.irgKeyin) { D.irg = t; D.irgKeyin = t + T(2.5, 6); }
       const n = t - D.irg, irg = n < 0.9 ? Math.sin(n / 0.9 * Math.PI * 2) * (1 - n / 0.9) : 0;
-      az = 18 + D.az * 0.4; ax = -18 + D.ax * 0.3; ay = -4 - 13 * Math.max(0, irg); ex = -0.2 + D.ex * 0.2; ey = -0.1; kul = 0.75; yum = 0.2;
+      az = B.az + 8 + D.az * 0.4; ax = B.ax - 4 + D.ax * 0.3; ay = -4 - 13 * Math.max(0, irg); ex = (UY ? 0 : -0.2) + D.ex * 0.2; ey = UY ? 0 : -0.1; kul = 0.75; yum = 0.2;
     } else if (holat === 'oyla') { ax = 8 + 4 * Math.sin(t * 0.8); ay = 12; az = 4 + 5 * Math.sin(t * 0.6); ex = 0.7; ey = 0.75; kul = 0.2; }
     else if (holat === 'gapir') {
-      ax = -12 + D.ax * 0.8 + 4 * Math.sin(t * 1.7); ay = -5 + D.ay * 0.5 - 9 * ogK; az = 8 + D.az * 0.8 + 3 * Math.sin(t * 2.3); ex = qaraX + D.ex * 0.4; ey = qaraY; kul = 0.65; yum = 0.2;
+      ax = B.ax + (UY ? 0 : 2) + D.ax * 0.8 + 4 * Math.sin(t * 1.7); ay = (UY ? 0 : -5) + D.ay * 0.5 - 9 * ogK; az = (UY ? 0 : 8) + D.az * 0.8 + 3 * Math.sin(t * 2.3); ex = qaraX + D.ex * 0.4; ey = qaraY; kul = 0.65; yum = 0.2;
     }
     const kf = kayf && t - kayfT < kayfDav ? KAYF[kayf] : null;
     if (kf) { kul = kf.kul; az += kf.az; ay += kf.ay; }
@@ -137,7 +140,7 @@
   async function boshla() {
     korinish();
     app = new PIXI.Application({ view: document.getElementById('c'), resizeTo: window, backgroundAlpha: 0, antialias: true, resolution: Math.min(devicePixelRatio || 1, 3), autoDensity: true });
-    app.ticker.maxFPS = num('fps', 20);
+    app.ticker.maxFPS = num('fps', UY ? 30 : 20);
     m = await PIXI.live2d.Live2DModel.from(MODEL, { autoInteract: false });
     cm = m.internalModel.coreModel;
     // ko'z va soch chetlari tiniqroq chiqishi uchun niqob o'lchami (kutubxonada 256)
@@ -159,7 +162,7 @@
   window.kei = {
     holat(s) {
       holat = s || 'tinch'; if (holat !== 'gapir') og = 0;
-      if (app && !Q.has('fps')) app.ticker.maxFPS = holat === 'tinch' ? 20 : 45; // jim turganda batareya tejaladi
+      if (app && !Q.has('fps')) app.ticker.maxFPS = holat === 'tinch' ? (UY ? 30 : 20) : (UY ? 60 : 45); // jim turganda batareya tejaladi
     },
     matn(s) {
       const k = kayfiyat(s), t = (performance.now() - t0) / 1000;

@@ -1,14 +1,13 @@
 plugins {
     id "com.android.application"
-    id "org.jetbrains.kotlin.android"
 }
 
 android {
-    namespace "uz.zaveron.yodla"
+    namespace "uz.zaveron.kei"
     compileSdk 35
 
     defaultConfig {
-        applicationId "uz.zaveron.yodla"
+        applicationId "uz.zaveron.kei"
         minSdk 26
         targetSdk 34
         versionCode Integer.parseInt(System.getenv("VERSIYA") ?: "1")
@@ -17,9 +16,9 @@ android {
     }
 
     signingConfigs {
-        // har safar bir xil kalit: telefonda yangi versiya eskisining ustiga o'rnatiladi
-        yodla {
-            storeFile file("../yodla.keystore")
+        // Yodla bilan bir xil kalit (xotira ko'chishi shunga tayanadi): telefonda yangi versiya eskisining ustiga o'rnatiladi
+        kei {
+            storeFile file("../kei.keystore")
             storePassword "yodla-ilova"
             keyAlias "yodla"
             keyPassword "yodla-ilova"
@@ -29,7 +28,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.yodla
+            signingConfig signingConfigs.kei
         }
     }
 
@@ -41,9 +40,6 @@ android {
 
 dependencies {
     implementation "androidx.webkit:webkit:1.11.0"
-    implementation "com.google.ai.edge.litertlm:litertlm-android:0.18.1"
-    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
-    implementation "com.google.mlkit:language-id:17.0.6"
     implementation "com.microsoft.onnxruntime:onnxruntime-android:1.23.2"
     implementation "com.squareup.okhttp3:okhttp:4.12.0"
 }

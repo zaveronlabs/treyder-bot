@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- faqat kompyuterdan "adb shell pm grant" bilan beriladi: o'chib qolgan qulfni ilova o'zi qayta yoqadi -->
-    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -19,12 +16,10 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- faqat qahramon zip'ini Xiaomi "Yuklamalar" xatosida yo'l orqali o'qish uchun -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <queries>
+        <package android:name="uz.zaveron.yodla" />
+        <provider android:authorities="uz.zaveron.yodla.kei" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
@@ -44,14 +39,14 @@
         </intent>
     </queries>
     <application
-        android:label="Yodla"
+        android:label="Kei"
         android:icon="@mipmap/ic_launcher"
-        android:allowBackup="true"
-        android:theme="@style/Yodla">
-        <uses-native-library android:name="libvndksupport.so" android:required="false" />
-        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        android:allowBackup="false"
+        android:theme="@style/Kei">
         <activity
             android:name=".MainActivity"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
             android:exported="true"
             android:screenOrientation="portrait"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
@@ -82,25 +77,6 @@
                 <data android:mimeType="application/x-zip-compressed" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".OyinRuxsat"
-            android:exported="false"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar"
-            android:taskAffinity=""
-            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|screenLayout|smallestScreenSize"
-            android:excludeFromRecents="true" />
-        <service
-            android:name=".Oyinchi"
-            android:exported="false"
-            android:foregroundServiceType="mediaProjection" />
-        <service
-            android:name=".Tinglov"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Counts time while the user listens to English videos" />
-        </service>
         <service
             android:name=".Hamroh"
             android:exported="false"
@@ -110,10 +86,7 @@
                 android:value="Always-on voice companion bubble the user talks to while using other apps" />
         </service>
         <receiver
-            android:name=".Ustoz"
-            android:exported="false" />
-        <receiver
-            android:name=".Ustoz$Boot"
+            android:name=".Yonish"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -124,26 +97,16 @@
         </receiver>
         <service
             android:name=".Quloq"
-            android:label="Yodla: inglizcha tinglashni sanash"
+            android:label="Kei: nima eshitayotganing"
             android:exported="true"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
-        <receiver
-            android:name=".Himoya"
-            android:exported="true"
-            android:label="Yodla himoyasi"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <meta-data android:name="android.app.device_admin" android:resource="@xml/himoya" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-        </receiver>
         <service
-            android:name=".Qulf"
-            android:label="Yodla qulfi"
+            android:name=".Xizmat"
+            android:label="Kei"
             android:exported="true"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
@@ -151,7 +114,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.accessibilityservice"
-                android:resource="@xml/qulf" />
+                android:resource="@xml/xizmat" />
         </service>
     </application>
 </manifest>

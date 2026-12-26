@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Yodla" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <style name="Kei" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/fon</item>
         <item name="android:statusBarColor">@color/fon</item>
-        <item name="android:navigationBarColor">@color/pastki</item>
+        <item name="android:navigationBarColor">@color/fon</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/asos</item>
     </style>
-    <color name="fon">#E4F6F3</color>
-    <color name="pastki">#F8FAFC</color>
+    <color name="fon">#F8F6FB</color>
+    <color name="asos">#D2475F</color>
+    <color name="belgi">#E2D5F6</color>
 </resources>

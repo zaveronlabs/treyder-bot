@@ -1,0 +1,52 @@
+name: Kei ilova
+on:
+  push:
+    branches: [kei]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: kei
+jobs:
+  yigish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Kei (Live2D) fayllari
+        # Live2D namunasi va kutubxonalar repoga yozilmaydi, har yig'ishda olinadi
+        run: |
+          set -e
+          mkdir -p app/kei/lib app/kei/model
+          curl -sfL --retry 4 -o app/kei/lib/core.js https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js
+          npm i --silent --no-save --prefix /tmp/kn pixi.js@6.5.10 pixi-live2d-display@0.4.0
+          cp /tmp/kn/node_modules/pixi.js/dist/browser/pixi.min.js /tmp/kn/node_modules/pixi-live2d-display/dist/cubism4.min.js app/kei/lib/
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/Live2D/CubismWebMotionSyncComponents /tmp/kms
+          (cd /tmp/kms && git sparse-checkout set Samples/Resources/Kei_basic)
+          K=/tmp/kms/Samples/Resources/Kei_basic
+          cp $K/Kei_basic.moc3 $K/Kei_basic.physics3.json $K/Kei_basic.cdi3.json app/kei/model/
+          cp -r $K/Kei_basic.2048 app/kei/model/
+          python3 -c "import json;j=json.load(open('$K/Kei_basic.model3.json'));fr=j['FileReferences'];fr.pop('Motions',None);fr.pop('MotionSync',None);json.dump(j,open('app/kei/model/Kei_basic.model3.json','w'))"
+          ls -la app/kei/lib app/kei/model
+      - name: Ovoz tanuvchi model
+        run: bash tools/ovozim/yasa.sh app/ovozim.onnx
+      - name: APK yig'ish
+        env:
+          VERSIYA: ${{ github.run_number }}
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp -r app/. android/app/src/main/assets/
+          gradle -p android assembleRelease --no-daemon -q
+          cp android/app/build/outputs/apk/release/app-release.apk Kei.apk
+          ls -la Kei.apk
+      - name: APK'ni Release'ga yuklash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view kei-apk >/dev/null 2>&1 || gh release create kei-apk --target kei --title "Kei APK" --notes "Kei ilovasining eng yangi versiyasi: Kei.apk ni yuklab o'rnating."
+          gh release upload kei-apk Kei.apk --clobber
