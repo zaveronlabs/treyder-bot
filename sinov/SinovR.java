@@ -24,6 +24,53 @@ public class SinovR extends BroadcastReceiver {
                     java.lang.reflect.Field fa = MainActivity.class.getDeclaredField("faol"), fl = MainActivity.class.getDeclaredField("web"); fa.setAccessible(true); fl.setAccessible(true);
                     final android.webkit.WebView w = (android.webkit.WebView) fl.get(fa.get(null)); final String[] j = {null};
                     w.post(() -> w.evaluateJavascript(a, v -> j[0] = String.valueOf(v))); for (int t = 0; t < 40 && j[0] == null; t++) Thread.sleep(200); r = String.valueOf(j[0]); }
+                else if ("qol".equals(nom)) {
+                    // yozma miya: soxta Gemini javoblari bilan haqiqiy ekranda ishlaydi
+                    Class<?> H = Class.forName("uz.zaveron.kei.Hamroh"), FK = Class.forName("uz.zaveron.kei.Fikr"), IP = Class.forName("uz.zaveron.kei.Fikr$Post"), BQ = Class.forName("uz.zaveron.kei.Boshqar");
+                    p.edit().putString("kalit", "SINOV-soxta-kalit-0123456789").putBoolean("boshqar", true).putString("fikrYol", "gc").putString("xotira", "[]").commit();
+                    java.lang.reflect.Field mf = H.getDeclaredField("men"); mf.setAccessible(true); Object men0 = mf.get(null);
+                    java.lang.reflect.Method yq = BQ.getDeclaredMethod("yoniq", Context.class); yq.setAccessible(true);
+                    final StringBuilder z = new StringBuilder("men " + (men0 != null) + ", boshqarish " + yq.invoke(null, c));
+                    final java.util.List<String> url = new java.util.ArrayList<>(), tana = new java.util.ArrayList<>(); final String[][] jav = {null}; final int[] n = {0};
+                    Object px = java.lang.reflect.Proxy.newProxyInstance(IP.getClassLoader(), new Class<?>[]{IP}, (o, m, g) -> {
+                        if (!"yubor".equals(m.getName())) return null;
+                        url.add(String.valueOf(g[0]).replaceAll(".*v1beta/", "")); tana.add((String) g[2]);
+                        String x = n[0] < jav[0].length ? jav[0][n[0]++] : "500|{}";
+                        if (x.equals("KUT")) throw new java.net.SocketTimeoutException("sinov");
+                        ((int[]) g[3])[0] = Integer.parseInt(x.substring(0, 3)); return x.substring(4); });
+                    java.lang.reflect.Field pf = FK.getDeclaredField("post"); pf.setAccessible(true); pf.set(null, px);
+                    java.lang.reflect.Method jv = FK.getDeclaredMethod("javob", H, String.class, org.json.JSONArray.class), oy = FK.getDeclaredMethod("oyla", Context.class, String.class, boolean.class); jv.setAccessible(true); oy.setAccessible(true);
+                    org.json.JSONArray th = new org.json.JSONArray("[{\"r\":\"u\",\"t\":\"Salom\"},{\"r\":\"m\",\"t\":\"Eshitaman.\"}]");
+                    String G = "200|{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[%s]}}]}";
+                    jav[0] = new String[]{String.format(G, "{\"functionCall\":{\"id\":\"a1\",\"name\":\"ilova_och\",\"args\":{\"nom\":\"Settings\"}},\"thoughtSignature\":\"IMZO1\"}"),
+                        String.format(G, "{\"functionCall\":{\"name\":\"ekran_bos\",\"args\":{\"matn\":\"Display\"}},\"thoughtSignature\":\"IMZO2\"}"),
+                        String.format(G, "{\"functionCall\":{\"name\":\"ekran_sur\",\"args\":{\"yon\":\"past\"}},\"thoughtSignature\":\"IMZO3\"}"),
+                        String.format(G, "{\"text\":\"**Tayyor.** Sozlamalar ochildi.\"}")};
+                    z.append("\n1 GC: ").append(jv.invoke(null, men0, "sozlamalarni ochib ekran bo'limiga kir", th));
+                    for (int k = 0; k < tana.size(); k++) { org.json.JSONArray ct = new org.json.JSONObject(tana.get(k)).getJSONArray("contents"); z.append("\n  ").append(url.get(k)).append(" gaplar ").append(ct.length()).append(" imzo ").append(tana.get(k).split("IMZO", -1).length - 1).append(" oxirgisi ").append(ct.getJSONObject(ct.length() - 1).toString().replace("\\n", " / ")); if (z.length() > 9000) break; }
+                    z.append("\n  amallar: "); org.json.JSONArray fd = new org.json.JSONObject(tana.get(0)).getJSONArray("tools").getJSONObject(0).getJSONArray("functionDeclarations"); for (int k = 0; k < fd.length(); k++) z.append(fd.getJSONObject(k).getString("name")).append(' ');
+                    z.append("\n  daraja ").append(new org.json.JSONObject(tana.get(0)).getJSONObject("generationConfig"));
+                    String tz = new org.json.JSONObject(tana.get(0)).getJSONObject("systemInstruction").getJSONArray("parts").getJSONObject(0).getString("text");
+                    url.clear(); tana.clear(); n[0] = 0;
+                    jav[0] = new String[]{"KUT", "404|{\"error\":{\"message\":\"not found\"}}", "200|{\"id\":\"int1\",\"steps\":[{\"type\":\"thought\",\"signature\":\"s\"},{\"type\":\"function_call\",\"id\":\"f1\",\"name\":\"eslab_qol\",\"arguments\":{\"fakt\":\"Choyni shakarsiz ichadi\"}}]}",
+                        "200|{\"id\":\"int2\",\"steps\":[{\"type\":\"thought\",\"signature\":\"s\"},{\"type\":\"model_output\",\"content\":[{\"type\":\"text\",\"text\":\"Yaxshi, bilib oldim.\"}]}]}"};
+                    z.append("\n2 IA: ").append(jv.invoke(null, men0, "choyni shakarsiz ichaman", th)).append(" xotira ").append(p.getString("xotira", "")).append(" yo'l ").append(p.getString("fikrYol", ""));
+                    for (int k = 0; k < tana.size(); k++) { org.json.JSONObject b = new org.json.JSONObject(tana.get(k)); z.append("\n  ").append(url.get(k)); if (b.has("input")) z.append(" ").append(b.opt("previous_interaction_id")).append(" ").append(b.opt("input")).append(" ").append(b.opt("generation_config")).append(" katta harf ").append(tana.get(k).contains("\"OBJECT\"")); }
+                    url.clear(); tana.clear(); n[0] = 0;
+                    jav[0] = new String[]{"429|{\"error\":{\"message\":\"quota search\"}}", "200|{\"id\":\"i\",\"steps\":[{\"type\":\"model_output\",\"content\":[{\"type\":\"text\",\"text\":\"Javob: 42.\"}]}]}"};
+                    z.append("\n3 OYLA: ").append(oy.invoke(null, c, "6 karra 7 nechta", true)); for (int k = 0; k < tana.size(); k++) z.append("\n  ").append(url.get(k)).append(" qidiruv ").append(tana.get(k).contains("google_search")).append(" high ").append(tana.get(k).contains("\"high\""));
+                    // tasdiq: ekranda so'raladi, yozilgan "ha" bilan davom etadi
+                    final java.lang.reflect.Method td = BQ.getDeclaredMethod("tasdiq", String.class, String.class), es = BQ.getDeclaredMethod("eshitdim", String.class), kt = BQ.getDeclaredMethod("kut", long.class), bk = BQ.getDeclaredMethod("bekor");
+                    td.setAccessible(true); es.setAccessible(true); kt.setAccessible(true); bk.setAccessible(true); bk.invoke(null);
+                    for (String gap : new String[]{"ha", "yo'q"}) {
+                        String b1 = String.valueOf(td.invoke(null, "k1", "\"Send\" tugmasi")).substring(0, 12);
+                        new Thread(() -> { try { Thread.sleep(2500); es.invoke(null, gap); } catch (Exception e) { } }).start();
+                        z.append("\n4 TASDIQ ").append(gap).append(": ").append(b1).append(" -> ").append(kt.invoke(null, 8000L)).append(" -> ").append(td.invoke(null, "k1", "\"Send\" tugmasi")); bk.invoke(null); }
+                    z.append("\n4 TASDIQ jim: ").append(String.valueOf(td.invoke(null, "k2", "x")).length() > 5).append(" -> ").append(kt.invoke(null, 1500L)); bk.invoke(null);
+                    p.edit().remove("boshqar").commit();
+                    org.json.JSONArray t0 = new org.json.JSONArray(); java.lang.reflect.Method tzz = FK.getDeclaredMethod("tizim", H); tzz.setAccessible(true); String o2 = (String) tzz.invoke(null, men0);
+                    z.append("\n5 O'CHIQ PAYTDA: ").append(o2.contains("TELEFONNI BOSHQARISH")).append(" yoqiqda: ").append(tz.contains("EKRANNI BOSHQARISH yoqilgan")).append(" jonli gap qolmagan: ").append(!tz.contains("JONLI SUHBAT:") && !tz.contains("JAVOB SHAKLI") && !tz.contains("googleSearch"));
+                    r = z.toString(); }
                 else if ("zul".equals(nom)) {
                     // mp3 ochilishi, yangi tomoq tezligi va fe'l matni (faqat sinovda)
                     Class<?> H = Class.forName("uz.zaveron.kei.Hamroh");
