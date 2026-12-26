@@ -96,6 +96,28 @@ public class SinovR extends BroadcastReceiver {
                     org.json.JSONArray t0 = new org.json.JSONArray(); java.lang.reflect.Method tzz = FK.getDeclaredMethod("tizim", H); tzz.setAccessible(true); String o2 = (String) tzz.invoke(null, men0);
                     z.append("\n5 O'CHIQ PAYTDA: ").append(o2.contains("TELEFONNI BOSHQARISH")).append(" yoqiqda: ").append(tz.contains("EKRANNI BOSHQARISH yoqilgan")).append(" jonli gap qolmagan: ").append(!tz.contains("JONLI SUHBAT:") && !tz.contains("JAVOB SHAKLI") && !tz.contains("googleSearch"));
                     r = z.toString(); }
+                else if ("pard".equals(nom)) {
+                    // parda ostida ishlash: tez ochish, qaytish, bildirishnomalar, o'zi yopilishi
+                    Class<?> H = Class.forName("uz.zaveron.kei.Hamroh"), BQ = Class.forName("uz.zaveron.kei.Boshqar"), AS = Class.forName("uz.zaveron.kei.Asbob"), PR = Class.forName("uz.zaveron.kei.Parda"), QL = Class.forName("uz.zaveron.kei.Quloq"), FK = Class.forName("uz.zaveron.kei.Fikr"), IP = Class.forName("uz.zaveron.kei.Fikr$Post");
+                    StringBuilder z = new StringBuilder(); java.lang.reflect.Field mf = H.getDeclaredField("men"); mf.setAccessible(true); Object hm = mf.get(null);
+                    java.lang.reflect.Method ab = AS.getDeclaredMethod("bajar", Context.class, String.class, org.json.JSONObject.class), bj = BQ.getDeclaredMethod("bajar", Context.class, String.class, org.json.JSONObject.class), yz = BQ.getDeclaredMethod("yozildi", String.class), od = BQ.getDeclaredMethod("oldinda"), bm = PR.getDeclaredMethod("bormi"), yp = PR.getDeclaredMethod("yop", Context.class, boolean.class), xb = QL.getDeclaredMethod("xabarlar", Context.class), jv = FK.getDeclaredMethod("javob", H, String.class, org.json.JSONArray.class);
+                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{ab, bj, yz, od, bm, yp, xb, jv}) q.setAccessible(true);
+                    p.edit().putString("kalit", "SINOV-soxta-kalit-0123456789").putBoolean("boshqar", true).putString("fikrYol", "gc").commit(); yz.invoke(null, "och");
+                    if (a.startsWith("1")) {
+                        z.append("\nXABARLAR ").append(xb.invoke(null, c));
+                        final String G = "200|{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[%s]}}]}"; final int[] n = {0}; final StringBuilder kor = new StringBuilder();
+                        final String[] jav = {String.format(G, "{\"functionCall\":{\"name\":\"ilova_och\",\"args\":{\"nom\":\"Settings\",\"korsat\":false,\"chat\":\"Display\"}},\"thoughtSignature\":\"I1\"}"), String.format(G, "{\"functionCall\":{\"name\":\"ekran_sur\",\"args\":{\"yon\":\"past\"}},\"thoughtSignature\":\"I2\"}"), String.format(G, "{\"text\":\"Tayyor.\"}")};
+                        Object px = java.lang.reflect.Proxy.newProxyInstance(FK.getClassLoader(), new Class[]{IP}, (o, m, g) -> { String v = jav[Math.min(n[0]++, 2)]; ((int[]) g[3])[0] = 200; kor.append(" parda=").append(bm.invoke(null)).append(" oldinda=").append(od.invoke(null)); String tn = String.valueOf(g[2]); int ix = tn.lastIndexOf("functionResponse"); if (ix > 0) kor.append(" natija ").append(tn.substring(ix, Math.min(tn.length(), ix + 420))); return v.substring(4); });
+                        java.lang.reflect.Field pf = FK.getDeclaredField("post"); pf.setAccessible(true); pf.set(null, px);
+                        long t0 = System.currentTimeMillis(); Object j = jv.invoke(null, hm, "displey sozlamasida nima borligini aytib ber", new org.json.JSONArray());
+                        z.append("\nJAVOB ").append(j).append(" ").append(System.currentTimeMillis() - t0).append(" ms").append(kor).append("\n oxirida parda=").append(bm.invoke(null)).append(" oldinda=").append(od.invoke(null)).append(" log ").append(p.getString("amalLog", ""));
+                    } else {
+                        long t0 = System.currentTimeMillis(); String o1 = String.valueOf(ab.invoke(null, c, "ilova_och", new org.json.JSONObject().put("nom", "Settings").put("korsat", false)));
+                        z.append("\nochildi ").append(System.currentTimeMillis() - t0).append(" ms parda=").append(bm.invoke(null)).append(" oldinda=").append(od.invoke(null)).append(" ").append(o1.length() > 200 ? o1.substring(0, 200) : o1);
+                        t0 = System.currentTimeMillis(); String o2 = String.valueOf(bj.invoke(null, c, "ekran_bos", new org.json.JSONObject().put("x", 400).put("y", 500)));
+                        z.append("\njoydan ").append(System.currentTimeMillis() - t0).append(" ms ").append(o2.length() > 200 ? o2.substring(0, 200) : o2);
+                    }
+                    r = z.toString(); }
                 else if ("rux".equals(nom)) {
                     // ruxsat sahifasi ochiq turganda: o'qiydi, lekin "ha"siz bosmaydi
                     Class<?> BQ = Class.forName("uz.zaveron.kei.Boshqar"); StringBuilder z = new StringBuilder();

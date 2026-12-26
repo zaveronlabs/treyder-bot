@@ -35,6 +35,8 @@ k $K ozingni_sozla '{"nima":"korinish","qiymat":"zulmat"}'; sleep 5; s 12zulmat;
 # yozma miya (telefonni boshqarish bilan)
 adb shell settings put secure enabled_accessibility_services $K/$K.Xizmat; adb shell settings put secure accessibility_enabled 1; sleep 4
 adb shell am start -n $K/.MainActivity >/dev/null; sleep 5; N=300 k $K qol x 120; s 14qol; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
+adb shell cmd notification allow_listener $K/$K.Quloq; sleep 2; adb shell "cmd notification post -S messaging --conversation 'Ali' --message 'Ali:Salom, ertaga kelasanmi' sinov1 matn" >> $F 2>&1; sleep 2
+N=80 k $K pard 1 40; s 16qaytdi; k $K pard 2 30; s 17parda; sleep 9; s 18ozi; k $K pard 2 30; adb shell input tap 360 900; sleep 4; s 19bosildi
 adb shell input keyevent 3; sleep 2; adb shell am start -a android.intent.action.MANAGE_APP_PERMISSIONS --es android.intent.extra.PACKAGE_NAME $Y >> $F 2>&1; sleep 6; s 15rux; k $K rux x 60; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
 [ -n "$OVOZ" ] && { adb push sinov/s.mp3 /sdcard/Android/data/$K/files/s.mp3 >> $F 2>&1; N=420 k $K zul x 400; for g in 0 1 2; do adb pull /sdcard/Android/data/$K/files/uz$g.pcm natija/ >> $F 2>&1; done ; }
 adb shell input keyevent 3; sleep 6; s 13kichik; adb shell pidof $K >> $F
