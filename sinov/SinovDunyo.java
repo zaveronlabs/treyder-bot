@@ -95,9 +95,10 @@ public class SinovDunyo {
         if (py < -8) for (int j = 0; j < 9; j++) tort(px - j / 2 - 1, 2 + j, px + j / 2 + 2, 3 + j, 0xffffff);
         // tablo
         tort(365, 18, 600, 24, 0xffffff); tort(680, 18, 940, 24, 0x903040); for (int j = 0; j < 40; j++) tort(610, 20 + j, 670, 21 + j, 0xf0d818);
+        if (rang > 0) for (int i = 0; i < p.length; i++) p[i] = boya(p[i], rang);
         // tugmalar: haqiqiy o'yindagidek bosilgani to'qroq, joystik halqasi yonga suriladi
         boolean pod = holat == OyinKoz.PODACHA, hv = holat == OyinKoz.HAVO;
-        for (int k = 0; k < 3; k++) if (!(hv && k == 0)) doira(OyinKoz.TX[k], 492, bosiq == k ? 52 : 55, bosiq == k ? .45 : .63);
+        for (int k = 0; k < 3; k++) if (!(hv && k == 0)) doira(OyinKoz.TX[k], 492, bosiq == k ? 52 : 55, bosiq == k ? .5 : .65);
         for (int y0 = 450; y0 < 535; y0++) for (int x0 = 110; x0 < 314; x0++) xira(x0, y0, joy == 0 ? .63 : .5);
         double[][] ar = {{169.5, 255}, {141.5, 208.5}, {216.5, 281.5}}; for (double v : ar[joy == 0 ? 0 : joy < 0 ? 1 : 2]) tort((int) Math.round(v) - 2, 486, (int) Math.round(v) + 3, 498, 0xc8d8e0);
         String nq = OyinNaqsh.S[holat == OyinKoz.YER ? 0 : hv ? 1 : pod ? 2 : 3];
@@ -107,6 +108,11 @@ public class SinovDunyo {
         yozuv(mx - c, 48); for (int i = 0; i < rx.length; i++) if (tomon == 1 || true) { yozuv(rx[i] - c, 22 + i * 9); odam((int) (rx[i] - c), (int) (POL + ry[i])); }
         yozuv(-330 - c, 58);
     }
+    public int rang = 0;
+ static int boya(int c,int t){int r=c>>16&255,g=c>>8&255,b=c&255;if(b>190&&g>140&&r>85||Math.max(r,Math.max(g,b))<45)return c;
+  if(b-r>40&&b>=g+18){int y=(r+2*g+b)/4;return t==1?rgb(y*1.35,y*.95,y*.55):t==2?rgb(y*.75,y*1.15,y*.8):rgb(y*1.0,y*.98,y*.95);}      // ko'k pol, hoshiya, ustun
+  if(g-r>18&&g-b>12){int y=(r+2*g+b)/4;return t==1?rgb(y*1.25,y*1.0,y*.7):t==2?rgb(y*1.3,y*.85,y*.7):rgb(y*.7,y*.9,y*1.35);}return c;}
+ static int rgb(double r,double g,double b){return cl(r)<<16|cl(g)<<8|cl(b);}static int cl(double v){return(int)Math.max(0,Math.min(255,v));}
     public int bosiq = -1; public double[] rx = {60, 230, 420}, ry = {-3, -3, -3}; public static final String[] RI = {"Tez", "Baland", "Past"}; public static final int MEN_EN = 48, SHERIK_EN = 58;
     void odam(int x, int y) { tort(x - 8, y + 20, x + 8, y + 34, 0xb02020); tort(x - 10, y + 34, x + 10, y + 62, 0x301018); tort(x - 7, y + 62, x + 7, y + 90, 0xc09070); }
     public boolean yozuvsiz; public double[] yx = new double[5];

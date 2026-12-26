@@ -21,11 +21,18 @@ adb shell wm size 864x1920; sleep 2; adb shell wm size >> $F; adb shell dumpsys 
 adb logcat -c
 adb shell am start -n $P/.SinovOyin >/dev/null; sleep 5
 k barmoq x 60
-k oyin kuzat; sleep 25; s oyin1
-adb shell input tap 80 78; sleep 20; s oyin2; k oyin holat          # 👁 -> 🏐
-k oyin mashq; sleep 60; s oyin3; k oyin holat
+t() { adb shell input tap $1 61; }                                     # panel: 74, 176, 278
+k usul bosh; k usul holat; s oyin1
+t 278; sleep 1; t 176; sleep 1; k usul holat                              # video va boshlash
+for z in 1 2 3 4 5; do k usul kut; [ $z = 2 ] && s oyin2; [ $((z%2)) = 1 ] && t 74 || t 176; sleep 1; done
+k usul holat; s oyin3; t 278; sleep 5
+adb shell content query --uri content://media/external/video/media --projection _display_name:_size:duration:relative_path >> $F
+V=$(adb shell ls /sdcard/Movies/Kei/ | tail -1 | tr -d '\r'); adb pull "/sdcard/Movies/Kei/$V" natija/kei.mp4
+k oyin mashq; sleep 15; k oyin holat
 k oyin toxta 90
-k oyin holat; adb shell am start -n $P/.MainActivity >/dev/null; sleep 5
+k usul unut
+(sleep 2; adb shell am start -n $P/.MainActivity >/dev/null; sleep 8; s confirm; adb shell uiautomator dump /sdcard/u.xml >/dev/null; B=$(adb shell cat /sdcard/u.xml | grep -oE 'text="(Ha|HA)"[^>]*bounds="[^"]*"' | grep -oE '[0-9]+' | tail -4 | xargs); set -- $B; [ -n "$4" ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2))) &
+k confirm x; wait
 adb logcat -d -s SINOVOYIN | cut -c1-160 > natija/oyin.txt; grep HISOB natija/oyin.txt | tail -1 >> $F; grep kadr natija/oyin.txt | tail -2 >> $F
 adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|GestureDesc|MotionEventInjector|SecurityException|MediaProjection|AccessibilityManagerS|InputFilter|AccessibilityInputF" -A2 | cut -c1-200 | tail -200 > natija/logcat.txt
 cat $F

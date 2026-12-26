@@ -1,0 +1,3 @@
+package uz.zaveron.yodla;
+public class KT{public static void main(String[] a){SinovDunyo d=new SinovDunyo();d.rang=Integer.parseInt(a[0]);OyinKirish k=new OyinKirish();int[] p=new int[1280*576];int[] o={9,9,9};int oj=9;
+ for(int i=0;i<900;i++){d.qadam(.005);if(i==300)d.past(1);if(i==440)d.kotar(1);if(i%4==0){d.chiz(p);k.kor(p);if(k.tug[0]!=o[0]||k.tug[1]!=o[1]||k.tug[2]!=o[2]||k.joy!=oj){System.out.printf("%.2f %d %d %d joy %d holat %d cam %.0f%n",d.t,k.tug[0],k.tug[1],k.tug[2],k.joy,d.holat,d.cam);o=k.tug.clone();oj=k.joy;}}}}}
