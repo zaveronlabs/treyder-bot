@@ -1,23 +1,27 @@
-12-26 08:30:38.819   521   521 W AccessibilityManagerService:  wait for adding window timeout: 17
-12-26 08:30:38.819  4366  4845 I BugleRcsEngine: [66] bscd.I: (Sim): Broadcasting Intent { act=com.google.android.ims.SIM_LOADED (has extras) }
-12-26 08:30:38.820  4366  4366 I Bugle   : SimChangeReceiver: action: com.google.android.ims.SIM_LOADED
+12-26 09:10:25.048   517   517 W AccessibilityManagerService:  wait for adding window timeout: 17
+12-26 09:10:25.083  1424  3759 I LockboxIntentOp: Completed task: true [CONTEXT service_id=26 ]
+12-26 09:10:25.090  4294  4439 W BugleRcsEngine: [56] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegis
 --
-12-26 08:30:39.195   521   521 W AccessibilityManagerService:  wait for adding window timeout: 18
-12-26 08:30:39.195   521   896 W JobScheduler: Job didn't exist in JobStore: 9deb95e #u0a132/-1000003 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobServic
-12-26 08:30:39.195   521   895 I RecoverySnapshotLstnrs: Registered listener for agent with uid 10131
+12-26 09:10:25.145   517   517 W AccessibilityManagerService:  wait for adding window timeout: 16
+12-26 09:10:25.150  4294  4420 I BugleRcsEngine: [46] brle.i: RcsProvisioningManager: Receive onRcsAvailabilityUpdate, SIM = redacted-pii:sim_id[chars:20,last3:897], availability = RcsAvailability{mAv
+12-26 09:10:25.152  1424  3759 I LockboxIntentOp: Completed task: true [CONTEXT service_id=26 ]
 --
-12-26 08:31:04.006   521  2084 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-26 08:31:04.011  4870  4870 I BugleRcsEngine: [2] JibeService.onBind: JibeService: onBind in state STARTING, intent action = com.google.android.ims.rcs.engine.IRcsEngineTemporaryController
-12-26 08:31:04.012  4366  4503 I RcsClientLib: shouldUseCarrierServicesJibeService: false, CarrierServices rcs service found: false
+12-26 09:10:39.213   517  1721 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
+12-26 09:10:39.227  1769  2168 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 324 seconds.
+12-26 09:10:39.231   517   913 W JobScheduler: Job didn't exist in JobStore: 237e239 #u0a132/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
 --
-12-26 08:31:04.912   521   521 W Looper  : Slow delivery took 208ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@8262042> m=0
-12-26 08:31:04.913   521   521 W Looper  : Drained
-12-26 08:31:04.921  1629  2006 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-26 09:10:44.649   517  2549 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-26 09:10:44.650  1424  5092 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 09:10:44.650  1424  5092 I NamespaceManager: Package 1 name not found! Using module version.
 --
-12-26 08:31:26.997   521   913 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
-12-26 08:31:27.029   838   887 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
-12-26 08:31:27.034  1396  5106 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-26 09:11:51.619  3491  3504 V MediaProjection: Dispatch stop to 1 callbacks.
+12-26 09:11:51.622  5565  6441 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-26 09:11:51.622   517   542 V WindowManager: Content Recording: Pause the recording session on display 2
 --
-12-26 08:32:55.333  3504  3547 V MediaProjection: Dispatch stop to 1 callbacks.
-12-26 08:32:55.335  3504  3549 W MessageQueue: Handler (android.media.ImageReader$ListenerHandler) {7b0e2f5} sending message to a Handler on a dead thread
-12-26 08:32:55.335  3504  3549 W MessageQueue: java.lang.IllegalStateException: Handler (android.media.ImageReader$ListenerHandler) {7b0e2f5} sending message to a Handler on a dead thread
+12-26 09:12:04.023   517  1851 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-26 09:12:04.023   517  1851 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-26 09:12:04.017  6824  6824 W main    : type=1400 audit(0.0:52): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r
+--
+12-26 09:12:05.053   517  1740 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-26 09:12:05.055  6824  6824 D AndroidRuntime: Shutting down VM
+12-26 09:12:05.057   517   517 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
