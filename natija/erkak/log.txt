@@ -1,12 +1,11 @@
-[0;93m2026-12-26 15:55:13.343039033 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:01,  3.98it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:01<00:00,  7.02it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.32it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.78it/s]
-rasmiy_jiddiy XATO AttributeError("'tokenizers.Tokenizer' object has no attribute 'encode'")
-rasmiy_sokin XATO AttributeError("'tokenizers.Tokenizer' object has no attribute 'encode'")
-rasmiy_sekin XATO AttributeError("'tokenizers.Tokenizer' object has no attribute 'encode'")
-operator_jiddiy XATO AttributeError("'tokenizers.Tokenizer' object has no attribute 'encode'")
-yordamchi_jiddiy XATO AttributeError("'tokenizers.Tokenizer' object has no attribute 'encode'")
-kitob XATO AttributeError("'tokenizers.Tokenizer' object has no attribute 'encode'")
-charchagan XATO AttributeError("'tokenizers.Tokenizer' object has no attribute 'encode'")
+[0;93m2026-12-26 15:56:20.894729941 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  3.30it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:01,  3.41it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:01<00:00,  4.60it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:01<00:00,  5.45it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  4.39it/s]
+rasmiy_jiddiy 8.4
+rasmiy_sokin 8.4
+rasmiy_sekin 10.96
+operator_jiddiy 7.84
+yordamchi_jiddiy 7.76
+kitob 10.16
+charchagan 11.2
 266240
 d0414c245e37d8a03d8a4a797485aad28a7b02cb88b915cdbaf42be923f7b759  m1.bin
