@@ -20,7 +20,7 @@ final class OyinTop {
 
     private double nurT = -9, qx, qy, qT = -9;     // qx, qy: to'pga o'xshab qolgan qimirlamas narsa
 
-    void tozala() { bor = false; n = 0; onN[0] = onN[1] = onN[2] = 0; }
+    void tozala() { bor = false; shT = -1; n = 0; onN[0] = onN[1] = onN[2] = 0; }
 
     void kadr(OyinKoz z, double now) {
         if (z.polY < 0) { if (bor && now - oxirgi > .35) tozala(); return; }
@@ -29,11 +29,12 @@ final class OyinTop {
         G0 = now - nurT < .5 || bor && nurT > boshi ? NURLI : GODDIY;
         if (bor) {
             double d = now - t, px = x + vx * d, py = y + vy * d + G * d * d / 2;
-            double eng = 26 + Math.min(40, Math.hypot(vx, vy) * .035) + yoq * 9; int qi = -1;
+            double eng = 26 + Math.min(40, Math.hypot(vx, vy) * .035) + yoq * 9; int qi = -1; boolean sh = shT > 0 && now - shT < .12;
             for (int i = 0; i < z.nTop; i++) {
                 double dx = z.topX[i] + k - px, dy = z.topY[i] - p - py;
                 if (yaroqsiz(z.topX[i] + k, z.topY[i] - p, now)) continue;
                 double h = Math.hypot(dx, dy) - z.topB[i] * 7;
+                if (sh) h = Math.min(h, Math.hypot(z.topX[i] + k - shX, z.topY[i] - p - shY) * .7 - z.topB[i] * 7);
                 if (h < eng) { eng = h; qi = i; }
             }
             if (qi >= 0) { qosh(now, z.topX[qi] + k, z.topY[qi] - p); yoq = 0; tepada = false; oxirgi = now; }
@@ -75,12 +76,18 @@ final class OyinTop {
         hisob();
     }
 
+    private double shT = -1, shX, shY;      // yo'ldan chiqqan birinchi nuqta: ikkinchisi tasdiqlasa, kimdir tekkan
     private void qosh(double now, double ux, double uy) {
         double d = now - t, ex = ux - (x + vx * d), ey = uy - (y + vy * d + G * d * d / 2);
-        if (Math.hypot(ex, ey) > 15 + yoq * 6) {       // yo'li keskin o'zgardi: kimdir tegdi
-            double pt = t, px = hx[n - 1], py = hy[n - 1];
-            n = 0; G = G0; ht[n] = pt; hx[n] = px; hy[n++] = py; boshi = now; uchish++;
+        double chek = 14 + yoq * 5 + Math.min(16, Math.hypot(vx, vy + G * d) * .02);
+        if (n >= 3 && Math.hypot(ex, ey) > chek) {
+            if (shT < 0 || now - shT > .15) { shT = now; shX = ux; shY = uy; return; }
+            double pt = ht[n - 1], px = hx[n - 1], py = hy[n - 1];                 // ikki kadr ketma-ket: yangi uchish
+            n = 0; G = G0; boshi = (pt + shT) / 2;
+            if (shT - pt < .12) { ht[n] = pt; hx[n] = px; hy[n++] = py; }
+            ht[n] = shT; hx[n] = shX; hy[n++] = shY; uchish++;
         }
+        shT = -1;
         if (n == N) { System.arraycopy(ht, 1, ht, 0, N - 1); System.arraycopy(hx, 1, hx, 0, N - 1); System.arraycopy(hy, 1, hy, 0, N - 1); n--; }
         ht[n] = now; hx[n] = ux; hy[n++] = uy; hisob();
         if (n >= 9) {
@@ -95,7 +102,7 @@ final class OyinTop {
         double T = ht[n - 1], s = 0, st = 0, stt = 0, sx = 0, stx = 0;
         double[][] a = new double[3][4];
         for (int i = 0; i < n; i++) {
-            double d = ht[i] - T, w = n > 2 && i == 0 && ht[i] < boshi ? .15 : 1; double[] v = {1, d, d * d / 2, hy[i]};
+            double d = ht[i] - T, w = n > 2 && i == 0 && ht[i] < boshi ? .1 : 1; double[] v = {1, d, d * d / 2, hy[i]};
             s += w; st += w * d; stt += w * d * d; sx += w * hx[i]; stx += w * d * hx[i];
             for (int j = 0; j < 3; j++) for (int l = 0; l < 4; l++) a[j][l] += w * v[j] * v[l];
         }
@@ -111,6 +118,8 @@ final class OyinTop {
     }
 
     int nuqta() { return n; }
+    /** To'p oxirgi marta haqiqatan ko'ringan payt. */
+    double oxirgisi() { return oxirgi; }
 
     /** To'p pastga tushib, shu balandlikka yetadigan payt (yetmasa -1). */
     double tushish(double h) {

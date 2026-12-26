@@ -1,8 +1,11 @@
 package uz.zaveron.yodla;
 
 /**
- * Kei'ning The Spike'dagi qarorlari: podacha, to'siq (blok), zarba va qabul.
- * Vaqtlar Gojo o'ynagan videolardan o'lchangan. Android'ga bog'liq emas.
+ * Kei'ning The Spike'dagi miyasi. Ikki ish qiladi:
+ *  - Gojo o'ynaganda kuzatadi: qanday vaziyatda nima bosganini OyinTajriba'ga yozib boradi;
+ *  - o'zi o'ynaganda har vaziyatga eng o'xshash tajribadan nima qilish, qayerda turish va qachon bosishni topadi,
+ *    raqib o'yinchining odatiga moslashadi va har urinishdan keyin o'z xatosini tuzatadi.
+ * Android'ga bog'liq emas, shuning uchun Gojo'ning videolarida ham sinaladi.
  */
 final class OyinMiya {
     interface Barmoq {
@@ -13,166 +16,419 @@ final class OyinMiya {
         void ayt(String s);              // jurnal
     }
 
-    // ---- Gojo'ning vaqtlari (soniya) ----
-    double podachaKuch = .70, podachaSakra = .53, kuchlan = .55, sakrashZarba = 1.13, blokOldin = .40;
-    double kechik = .06;                 // ko'rishdan bosishgacha ketadigan vaqt
-    double zarbaBaland = -222;           // to'pga tegadigan balandlik
-    double yugurish = 160;               // sakrash bosilgandan zarbagacha oldinga siljish
-
     final OyinKoz koz = new OyinKoz();
     final OyinTop top = new OyinTop();
+    final OyinKirish kirish = new OyinKirish();
+    final OyinJamoa jamoa = new OyinJamoa();
+    final OyinTajriba taj;
     private final Barmoq b;
-    int holat = OyinKoz.NOMALUM; double holatdan;
-    private int xom; private int xomN;
+    boolean kuzat;                       // true: Gojo o'ynayapti, Kei o'rganyapti
+
+    int holat = OyinKoz.NOMALUM; double holatdan, oxHolat;
+    double kechik = .06;                 // buyruqdan tugma ekranda bosilib ko'ringuncha
+    double olchangan = -1;
+    double zarbaBaland = -222, ularBaland = -200;
+    int korilgan, organilgan;            // kuzatishda yozilgan harakatlar
+
+    private int xom, xomN; private double oldT, uiT, davr = .033;
     private boolean torBilinadi; private double torW;
-    double menX = -200, menY, menV; boolean men; private double menT;
-    int biz, ular;                       // shu hujumda har tomonning teginishlari
-    private double oxTegish = -9; private int oxUchish = -1; private boolean hisoblandi;
-    private double podacha = -1, sakrash = -1, zarba = -1, qabul = -9, bosilgan = -9; private int qadam; private boolean ushlab, podachaniki;
-    private int yon;
-    double oxHolat;
+    double menX = -200, menY; boolean men; private double menT, menVX, menV;
+    int biz, ular; private double oxTegish = -9; private int oxUchish = -1; private boolean hisoblandi;
+    private String men0() { return jamoa.menNom == null ? "" : jamoa.menNom.ism; }
 
-    OyinMiya(Barmoq b) { this.b = b; }
+    OyinMiya(Barmoq b) { this(b, new OyinTajriba()); }
+    OyinMiya(Barmoq b, OyinTajriba t) { this.b = b; taj = t; }
 
-    /** Barmoq uzilib qoldi (Gojo ekranga tegdi): hammasini qaytadan boshlaymiz. */
-    void uzildi() { yon = 0; ushlab = false; sakrash = podacha = -1; qadam = 0; }
-    void yangi() { uzildi(); koz.qayta(); top.tozala(); torBilinadi = men = false; biz = ular = 0; holat = xom = 0; xomN = 0; oxHolat = 0; }
+    void uzildi() { yon = 0; ushlab = false; sakrash = -1; podQadam = 0; blokda = false; }
+    void yangi() { uzildi(); koz.qayta(); top.tozala(); torBilinadi = men = false; biz = ular = 0; holat = xom = 0; xomN = 0; oxHolat = 0; reja = -1; tanlov = null; jSak = jPod = null; }
 
     void kadr(double t) {
-        koz.kor(); top.kadr(koz, t);
+        koz.kor(); if (koz.takror) { if (!kuzat) qaror(t); return; }
+        kirish.kor(koz.p); top.kadr(koz, t);
         if (oldT > 0 && t > oldT && t - oldT < .3) davr += (t - oldT - davr) * .1;
+        if (Math.abs(koz.siljish) >= 43 || oldT > 0 && t - oldT > .5) { torBilinadi = false; men = false; }      // kamera sakradi
         oldT = t;
-        holatniTop(t); joylar(t); teginish();
-        qaror(t);
+        if (kirish.bor) { if (uiT > 0 && t - uiT > 6) { jamoa.yangi(); oB = oU = 0; qilingan.clear(); } uiT = t; }        // yangi match: raqiblar boshqa
+        holatniTop(t); tomon(t);
+        jamoa.kadr(koz.p, koz, kirish.bor, t, torW, torBilinadi);
+        joylar(t); teginish(t); bosishlar(t); natijalar(t);
+        if (!kuzat) qaror(t);
     }
 
-    // ---- ekranda nima bor ----
+    // ================= ekranda nima bor =================
     private void holatniTop(double t) {
         int h = OyinNaqsh.top(koz.tugma[0], koz.tugma[1]);
-        if (h == xom) xomN++; else { xom = h; xomN = 1; xomT = t; }
-        if (xomN >= 2 && h != holat && (h != 0 || xomN >= 6)) { olch(holat, h); holat = h; holatdan = t; }
+        if (kirish.bor && h == 0) {                                              // boshqa ko'rinish: tugmalar sonidan bilamiz
+            if (kirish.tug[0] == OyinKirish.YOQ && kirish.tug[2] != OyinKirish.YOQ) h = OyinKoz.HAVO;
+        } else if (!kirish.bor) h = 0;
+        if (h == xom) xomN++; else { xom = h; xomN = 1; }
+        if (xomN >= 2 && h != holat && (h != 0 || xomN >= 6)) { holat = h; holatdan = t; }
         if (holat != 0) oxHolat = t;
     }
 
-    /** Haqiqiy kechikish: buyruqdan natija ekranda ko'ringuncha (o'yinning o'z vaqti chiqarib tashlanadi). Har podachada aniqlashadi. */
-    private double otildi = -9, davr = .033, oldT, xomT; double olchangan = -1;
-    private void olch(int eski, int yangi) {
-        double v;
-        if (eski == OyinKoz.PODACHA && yangi == OyinKoz.YER && xomT - otildi < 1.2) v = xomT - otildi - OCHILISH;
-        else if (yangi == OyinKoz.HAVO && podachaniki && sakrash >= 0 && xomT - sakrash > .4 && xomT - sakrash < 1.2) v = xomT - sakrash - KOTARILISH;
-        else return;
-        v -= davr / 2 - .017;
-        if (v < -.06 || v > .45) return;
-        v = Math.max(.02, v);
-        olchangan = olchangan < 0 ? v : olchangan + (v - olchangan) * .4;
-        kechik = Math.min(.40, olchangan);
+    private void tomon(double t) {
+        if (!koz.torBor) return;
+        double w = koz.torX + koz.kamera;
+        torW = !torBilinadi || Math.abs(w - torW) > 25 ? w : torW + (w - torW) * .4; torBilinadi = true;
     }
-    static final double OCHILISH = .44, KOTARILISH = .61;      // Gojo'ning 9 ta podachasidan o'lchangan
 
     private void joylar(double t) {
-        if (koz.torBor) {
-            double w = koz.torX + koz.kamera;
-            torW = !torBilinadi || Math.abs(w - torW) > 25 ? w : torW + (w - torW) * .4; torBilinadi = true;
-        }
-        if (koz.menBor) {
-            double x = koz.menX + koz.kamera - torW, y = koz.menY - koz.pol, d = t - menT;
-            if (men && d > 0 && d < .2) { menV += ((y - menY) / d - menV) * .5; menVX += (Math.max(-900, Math.min(900, (x - menX) / d)) - menVX) * .6; } else menV = menVX = 0;
-            menX = x; menY = y; menT = t; men = true;
+        if (koz.menBor && kirish.bor) jamoa.belgi(koz.menX + koz.kamera, t);
+        OyinJamoa.Odam o = jamoa.men(); boolean y = o != null && o.kor == t;
+        double x = 0, yy = menY; boolean bor = false;
+        if (koz.menBor) { x = koz.menX + koz.kamera; yy = koz.menY - koz.pol; bor = true; }
+        if (y && (!bor || Math.abs(x - o.x) > 45)) { x = o.x; if (!bor || holat == OyinKoz.YER || holat == OyinKoz.TOR) yy = -3; bor = true; }     // belgi adashsa, ismimga ishonaman
+        if (bor && torBilinadi) {
+            x -= torW; double d = t - menT;
+            if (men && d > 0 && d < .2) { menV += ((yy - menY) / d - menV) * .5; menVX += (Math.max(-900, Math.min(900, (x - menX) / d)) - menVX) * .6; } else menV = menVX = 0;
+            menX = x; menY = yy; menT = t; men = true;
         } else if (t - menT > .6) men = false;
     }
 
     private double topX(double t) { return top.xDa(t) - torW; }
 
-    private void teginish() {
-        if (!top.bor || !torBilinadi) return;
+    // ================= teginishlar va raqib odati =================
+    private double hujTez; private String hujKim = ""; private double topT = -9;
+    private double uchBoshi, uchCho, uchVaqt, uchX;               // joriy uchish: boshi, cho'qqisi, zarba balandligiga tushguncha vaqt, joyi
+    private double oldBoshi, oldCho, oldVaqt, oldX; private int oldUlar;
+
+    private void teginish(double t) {
+        if (!top.bor || !torBilinadi) { if (t - topT > 1.3) biz = ular = 0; return; }
+        topT = t;
         if (top.uchish != oxUchish) { oxUchish = top.uchish; hisoblandi = false; }
-        if (hisoblandi || top.nuqta() < 3) return;
+        if (hisoblandi || top.nuqta() < 4) return;
         hisoblandi = true;
-        if (top.boshi - oxTegish < .3) return;
-        oxTegish = top.boshi;
-        double x = top.x - torW, v0 = top.vy;
-        if (x < 0) { ular = 0; if (v0 < -120 && x > -900) { biz++; b.ayt("bizda " + biz + "-teginish"); } }
-        else { biz = 0; if (v0 < -120) { if (ular++ == 0) ularT = top.boshi; b.ayt("ularda " + ular + "-teginish"); } }
+        double x = top.xDa(top.boshi) - torW, v0 = top.vy - top.G * (top.t - top.boshi);
+        oldBoshi = uchBoshi; oldCho = uchCho; oldVaqt = uchVaqt; oldX = uchX; oldUlar = ular;
+        uchBoshi = top.boshi; double th = top.tushish(x > 0 ? ularBaland : zarbaBaland); uchVaqt = th < 0 ? .1 : th - top.boshi; uchX = th < 0 ? x : topX(th);
+        uchCho = v0 < 0 ? top.yDa(top.boshi) - v0 * v0 / (2 * top.G) : top.yDa(top.boshi);
+        // raqib urdimi: to'p ular tomonidan bizga tez ketdi
+        double tl = top.tushish(60), xl = tl < 0 ? -300 : topX(tl);
+        if (x > 0 && top.vx < -230 && xl < -10 && oldUlar >= 1 && uchBoshi - oldBoshi < 3) {
+            OyinJamoa.Odam k = jamoa.yaqin(x + torW, true, torW, 75);
+            hujTez = Math.hypot(top.vx, top.vy); hujKim = k == null || k.nom == null ? "" : k.nom.ism;
+            taj.qosh(OyinTajriba.HUJUM, "", hujKim, new double[]{oldCho, oldVaqt, oldX}, new double[]{uchBoshi - oldBoshi, top.yDa(uchBoshi), x, xl, hujTez}, 1);
+            b.ayt("raqib urdi: " + (hujKim.isEmpty() ? "?" : hujKim)); blokYakun(uchBoshi);
+        }
+        reja = -1;                                                                  // yangi uchish: qayta o'ylaymiz
+        if (top.boshi - oxTegish >= .25) {
+            oxTegish = top.boshi;
+            if (x < 0) { ular = 0; if (v0 < -100 && x > -900) biz++; else if (top.vx > 150) biz = 0; }
+            else { biz = 0; if (v0 < -100) ular++; else if (top.vx < -150) ular = 0; }
+        }
+        tanlovBoshla(t);
     }
 
-    private void yur(int d) { if (d != yon) { yon = d; b.yur(d); } }
+    /** Vaziyat: tomon, teginish, zarba balandligidagi joyi, ungacha vaqt, men, polga tushish joyi. */
+    private double[] vaziyat(double t) {
+        boolean u = topX(t) > 0; double th = top.tushish(u ? ularBaland : zarbaBaland), tl = top.tushish(60);
+        return new double[]{u ? 1 : 0, Math.min(3, u ? ular : biz), clamp(th < 0 ? topX(t) : topX(th), -700, 700), th < 0 ? 0 : clamp(th - t, 0, 3), men ? menX : -200, clamp(tl < 0 ? 0 : topX(tl), -900, 900)};
+    }
+    private double[] yurishVaziyat(double t) {
+        double[] v = vaziyat(t); return new double[]{v[0], v[1], clamp(topX(t), -900, 900), v[2], v[3], v[4], holat == OyinKoz.TOR ? 1 : 0};
+    }
+    private static double clamp(double v, double a, double z) { return Math.max(a, Math.min(z, v)); }
 
-    /** Barmoq kechikkani uchun: buyruq yetib borguncha qayerda bo'laman. */
-    private double borar() { return menX + menVX * kechik; }
-    private double menVX;
+    // ================= bosishlarni o'qish (Gojo'niki ham, o'ziniki ham) =================
+    static final int HECH = 0, SAKRA = 1, QABULQIL = 2, SIRPAN = 3, BLOKQIL = 4;
+    private final int[] oldTug = {-1, -1, -1}; private final double[] bosB = {-9, -9, -9}; private final boolean[] bosAytildi = new boolean[3];
+    private double[] tanlov; private int tanlandi; private double tanlovT;
+    private double jSakT; private double[] jSak, jSakO; private double jPodB = -1; private double[] jPod; private double blokB = -9, blokQ = -9; private double[] blokC;
+    private double yurT = -9; private final java.util.ArrayDeque<double[]> yurKut = new java.util.ArrayDeque<>();
+    private int podTur = 1; private double podX;
 
-    private void bor(double x, double bag) { double d = x - borar(); yur(!men || Math.abs(d) < bag ? 0 : d > 0 ? 1 : -1); }
+    private void tanlovBoshla(double t) {
+        tanlovYop(t); if (!men || holat == OyinKoz.PODACHA || jPod != null || jPodB > 0) return;
+        tanlov = vaziyat(t); tanlandi = HECH; tanlovT = t;
+    }
+    private void tanlovYop(double t) {
+        if (tanlov != null && kuzat && t - tanlovT > .25) taj.qosh(OyinTajriba.TANLOV, men0(), "", tanlov, new double[]{tanlandi}, 1);
+        tanlov = null;
+    }
 
-    // ---- qaror ----
-    private void qaror(double t) {
-        if (sakrash >= 0 && holat == OyinKoz.PODACHA) { if (t - sakrash < .75) havoda(t); else { sakrash = -1; podacha = -1; holatdan = t; yur(0); } return; }
-        if (holat == OyinKoz.PODACHA) { podachaQil(t); return; }
-        if (podacha >= 0) {                       // to'p tashlandi, sakrash vaqtini kutyapmiz
-            if (ushlab) { ushlab = false; b.qoy(); }
-            if (t - podacha > 1.4) podacha = -1;
-            else if (t - podacha >= podachaSakra - davr / 2) { podacha = -1; podachaniki = true; sakra(t); return; }
-            else return;
+    private void bosishlar(double t) {
+        boolean oyin = holat == OyinKoz.YER || holat == OyinKoz.TOR || holat == OyinKoz.HAVO;
+        int nb = 0; for (int v : kirish.tug) if (v == OyinKirish.BOSILGAN) nb++;
+        for (int k = 0; k < 3; k++) {
+            int y = kirish.tug[k], e = oldTug[k]; if (nb > 1 && y == OyinKirish.BOSILGAN && e != OyinKirish.BOSILGAN) y = e;    // ekran chaqnashi, barmoq emas
+            oldTug[k] = y;
+            if (y == OyinKirish.BOSILGAN && e != OyinKirish.BOSILGAN) { boolean meniki = kuzat || buyruq[k] > 0 && t - buyruq[k] < .6; olch(k, t); bosB[k] = t; bosAytildi[k] = !meniki; }
+            if (y == OyinKirish.BOSILGAN && !bosAytildi[k] && (t > bosB[k] || davr > .05)) { bosAytildi[k] = true; bosildi(k, bosB[k]); }
+            else if (e == OyinKirish.BOSILGAN && y != OyinKirish.BOSILGAN && bosAytildi[k]) qoyildi(k, t);
         }
-        if (sakrash >= 0) { havoda(t); return; }
-        if (holat == OyinKoz.TOR || ushlab) { blok(t); return; }
-        if (holat != OyinKoz.YER) { yur(0); return; }
-        if (!top.bor) { if (t - bosilgan > 1.2) yur(0); return; }
-        double x = topX(t);
-        if (x > 0 || top.vx > 250 && biz >= 3) { if (t - bosilgan > .3) yur(1); return; }   // to'p ularda: to'rga, blokka
-        // to'p bizda
-        double tc = top.tushish(zarbaBaland), xc = tc < 0 ? 0 : topX(tc);
-        if (biz >= 2 && tc > 0 && xc < -12 && xc > -420 && top.nuqta() >= 5) {
-            double q = tc - t - sakrashZarba - kechik, kerak = Math.min(xc, -40) - yugurish;
-            if (q > -.12) {
-                if (q <= .02 && Math.abs(borar() - kerak) < 95) { podachaniki = false; sakra(t); return; }
-                bor(kerak, 16); return;
+        // sakrash tugadi
+        if (jSak != null && t - jSakT > 1.7) sakrashYakun(t);
+        if (jPod != null && t - jPod[2] > 2.2) podachaYakun();
+        // yurish: hozirgi vaziyatda yarim soniyadan keyin qayerda bo'ldi
+        if (kuzat && men && jPod == null && jPodB < 0 && top.bor && oyin && holat != OyinKoz.HAVO && t - yurT > .22) { yurT = t; double[] c = yurishVaziyat(t); double[] q = java.util.Arrays.copyOf(c, c.length + 1); q[c.length] = t; yurKut.add(q); }
+        while (!yurKut.isEmpty() && t - yurKut.peek()[7] >= .5) {
+            double[] q = yurKut.poll(); if (men && t - q[7] < .7) taj.qosh(OyinTajriba.YURISH, men0(), "", java.util.Arrays.copyOf(q, 7), new double[]{menX}, 1);
+        }
+    }
+
+    /** O'zi bosgan tugma qachon ekranda ko'rindi: haqiqiy kechikish shu. */
+    private final double[] buyruq = {-9, -9, -9};
+    private void olch(int k, double t) {
+        if (kuzat || buyruq[k] < 0) return;
+        double v = t - buyruq[k] - davr / 2 + .010; buyruq[k] = -9; if (v < .005 || v > .5) return;
+        olchangan = olchangan < 0 ? v : olchangan + (v - olchangan) * .25; kechik = clamp(olchangan, .02, .40);
+    }
+
+    private void bosildi(int k, double t) {
+        if (holat == OyinKoz.PODACHA) { jPodB = t; podTur = k; podX = menX; jPod = null; return; }
+        if (jPod != null && k == 2) {                                                // podachadan keyingi sakrash, kuchlanish, zarba
+            if (jPod[3] < 0) jPod[3] = t - jPod[2]; else if (jPod[4] < 0) jPod[4] = t - jPod[2] - jPod[3]; else if (jPod[5] < 0) { jPod[5] = t - jPod[2] - jPod[3]; zarbaKorildi(t, true); }
+            return;
+        }
+        if (holat == OyinKoz.HAVO || jSak != null && t - jSakT < 1.6) {
+            if (jSak == null) return;
+            if (k == 2 && jSakO[2] < 0) { jSakO[2] = t - jSakT; return; }
+            if (k == 0) { jSak = null; return; }                                    // bekor qildi
+            jSakO[3] = t - jSakT; jSakO[4] = k;
+            if (top.bor && men) { jSakO[5] = top.yDa(t) - menY; jSakO[6] = topX(t) - menX; }
+            zarbaKorildi(t, false); return;
+        }
+        if (k == 2 && top.bor && men) {
+            tanla(SAKRA); jSakT = t; double th = top.tushish(zarbaBaland);
+            if (th > 0) { jSak = new double[]{clamp(topX(th), -700, 200), uchCho, top.G}; jSakO = new double[]{th - t, topX(th) - menX, -1, -1, 2, 0, 0, kirish.joy == 2 ? 0 : kirish.joy}; }
+        } else if (k == 1 && holat == OyinKoz.TOR) { tanla(BLOKQIL); blokB = t; blokQ = -9; }
+        else if (k == 1 || k == 0) {
+            tanla(k == 1 ? QABULQIL : SIRPAN);
+            if (top.bor && men) { double tl = top.tushish(60); if (tl > 0) taj.qoshAgar(kuzat, OyinTajriba.QABUL, men0(), new double[]{top.vx, top.vy, topX(tl) - menX}, new double[]{tl - t, k}); }
+        }
+    }
+    private void tanla(int k) { if (tanlov != null) tanlandi = k; if (kuzat) korilgan++; }
+
+    private void qoyildi(int k, double t) {
+        if (holat == OyinKoz.PODACHA || jPodB > 0 && t - jPodB < 2 && k == podTur && jPod == null) { if (jPodB > 0 && t - jPodB > .25) jPod = new double[]{podTur, t - jPodB, t, -1, -1, -1, podX}; jPodB = -1; return; }
+        if (k == 1 && blokB > 0) { blokQ = t; blokB = -9; double th = top.bor ? top.tushish(ularBaland) : -1; blokC = top.bor ? new double[]{th < 0 ? topX(t) : topX(th), uchCho, uchVaqt} : null; }
+    }
+
+    private void sakrashYakun(double t) {
+        if (kuzat && jSak != null && jSakO[3] > 0) { taj.qosh(OyinTajriba.SAKRASH, men0(), "", jSak, jSakO, tegdi ? 1.3 : .5); organilgan++; }
+        jSak = null; tegdi = false;
+    }
+    private void podachaYakun() {
+        if (kuzat && jPod != null && (podTur == 1 ? jPod[3] > 0 && jPod[5] > 0 : true)) { taj.qosh(OyinTajriba.PODACHA, men0(), "", new double[]{podTur}, new double[]{jPod[1], jPod[3], jPod[4], jPod[5], jPod[6]}, tegdi ? 1.3 : .6); organilgan++; }
+        jPod = null; tegdi = false;
+    }
+    /** Raqib urgan payt ma'lum bo'ldi: blok undan qancha oldin qo'yib yuborilgan edi. */
+    private void blokYakun(double zarbaVaqti) {
+        if (blokC == null || blokQ < 0) return;
+        double oldin = zarbaVaqti - blokQ;
+        if (kuzat && oldin > -.15 && oldin < 1.0) { taj.qosh(OyinTajriba.BLOK, men0(), hujKim, blokC, new double[]{oldin}, 1); organilgan++; }
+        blokC = null;
+    }
+
+    // ================= urinish natijasi =================
+    private double zarbT = -9; private boolean tegdi, zarbPod, zarbHal = true; private double zXato, zY; private int zUch;
+    private double tuzOldin, tuzJoy, tuzPod;                      // o'z xatosidan chiqargan tuzatishi (faqat Kei uchun)
+    int zarbaTegdi, zarbaOtdi, blokBoldi, blokOtdi;
+    private void zarbaKorildi(double t, boolean pod) { zarbT = t; zarbHal = false; tegdi = false; zarbPod = pod; zUch = top.uchish; if (top.bor && men) { zY = top.yDa(t + .05) - menY; zXato = topX(t + .05) - menX; } else zY = zXato = 0; }
+
+    private int oB, oU; private boolean blokUrindi; private String rejaKalit = "";
+    private void natijalar(double t) {
+        if (!zarbHal) {
+            // bosishdan keyin to'p yo'nalishi o'zgarib, raqib tomonga tez ketdimi
+            if (top.bor && top.uchish != zUch && top.nuqta() >= 3 && top.boshi > zarbT - .12) { tegdi = top.boshi < zarbT + .24 && top.vx > 150; zarbHal = true; }
+            else if (t - zarbT > .55) {
+                zarbHal = true;                                                    // to'p eski yo'lida tushib ketyaptimi, yo ko'zdan yo'qoldimi (kuchli zarbada ekran chaqnaydi)
+                boolean tushyapti = top.uchish == zUch && top.bor && top.oxirgisi() > zarbT + .3;
+                tegdi = !tushyapti && Math.abs(zXato) < 55 && Math.abs(zY) < 60;
+            }
+            if (zarbHal && !kuzat) {
+                if (tegdi) { zarbaTegdi++; b.ayt("tegdi"); if (!zarbPod && Math.abs(zXato) > 14 && Math.abs(zXato) < 90) tuzJoy = clamp(tuzJoy - zXato * .2, -110, 110); }
+                else { zarbaOtdi++; b.ayt(String.format(java.util.Locale.ROOT, "tegmadi (to'p %.0f, %.0f)", zXato, zY)); if (!zarbPod) xatodan(); }
+                if (zarbPod && Math.abs(zY) < 200) tuzPod = clamp(tuzPod + (zY < -24 ? .015 : zY > 24 ? -.015 : 0) * (tegdi ? 1 : 2), -.12, .15);
+                if (!zarbPod && tegdi && jSak != null && jSakO[3] > 0) taj.qosh(OyinTajriba.SAKRASH, men0(), "", jSak, jSakO, 1);
             }
         }
-        double tl = top.tushish(60), xl = tl < 0 ? 999 : topX(tl);
-        if (biz == 0 && tl > 0 && xl < 0 && Math.abs(xl - menX) < 210 && t - qabul > 1) {      // yaqinimga tushyapti: qabul
-            if (tl - t < .30 + kechik && Math.abs(xl - menX) < 90) { yur(0); b.bos(1, .12); qabul = bosilgan = t; b.ayt("qabul"); }
-            else bor(xl, 22);
+        // ochko kimga ketdi
+        if (jamoa.ochkoBiz != oB || jamoa.ochkoUlar != oU) {
+            boolean yutdi = jamoa.ochkoBiz > oB; oB = jamoa.ochkoBiz; oU = jamoa.ochkoUlar;
+            for (String k : new java.util.LinkedHashSet<>(qilingan)) taj.natija(k, yutdi);
+            qilingan.clear(); b.ayt(yutdi ? "ochko bizga" : "ochko ularga"); biz = ular = 0;
+        }
+    }
+    private final java.util.ArrayList<String> qilingan = new java.util.ArrayList<>();
+    private void belgilab(String k) { if (qilingan.size() < 12) qilingan.add(k); }
+
+    /** To'p tepamdan o'tgan bo'lsa ertaroq, hali baland bo'lsa kechroq sakrash; yonidan o'tsa joyni surish. */
+    private void xatodan() {
+        if (Math.abs(zXato) > 260 || Math.abs(zY) > 260) return;
+        double v = Math.max(120, Math.abs(top.vy));
+        if (zY < -30) tuzOldin = clamp(tuzOldin - Math.min(.10, (-zY - 12) / v * .5), -.35, .35); else if (zY > 30) tuzOldin = clamp(tuzOldin + Math.min(.10, (zY - 12) / v * .5), -.35, .35);
+        if (Math.abs(zXato) > 34) tuzJoy = clamp(tuzJoy - zXato * .5, -110, 110);
+    }
+
+    // ================= qaror (Kei o'ynaganda) =================
+    private int yon; private boolean ushlab, blokda; private double sakrash = -1, bosilgan = -9; private boolean podachaniki; private int qadam;
+    private double podT; private int podQadam; private OyinTajriba.Javob podJ; private int podK = 1;
+    private int reja = -1; private double rejaX, rejaOldin, kuchV = .55, zarV = 1.08, zarY = -10; private int zarK = 2; private int rejaUch = -1; private double rejaT;
+
+    private void yur(int d) { if (d != yon) { yon = d; b.yur(d); } }
+    private double borar() { return menX + menVX * kechik; }
+    private void bor(double x, double bag) { double d = x - borar(); yur(!men || Math.abs(d) < bag ? 0 : d > 0 ? 1 : -1); }
+    private void bos(int k, double s, double t) { buyruq[k] = t; bosilgan = t; b.bos(k, s); }
+
+    private void qaror(double t) {
+        if (!kirish.bor && holat == 0) { yur(0); return; }
+        if (sakrash >= 0) { havoda(t); return; }
+        if (holat == OyinKoz.PODACHA || podQadam >= 1) { podachaQil(t); return; }
+        podQadam = 0;
+        if (holat == OyinKoz.HAVO) { yur(0); return; }
+        if (holat != OyinKoz.YER && holat != OyinKoz.TOR) { yur(0); return; }
+        if (!top.bor || !torBilinadi) { if (ushlab && t - blokBosh > 2.5) blokQoy(t, "bo'shatdim"); if (t - bosilgan > 1) yur(0); return; }
+        if (topX(t) > 0) ularda(t); else bizda(t);
+    }
+
+    // ---- to'p bizda ----
+    private void bizda(double t) {
+        if (ushlab) { if (top.nuqta() > 4) blokQoy(t, "blok kerakmas"); return; }
+        double[] v = vaziyat(t); double tl = top.tushish(60), th = top.tushish(zarbaBaland);
+        if (reja < 0 && top.nuqta() >= 5 || rejaUch != top.uchish || t - rejaT > .35 && reja >= 0 && reja != SAKRA) rejala(t, v);
+        if (reja == SAKRA) {
+            if (th < 0) { reja = HECH; return; }
+            double x = topX(th), q = th - t - rejaOldin - tuzOldin, kerak = Math.min(x, -14) - rejaX - tuzJoy;
+            if (q - kechik <= davr / 2 && q > -.16 && Math.abs(borar() - kerak) < 100) { sakra(t, false); return; }
+            if (q < -.16) { reja = HECH; b.ayt("ulgurmadim"); return; }
+            bor(kerak, q > .5 ? 14 : 24); return;
+        }
+        if ((reja == QABULQIL || reja == SIRPAN) && tl > 0) {
+            double x = topX(tl), d = x - borar(); OyinTajriba.Javob j = taj.sora(OyinTajriba.QABUL, men0(), "", new double[]{top.vx, top.vy, x - menX});
+            double old = j.kuch > .3 ? clamp(j.o[0], .10, .9) : .30;
+            if (tl - t - old - kechik <= davr / 2) {
+                boolean uzoq = Math.abs(d) > 60; if (Math.abs(d) < 220) { bos(uzoq ? 0 : 1, .12, t); b.ayt(uzoq ? "sirpanish" : "qabul"); } reja = HECH; return;
+            }
+            bor(x, 18); return;
+        }
+        joylash(t);
+    }
+
+    private void rejala(double t, double[] v) {
+        rejaUch = top.uchish; rejaT = t; if (top.nuqta() < 4) { reja = -1; return; }
+        double[] u = taj.ulush(OyinTajriba.TANLOV, men0(), "", v, 5); double jami = u[5];
+        int e = HECH; for (int i = 1; i < 5; i++) if (u[i] > u[e]) e = i;
+        boolean uraman = v[0] == 0 && v[1] >= 2 && v[3] > .35 && v[2] < -8 && v[2] > -430 && v[5] < 140;     // sherik ko'tarib berdi
+        boolean olaman = v[0] == 0 && v[1] < 1 && men && Math.abs(v[5] - menX) < 150 && engYaqinman(v[5]);
+        if (jami < .6) e = uraman ? SAKRA : olaman ? QABULQIL : HECH;                          // hali bunaqasini ko'rmagan
+        if (e == HECH && uraman) e = SAKRA;                                                    // tayyor to'pni bekor qoldirmaydi
+        if (e == HECH && olaman) e = QABULQIL;
+        if (e == SAKRA && !(v[0] == 0 && v[3] > .3)) e = HECH;
+        if (e == BLOKQIL) e = HECH;
+        if ((e == QABULQIL || e == SIRPAN) && !(men && Math.abs(v[5] - menX) < 260)) e = HECH;
+        if (e == SAKRA) {
+            OyinTajriba.Javob j = taj.sora(OyinTajriba.SAKRASH, men0(), "", new double[]{v[2], uchCho, top.G});
+            double k = Math.min(1, j.kuch / .5); double[] a = {1.13, 110, .55, 1.08, 2, -5, 5, 1};
+            if (j.o != null) for (int i = 0; i < 8; i++) a[i] += (j.o[i] - a[i]) * k;
+            rejaOldin = a[0]; rejaX = a[1]; kuchV = a[2] > .2 ? a[2] : .55; zarV = clamp(a[3], .8, 1.5); zarY = a[5]; zarK = zarbaTuri();
+        }
+        if (e != reja) b.ayt(new String[]{"kutaman", "zarbaga tayyorlanaman", "qabulga boraman", "sirpanaman", "blok"}[e]);
+        reja = e;
+    }
+
+    /** To'r oldida nechta to'suvchi bor va shunda nima ko'proq ish bergan: kuchli zarba yoki aldash. */
+    private int zarbaTuri() {
+        int n = 0; for (OyinJamoa.Odam o : jamoa.odam) if (o.x > torW + 4 && o.x < torW + 95) n++;
+        rejaKalit = jamoa.raqibJamoa + "tosiq" + Math.min(2, n);
+        double z = taj.foyda(rejaKalit + "zarba", .62, 4), f = taj.foyda(rejaKalit + "aldash", n >= 2 ? .5 : .4, 4);
+        return f > z ? 1 : 2;
+    }
+    private boolean engYaqinman(double x) {
+        for (OyinJamoa.Odam o : jamoa.odam) if (o.nom != null && o.nom != jamoa.menNom && o.x < torW && Math.abs(o.x - torW - x) + 20 < Math.abs(menX - x)) return false;
+        return true;
+    }
+
+    // ---- to'p ularda ----
+    private double blokBosh;
+    private void ularda(double t) {
+        if (holat == OyinKoz.TOR || ushlab) {
+            OyinJamoa.Odam h = uradigan(t); String kim = h == null || h.nom == null ? "" : h.nom.ism;
+            if (!ushlab) {
+                if (t - bosilgan > .6 && blokmi(kim)) { ushlab = true; blokBosh = bosilgan = t; buyruq[1] = t; b.ushla(1); yur(0); b.ayt("blokka tayyor" + (kim.isEmpty() ? "" : ": " + kim)); return; }
+                if (!blokmi(kim)) { joylash(t); return; }
+                yur(0); return;
+            }
+            double zv = zarbaVaqti(t, kim); if (zv < 0) return;
+            OyinTajriba.Javob j = taj.sora(OyinTajriba.BLOK, men0(), kim, new double[]{uchX, uchCho, uchVaqt});
+            double old = j.kuch > .25 ? clamp(j.o[0], .05, .8) : .40;
+            if (zv - t - old - kechik <= davr / 2) { blokUrindi = true; belgilab(kim + "blok"); blokQoy(t, "blok" + (kim.isEmpty() ? "" : ": " + kim)); }
             return;
         }
-        if (biz >= 1) bor(-200, 24); else yur(0);
+        if (t - bosilgan < .3) return;
+        joylash(t);
+    }
+    private void blokQoy(double t, String s) { ushlab = false; b.qoy(); bosilgan = t; b.ayt(s); }
+
+    /** Kim uradi: to'p zarba balandligiga tushadigan joyga eng yaqin raqib. */
+    private OyinJamoa.Odam uradigan(double t) { double th = top.tushish(ularBaland); return th < 0 ? null : jamoa.yaqin(top.xDa(th), true, torW, 190); }
+
+    /** Shu o'yinchi to'pni qachon uradi: uning oldingi hujumlaridan. */
+    private double zarbaVaqti(double t, String kim) {
+        if (top.nuqta() < 5) return -1;
+        double th = top.tushish(ularBaland), x = th < 0 ? topX(t) : topX(th); if (th < 0 || x < 5 || x > 620) return -1;
+        if (ular < 2) return -1;
+        OyinTajriba.Javob j = taj.sora(OyinTajriba.HUJUM, "", kim, new double[]{uchCho, uchVaqt, uchX});
+        double k = Math.min(1, j.kuch / .8); return j.o == null ? th : th + (uchBoshi + j.o[0] - th) * k;
+    }
+    /** Shu raqibga qarshi blok foyda beryaptimi yoki orqada kutgan yaxshimi. */
+    private boolean blokmi(String kim) { return taj.foyda(kim + "blok", .6, 5) + .12 >= taj.foyda(kim + "orqada", .45, 5); }
+
+    /** Bo'sh paytda qayerda turish: Gojo shunday vaziyatda qayerda bo'lgan bo'lsa. */
+    private void joylash(double t) {
+        double[] c = yurishVaziyat(t); OyinTajriba.Javob j = taj.sora(OyinTajriba.YURISH, men0(), "", c); boolean u = c[0] == 1; double x;
+        double oddiy = u ? -14 : biz >= 1 ? -200 : clamp(menX, -420, -120);
+        x = j.kuch > .4 ? j.o[0] : oddiy;
+        if (u && ular >= 1 && blokmi("")) x = Math.max(x, -30);
+        if (x > -34) { yur(menX > -22 ? 0 : 1); return; }
+        bor(x, 26);
     }
 
+    // ---- podacha ----
+    private double podHold, podSak, podKuch, podZar;
     private void podachaQil(double t) {
-        sakrash = -1; biz = ular = 0;
         double d = t - holatdan;
-        if (podacha < 0) { podacha = 0; qadam = 0; ushlab = false; }
-        if (qadam == 0) { if (d < .35) yur(0); else if (d < .75) yur(-1); else { yur(0); if (d > .9) { qadam = 1; ushlab = true; b.ushla(1); podacha = t; b.ayt("podacha"); } } }
-        else if (qadam == 1 && t - podacha >= podachaKuch) { qadam = 2; ushlab = false; b.qoy(); podacha = otildi = t; }
-        else if (qadam == 2 && t - podacha >= podachaSakra - davr / 2) { podacha = -1; podachaniki = true; sakra(t); }
-        else if (qadam == 2 && t - podacha > 2.5) { qadam = 0; holatdan = t; podacha = -1; }
+        if (podQadam == 0) {
+            biz = ular = 0; reja = -1; sakrash = -1; if (ushlab) blokQoy(t, "");
+            OyinTajriba.Javob j = podK == 1 ? taj.sora(OyinTajriba.PODACHA, men0(), "", new double[]{1}) : null; double[] a = {.70, .53, .55, 1.08, -560};
+            if (j != null && j.o != null && j.kuch > .3) for (int i = 0; i < 4; i++) if (j.o[i] > 0) a[i] = j.o[i];
+            podHold = clamp(a[0], .4, 1.2); podSak = clamp(a[1], .3, 1.2); podKuch = clamp(a[2], .3, .9); podZar = clamp(a[3], .8, 1.5);
+            if (d < .35) yur(0); else if (d < .75) yur(-1); else { yur(0); if (d > .95) { podQadam = 1; ushlab = true; podT = t; buyruq[1] = t; b.ushla(1); b.ayt("podacha"); belgilab(jamoa.raqibJamoa + "podacha"); } }
+        }
+        else if (podQadam == 1 && t - podT >= podHold - davr / 2) { podQadam = 2; ushlab = false; b.qoy(); podT = t; }
+        else if (podQadam == 2 && t - podT >= podSak - davr / 2) { podQadam = 0; kuchV = podKuch; zarV = podZar + tuzPod; zarY = -5; zarK = 2; sakra(t, true); }
     }
 
-    private void sakra(double t) { sakrash = t; zarba = -1; qadam = 0; yur(1); b.bos(2, .10); bosilgan = t; b.ayt(podachaniki ? "podachaga sakrash" : "zarbaga sakrash"); }
+    // ---- sakrash va zarba ----
+    private void sakra(double t, boolean pod) { sakrash = t; podachaniki = pod; qadam = 0; yur(1); bos(2, .10, t); b.ayt(pod ? "podachaga sakrash" : "zarbaga sakrash"); }
 
     private void havoda(double t) {
-        double d = t - sakrash;
-        if (qadam == 0 && d >= kuchlan - davr / 2) { qadam = 1; b.bos(2, .10); b.ayt("kuchlanish"); }
-        if (qadam == 1 && d > .85) {
-            double k = .10 + kechik; boolean tay = false;
-            if (top.bor && men) tay = top.yDa(t + k) >= menY + menV * k - 8 && Math.abs(topX(t + k) - menX) < 70;
-            if (tay && d > .9 || d > (podachaniki ? 1.08 : 1.32) - davr / 2) { qadam = 2; b.bos(2, .08); b.ayt((tay ? "zarba" : "zarba (vaqt bo'yicha)")); }
+        double d = t - sakrash;                                                      // buyruqlar orasidagi vaqt: kechikish ikkalasida bir xil
+        if (qadam == 0 && d >= kuchV - davr / 2) { qadam = 1; bos(2, .10, t); b.ayt("kuchlanish"); }
+        if (qadam < 2 && !podachaniki && top.bor && men && torBilinadi && d > .15) {      // havoda ham to'pga qarab yuradi
+            double q = Math.max(.02, zarV + .05 - d), f = topX(t + kechik + q) - (menX + menVX * Math.min(.25, q));
+            yur(f < -28 ? 0 : 1);
         }
-        if (d > 1.55 || d > .95 && holat == OyinKoz.YER && t - holatdan < .3) { sakrash = -1; bosilgan = t; biz = 0; yur(0); }
+        if (qadam == 1 && d > zarV - .28) {
+            double k = kechik + .05; boolean tay = false;
+            if (top.bor && men && torBilinadi) { double y = top.yDa(t + k) - (menY + menV * k); tay = top.vy + top.G * k > 0 && y >= zarY - 8 && Math.abs(topX(t + k) - menX - menVX * k) < 80; }
+            if (tay && d > zarV - .16 || d >= zarV + (podachaniki || !top.bor ? 0 : .16) - davr / 2) {
+                qadam = 2; bos(zarK, .08, t); b.ayt(zarK == 1 ? "aldash" : tay ? "zarba" : "zarba (vaqt bo'yicha)");
+                if (!podachaniki) belgilab(rejaKalit + (zarK == 1 ? "aldash" : "zarba"));
+            }
+        }
+        if (d > zarV + .5 || d > .95 && (holat == OyinKoz.YER || holat == OyinKoz.TOR) && t - holatdan < .3) { sakrash = -1; bosilgan = t; biz = 0; reja = -1; yur(0); }
     }
 
-    private void blok(double t) {
-        if (!top.bor || topX(t) < -30) {
-            if (ushlab && top.bor && top.nuqta() > 4 && t - bosilgan > .4) { ushlab = false; b.qoy(); bosilgan = t; }
-            if (!ushlab) { if (top.bor && biz >= 1) bor(-200, 24); else yur(0); }
-            return;
-        }
-        if (!ushlab && holat == OyinKoz.TOR && t - bosilgan > .6) { ushlab = true; b.ushla(1); yur(0); bosilgan = t; b.ayt("blokka tayyor"); return; }
-        if (!ushlab) return;
-        double tc = top.tushish(ularBaland);
-        double xc = tc > 0 ? topX(tc) : -1;
-        boolean pas = ular >= 2 || ular == 1 && top.nuqta() >= 9 && t - ularT > .75;   // ikkinchi teginish ko'rinmay qolishi mumkin
-        if (pas && xc > 25 && xc < 700 && top.nuqta() >= 6 && tc - t <= blokOldin + kechik) { ushlab = false; b.qoy(); bosilgan = t; b.ayt("blok"); }
+    /** Jurnal uchun bir qator: Kei hozir nimani ko'ryapti. */
+    String holatMatn() {
+        StringBuilder s = new StringBuilder("= ").append(new String[]{"?", "yer", "tor", "havo", "podacha"}[Math.min(4, Math.max(0, holatTartib()))]);
+        s.append(men ? String.format(java.util.Locale.ROOT, " men %.0f", menX) : " men yo'q").append(torBilinadi ? "" : " to'r yo'q");
+        s.append(top.bor ? String.format(java.util.Locale.ROOT, " to'p %.0f,%.0f v%.0f,%.0f n%d", topX(top.t), top.y, top.vx, top.vy, top.nuqta()) : " to'p yo'q").append(" biz").append(biz).append(" ular").append(ular);
+        for (OyinJamoa.Odam o : jamoa.odam) if (o.nom != null && torBilinadi) s.append(' ').append(o.nom == jamoa.menNom ? "*" : "").append(o.nom.ism).append(Math.round(o.x - torW));
+        return s.toString();
     }
-    private double ularT = -9;
-    double ularBaland = -200;            // raqib to'pni uradigan balandlik
+    private int holatTartib() { return holat == OyinKoz.YER ? 1 : holat == OyinKoz.TOR ? 2 : holat == OyinKoz.HAVO ? 3 : holat == OyinKoz.PODACHA ? 4 : 0; }
+
+    String xulosa() { return String.format(java.util.Locale.ROOT, "zarba %d/%d", zarbaTegdi, zarbaTegdi + zarbaOtdi); }
 }

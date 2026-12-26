@@ -51,6 +51,8 @@ jobs:
           ls -la app/kei/lib app/kei/model
       - name: Ovoz tanuvchi model
         run: bash tools/ovozim/yasa.sh app/ovozim.onnx
+      - name: O'yindagi ismlarni o'qiydigan model
+        run: bash tools/oyin/yasa.sh app/oyin_oqi.onnx
       - name: APK yig'ish
         env:
           VERSIYA: ${{ github.run_number }}

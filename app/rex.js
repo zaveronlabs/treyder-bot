@@ -248,14 +248,18 @@ function rexAnime(h) {
     <span class="muted small">Jim qarab turadi, tugagach muhokama qilasiz va 3 ta so'z o'rgatadi. Rasmlar telefonda turadi, oxirida 12 tagacha rasm Google'ga ketadi.</span>`;
 }
 
-// Kei The Spike'ni o'zi o'ynaydi
+// Kei The Spike'da: Gojo o'ynasa qarab o'rganadi, keyin o'zi o'ynaydi
 function rexSpike(h) {
   if (!h.spike) return "";
-  const n = h.spikeHisobot ? `<br><small class="muted">${esc(h.spikeHisobot)}</small>` : "";
-  if (h.spikeOn) return `<div class="rexfakt"><span><b>🏐 Kei o'yinda</b><br><small class="muted">O'yindagi yumaloq tugma: ⏸ to'xtaydi, ▶ davom etadi.</small>${n}</span></div>
-    <div class="row2"><button class="btn ghost" id="rexspx" type="button">Tugatish</button><button class="btn main" id="rexsp" type="button">O'yinga o'tish</button></div>`;
-  return `<button class="btn ghost" id="rexsp" type="button">🏐 Kei The Spike o'ynasin</button>
-    <span class="muted small">Android ekranni ko'rishga ruxsat so'raydi, «Boshlash»ni bos. Match boshlansa o'zi o'ynaydi. To'xtatish: o'yindagi chap tepadagi ⏸ tugma. Kadrlar telefondan chiqmaydi. Faqat kompyuterga qarshi o'yinda ishlat.</span>${h.spikeHisobot ? `<details><summary>Oxirgi o'yini</summary><div class="rexfakt"><span>${esc(h.spikeHisobot)}</span></div></details>` : ""}`;
+  const q = (NATIVE.oyinchi("bilim") || "").split("\n").filter(Boolean), soni = +q[0] || 0;
+  const kim = q.slice(1).map((x) => x.split("|")).filter((x) => x.length > 2);
+  const bilim = `<div class="rexfakt"><span><b>🧠 ${soni ? `Sendan ${soni} ta harakat o'rgandi` : "Hali seni o'ynayotganingni ko'rmagan"}</b>${kim.map((x) => `<br><small class="muted"><b>${esc(x[0])}</b>: ${esc(x[2])}</small>`).join("")}</span></div>`;
+  const oxirgi = h.spikeHisobot ? `<details><summary>Oxirgi o'yini</summary><div class="rexfakt"><span>${esc(h.spikeHisobot)}</span></div></details>` : "";
+  const past = `${oxirgi}<div class="row2"><button class="btn ghost" id="rexspn" type="button">Yozuvni nusxalash</button>${soni ? `<button class="btn ghost" id="rexspu" type="button">O'rganganini unutsin</button>` : ""}</div>`;
+  if (h.spikeOn) return `${bilim}<div class="rexfakt"><span><b>🏐 Kei o'yinda</b><br><small class="muted">O'yindagi yumaloq tugma: 👁 seni kuzatyapti, 🏐 o'zi o'ynayapti. Bossang almashadi, bosib tursang chiqib ketadi.</small></span></div>
+    <div class="row2"><button class="btn ghost" id="rexspx" type="button">Tugatish</button><button class="btn main" id="rexsp" type="button">O'yinga o'tish</button></div>${past}`;
+  return `${bilim}<div class="row2"><button class="btn main" id="rexspk" type="button">👁 Men o'ynayman</button><button class="btn ghost" id="rexsp" type="button">🏐 Kei o'ynasin</button></div>
+    <span class="muted small">Avval bir-ikki match o'zing o'yna, Kei qachon nima bosganingni va raqiblar qanday o'ynashini yozib oladi. Keyin unga ber. Android ruxsat so'rasa «Boshlash»ni bos. Kadrlar telefondan chiqmaydi. Faqat kompyuterga qarshi o'yinda ishlat.</span>${past}`;
 }
 
 let REX_TAB = "suhbat";
@@ -404,7 +408,10 @@ function rexView() {
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
   if ($("rexin")) $("rexin").onclick = () => { if (!h.mik) return NATIVE.hamrohRuxsat("mik"); if (!h.yoniq) return lateToast("Avval Kei'ni yoq"); NATIVE.hamrohIngliz(); lateToast("Hozir boshlaymiz..."); };
   if ($("rexkd")) $("rexkd").onclick = () => kdBoshla("navbatdagi");
-  if ($("rexsp")) $("rexsp").onclick = () => { const x = NATIVE.oyinchi("boshla"); if (x) lateToast(x.replace(/^xato: /, "")); };
+  if ($("rexsp")) $("rexsp").onclick = () => { const x = NATIVE.oyinchi(h.spikeOn && h.spikeKuzat ? "kuzat" : "boshla"); if (x) lateToast(x.replace(/^xato: /, "")); };
+  if ($("rexspk")) $("rexspk").onclick = () => { const x = NATIVE.oyinchi("kuzat"); if (x) lateToast(x.replace(/^xato: /, "")); };
+  if ($("rexspn")) $("rexspn").onclick = () => { const x = NATIVE.oyinchi("jurnal"); if (!x) return lateToast("Hali o'yin yozuvi yo'q"); NATIVE.nusxa(x); lateToast("Nusxalandi, Claude'ga tashlasang xatosini topadi"); };
+  if ($("rexspu")) $("rexspu").onclick = () => { if (!confirm("Kei sendan o'rgangan o'yinni unutsinmi?")) return; NATIVE.oyinchi("unut"); rexView(); };
   if ($("rexspx")) $("rexspx").onclick = () => { NATIVE.oyinchi("toxta"); setTimeout(rexView, 500); };
   if ($("rexan")) $("rexan").onclick = () => { NATIVE.anime("boshla"); lateToast("Animeni qo'y, men ham qarab turaman 🍿"); setTimeout(rexView, 300); };
   if ($("rexat")) $("rexat").onclick = () => { NATIVE.anime("tugat"); lateToast("Hozir gaplashamiz..."); setTimeout(rexView, 600); };

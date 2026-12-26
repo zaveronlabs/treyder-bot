@@ -32,7 +32,15 @@ final class OyinKoz {
     private float[] eski, yangi = new float[W * 3];
     private boolean eskiBor;
 
+    private int[] namuna; boolean takror;          // ekran yangilanmagan, eski kadrning o'zi keldi
+    private boolean takrormi() {
+        int k = 0, n = 0; boolean b = namuna != null; if (!b) namuna = new int[1500];
+        for (int i = 0; i < 1500; i++) { int c = p[(i * 487 + 211) % (W * 430)]; int e = namuna[i]; namuna[i] = c; n++; if (Math.abs(r(c) - r(e)) + Math.abs(g(c) - g(e)) + Math.abs(b(c) - b(e)) > 9) k++; }
+        return b && k <= 4;
+    }
+
     void kor() {
+        takror = takrormi(); if (takror) { siljish = 0; return; }
         pol(); surish(); tor(); men(); toplar(); nur(); belgi(); halqa(); tugmalar();
     }
 
@@ -131,7 +139,36 @@ final class OyinKoz {
                 run = 0;
             }
         }
+        if (!torBor) torUmumiy(Math.max(392, polY < 0 ? 392 : polY + 46), 446);
     }
+
+    private final int[] ur = new int[W], ug = new int[W], ub = new int[W]; private final boolean[] tekis = new boolean[W];
+    /** Boshqa zal: ustun rangi har xil, lekin u doim tik, bir tekis va ikki yonidagi poldan ajralib turadi. */
+    private void torUmumiy(int a, int z) {
+        if (z - a < 30) return;
+        for (int x = 0; x < W; x++) {
+            int r = 0, g = 0, b = 0, n = 0;
+            for (int y = a; y < z; y += 3) { int c = p[y * W + x]; r += r(c); g += g(c); b += b(c); n++; }
+            r /= n; g /= n; b /= n; int yomon = 0;
+            for (int y = a; y < z; y += 3) { int c = p[y * W + x]; if (Math.abs(r(c) - r) + Math.abs(g(c) - g) + Math.abs(b(c) - b) > 48) yomon++; }
+            ur[x] = r; ug[x] = g; ub[x] = b; tekis[x] = yomon <= 1 && Math.min(r, Math.min(g, b)) < 190;
+        }
+        int bosh = -1; double eng = 60;
+        for (int x = 30; x < W - 30; x++) {
+            boolean ulan = tekis[x] && bosh >= 0 && farq(x, bosh + (x - bosh) / 2) < 50;
+            if (ulan) continue;
+            if (bosh >= 0) {
+                int en = x - bosh;
+                if (en >= 12 && en <= 28) {
+                    int o = bosh + en / 2, l = bosh - 9, q = x + 8;
+                    double f = Math.min(farq(o, l), farq(o, q));
+                    if (farq(l, q) < 60 && f > eng) { eng = f; torBor = true; torX = bosh + en / 2.0 - .5; }
+                }
+            }
+            bosh = tekis[x] ? x : -1;
+        }
+    }
+    private int farq(int a, int b) { return Math.abs(ur[a] - ur[b]) + Math.abs(ug[a] - ug[b]) + Math.abs(ub[a] - ub[b]); }
 
     // ---- dog'lar ----
     private int bn, bx0, bx1, by0, by1; private double bsx, bsy;
