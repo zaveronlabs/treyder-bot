@@ -479,6 +479,8 @@ public class Hamroh extends Service {
                 .addPathHandler("/assets/", new androidx.webkit.WebViewAssetLoader.AssetsPathHandler(this))
                 .addPathHandler("/qahramon/", new androidx.webkit.WebViewAssetLoader.InternalStoragePathHandler(this, new File(getFilesDir(), "qahramon"))).build();
         w.setWebViewClient(new android.webkit.WebViewClient() {
+            // xotira yetmay sahifa chizuvchisi o'chirilsa, butun ilova yopilib ketmasin
+            @Override public boolean onRenderProcessGone(android.webkit.WebView v, android.webkit.RenderProcessGoneDetail d) { keiTayyor = false; h.postDelayed(Hamroh.this::pufakQayta, 1500); return true; }
             @Override public android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return ld.shouldInterceptRequest(r.getUrl()); }
             @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return true; }
         });

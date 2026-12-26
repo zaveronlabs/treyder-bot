@@ -82,6 +82,8 @@ public class MainActivity extends Activity {
         final WebViewAssetLoader ld = new WebViewAssetLoader.Builder().addPathHandler("/assets/", as)
                 .addPathHandler("/qahramon/", y -> new WebViewAssetLoader.InternalStoragePathHandler(this, new File(getFilesDir(), "qahramon")).handle(y)).build();
         web.setWebViewClient(new WebViewClient() {
+            // xotira yetmay sahifa chizuvchisi o'chirilsa, butun ilova yopilib ketmasin
+            @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { if (!isFinishing() && !isDestroyed()) recreate(); return true; }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return ld.shouldInterceptRequest(r.getUrl()); }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 if (HOST.equals(r.getUrl().getHost())) return false;
