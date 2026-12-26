@@ -27,6 +27,10 @@ k $K oqi x; k $Y oqi x
 adb shell pm grant $K android.permission.RECORD_AUDIO; adb shell pm grant $K android.permission.POST_NOTIFICATIONS; adb shell appops set $K SYSTEM_ALERT_WINDOW allow; j "Kei.tanishdi()"
 DG='(()=>{const w=document.getElementById("kei").contentWindow,c=w.document.getElementById("c"),g=c.getContext("webgl2")||c.getContext("webgl");const p=new Uint8Array(4*c.width*20);g.readPixels(0,c.height>>1,c.width,20,g.RGBA,g.UNSIGNED_BYTE,p);let n=0;for(let i=3;i<p.length;i+=4)n+=p[i]>0;return [g.isContextLost(),c.width,c.height,w.innerWidth,w.innerHeight,n,document.getElementById("sahna").className].join(" ")})()'; 
 for q in 1 2 3 4; do adb shell am force-stop $K; adb shell am start -n $K/.MainActivity >/dev/null; for z in 7 7 7; do sleep $z; s "q$q$((++zz))"; done; k $K js "$DG"; done
-for q in 5 6 7; do adb shell input keyevent 3; sleep 6; adb shell am start -n $K/.MainActivity >/dev/null; for z in 2 6; do sleep $z; s "q$q$((++zz))"; done; k $K js "$DG"; done
+s x0; P0=$(adb shell pidof $K); adb root; sleep 3; adb wait-for-device; adb shell ps -A | grep -i sandboxed >> $F
+adb shell "ps -A | grep -i sandboxed | awk '{print \$2}' | xargs kill -9"; sleep 3; s x1; sleep 14; s x2; echo "PID $P0 -> $(adb shell pidof $K)" >> $F; k $K js "$DG"
+adb shell input keyevent 3; sleep 5; s x3
+adb logcat -b events -d | grep -E "am_proc_died|am_kill|am_crash|wm_finish" | grep -iE "zaveron|webview" | cut -c1-200 >> $F
+adb logcat -d | grep -iE "lowmemorykiller|WebViewUpdate|webview.*updat" | cut -c1-200 | tail -20 >> $F
 adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|SecurityException|KEI ERR|KEI GL|chromium.*(Error|XATO)" -A4 | grep -iE "zaveron|FATAL|chromium|KEI|Exception" | cut -c1-260 | tail -80 > natija/logcat.txt
 cat $F
