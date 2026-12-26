@@ -1,4 +1,3 @@
-12-26 21:13:54.721   520  1866 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
-12-26 21:13:56.068  5572  5710 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 21:13:56.069  5572  5725 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 21:15:22.285  5572  5691 E chromium: [ERROR:shared_image_manager.cc(217)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+12-26 21:29:33.572   521  2128 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+12-26 21:31:46.341  6006  6028 E chromium: [ERROR:shared_image_manager.cc(217)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+12-26 21:31:46.341  1550  1550 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
