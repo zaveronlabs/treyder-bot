@@ -1,6 +1,4 @@
-12-26 19:34:10.430  4800  4835 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 19:34:10.430  4800  4838 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-26 19:34:10.445  1598  1598 I AiAiEcho: AppFetcherImpl onPackageChanged uz.zaveron.kei.
-12-26 19:34:46.857   520   536 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
-12-26 19:36:29.182  5699  5842 E chromium: [ERROR:shared_image_manager.cc(217)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
-12-26 19:36:29.189  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=
+12-26 20:01:27.611   523   940 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+12-26 20:01:44.409  5832  5888 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-26 20:01:44.409  5832  5888 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-26 20:01:44.417  5882  5882 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
