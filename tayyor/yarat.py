@@ -46,4 +46,4 @@ for u in range(3):
     t = asr({"raw": librosa.resample(a, orig_sr=24000, target_sr=16000), "sampling_rate": 16000})["text"]; e = xato("".join(soz(UZ)), "".join(soz(t))); q = f0(a); print(kim, u, "harf xatosi", round(e, 3), "f0", q, "sek", round(len(a) / 24000, 1), "|", t, flush=True)
     if yx is None or (round(e, 2), -q[2] / max(1, q[0])) < yx[0]: yx = ((round(e, 2), -q[2] / max(1, q[0])), a)
 sf.write(f"chiq/{kim}_uz.wav", yx[1], 24000)
-# 2-urinish: d3, d5, x2
+# 3-urinish: Python 3.12
