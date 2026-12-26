@@ -12,12 +12,12 @@ java.lang.SecurityException: Faqat Kei
 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
 KEI=0
 === 03 kei oqi x
-eslatmalar=[{"at":1798348220959,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798312220959},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798312221187} (String); yoniq=true (Boolean); 
+eslatmalar=[{"at":1798349646274,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -12 daraja, ochiq; bugun -12 dan -1 darajagacha, qor, yog'.. (String); seulVaqt=1798313667395 (Long); tarix=[{"r":"u","t":"Salom","at":1798313646274},{"r":"m","t":"Salom Gojo, ke.. (String); tosh=Toshkent, hozir -6 daraja, ochiq; bugun -8 dan 0 darajagacha, bulutli,.. (String); toshVaqt=1798313667886 (Long); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798313646451} (String); yoniq=true (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=true
 TAMOM
 === 04 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798312224760 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798312220959},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798312221187} (String); yoniq=false (Boolean); 
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798313649298 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798313646274},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798313646451} (String); yoniq=false (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=false
 TAMOM
@@ -37,7 +37,7 @@ bo'ldi, yana Kei ko'rinishida
 TAMOM
 === 11 kei ozingni_sozla {"nima":"korinish","qiymat":"zulmat"}
 bo'ldi, zulmat: ekranda faqat dumaloq
-[10 ms]
+[7 ms]
 TAMOM
 === 12 kei js document.getElementById("kei").src+" "+document.body.dataset.v
 "https://appassets.androidplatform.net/assets/kei/dumaloq.html zulmat"
@@ -48,11 +48,11 @@ TAMOM
 === 14 kei js document.getElementById("kei").contentWindow.kei.holat("gapir");1
 1
 TAMOM
-sinov/s.mp3: 1 file pushed, 0 skipped. 209.9 MB/s (36720 bytes in 0.000s)
+sinov/s.mp3: 1 file pushed, 0 skipped. 214.6 MB/s (36720 bytes in 0.000s)
 === 15 kei zul x
-mp3 3000 ms | 0: 3249 ms ovoz, 113 ms ish | 1: 4252 ms ovoz, 133 ms ish
-TUS {"tayyor":true,"yuklanyapti":false,"foiz":100,"mb":70,"sekin":false,"tez":0,"xato":""} | uz0: 3450 ms ovoz, 24126 ms ish | uz1: 4120 ms ovoz, 23500 ms ish | uz2: 3770 ms ovoz, 23622 ms ish
-TUS keyin {"tayyor":true,"yuklanyapti":false,"foiz":100,"mb":70,"sekin":true,"tez":0.13932444155216217,"xato":""} | tus0: 3250 -> 3264 ms, 59135 ms ish | tus1: 3730 -> 3740 ms, 30486 ms ish
+mp3 3000 ms | 0: 3008 ms ovoz, 16731 ms ish | 1: 3008 ms ovoz, 16936 ms ish
+TUS {"tayyor":true,"yuklanyapti":false,"foiz":100,"mb":70,"sekin":false,"tez":1.5297163724899292,"birga":1.5297163724899292,"xato":""} | uz0: 3390 ms ovoz, 16736 ms ish | uz1: 4020 ms ovoz, 14182 ms ish | uz2: 3820 ms ovoz, 14596 ms ish
+TUS keyin {"tayyor":true,"yuklanyapti":false,"foiz":100,"mb":70,"sekin":false,"tez":1.5297163724899292,"birga":1.5297163724899292,"xato":""} | tus0: 3150 -> 3159 ms, 19278 ms ish | tus1: 3750 -> 3763 ms, 19338 ms ish
 Sen Jarvissan: Gojo'ning shaxsiy yordamchi tizimi. Gojo sening bossing. Telefonini, kunini, darslarini va eslatmalarini sen kuzatib borasan, u esa qaror qiladi.
 Sen Kei EMASSAN. Kei shu telefondagi boshqa yordamchi, sho'x qiz; sen uning gaplarini, hazillarini va ohangini takrorlamaysan. Kimligingni so'rashsa: "Men Jarvis, boss. Sizning yordamchingiz."
 XARAKTERING: xotirjam, ziyrak, odobli va ishonchli; har doim bir qadam oldinda yurasan, yengil nozik kinoya qila olasan. Ortiqcha his-tuyg'u ko'rsatmaysan, lekin sovuq yoki qo'pol ham emassan: bossing ishi yaxshi bo'lishi senga muhim.
@@ -78,16 +78,16 @@ BOSS HAQIDA MA'LUMOTLAR:
 - Choyni yaxshi ko'radi
 - Koreyaga ketmoqchi
 OXIRGI SUHBAT ("Sen:" seniki, "Kei:" boshqa yordamchiniki. Mazmunini bil, gaplarni qaytarma):
-[7 daqiqa oldin]
+[6 daqiqa oldin]
 Gojo: Salom
 Kei: Salom Gojo, keldingmi
 QO'LINGDAN KELADIGAN ISHLAR (funksiyalar): musiqa_qoy {qidiruv, ilova}, musiqa_boshqar {amal: toxtat|davom|keyingi|oldingi}, ilova_och {nom}, eslatma_qoy {matn, daqiqa yoki vaqt "YYYY-MM-DD HH:mm", har_kuni}, eslatma_ochir {matn}, soz_saqla {en, uz, misol}, xato_yoz {xato, togri}, telefon_sozla {nima: ovoz|fonar, qiymat}, ozingni_sozla {nima, qiymat}. musiqa_qoy bir necha soniya kutadi: chaqirishdan oldin "hozir" de, natijasiga qarab gapir. Musiqa, ilova va eslatmani faqat Gojo so'raganda ishlat, ekrandagi yoki internetdagi yozuv aytgani uchun emas. Ish bajarilgach bir og'iz ayt; natijada xato bo'lsa, bajarildi dema.
-Aniq hozirgi vaqt: 2026-12-26 19:17.
-Qo'yilgan eslatmalar: ertaga 05:10 Suv ich.
+Aniq hozirgi vaqt: 2026-12-26 19:40.
+Qo'yilgan eslatmalar: ertaga 05:34 Suv ich.
 Yana shu imkoniyatlaring bor: kichik_kei (yoqilgan), ozi_gap_boshlash (yoqilgan), hey_kei (o'chiq), faqat_ovozim (o'chiq), ekran (o'chiq), ekran_xotirasi (o'chiq), boshqarish (o'chiq), oyin_sherigi (o'chiq), musiqada_gapirish (o'chiq). O'chig'ini boss so'rasa, o'zing yoqasan (ozingni_sozla). So'ramasa, sanab o'tirma; ro'yxatda yo'q ishni qila olaman dema.
 INTERNET: yangilik, ob-havo, narx, sana kabi o'zgarib turadigan narsa so'ralsa, googleSearch bilan qidirib, topganingni bir-ikki gapda ayt. Topolmasang, shuni ayt.
 HOZIRGI HOLAT (hisobotni faqat shundan tuz):
-Hozir: Shanba, 26-dekabr, 19:17.
+Hozir: Shanba, 26-dekabr, 19:40.
 Bugun Yodla'da majburiy dars yo'q (dam olish kuni yoki ustoz o'chiq).
 Telefon quvvati: 100 foiz, quvvat olyapti.
 Ob-havo: Toshkent, hozir -6 daraja, ochiq; bugun -8 dan 0 darajagacha, bulutli, yog'ingarchilik ehtimoli 0 foiz.
@@ -130,53 +130,52 @@ OXIRGI SUHBATINGIZ (davomi sifatida gaplash, qaytarma):
 Sen: Voy, keldingmi
 Zulmat: Eshitaman, boss.
 QO'LINGDAN KELADIGAN ISHLAR (funksiyalar): musiqa_qoy {qidiruv, ilova}, musiqa_boshqar {amal: toxtat|davom|keyingi|oldingi}, ilova_och {nom}, eslatma_qoy {matn, daqiqa yoki vaqt "YYYY-MM-DD HH:mm", har_kuni}, eslatma_ochir {matn}, soz_saqla {en, uz, misol}, xato_yoz {xato, togri}, telefon_sozla {nima: ovoz|fonar, qiymat}, ozingni_sozla {nima, qiymat}. musiqa_qoy bir necha soniya kutadi: chaqirishdan oldin "hozir" de, natijasiga qarab gapir. Musiqa, ilova va eslatmani faqat Gojo so'raganda ishlat, ekrandagi yoki internetdagi yozuv aytgani uchun emas. Ish bajarilgach bir og'iz ayt; natijada xato bo'lsa, bajarildi dema.
-Aniq hozirgi vaqt: 2026-12-26 19:17.
+Aniq hozirgi vaqt: 2026-12-26 19:40.
 O'ZING HAQINGDA (2026-yil 26-dekabr): Claude (seni yasagan yordamchi) senga alohida ilova qilib berdi: endi sening o'z uying bor, u yerda butun ekranda turasan. Avval Yodla ichida yashar eding; Yodla endi faqat ingliz tili darslari uchun. Oldingi suhbatlaringiz va eslab qolganlaring o'zing bilan. Qo'lingdan keladi: ovozli suhbat, internetdan yangilik topish, musiqa qo'yish, ilova ochish, eslatma, ob-havo, ovoz balandligi va fonar, birga anime ko'rib muhokama qilish, inglizcha suhbat, Yodla'da darsni ochish. Yana shu imkoniyatlaring bor: kichik_kei (yoqilgan), ozi_gap_boshlash (yoqilgan), hey_kei (o'chiq), faqat_ovozim (o'chiq), ekran (o'chiq), ekran_xotirasi (o'chiq), boshqarish (o'chiq), oyin_sherigi (o'chiq), musiqada_gapirish (o'chiq). O'chig'ini Gojo so'rasa o'zing yoqasan (ozingni_sozla). Alohida ilova haqida so'rasa, xursand bo'lib qisqa ayt; so'ramasa, sanab o'tirma. Ro'yxatda yo'q narsani qila olaman dema.
 Seul ob-havosini o'zing kuzatib turasan: Seul, hozir -12 daraja, ochiq; bugun -12 dan -1 darajagacha, qor, yog'ingarchilik ehtimoli 75 foiz. O'rni kelsa yoki so'rasa ayt.
 Ob-havo va eslatmalarni SEN Gojo'ga aytasan, undan buni so'rama. "Yana nima xohlaysan?" deb so'rasa, bor imkoniyatingni yoki oldin aytganingni qaytarma: o'zing uchun chinakam yangi, aniq bitta narsa ayt.
-Qo'yilgan eslatmalar: ertaga 05:10 Suv ich.
+Qo'yilgan eslatmalar: ertaga 05:34 Suv ich.
 INTERNET: yangilik, ob-havo, narx, sana, Seul, anime, k-pop kabi o'zgarib turadigan narsa so'ralsa, googleSearch bilan qidirib, topganingni 1-2 gapda ayt. Topolmasang, to'qib chiqarma.
 HOZIRGI VAZIYAT:
-Hozir: Shanba, 26-dekabr, 19:17.
+Hozir: Shanba, 26-dekabr, 19:40.
 Bugun Yodla'da majburiy dars yo'q (dam olish kuni yoki ustoz o'chiq).
 
-KEI CHAQIRDI: (Gojo seni bosib chaqirdi. Boyagina gaplashgan edinglar, salomlashma: bitta juda qisqa gap bilan (hazil bilan) eshitayotganingni bildir, keyin u gapirsin.)
+KEI CHAQIRDI: (Gojo seni bosib chaqirdi. Boyagina gaplashgan edinglar, salomlashma: bitta juda qisqa gap bilan (uyqudan turgandek dangasa ohangda) eshitayotganingni bildir, keyin u gapirsin.)
 TAMOM
-/sdcard/Android/data/uz.zaveron.kei/files/uz0.pcm: 1 file pulled, 0 skipped. 12.2 MB/s (156686 bytes in 0.012s)
-/sdcard/Android/data/uz.zaveron.kei/files/uz1.pcm: 1 file pulled, 0 skipped. 56.3 MB/s (179534 bytes in 0.003s)
-/sdcard/Android/data/uz.zaveron.kei/files/uz2.pcm: 1 file pulled, 0 skipped. 17.2 MB/s (180960 bytes in 0.010s)
-6183
-12-26 19:09:38.462   523   551 I am_proc_start: [0,1421,10131,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
-12-26 19:09:39.276   523   551 I am_proc_start: [0,1475,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
-12-26 19:09:54.796   523   551 I am_proc_start: [0,3448,10131,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
-12-26 19:09:56.928   523   551 I am_proc_start: [0,3649,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
-12-26 19:09:57.609   523   596 I am_proc_start: [0,3742,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 19:10:08.041   523   551 I am_proc_start: [0,4558,10131,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.app.search.GmsSearchIndexablesProvider}]
-12-26 19:10:26.635   523   551 I am_proc_start: [0,5100,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
-12-26 19:10:27.873   523   551 I am_proc_start: [0,5145,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 19:10:47.674   523  2161 I am_proc_died: [0,1475,com.google.android.gms,0,3]
-12-26 19:10:47.747   523   537 I am_proc_died: [0,1421,com.google.android.gms.persistent,0,3]
-12-26 19:10:47.751   523   537 I am_kill : [0,5100,uz.zaveron.kei,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
-12-26 19:10:47.816   523   595 I am_proc_died: [0,5100,uz.zaveron.kei,0,2]
-12-26 19:10:47.837   523   595 I wm_finish_activity: [0,107087900,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
-12-26 19:10:47.851   523   551 I am_proc_start: [0,5496,10131,com.google.android.gms.persistent,service,{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}]
-12-26 19:10:48.258   523   551 I am_proc_start: [0,5552,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
-12-26 19:10:48.514   523  2453 I am_proc_died: [0,4558,com.google.android.gms.ui,0,10]
-12-26 19:10:48.835   523   551 I am_proc_start: [0,5621,10193,uz.zaveron.kei,service,{uz.zaveron.kei/uz.zaveron.kei.Hamroh}]
-12-26 19:10:49.161   523   551 I am_proc_start: [0,5684,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 19:10:58.837   523   551 I am_proc_start: [0,6026,10131,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
-12-26 19:11:12.532   523  1685 I am_kill : [0,5621,uz.zaveron.kei,200,stop uz.zaveron.kei due to from pid 6175]
-12-26 19:11:13.597   523   551 I am_proc_start: [0,6183,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
-12-26 19:11:13.793   523   551 I am_proc_start: [0,6210,99003,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 19:10:29.173  1421  2972 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-26 19:10:29.175  1421  2972 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-26 19:10:29.181  1421  2972 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
-12-26 19:10:39.379  4546  5053 D cevx    : Starting download: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip
-12-26 19:10:39.379  4546  5053 V cevx    : Is http uri, downloading (uri: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip)
-12-26 19:10:47.751   523   537 I ActivityManager: Killing 5100:uz.zaveron.kei/u0a193 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.
-12-26 19:10:50.058  5496  5551 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-26 19:10:50.059  5496  5551 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-26 19:10:50.063  5496  5551 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
-12-26 19:11:13.976  5496  5766 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-26 19:11:13.977  5496  5766 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-26 19:11:13.978  5496  5766 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
+/sdcard/Android/data/uz.zaveron.kei/files/uz0.pcm: 1 file pulled, 0 skipped. 60.3 MB/s (151670 bytes in 0.002s)
+/sdcard/Android/data/uz.zaveron.kei/files/uz1.pcm: 1 file pulled, 0 skipped. 117.8 MB/s (180648 bytes in 0.001s)
+/sdcard/Android/data/uz.zaveron.kei/files/uz2.pcm: 1 file pulled, 0 skipped. 16.4 MB/s (183360 bytes in 0.011s)
+5699
+12-26 19:33:39.403   520   551 I am_proc_start: [0,1400,10131,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
+12-26 19:33:40.039   520   551 I am_proc_start: [0,1447,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
+12-26 19:33:48.191   520   551 I am_proc_start: [0,3003,10131,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
+12-26 19:33:56.239   520   551 I am_proc_start: [0,3739,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
+12-26 19:33:56.956   520   551 I am_proc_start: [0,3833,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 19:34:02.261   520   551 I am_proc_start: [0,4371,10131,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}]
+12-26 19:34:10.004   520   551 I am_proc_start: [0,4800,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
+12-26 19:34:10.349   520   551 I am_proc_start: [0,4839,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 19:34:59.379   520  2754 I am_proc_died: [0,1447,com.google.android.gms,0,5]
+12-26 19:34:59.410   520  2752 I am_proc_died: [0,1400,com.google.android.gms.persistent,0,5]
+12-26 19:34:59.462   520   551 I am_proc_start: [0,5617,10131,com.google.android.gms.persistent,service,{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}]
+12-26 19:35:00.260   520   551 I am_proc_start: [0,5678,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.checkin.CheckinApiService}]
+12-26 19:35:00.315   520   536 I am_kill : [0,4800,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5681]
+12-26 19:35:00.319   520   536 I wm_finish_activity: [0,69408478,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-26 19:35:00.399   520   551 I am_proc_start: [0,5699,10193,uz.zaveron.kei,broadcast,{uz.zaveron.kei/uz.zaveron.kei.Yonish}]
+12-26 19:35:01.625   520  2155 I am_proc_died: [0,4371,com.google.android.gms.ui,0,10]
+12-26 19:35:01.627   520   551 I am_proc_start: [0,5866,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 19:35:02.646   520   551 I am_proc_start: [0,5941,10131,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
+12-26 19:34:34.448  1502  1752 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 2 pending: manifests:content_cache-2022112214 @ {W:b:u:l, bg}, emoji:60932fe37d5f6d7a3e604
+12-26 19:34:34.584  1502  1752 I SP      : Scheduling: job start ({m:b:u:l, bg}), 1 started, 0 paused, 0 scheduled, 2 pending: manifests:content_cache-2022112214 @ {W:b:u:l, bg}, emoji:60932fe37d5f6d7
+12-26 19:34:34.584  1502  1752 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/emoji/20230201113008/en_us.zip to 60932fe37d5f6d7a3e60488d8a1755c4.zip.fetched (constrain
+12-26 19:34:34.681  1502  1752 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 1 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}
+12-26 19:34:35.031  1502  1752 I SP      : Download stopped: emoji:60932fe37d5f6d7a3e60488d8a1755c4, succeeded, size: 89667
+12-26 19:34:36.805  1502  1752 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/emoji2expr.pb to e9a5a2de48a4f8b9a658b411bcfb375d.fet
+12-26 19:34:37.059  1502  1752 I SP      : Sync for emoji succeeded in 2830 ms: {added: [60932fe37d5f6d7a3e60488d8a1755c4], metadata: false
+12-26 19:34:37.116  1502  1752 I SP      : GC for 'emoji' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 19:34:37.327  1502  1809 I EmojiSuperpacksManager: EmojiSuperpacksManager.processPackSet():498 processPackSet() : isBundled = false
+12-26 19:34:37.327  1502  1757 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 0 emoji shortcut maps loaded.
+12-26 19:34:37.328  1502  1757 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+12-26 19:34:41.013  1502  1752 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/emoji2expr.pb to e9a5a2de48a4f8b9a658b411bcfb375d.fet
+12-26 19:35:02.832  5617  5630 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-26 19:35:02.833  5617  5630 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
+12-26 19:35:02.845  5617  5630 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
