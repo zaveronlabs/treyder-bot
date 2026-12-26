@@ -25,7 +25,7 @@ adb install -r kei.apk; echo "KEI=$?" >> $F; adb logcat -c
 adb shell am start -n $K/.MainActivity >/dev/null; sleep 14; s 01birinchi
 k $K oqi x; k $Y oqi x
 adb shell pm grant $K android.permission.RECORD_AUDIO; adb shell pm grant $K android.permission.POST_NOTIFICATIONS; adb shell appops set $K SYSTEM_ALERT_WINDOW allow; j "Kei.tanishdi()"
-sleep 25; adb shell am force-stop $K; sleep 1; adb shell am start -n $K/.MainActivity >/dev/null; sleep 9; s 02zulmat; sleep 6; s 03qora
+sleep 25; adb shell am force-stop $K; sleep 1; adb shell am start -n $K/.MainActivity >/dev/null; sleep 20; adb shell am start -n $K/.MainActivity >/dev/null; sleep 12; s 02zulmat; sleep 6; s 03qora
 j 'hodisa({tur:"holat",holat:3}),keiga("kei.holat(\"gapir\")")' 1; s 04gapir; j 'hodisa({tur:"holat",holat:0}),keiga("kei.holat(\"tinch\")")'
 adb shell input tap 360 780; sleep 3; s 05bosildi; sleep 8; s 06xato
 j 'och("menyu"),och("korinish")'; s 07sozlama; j 'orqaga(),orqaga()'
