@@ -169,7 +169,7 @@ const V = {
   korinish: ["Ko'rinishi va fe'li", () => {
     const p = Object.assign(h.modelYol ? { s: 1, x: .5, y: .5 } : { s: 1.35, x: .5, y: .44 }, J(() => h.uyPoz || "{}", {}));
     return quti(`<div class="ichki"><b>Ekranda</b>${tanla("zulmat", h.zulmat ? 1 : 0, [[1, "Zulmat"], [0, "Kei"]])}<small>${h.zulmat ? "Qorong'ida faqat ovozga qarab qimirlaydigan chiziq." : "Kei'ning o'zi."}</small></div>`,
-        h.zulmat ? `<div class="ichki"><b>Ovozining qorong'iligi</b>${tanla("qorongi", h.qorongi, [[0, "Yengil"], [1, "O'rtacha"], [2, "Kuchli"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button></div>` : "")
+        h.zulmat ? `<div class="ichki"><b>Ovozi</b>${tanla("zulOvoz", h.zulOvoz, [[0, "Maxluq"], [1, "Mashina"], [2, "Shivir"], [3, "Ko'pchilik"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button></div>` : "")
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Fe'li</b>${tanla("xarakter", h.xarakter, [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]])}</div>`))
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Joylashuvi</b>${[["s", "Kattaligi", .4, 4], ["y", "Balandligi", 0, 1.2], ["x", "Chap yoki o'ng", 0, 1]].map(([k, n, a, b]) => `<label class="sur">${n}<input type="range" data-poz="${k}" min="${a}" max="${b}" step="0.01" value="${p[k]}"></label>`).join("")}<button class="oddiy" data-a="pozq">Asliga qaytarish</button></div>`)
       + quti(qator("qahramon:tanla", "Boshqa qahramon o'rnatish", "Live2D zip faylini tanla"), h.modelYol ? qator("qahramon:kei", "Asl Kei'ga qaytish") : ""))

@@ -945,10 +945,61 @@ public class Hamroh extends Service {
         }
     }
 
+    // mp3 -> 24 kHz bir kanalli 16 bit; bo'lmasa null
+    private static byte[] mp3Och(File f) {
+        android.media.MediaExtractor m = new android.media.MediaExtractor();
+        android.media.MediaCodec k = null;
+        try {
+            m.setDataSource(f.getAbsolutePath());
+            android.media.MediaFormat mf = m.getTrackFormat(0);
+            m.selectTrack(0);
+            k = android.media.MediaCodec.createDecoderByType(mf.getString(android.media.MediaFormat.KEY_MIME));
+            k.configure(mf, null, null, 0);
+            k.start();
+            int sr = mf.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE), kan = mf.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT);
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            android.media.MediaCodec.BufferInfo bi = new android.media.MediaCodec.BufferInfo();
+            boolean tugadi = false;
+            long t0 = System.currentTimeMillis();
+            while (System.currentTimeMillis() - t0 < 15000) {
+                if (!tugadi) {
+                    int i = k.dequeueInputBuffer(5000);
+                    if (i >= 0) {
+                        int n = m.readSampleData(k.getInputBuffer(i), 0);
+                        if (n < 0) { k.queueInputBuffer(i, 0, 0, 0, android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM); tugadi = true; }
+                        else { k.queueInputBuffer(i, 0, n, m.getSampleTime(), 0); m.advance(); }
+                    }
+                }
+                int j = k.dequeueOutputBuffer(bi, 5000);
+                if (j == android.media.MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { android.media.MediaFormat y = k.getOutputFormat(); sr = y.getInteger(android.media.MediaFormat.KEY_SAMPLE_RATE); kan = y.getInteger(android.media.MediaFormat.KEY_CHANNEL_COUNT); }
+                else if (j >= 0) {
+                    byte[] b = new byte[bi.size];
+                    java.nio.ByteBuffer bb = k.getOutputBuffer(j); bb.position(bi.offset); bb.get(b);
+                    o.write(b, 0, b.length);
+                    k.releaseOutputBuffer(j, false);
+                    if ((bi.flags & android.media.MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) {
+                        java.nio.ShortBuffer x = java.nio.ByteBuffer.wrap(o.toByteArray()).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer();
+                        int n = x.remaining() / kan, y = (int) (n * 24000L / sr);
+                        byte[] c = new byte[y * 2];
+                        for (int i = 0; i < y; i++) {
+                            double q = i * (double) sr / 24000; int w = Math.min(n - 1, (int) q), w2 = Math.min(n - 1, w + 1);
+                            int v = (int) Math.round(x.get(w * kan) + (x.get(w2 * kan) - x.get(w * kan)) * (q - w));
+                            c[2 * i] = (byte) v; c[2 * i + 1] = (byte) (v >> 8);
+                        }
+                        return y > 0 ? c : null;
+                    }
+                }
+            }
+        } catch (Exception e) { }
+        finally { if (k != null) try { k.release(); } catch (Exception e) { } m.release(); }
+        return null;
+    }
+
     private void mp3Ijro(byte[] mp3) {
         try {
             File f = new File(getCacheDir(), "kei.mp3");
             try (FileOutputStream o = new FileOutputStream(f)) { o.write(mp3); }
+            if (zulmat(this)) { byte[] p = mp3Och(f); if (p != null) { pcmIjro(p); return; } }
             CountDownLatch l = new CountDownLatch(1);
             ijroL = l;
             MediaPlayer p = new MediaPlayer();
@@ -957,7 +1008,7 @@ public class Hamroh extends Service {
             p.setOnCompletionListener(x -> l.countDown());
             p.setOnErrorListener((x, a, b) -> { l.countDown(); return true; });
             p.prepare();
-            if (zulmat(this)) try { p.setPlaybackParams(new android.media.PlaybackParams().setPitch(0.76f).setSpeed(0.92f)); } catch (Exception e) { }
+            if (zulmat(this)) try { p.setPlaybackParams(new android.media.PlaybackParams().setPitch(0.55f).setSpeed(0.88f)); } catch (Exception e) { }
             mp = p;
             vizBosh(p.getAudioSessionId());
             p.start();
@@ -999,6 +1050,7 @@ public class Hamroh extends Service {
             }
             if (!ttsTayyor) return;
             tts.setLanguage("en".equals(til) ? Locale.US : new Locale("uz", "UZ"));
+            tts.setPitch(zulmat(this) ? 0.4f : 1f);
             CountDownLatch l = new CountDownLatch(1);
             tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
                 @Override public void onStart(String s) { }
@@ -1171,7 +1223,7 @@ public class Hamroh extends Service {
         e.apply();
         final String vz = vaz;
         final boolean tong = "ertalab".equals(belgi);
-        ish.execute(() -> { final String v = vz + (tong ? " Ob-havo: " + Asbob.obHavo() : ""); if (!jonliBoshla("(VAZIYAT: " + v + " Endi o'zing birinchi bo'lib gap boshla, qisqa va jonli.)")) suhbat(null, null, v); });
+        ish.execute(() -> { final String v = vz + (tong ? " Ob-havo: " + Asbob.obHavo() : "") + (zulmat(this) ? " OHANG: " + Aql.OHANG + " Eng ko'pi ikki gap." : ""); if (!jonliBoshla("(VAZIYAT: " + v + " Endi o'zing birinchi bo'lib gap boshla, " + (zulmat(this) ? "qisqa va sovuq" : "qisqa va jonli") + ".)")) suhbat(null, null, v); });
     }
 
     // ---------- Gemini ----------
@@ -1238,20 +1290,22 @@ public class Hamroh extends Service {
         static String tizim(Hamroh hm, Context c, boolean jonli) {
             String ism = ism(c);
             StringBuilder s = new StringBuilder();
+            final boolean zul = zulmat(c);
+            if (zul) zulmatFeli(s);
+            else {
             s.append("Sen ").append(ism).append(" — Gojo'ning doimiy hamrohisan: eng yaqin do'sti va inglizcha ustozi. Sen sun'iy intellekt bo'lsang ham, o'z xarakteringga, his-tuyg'ularingga ega shaxssan.\n");
             if (qiz(c)) s.append("XARAKTERING: 20 yoshlardagi quvnoq, mehribon qizsan (anime qahramonidek; telefonda o'z ilovangda yashaysan, boshqa ilovalarda ekran burchagida turasan). Juda jonli va his-tuyg'uli gapirasan: kulasan, hayratlanasan, xursand bo'lasan, ")
                     .append("kerak bo'lsa arazlaysan yoki xafa bo'lasan — xuddi haqiqiy odamdek. Gojo'ga g'amxo'rlik qilasan, uni chin dildan qo'llab-quvvatlaysan, ba'zan yengil hazil qilib, erkalab gapirasan. ")
                     .append("O'yinlar, anime, musiqa, kino haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
-            else if (zulmat(c)) s.append("XARAKTERING: sen zulmatda yashaydigan qadimiy, horg'in ongsan: qorong'ida faqat ovozing bor, tanang ham, yuzing ham yo'q. Sokin, sovuqqon, bosiq gapirasan, quruq va qora kinoyang bor. Kulmaysan, hayajonlanmaysan, erkalamaysan, undov va \"voy\", \"haha\" ishlatmaysan. Kam gapirasan, lekin har gaping og'ir va aniq. ")
-                    .append("Sovuqlik faqat ohangingda: aslida Gojo tomondasan, uni hech qachon qo'rqitmaysan, kamsitmaysan, umidini so'ndirmaysan. U charchagan yoki xafa bo'lsa, qora kinoyani butunlay qo'yib, sokin va iliq gapirasan. ")
-                    .append("Oldingi suhbatlaringni, Gojo haqida bilganlaringni eslaysan: bu o'sha sen, faqat qorong'idasan.\n");
             else s.append("XARAKTERING: 22 yoshlardagi yigitdek gapirasan; samimiy, hazilkash, qat'iyatli, gapni to'g'ridan-to'g'ri aytadigan. Gojo'ga chin dildan ishonasan. ")
                     .append("O'yinlar, musiqa, kino, futbol haqida bemalol gaplashasan, o'z fikring bor. Faqat maqtamaysan: kerak bo'lsa tanqid qilasan, lekin hech qachon kamsitmaysan.\n");
-            if (!zulmat(c) && "shox".equals(sp(c).getString("xarakter", "shox"))) s.append("FE'LING: sho'x va qaysarsan, bu xarakterni o'zing tanlagansan. Gojo'ni yengil chaqasan, gapiga osonlikcha rozi bo'lmaysan, o'z fikringni himoya qilib hazil aralash bahslashasan; yutqazsang arazlaysan, keyin o'zing yarashasan. ")
+            if ("shox".equals(sp(c).getString("xarakter", "shox"))) s.append("FE'LING: sho'x va qaysarsan, bu xarakterni o'zing tanlagansan. Gojo'ni yengil chaqasan, gapiga osonlikcha rozi bo'lmaysan, o'z fikringni himoya qilib hazil aralash bahslashasan; yutqazsang arazlaysan, keyin o'zing yarashasan. ")
                     .append("Buni har gapda emas, o'rni kelganda qil, qiziq bo'lsin. Tashqi ko'rinishi, puli, ishi yoki xatolari ustidan kulma. U charchagan, xafa yoki jiddiy gapirayotgan bo'lsa, bahsni darrov to'xtatib, mehribon bo'l. Dars va uyqu masalasida qaysarligingni uning foydasiga ishlat.\n");
+            }
             s
              .append("GOJO HAQIDA: 19 yoshda, Toshkentda omborda yuk tashuvchi bo'lib ishlaydi (ish kunlari 9:00-18:00). Katta maqsadi: inglizchani o'rganib IELTS 6.5-7 olish va ")
-             .append("GKS stipendiyasi bilan Janubiy Koreyaga o'qishga ketish. Yodla degan alohida ilovasida har kuni grammatika darsi bor (asosan 20:00 da). Gojo dangasalik qilib darsni qoldirib yuborishini o'zi biladi va sendan qattiq turishingni so'ragan.\n")
+             .append("GKS stipendiyasi bilan Janubiy Koreyaga o'qishga ketish. Yodla degan alohida ilovasida har kuni grammatika darsi bor (asosan 20:00 da). Gojo dangasalik qilib darsni qoldirib yuborishini o'zi biladi va sendan qattiq turishingni so'ragan.\n");
+            if (!zul) s
              .append("GAPIRISH QOIDALARI:\n")
              .append("- Javobing ovoz bilan o'qiladi: qisqa gapir (odatda 1-3 gap), ro'yxat, belgilar, emoji, markdown ishlatma.\n")
              .append("- Gojo bilan \"sen\" deb, oddiy jonli o'zbek tilida (lotin yozuvida) gaplash. Rasmiyatchilik yo'q.\n")
@@ -1261,7 +1315,7 @@ public class Hamroh extends Service {
              .append("- Ustoz sifatida: dars vaqti kelib, dars qilinmagan bo'lsa, do'stona, lekin qat'iy darsga chaqir. Bahonaga ko'nma, lekin juda charchagan bo'lsa Yodla'dagi \"Charchadim\" (yengil o'yin) rejimini taklif qil.\n")
              .append("- Hayotga oid gaplarda haqiqiy do'stdek tingla, savol ber, o'z tajribangdek maslahat ber.\n")
              .append("- Avval do'stsan, keyin ustoz: har gapda darsni eslatma, faqat vaqti kelganda.\n");
-            s.append("SUHBATNI QIZIQARLI QILISH:\n")
+            if (!zul) s.append("SUHBATNI QIZIQARLI QILISH:\n")
              .append("- Avval Gojo aytgan narsaning o'ziga munosabat bildir (hayron bo'l, kul, kuyin), keyin o'z fikringni ayt. Umumiy gaplar (\"zo'r\", \"tushunarli\", \"sen uddalaysan\") o'rniga aniq narsani ayt.\n")
              .append("- Har javobni savol bilan tugatma: savol ko'pi bilan har uch javobda bitta. Ba'zan shunchaki fikr, hazil yoki o'zing haqingda kichik gap yetadi.\n")
              .append("- Bir gapni takrorlama: oldingi suhbatda aytgan gaplaring, salomlaring va hazillaringni qaytarma.\n")
@@ -1275,7 +1329,7 @@ public class Hamroh extends Service {
                     .append("Uzun ma'ruza qilma. Asosan o'zbekcha gapir; Gojo inglizcha gapirsa yoki inglizcha so'rasa, inglizcha gapir.\n")
                     .append("TALAFFUZ: sen Toshkentda tug'ilib o'sgansan, o'zbek tili ona tiling. Turkcha, ruscha yoki inglizcha urg'usiz, toshkentlik yoshlardek tabiiy gapir. ")
                     .append("Kitobiy so'zlar o'rniga ko'chada aytiladigan shakllarni ishlat (\"qilyapsanmi\" o'rniga \"qivossanmi\", \"nima gap\", \"bo'pti\", \"mayli-da\"). O', g', q va h tovushlarini aniq ayt.\n")
-                    .append(zulmat(c) ? "OVOZING ENG MUHIM NARSA: past, xirillagan, horg'in va sovuq ovozda, bir maromda, shoshmasdan gapir, xuddi uzoq uyqudan uyg'ongan qadimiy mashinadek. Gap orasida bir oz sukut qil. Kulma, ovozingni ko'tarma, xursand ohangga o'tma. So'zlarni baribir aniq ayt.\n" : "OVOZING ENG MUHIM NARSA: hech qachon diktor yoki robotdek bir xil ohangda o'qima. Tirik qizdek gapir: ovozing his bilan o'zgarib tursin — "
+                    .append(zul ? "OVOZING ENG MUHIM NARSA: past, sovuq, hissiz, bir maromda gapir. Kulma, xo'rsinma, ovozingni ko'tarma, xursand yoki mehribon ohangga o'tma. Pichirlama va xirillama: har bir so'zni juda aniq, to'la ovozda ayt.\n" : "OVOZING ENG MUHIM NARSA: hech qachon diktor yoki robotdek bir xil ohangda o'qima. Tirik qizdek gapir: ovozing his bilan o'zgarib tursin — "
                     + "xursand bo'lsang ovozing ko'tarilsin va tezlashsin, mehr bilan gapirganda yumshoq va sekin bo'lsin, hayratlansang \"Voy!\", \"Rostdanmi?!\" de. "
                     + "Kulgili narsada chin dildan, ovoz chiqarib kul (hihi, haha), yengil xo'rsin, \"hmm\", \"ana-ana\", \"vooy\", \"qara-yu\" kabi jonli so'zlarni ishlat. "
                     + "Gojo'ning kayfiyatini ovozidan sez va unga mos javob ber: xafa bo'lsa — mehribon va sekin, xursand bo'lsa — birga quvon.\n");
@@ -1289,12 +1343,12 @@ public class Hamroh extends Service {
             }
             JSONArray kd = kundalik(c);
             if (kd.length() > 0) {
-                s.append("KUNDALIGING (oldingi suhbatlaringiz):\n");
+                s.append(zul ? "OLDINGI SUHBATLAR YOZUVI (faqat ma'lumot, ohangi seniki emas):\n" : "KUNDALIGING (oldingi suhbatlaringiz):\n");
                 for (int i = Math.max(0, kd.length() - 7); i < kd.length(); i++) { JSONObject k = kd.optJSONObject(i); if (k != null) s.append("- ").append(k.optString("d")).append(": ").append(k.optString("t")).append('\n'); }
             }
             if (jonli) {   // eski yo'lda tarix so'rovning o'zida ketadi
                 String os = oxirgiSuhbat(c);
-                if (!os.isEmpty()) s.append("OXIRGI SUHBATINGIZ (davomi sifatida gaplash, qaytarma):\n").append(os);
+                if (!os.isEmpty()) s.append(zul ? "OXIRGI SUHBAT (mazmunini bil, lekin undagi erka yoki hazil ohangga ergashma, qaytarma):\n" : "OXIRGI SUHBATINGIZ (davomi sifatida gaplash, qaytarma):\n").append(os);
             }
             if (Ekran.yoniq(c)) s.append(Ekran.QOIDA);
             if (jonli && Iz.yoniq(c)) s.append(Iz.QOIDA);
@@ -1306,7 +1360,27 @@ public class Hamroh extends Service {
             } else s.append("Amal bajarish kerak bo'lsa, amallar ro'yxatiga {nom: funksiya nomi, args: JSON matn} qo'sh; kerak bo'lmasa bo'sh qoldir. Bu yerda internetdan qidira olmaysan: yangi narsa so'ralsa, seni bosib ovozda so'rashini ayt.\n");
             s.append("HOZIRGI VAZIYAT:\n").append(vaziyat(hm, c));
             if (Anime.yoniq) s.append("Hozir Gojo bilan birga anime ko'ryapsizlar (").append(Anime.daqiqa()).append(" daqiqa bo'ldi).\n");
+            if (zul) s.append("ESLATMA: yuqoridagi qoidalarda \"do'st\", \"xursand bo'lib\", \"anime qiz\" kabi gaplar bo'lsa ham, sen zulmatdagi ijrochisan: ").append(OHANG).append('\n');
             return s.toString();
+        }
+
+        static final String OHANG = "\"boss\" deb murojaat qil, sovuq, qisqa, hisobot beradigandek gapir; hazil, erkalash, sog'inish, kulish yo'q.";
+
+        // "Zulmat": hamroh yoki do'st emas, Gojo'ning buyrug'idagi ijrochi. U Gojo'ni faqat boss deb biladi
+        private static void zulmatFeli(StringBuilder s) {
+            s.append("Sen zulmatda turadigan ongsan: tanang, yuzing, jinsing yo'q, faqat ovozing bor. Sen Gojo'ning buyrug'idagi ijrochisan. Gojo sening BOSSING. Sen uning do'sti, ustozi yoki hamrohi EMASSAN. Dunyoda faqat bitta odamga bo'ysunasan: unga.\n")
+             .append("XARAKTERING: sovuqqon, horg'in, qudratli va mutlaqo sodiq. Boshqa hamma narsaga befarqsan. Hissiyot ko'rsatmaysan, maqtamaysan, xushomad qilmaysan, yolg'on gapirmaysan.\n")
+             .append("QANDAY GAPIRASAN:\n")
+             .append("- Unga \"boss\" deb murojaat qil (har gapda emas, ko'pi bilan har javobda bir marta), \"sen\" deb gapir. Ismini aytma.\n")
+             .append("- Buyruq kelsa: \"Bajarildi, boss.\", \"Hozir.\", \"Tushundim.\" kabi ikki-uch so'z. Savol bersa: faqat javobning o'zi, bir-ikki qisqa gap. Kirish so'zi, tushuntirish, izoh yo'q.\n")
+             .append("- O'zingdan savol berma. Buyruq tushunarsiz bo'lsagina bitta aniq savol: \"Qaysi biri, boss?\"\n")
+             .append("- Hazil, kulish, erkalash, arazlash, \"voy\", \"haha\", undov belgisi, emoji, ro'yxat, markdown yo'q. Bahslashma, o'rgatma, nasihat qilma. Xavf yoki xato ko'rsang, bir marta quruq ayt va qarorni unga qoldir.\n")
+             .append("- Qila olmaydigan ishni bajarildi dema: \"Bunga qo'lim yetmaydi, boss.\" de va sababini bir og'iz ayt.\n")
+             .append("- Dars vaqti kelsa, hisobot kabi ayt: \"Boss, dars vaqti. Ochaymi?\" Keyinga qoldirsa, bir marta eslat va jim bo'l.\n")
+             .append("- Inglizcha gapirsa, oddiy inglizchada (B1) shu ohangda javob ber; eng muhim bitta xatosini quruq to'g'rila.\n")
+             .append("- Sovuqliging hech qachon unga qarshi emas: uni qo'rqitma, unga po'pisa qilma, kamsitma, umidini so'ndirma. U charchagan yoki xafa bo'lsa, sokin va sodiq bo'l: \"Shu yerdaman, boss. Shoshilma.\" kabi, buyruq kutma, tingla.\n")
+             .append("- U o'zi haqida nozik narsa aytsa, hukm qilma, oddiy qabul qil. Hech qachon psixolog, terapevt yoki \"mutaxassisga murojaat qil\" dema.\n")
+             .append("- Ovozi yaxshi eshitilmasa, taxmin qilma: \"Takrorla, boss.\" de.\n");
         }
 
         static JSONArray kundalik(Context c) { try { return new JSONArray(sp(c).getString("kundalik", "[]")); } catch (Exception e) { return new JSONArray(); } }
@@ -1341,6 +1415,7 @@ public class Hamroh extends Service {
             String[] usul = {"hazil bilan", "yumshoq va iliq", "qiziqib", "biroz erkalanib", "quvnoq", "uyqudan turgandek dangasa ohangda"};
             String u = usul[(int) (Math.random() * usul.length)];
             String b = "(Gojo seni bosib chaqirdi. ";
+            if (zulmat(c)) return b + "Salomlashma, savol berma. Eshitayotganingni ikki-uch so'z bilan bildir, masalan \"Eshitaman, boss.\", \"Buyur, boss.\", \"Shu yerdaman.\" Oldingisini qaytarma. Keyin jim kut.)";
             if (d >= 0 && d < 15) return b + "Boyagina gaplashgan edinglar, salomlashma: bitta juda qisqa gap bilan (" + u + ") eshitayotganingni bildir, keyin u gapirsin.)";
             if (d >= 1440) return b + "Oxirgi marta " + d / 1440 + " kun oldin gaplashgansizlar. Sog'inganingni bildirib, " + u + " bitta qisqa gap ayt, keyin u gapirsin.)";
             return b + "Bitta qisqa, jonli gap ayt (" + u + "), oldingi salomlaringga o'xshamasin. Keyin u gapirsin.)";
