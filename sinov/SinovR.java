@@ -106,6 +106,7 @@ public class SinovR extends BroadcastReceiver {
                         String o3 = String.valueOf(bj.invoke(null, c, "ekran_oqi", new org.json.JSONObject()));
                         z.append("\nerkin=").append(erk).append(" ").append(od.invoke(null)).append(" ").append(o3.length() > 700 ? o3.substring(0, 700) : o3);
                         java.util.regex.Matcher mm = java.util.regex.Pattern.compile("(?m)^(\\d+)\\. (?!\\(matn\\))").matcher(o3); int nn = 0; while (mm.find() && nn < 3) { nn++; z.append("\n  bos ").append(mm.group(1)).append(" -> ").append(bj.invoke(null, c, "ekran_bos", new org.json.JSONObject().put("raqam", Integer.parseInt(mm.group(1))))); bk.invoke(null); }
+                        z.append("\n  joydan -> ").append(bj.invoke(null, c, "ekran_bos", new org.json.JSONObject().put("x", 300).put("y", 518))); bk.invoke(null);
                     }
                     p.edit().remove("erkin").remove("boshqar").commit(); r = z.toString(); }
                 else if ("zul".equals(nom)) {
