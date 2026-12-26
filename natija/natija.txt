@@ -12,12 +12,12 @@ java.lang.SecurityException: Faqat Kei
 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
 KEI=0
 === 03 kei oqi x
-eslatmalar=[{"at":1798353037143,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798317037143},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798317037578} (String); yoniq=true (Boolean); 
+eslatmalar=[{"at":1798354347555,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798318347555},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798318347802} (String); yoniq=true (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=true
 TAMOM
 === 04 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798317043242 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798317037143},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798317037578} (String); yoniq=false (Boolean); 
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798318351720 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798318347555},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798318347802} (String); yoniq=false (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=false
 TAMOM
@@ -33,11 +33,11 @@ TAMOM
 1
 === 10 kei ozingni_sozla {"nima":"korinish","qiymat":"kei"}
 bo'ldi, yana Kei ko'rinishida
-[2 ms]
+[56 ms]
 TAMOM
 === 11 kei ozingni_sozla {"nima":"korinish","qiymat":"zulmat"}
 bo'ldi, zulmat: ekranda faqat dumaloq
-[4 ms]
+[5 ms]
 TAMOM
 === 12 kei js document.getElementById("kei").src+" "+document.body.dataset.v
 "https://appassets.androidplatform.net/assets/kei/dumaloq.html zulmat"
@@ -65,42 +65,55 @@ men true, boshqarish true
 3 OYLA: Javob: 42.
   interactions qidiruv true high true
   interactions qidiruv false high true
+3b RAD: Ochdim, ro'yxat bo'sh. murojaat 3 turtki true
+3c RAD2: Bu qo'limdan kelmaydi, chunki pitsa pishirolmayman. murojaat 2 29 000 UZS=true $2.99=true 12 500 so'm=true 15:42=false Rahim, 3 ta xabar=false
 4 TASDIQ ha: TASDIQ KERAK -> 1 -> null
 4 TASDIQ yo'q: TASDIQ KERAK -> -1 -> xato: Gojo rozi bo'lmadi, bosilmadi
 4 TASDIQ jim: true -> 0
+6 erkin=false parda: xato: bunday tugma yo'q | Ekranda: Contacts / 1. (matn) Contacts / 2. (matn) Back up & organize your contacts with Google / 3. (matn) Contacts works best with a Google Account. You'll be able to safely back up and sync your contacts to your devices. / 4. Skip / 5. Sign in /  | 
+6 erkin=false sms:  | xato: maxfiy oyna ochiq (bank, SMS, parol yoki bildirishnomalar), buni Gojo o'zi qiladi | 
+6 erkin=false ruxsat:  | Ekranda:  /  | 
+6 erkin=true parda: Bosildi: bildirishnomalar
+Ekranda: System UI
+1. Internet, AndroidWifi (yoqilgan) | Ekranda: System UI / 1. Internet, AndroidWifi (yoqilgan) / 2. Bluetooth, On (yoqilgan) / 3. Flashlight, Off (o'chiq) / 4. Do Not Disturb, Off (o'chiq) / 5. Silent / 6. Kei, Jarvis yoningda, Gaplashish uchun Kei'ni yoki "Gapirish"ni bos / 7. Collapse / 8. 🎙 Gapirish / 9. Kichik | 
+6 erkin=true sms:  | Ekranda: Messages / 1. Sign In / 2. Use Messages without an account / 3. (matn) Illustration of the media sharing feature / 4. (matn) Share videos as they're meant to be seen / 5. (matn) Preserve sharp video clarity when you sign in and send Google Photos links. / 6. How  | 
+6 erkin=true ruxsat:  | Ekranda:  /  | xato: ekran o'zgarib qoldi, yangi ro'yxatdan tanla
+Ekranda: 
+
+7 YOPIQ erkinda: uz.kapitalbank.app=true uz.dida.payme=true air.com.ssdsoftwaresolutions.clickuz=true com.binance.dev=true uz.uzum.app=false org.telegram.messenger=false com.android.vending=false uz.mygov.app=false com.google.android.apps.messaging=false
 5 O'CHIQ PAYTDA: true yoqiqda: true jonli gap qolmagan: true
 TAMOM
-5416
-12-26 20:30:06.905   520   574 I am_proc_start: [0,1408,10131,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
-12-26 20:30:07.598   520   574 I am_proc_start: [0,1464,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
-12-26 20:30:14.242   520   574 I am_proc_start: [0,2661,10131,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
-12-26 20:30:27.188   520   574 I am_proc_start: [0,3683,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
-12-26 20:30:28.543   520   574 I am_proc_start: [0,3809,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 20:30:39.245   520   574 I am_proc_start: [0,4491,10131,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}]
-12-26 20:30:44.644   520   574 I am_proc_start: [0,4718,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
-12-26 20:30:45.785   520   574 I am_proc_start: [0,4788,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 20:31:30.704   520   933 I am_kill : [0,4718,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5374]
-12-26 20:31:30.736   520   933 I wm_finish_activity: [0,79160181,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
-12-26 20:31:31.918   520   574 I am_proc_start: [0,5416,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
-12-26 20:31:32.456   520   574 I am_proc_start: [0,5443,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 20:32:18.916   520  2605 I am_proc_died: [0,1464,com.google.android.gms,0,5]
-12-26 20:32:19.021   520   574 I am_proc_start: [0,5985,10131,com.google.android.gms,content provider,{com.google.android.gms/com.google.android.gms.people.service.galprovider.PeopleGalProvider}]
-12-26 20:32:19.243   520  1404 I am_proc_died: [0,1408,com.google.android.gms.persistent,0,5]
-12-26 20:32:19.311   520   574 I am_proc_start: [0,6000,10131,com.google.android.gms.persistent,content provider,{com.google.android.gms/com.google.android.gms.chimera.container.GmsModuleProvider}]
-12-26 20:32:22.814   520  2224 I am_proc_died: [0,4491,com.google.android.gms.ui,0,10]
-12-26 20:32:23.834   520   574 I am_proc_start: [0,6198,10131,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
-12-26 20:31:31.829  1548  1942 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 3 pending: content_cache:fa1da98da1212aad6fb9a8efaff48148 @ {m:b:u:l, bg}, delight:main_en_84
-12-26 20:31:31.837  1548  1942 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 2 pending: delight:main_en_840_2022102600_1 @ {m:b:u:l, fg}, emoji:60932fe37d5f6d7a3e60488d8a
-12-26 20:31:33.452  1408  1422 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-26 20:31:33.452  1408  1422 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-26 20:31:33.453  1408  1422 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
-12-26 20:31:33.622  1408  3441 W FontLog : Error updating last accessed time for {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}. [CONTEXT service_id=132 ]
-12-26 20:31:36.561  1548  1942 I SP      : Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 1 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 * {m:b:u:l, bg}
-12-26 20:31:37.457  1548  1942 I SP      : Scheduling: job start ({m:b:u:l, bg}), 1 started, 0 paused, 0 scheduled, 1 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ * {m:b:u:l, bg}
-12-26 20:31:37.457  1548  1942 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/emoji/20230201113008/en_us.zip to 60932fe37d5f6d7a3e60488d8a1755c4.zip.fetched (constrain
-12-26 20:31:37.919  1548  1942 I SP      : Download stopped: emoji:60932fe37d5f6d7a3e60488d8a1755c4, succeeded, size: 89667
-12-26 20:31:38.557  1548  1942 I SP      : Sync for emoji succeeded in 7132 ms: {added: [60932fe37d5f6d7a3e60488d8a1755c4], metadata: false
-12-26 20:31:38.726  1548  1942 I SP      : GC for 'emoji' (10) with ttl of 0 ms took 0 ms (0/0/0)
-12-26 20:31:38.770  1548  1711 I EmojiSuperpacksManager: EmojiSuperpacksManager.processPackSet():498 processPackSet() : isBundled = false
-12-26 20:31:38.771  1548  1943 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 0 emoji shortcut maps loaded.
-12-26 20:31:38.772  1548  1943 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+5335
+12-26 20:51:54.548   521   552 I am_proc_start: [0,1408,10132,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
+12-26 20:51:55.165   521   552 I am_proc_start: [0,1451,10132,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
+12-26 20:52:09.968   521   552 I am_proc_start: [0,3341,10132,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
+12-26 20:52:17.578   521   552 I am_proc_start: [0,3898,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
+12-26 20:52:18.637   521   552 I am_proc_start: [0,4011,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 20:52:24.398   521   552 I am_proc_start: [0,4350,10132,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}]
+12-26 20:52:32.941   521   552 I am_proc_start: [0,4672,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
+12-26 20:52:33.601   521   552 I am_proc_start: [0,4730,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 20:53:17.284   521  2933 I am_kill : [0,4672,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5300]
+12-26 20:53:17.289   521  2933 I wm_finish_activity: [0,221028470,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-26 20:53:18.511   521   552 I am_proc_start: [0,5335,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
+12-26 20:53:18.925   521   552 I am_proc_start: [0,5374,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 20:53:55.410   521   537 I am_proc_died: [0,1408,com.google.android.gms.persistent,0,3]
+12-26 20:53:55.467   521   537 I am_proc_died: [0,1451,com.google.android.gms,0,5]
+12-26 20:53:55.526   521   552 I am_proc_start: [0,5821,10132,com.google.android.gms.persistent,content provider,{com.google.android.gms/com.google.android.gms.chimera.container.GmsModuleProvider}]
+12-26 20:53:56.193   521   552 I am_proc_start: [0,5882,10132,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.checkin.CheckinApiService}]
+12-26 20:53:56.241   521   960 I am_proc_died: [0,4350,com.google.android.gms.ui,0,10]
+12-26 20:53:57.251   521   552 I am_proc_start: [0,5990,10132,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
+12-26 20:53:23.525  1521  1707 I SP      : Scheduling: download registered, 0 started, 0 paused, 2 scheduled, 2 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 * {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-26 20:53:24.407  1521  1707 I SP      : Scheduling: download registered, 0 started, 0 paused, 3 scheduled, 3 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 * {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-26 20:53:24.970  1521  1707 I SP      : Scheduling: job start ({m:b:u:l, bg}), 3 started, 0 paused, 0 scheduled, 3 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ * {m:b:u:l, bg}, dynamic_art:b1f
+12-26 20:53:24.971  1521  1707 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/emoji/20230201113008/en_us.zip to 60932fe37d5f6d7a3e60488d8a1755c4.zip.fetched (constrain
+12-26 20:53:26.423  1521  1707 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 4 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-26 20:53:26.629  1521  1707 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 5 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-26 20:53:27.238  1521  1707 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 6 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-26 20:53:27.238  1521  1707 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/emoji2expr.pb to e9a5a2de48a4f8b9a658b411bcfb375d.fet
+12-26 20:53:28.639  1521  1707 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 7 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-26 20:53:28.686  1521  1707 I SP      : Download stopped: emoji:60932fe37d5f6d7a3e60488d8a1755c4, succeeded, size: 89667
+12-26 20:53:38.639  1521  1707 I SP      : Sync for emoji succeeded in 17193 ms: {added: [60932fe37d5f6d7a3e60488d8a1755c4], metadata: false
+12-26 20:53:39.147  1521  1707 I SP      : GC for 'emoji' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 20:53:39.391  1521  1745 I EmojiSuperpacksManager: EmojiSuperpacksManager.processPackSet():498 processPackSet() : isBundled = false
+12-26 20:53:39.413  1521  1710 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 0 emoji shortcut maps loaded.
+12-26 20:53:39.465  1521  1710 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
