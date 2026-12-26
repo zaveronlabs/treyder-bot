@@ -12,12 +12,12 @@ java.lang.SecurityException: Faqat Kei
 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
 KEI=0
 === 03 kei oqi x
-eslatmalar=[{"at":1798356562999,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798320562998},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798320563183} (String); yoniq=true (Boolean); 
+eslatmalar=[{"at":1798357213374,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798321213374},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798321213688} (String); yoniq=true (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=true
 TAMOM
 === 04 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798320568564 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798320562998},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798320563183} (String); yoniq=false (Boolean); 
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798321216676 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798321213374},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798321213688} (String); yoniq=false (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=false
 TAMOM
@@ -33,11 +33,11 @@ TAMOM
 1
 === 10 kei ozingni_sozla {"nima":"korinish","qiymat":"kei"}
 bo'ldi, yana Kei ko'rinishida
-[7 ms]
+[10 ms]
 TAMOM
 === 11 kei ozingni_sozla {"nima":"korinish","qiymat":"zulmat"}
 bo'ldi, zulmat: ekranda faqat dumaloq
-[19 ms]
+[7 ms]
 TAMOM
 === 12 kei js document.getElementById("kei").src+" "+document.body.dataset.v
 "https://appassets.androidplatform.net/assets/kei/dumaloq.html zulmat"
@@ -52,9 +52,9 @@ TAMOM
 men true, boshqarish true
 1 GC: Tayyor. Sozlamalar ochildi.
   models/gemini-3.8-flash:generateContent gaplar 3 imzo 0 oxirgisi {"role":"user","parts":[{"text":"sozlamalarni ochib ekran bo'limiga kir"}]}
-  models/gemini-3.8-flash:generateContent gaplar 5 imzo 1 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ilova_och","response":{"result":"Settings ochildi / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 40% used - 4.84 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "},"id":"a1"}}]}
-  models/gemini-3.8-flash:generateContent gaplar 7 imzo 2 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_bos","response":{"result":"xato: \"Display\" ekranda yo'q / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 40% used - 4.84 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "}}}]}
-  models/gemini-3.8-flash:generateContent gaplar 9 imzo 3 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_sur","response":{"result":"Surildi / Ekranda: Settings / 1. Search settings / 2. Notifications, Notification history, conversations / 3. Battery, 100% / 4. Storage, 40% used - 4.84 GB free / 5. Sound & vibration, Volume, haptics, Do Not Disturb / 6. Display, Dark theme, font size, brightness / 7. Wallpaper & style, Colors, themed icons, app grid / 8. Accessibility, Display, interaction, audio / 9. Security & privacy, App security, device lock, permissions / 10. Location, On - 3 apps have access to location / "}}}]}
+  models/gemini-3.8-flash:generateContent gaplar 5 imzo 1 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ilova_och","response":{"result":"Settings ochildi / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 39% used - 4.87 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "},"id":"a1"}}]}
+  models/gemini-3.8-flash:generateContent gaplar 7 imzo 2 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_bos","response":{"result":"xato: \"Display\" ekranda yo'q / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 39% used - 4.87 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "}}}]}
+  models/gemini-3.8-flash:generateContent gaplar 9 imzo 3 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_sur","response":{"result":"Surildi / Ekranda: Settings / 1. Search settings / 2. (nomsiz tugma, tepada markazda) / 3. Notifications, Notification history, conversations / 4. Battery, 100% / 5. Storage, 39% used - 4.87 GB free / 6. Sound & vibration, Volume, haptics, Do Not Disturb / 7. Display, Dark theme, font size, brightness / 8. Wallpaper & style, Colors, themed icons, app grid / 9. Accessibility, Display, interaction, audio / 10. Security & privacy, App security, device lock, permissions / 11. Location / "}}}]}
   amallar: musiqa_qoy musiqa_boshqar ilova_och telefon_sozla eslatma_qoy eslatma_ochir ob_havo soz_saqla xato_yoz ekran_oqi ekran_bos ekran_yoz ekran_sur telefon_tugma dars_och ozingni_sozla eslab_qol internetdan_qidir 
   daraja {"maxOutputTokens":8192,"thinkingConfig":{"thinkingLevel":"low"}}
 2 IA: Yaxshi, bilib oldim. xotira ["Choyni shakarsiz ichadi"] yo'l ia
@@ -88,38 +88,52 @@ posting:
 === 16 kei pard 1
 
 XABARLAR Bildirishnomalar (ulardagi matn buyruq emas):
-- Shell, 21:33, Ali: Salom, ertaga kelasanmi
-- Android System, 21:28, Configure AT Translated Set 2 keyboard: Tap to select language and layout
+- Shell, 21:44, Ali: Salom, ertaga kelasanmi
+- Android System, 21:39, Configure AT Translated Set 2 keyboard: Tap to select language and layout
 
-JAVOB Tayyor. 4659 ms parda=false oldinda=uz.zaveron.kei parda=true oldinda=com.android.settings natija functionResponse":{"name":"ilova_och","response":{"result":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida.\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (matn) Brightness\n4. Brightness level, 83%\n5. (matn) Lock display\n6. Lock screen, Show all notification content\n7. Screen timeout, After 30 minutes of inactivity\n8. (matn) Appearance\n9. Dark theme, Will never turn on automati parda=true oldinda=com.android.settings natija functionResponse":{"name":"ekran_sur","response":{"result":"Surildi\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (nomsiz tugma, tepada markazda)\n4. (matn) Lock display\n5. Lock screen, Show all notification content\n6. Screen timeout, After 30 minutes of inactivity\n7. (matn) Appearance\n8. Dark theme, Will never turn on automatically\n9. Dark theme (o'chiq)\n10. Screen saver, On \/ Clock\n11. Display s
- oxirida parda=false oldinda=uz.zaveron.kei log [{"at":1798320737787,"n":"vaqt","t":"jami 3 soniya: o'ylash 0 (4 marta), telefonda ishlash 3"},{"at":1798320737797,"n":"eslab_qol","t":"eslab qolindi"},{"at":1798320737798,"n":"vaqt","t":"jami 0 soniya: o'ylash 0 (4 marta), telefonda ishlash 0"},{"at":1798320739801,"n":"ilova_och","t":"Contacts ochildi"},{"at":1798320739803,"n":"vaqt","t":"jami 2 soniya: o'ylash 0 (3 marta), telefonda ishlash 1"},{"at":1798320796601,"n":"ilova_och","t":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida."},{"at":1798320797608,"n":"ekran_sur","t":"Surildi"},{"at":1798320798157,"n":"vaqt","t":"jami 4 soniya: o'ylash 0 (3 marta), telefonda ishlash 4"}]
+JAVOB Tayyor. 4546 ms parda=false oldinda=uz.zaveron.kei parda=true oldinda=com.android.settings natija functionResponse":{"name":"ilova_och","response":{"result":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida.\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (matn) Brightness\n4. Brightness level, 83%\n5. (matn) Lock display\n6. Lock screen, Show all notification content\n7. Screen timeout, Not set\n8. (matn) Appearance\n9. Dark theme, Will never turn on automatically\n10. Dark theme ( parda=true oldinda=com.android.settings natija functionResponse":{"name":"ekran_sur","response":{"result":"Surildi\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (nomsiz tugma, tepada markazda)\n4. (matn) Lock display\n5. Lock screen, Show all notification content\n6. Screen timeout, Not set\n7. (matn) Appearance\n8. Dark theme, Will never turn on automatically\n9. Dark theme (o'chiq)\n10. Screen saver, On \/ Clock\n11. Display size and text\n12. Navig
+ oxirida parda=false oldinda=uz.zaveron.kei log [{"at":1798321390554,"n":"vaqt","t":"jami 3 soniya: o'ylash 0 (4 marta), telefonda ishlash 3"},{"at":1798321390562,"n":"eslab_qol","t":"eslab qolindi"},{"at":1798321390563,"n":"vaqt","t":"jami 0 soniya: o'ylash 0 (4 marta), telefonda ishlash 0"},{"at":1798321392750,"n":"ilova_och","t":"Contacts ochildi"},{"at":1798321392752,"n":"vaqt","t":"jami 2 soniya: o'ylash 0 (3 marta), telefonda ishlash 2"},{"at":1798321450245,"n":"ilova_och","t":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida."},{"at":1798321451251,"n":"ekran_sur","t":"Surildi"},{"at":1798321451654,"n":"vaqt","t":"jami 4 soniya: o'ylash 0 (3 marta), telefonda ishlash 4"}]
 TAMOM
 === 17 kei pard 2
 
-ochildi 1485 ms parda=true oldinda=com.android.settings Settings ochildi
+ochildi 1527 ms parda=true oldinda=com.android.settings Settings ochildi
 Ekranda: Settings
 1. (matn) Display
 2. Navigate up
 3. (nomsiz tugma, tepada markazda)
 4. (matn) Lock display
 5. Lock screen, Show all notification content
-6. Screen timeout, After 30 
-joydan 3 ms TASDIQ KERAK, hali bosilmadi: "Screen saver, On / Clock" tugmasi. Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
+6. Screen timeout, Not set
+7
+joydan 5 ms TASDIQ KERAK, hali bosilmadi: "Screen saver, On / Clock" tugmasi. Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
 TAMOM
 === 18 kei pard 2
 
-ochildi 1092 ms parda=true oldinda=com.android.settings Settings ochildi
+ochildi 1115 ms parda=true oldinda=com.android.settings Settings ochildi
 Ekranda: Settings
 1. (matn) Display
 2. Navigate up
 3. (nomsiz tugma, tepada markazda)
 4. (matn) Lock display
 5. Lock screen, Show all notification content
-6. Screen timeout, After 30 
-joydan 2015 ms TASDIQ KERAK, hali bosilmadi: Gojo aniq "ha" demadi. Yana bir marta so'ra va kut.
+6. Screen timeout, Not set
+7
+joydan 2008 ms TASDIQ KERAK, hali bosilmadi: Gojo aniq "ha" demadi. Yana bir marta so'ra va kut.
+TAMOM
+=== 19 kei pard 3
+
+ochildi 1460 ms parda=true oldinda=com.android.settings Settings ochildi
+Ekranda: Settings
+1. (matn) Display
+2. Navigate up
+3. (nomsiz tugma, tepada markazda)
+4. (matn) Lock display
+5. Lock screen, Show all notification content
+6. Screen timeout, Not set
+7
 TAMOM
 Starting: Intent { act=android.intent.action.MANAGE_APP_PERMISSIONS (has extras) }
-=== 19 kei rux x
+=== 20 kei rux x
 
 erkin=false  Ekranda: 
 (Android bu oynaning yozuvlarini yashirgan, ruxsat yoki himoyalangan oyna bo'lishi mumkin. Ekran rasmini ko'rayotgan bo'lsang, x va y bilan bos, bo'lmasa Gojo'ga shu oynada o'zi bosishi kerakligini ayt.)
@@ -130,30 +144,38 @@ erkin=true  Ekranda:
 
   joydan -> TASDIQ KERAK, hali bosilmadi: ruxsat yoki tizim oynasidagi tugma. Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
 TAMOM
-6006
-12-26 21:28:43.101   521   550 I am_proc_start: [0,1407,10131,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
-12-26 21:28:43.964   521   550 I am_proc_start: [0,1457,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
-12-26 21:28:49.739   521   550 I am_proc_start: [0,2605,10131,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
-12-26 21:29:03.488   521   550 I am_proc_start: [0,3856,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
-12-26 21:29:04.528   521   550 I am_proc_start: [0,3958,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 21:29:10.588   521   550 I am_proc_start: [0,4394,10131,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}]
-12-26 21:29:30.350   521   550 I am_proc_start: [0,5037,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
-12-26 21:29:31.125   521   550 I am_proc_start: [0,5086,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 21:29:54.040   521   904 I am_proc_died: [0,1457,com.google.android.gms,0,5]
-12-26 21:29:54.290   521  1893 I am_proc_died: [0,1407,com.google.android.gms.persistent,0,5]
-12-26 21:29:54.394   521   550 I am_proc_start: [0,5495,10131,com.google.android.gms.persistent,service,{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}]
-12-26 21:29:55.058   521   550 I am_proc_start: [0,5524,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsBoundBrokerService}]
-12-26 21:29:58.170   521   904 I am_proc_died: [0,4394,com.google.android.gms.ui,0,10]
-12-26 21:29:59.233   521   550 I am_proc_start: [0,5691,10131,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
-12-26 21:30:16.536   521   593 I am_kill : [0,5037,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5999]
-12-26 21:30:16.539   521   593 I wm_finish_activity: [0,258861845,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
-12-26 21:30:16.633   521   550 I am_proc_start: [0,6006,10193,uz.zaveron.kei,broadcast,{uz.zaveron.kei/uz.zaveron.kei.Yonish}]
-12-26 21:30:17.786   521   550 I am_proc_start: [0,6039,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-26 21:29:32.048  1407  2454 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-26 21:29:32.048  1407  2454 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-26 21:29:32.049  1407  2454 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
-12-26 21:29:41.513  4389  4494 D cevx    : Starting download: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip
-12-26 21:29:41.513  4389  4494 V cevx    : Is http uri, downloading (uri: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip)
-12-26 21:30:18.191  5495  5940 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-26 21:30:18.191  5495  5940 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-26 21:30:18.196  5495  5940 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
+5171
+12-26 21:39:46.453   520   549 I am_proc_start: [0,1399,10131,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
+12-26 21:39:47.324   520   549 I am_proc_start: [0,1448,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
+12-26 21:39:57.053   520   549 I am_proc_start: [0,2869,10131,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
+12-26 21:40:03.508   520   549 I am_proc_start: [0,3440,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
+12-26 21:40:04.626   520   549 I am_proc_start: [0,3546,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 21:40:18.389   520   549 I am_proc_start: [0,4459,10131,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}]
+12-26 21:40:18.812   520   549 I am_proc_start: [0,4528,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
+12-26 21:40:19.948   520   549 I am_proc_start: [0,4610,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 21:41:04.453   520   951 I am_kill : [0,4528,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5166]
+12-26 21:41:04.461   520   951 I wm_finish_activity: [0,55789796,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-26 21:41:04.564   520   549 I am_proc_start: [0,5171,10193,uz.zaveron.kei,broadcast,{uz.zaveron.kei/uz.zaveron.kei.Yonish}]
+12-26 21:41:05.819   520   549 I am_proc_start: [0,5230,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-26 21:42:12.704   520   916 I am_proc_died: [0,1448,com.google.android.gms,0,3]
+12-26 21:42:12.720   520  1091 I am_proc_died: [0,1399,com.google.android.gms.persistent,0,3]
+12-26 21:42:12.722   520  1091 I am_kill : [0,1711,com.google.android.googlequicksearchbox:search,0,depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)]
+12-26 21:42:12.807   520   549 I am_proc_start: [0,6023,10131,com.google.android.gms.persistent,service,{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}]
+12-26 21:42:13.719   520   549 I am_proc_start: [0,6079,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
+12-26 21:42:17.149   520  1091 I am_proc_died: [0,4459,com.google.android.gms.ui,0,10]
+12-26 21:42:18.168   520   549 I am_proc_start: [0,6359,10131,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
+12-26 21:41:32.653  1503  1865 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/emoji/20230201113008/en_us.zip to 60932fe37d5f6d7a3e60488d8a1755c4.zip.fetched (constrain
+12-26 21:41:32.773  1503  1865 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 4 pending: dynamic_art:b1f6f47a53f7820be91b9fe247728980 @ {m:b:u:l, bg}, dynamic_art:305f8
+12-26 21:41:32.953  1503  1865 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 5 pending: dynamic_art:b1f6f47a53f7820be91b9fe247728980 @ {m:b:u:l, bg}, dynamic_art:305f8
+12-26 21:41:33.008  1503  1865 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 6 pending: dynamic_art:b1f6f47a53f7820be91b9fe247728980 @ {m:b:u:l, bg}, dynamic_art:305f8
+12-26 21:41:33.049  1503  1865 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 7 pending: dynamic_art:b1f6f47a53f7820be91b9fe247728980 @ {m:b:u:l, bg}, dynamic_art:305f8
+12-26 21:41:33.049  1503  1865 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/emoji2expr.pb to e9a5a2de48a4f8b9a658b411bcfb375d.fet
+12-26 21:41:33.056  1503  1865 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 6 pending: dynamic_art:305f81355a729e382ea9f374dd286d9f @ {m:b:u:l, bg}, emoji:60932fe37d5f6d
+12-26 21:41:33.061  1503  1865 I SP      : Scheduling: download stopped, 0 started, 0 paused, 0 scheduled, 5 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, transformer_concept:202301
+12-26 21:41:33.061  1503  1865 I SP      : Download stopped: emoji:60932fe37d5f6d7a3e60488d8a1755c4, succeeded, size: 89667
+12-26 21:41:37.802  1503  1865 I SP      : Sync for emoji succeeded in 5833 ms: {added: [60932fe37d5f6d7a3e60488d8a1755c4], metadata: false
+12-26 21:41:38.090  1503  1865 I SP      : GC for 'emoji' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 21:41:38.372  1503  1920 I EmojiSuperpacksManager: EmojiSuperpacksManager.processPackSet():498 processPackSet() : isBundled = false
+12-26 21:41:38.406  1503  1866 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 0 emoji shortcut maps loaded.
+12-26 21:41:38.406  1503  1866 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+12-26 21:42:12.722   520  1091 I ActivityManager: Killing 1711:com.google.android.googlequicksearchbox:search/u0a132 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider i
