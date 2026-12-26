@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           pip install -q gapiring soundfile numpy "tokenizers==0.21.*"; pip list 2>/dev/null | grep -i "token\|gapir\|onnx"
-          mkdir -p natija/erkak; python3 erkak/yarat.py 2>&1 | tail -30 | tee natija/erkak/log.txt
+          mkdir -p natija/erkak; python3 erkak/yarat.py 2>&1 | tail -45 | tee natija/erkak/log.txt
           curl -sSfL https://huggingface.co/islomov/gapi-uz-gapiring-v2/resolve/6d66dbee4024c3a04b0ef7c74f035ff06251d758/edge/voices/m1.bin -o m1.bin; (stat -c %s m1.bin; sha256sum m1.bin) >> natija/erkak/log.txt
       - if: always()
         run: |
