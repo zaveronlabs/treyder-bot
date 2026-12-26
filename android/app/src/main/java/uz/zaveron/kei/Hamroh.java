@@ -1384,6 +1384,7 @@ public class Hamroh extends Service {
                 if (at - old > 20 * 60000L) s.append('[').append(qachon(at)).append("]\n");
                 old = at;
                 String m = x.optString("t");
+                if (x.optBoolean("z") && !"u".equals(x.optString("r"))) m = m.replaceAll("(?i),?\\s*\\bboss\\b", "");       // eski gaplariga taqlid qilib, har gapda "boss" demasin
                 s.append("u".equals(x.optString("r")) ? "Gojo: " : boshqa(c, x) ? (zulmat(c) ? "Kei: " : "Zulmat: ") : "Sen: ").append(m.length() > 220 ? m.substring(0, 220) + "…" : m).append('\n');
             }
             return s.toString();
