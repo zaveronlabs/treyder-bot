@@ -1,0 +1,120 @@
+YODLA=0
+=== 01 yodla ek x
+ekildi
+TAMOM
+=== 02 yodla js typeof rexSync+" "+(rexSync(),1)
+"function 1"
+TAMOM
+Error while accessing provider:uz.zaveron.yodla.kei
+java.lang.SecurityException: Faqat Kei
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
+KEI=0
+=== 03 kei oqi x
+eslatmalar=[{"at":1798319765750,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798283765750},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798283765885} (String); yoniq=true (Boolean); 
+uzovoz 3000000, qahramon 10, ovozim 772
+Hamroh=true
+TAMOM
+=== 04 yodla oqi x
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798283768703 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798283765750},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798283765885} (String); yoniq=false (Boolean); 
+uzovoz 3000000, qahramon 10, ovozim 772
+Hamroh=false
+TAMOM
+bos 'Ruxsat berish' -> 540 1549
+bos 'While using' -> 540 953
+bos 'Ruxsat berish' -> 540 1549
+bos 'Allow' -> 540 855
+bos 'Keyinroq' -> 540 1717
+bos 'Keyinroq' -> 540 1717
+=== 05 kei js document.body.dataset.h+" "+document.getElementById("kei").contentWindow.KEI_OK+" "+innerWidth+"x"+innerHeight+" tanish="+document.getElementById("tanish").hidden
+"0 1 412x708 tanish=false"
+TAMOM
+bos 'Sozlama' -> 
+bos 'Imkoniyatlari' -> 
+bos 'Orqaga' -> 
+bos 'Xotirasi' -> 
+bos 'Suhbatlarni' -> 
+bos 'Ha' -> 540 309
+=== 06 kei oqi x
+eslatmalar=[{"at":1798319765750,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798283787670 (Long); tarix=[{"r":"u","t":"Salom","at":1798283765750},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798283765885} (String); yoniq=true (Boolean); 
+uzovoz 3000000, qahramon 10, ovozim 772
+Hamroh=true
+bos 'Orqaga' -> 
+bos 'Orqaga' -> 
+bos 'Oldingi suhbat' -> 
+bos 'Yozib gaplashish' -> 283 1759
+=== 07 kei gap ekranimni ko'r
+ok
+TAMOM
+=== 08 kei ozingni_sozla {"nima":"ekran","qiymat":"yoq"}
+ekranda Ha / Yo'q oynasi chiqdi. Gojo "Ha"ni bossa yoqiladi, hali yoqilmadi. Shuni bir og'iz ayt
+[0 ms]
+TAMOM
+bos 'Ha' -> 
+=== 09 kei ekranol x
+8791 bayt
+TAMOM
+=== 10 kei ozingni_sozla {"nima":"boshqarish","qiymat":"yoq"}
+ekranda Ha / Yo'q oynasi chiqdi. Gojo "Ha"ni bossa yoqiladi, hali yoqilmadi. Shuni bir og'iz ayt
+[4 ms]
+TAMOM
+bos 'Ha' -> 
+=== 11 kei ozingni_sozla {"nima":"faqat_ovozim","qiymat":"yoq"}
+yoqildi: Faqat mening ovozimni eshitsin
+[2 ms]
+TAMOM
+=== 12 kei ozingni_sozla {"nima":"fel","qiymat":"shox"}
+bo'ldi, endi sho'x va qaysarsan. Shu ohangda bir og'iz ayt
+[0 ms]
+TAMOM
+=== 13 kei ozingni_sozla {"nima":"ekran","qiymat":"yoq"}
+ekranda Ha / Yo'q oynasi chiqdi. Gojo "Ha"ni bossa yoqiladi, hali yoqilmadi. Shuni bir og'iz ayt
+[1 ms]
+TAMOM
+=== 14 kei ilova_och {"nom":"Settings"}
+Settings ochildi
+[1323 ms]
+TAMOM
+=== 15 kei ekran_oqi {}
+xato: telefonni boshqarish yoqilmagan (ozingni_sozla: boshqarish)
+[0 ms]
+TAMOM
+=== 16 kei ekran_bos {"yozuv":"Display"}
+xato: telefonni boshqarish yoqilmagan (ozingni_sozla: boshqarish)
+[0 ms]
+TAMOM
+=== 17 kei ozing_haqingda {}
+xato: bunday amal yo'q
+[0 ms]
+TAMOM
+=== 18 kei oqi x
+eslatmalar=[{"at":1798319765750,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ovozim=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); seul=Seul, hozir -9 daraja, ochiq; bugun -14 dan -8 darajagacha, ochiq, yog.. (String); seulVaqt=1798283787670 (Long); tarix=[{"r":"u","t":"Salom","at":1798283765750},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=shox (String); xato=gemini-3.8-flash 400: API key not valid. Please pass a valid API key. (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798283765885} (String); yoniq=true (Boolean); 
+uzovoz 3000000, qahramon 10, ovozim 772
+Hamroh=true
+=== 19 kei dars_och {"bolim":"oyin"}
+Yodla ochilyapti, dars o'sha yerda boshlanadi. Bir og'iz omad tila va jim bo'l.
+[30 ms]
+TAMOM
+=== 20 yodla oqi x
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=true (Boolean); kalit=uzunligi 28 (String); kochdi=1798283768703 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798283765750},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798283765885} (String); yoniq=false (Boolean); 
+uzovoz 3000000, qahramon 10, ovozim 772
+Hamroh=false
+TAMOM
+=== 21 yodla js document.body.className+" | "+document.body.innerText.slice(0,200)
+" | Yodla\n?\n0\n0\nUstoz rejimi\n\nEndi men tavsiya qilmayman: jadval bo'yicha o'qishga majbur qilaman. Maqsad aniq: IELTS 6.5 va GKS granti bilan Koreya.\n\nQoidalar\nHar kuni aniq jadval: ertalab so'zlar, yo'ld"
+TAMOM
+=== 22 yodla js kdOchir()
+null
+TAMOM
+=== 23 yodla oqi x
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=true (Boolean); kalit=uzunligi 28 (String); kochdi=1798283768703 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798283765750},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798283765885} (String); yoniq=false (Boolean); 
+uzovoz 3000000, qahramon 10, ovozim 772
+Hamroh=false
+TAMOM
+=== 24 yodla js home(),document.getElementById("rexo")&&document.getElementById("rexo").innerText
+"K\nKei\nEndi o'z ilovasida yashaydi. Bossang, ochiladi."
+TAMOM
+=== 25 yodla js document.getElementById("rexo").click()
+null
+TAMOM
+    topResumedActivity=ActivityRecord{9d46836 u0 uz.zaveron.kei/.MainActivity t9}
+  * ServiceRecord{e255877 u0 uz.zaveron.kei/.Hamroh}
