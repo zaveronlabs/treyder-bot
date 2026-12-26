@@ -38,3 +38,4 @@ adb logcat -b events -d | grep -E "am_proc_died|am_kill|am_crash|wm_finish|am_pr
 adb logcat -d | grep -iE "fonts.provider|emoji" | cut -c1-200 | tail -15 >> $F
 adb logcat -d | grep -iE "Fatal signal|FATAL EXCEPTION|SecurityException|KEI ERR|KEI GL|chromium.*(Error|XATO)" -A4 | grep -iE "zaveron|FATAL|chromium|KEI|Exception" | cut -c1-260 | tail -80 > natija/logcat.txt
 cat $F
+# 6394796
