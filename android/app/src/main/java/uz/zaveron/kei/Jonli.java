@@ -27,6 +27,9 @@ import okio.ByteString;
 // Jonli suhbat: Gemini Live (ovozdan ovozga, real vaqtda). Mikrofon to'xtovsiz oqadi, javob ovozi kelishi bilan eshitiladi.
 final class Jonli {
     static final String[] MODELLAR = {"gemini-3.8-live", "gemini-3.1-flash-live-preview", "gemini-2.5-flash-native-audio-preview-12-2025"};
+    // o'ylab javob beradigan jonli miya (zulmatda). Amallari faqat kutmaydigan (NON_BLOCKING) turda bo'ladi, o'ylayotganda "IN_PROGRESS" deb turadi
+    static final String FIKR = "gemini-3.8-live-extended-thinking";
+    static boolean fikrli(android.content.Context c) { return Hamroh.zulmat(c) && Hamroh.sp(c).getInt("fikr", 1) == 1; }
     static final String URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
     static final int[] SHAKLLAR = {4, 5, 6, 0, 3, 1, 2};  // sozlama shakllari: 4 = internet va amallar bilan, 5 = faqat amallar, 6 = faqat asosiy amallar, 0 = to'liq, 3 = gap tugashini sezish sozlamasisiz, qolganlari eski modellar uchun
     static final int SUKUT_MS = 25000;          // shuncha jimlikdan keyin suhbat o'zi yopiladi
@@ -71,8 +74,10 @@ final class Jonli {
         String kalit = p.getString("kalit", "").trim();
         if (kalit.isEmpty()) return false;
         cl = new OkHttpClient.Builder().pingInterval(20, TimeUnit.SECONDS).readTimeout(0, TimeUnit.MILLISECONDS).connectTimeout(8, TimeUnit.SECONDS).build();
-        String sm = p.getString("jonliModel", ""); int ss = p.getInt("jonliShakl", -1);
-        String tanlov = p.getString("jonliTanlov", "");   // Gojo o'zi tanlagan model (bo'sh = avtomatik)
+        final boolean fk = fikrli(hm);
+        final String z = fk ? "Z" : "";
+        String sm = p.getString("jonliModel" + z, ""); int ss = p.getInt("jonliShakl" + z, -1);
+        String tanlov = fk ? "" : p.getString("jonliTanlov", "");   // Gojo o'zi tanlagan model (bo'sh = avtomatik)
         if (!tanlov.isEmpty() && !tanlov.equals(sm)) { sm = tanlov; ss = -1; }
         if (GeminiOvoz.yoniq(hm)) GeminiOvoz.isit(hm);
         UzOvoz.isit(hm);
@@ -89,18 +94,26 @@ final class Jonli {
         // avval oldin ishlagani, keyin qolganlari
         java.util.List<Object[]> urin = new java.util.ArrayList<>();
         java.util.LinkedHashSet<String> modellar = new java.util.LinkedHashSet<>();
+        String engZor = fk ? FIKR : MODELLAR[0];
+        // limit yoki uzilish sabab soddaroq modelga tushib qolgan bo'lsa, u yerda abadiy qolmaydi: 3 soatda bir eng aqllisi qayta sinaladi
+        if (tanlov.isEmpty() && !sm.isEmpty() && !sm.equals(engZor) && System.currentTimeMillis() - p.getLong("zorSinov" + z, 0) > 3 * 3600000L) {
+            p.edit().putLong("zorSinov" + z, System.currentTimeMillis()).apply();
+            sm = ""; ss = -1;
+        }
+        if (fk && sm.isEmpty()) modellar.add(FIKR);
         if (!tanlov.isEmpty()) modellar.add(tanlov);
         if (!sm.isEmpty()) modellar.add(sm);
         modellar.addAll(java.util.Arrays.asList(MODELLAR));
+        if (fk) modellar.add(FIKR);
         if (!sm.isEmpty() && ss >= 0) urin.add(new Object[]{sm, ss});
-        for (String m : modellar) for (int s : SHAKLLAR) if (!(m.equals(sm) && s == ss) && !(qidiruvYoq && s == 4)) urin.add(new Object[]{m, s});
+        for (String m : modellar) for (int s : SHAKLLAR) if (!(m.equals(FIKR) && (s == 1 || s == 2)) && !(m.equals(sm) && s == ss) && !(qidiruvYoq && s == 4)) urin.add(new Object[]{m, s});
         String oxirgiModel = null;
         for (Object[] u : urin) {
             String m = (String) u[0]; int s = (Integer) u[1];
             if (m.equals(oxirgiModel) && xato.contains("model")) continue;   // bu model umuman yo'q
             String r = ulan(kalit, m, s, ovoz, tizim);
             if (r == null) {
-                p.edit().putString("jonliModel", m).putInt("jonliShakl", qidiruvYoq && s == 5 ? 4 : s).putInt("jonliV", 3).putString("jonliXato", "").apply();
+                p.edit().putString("jonliModel" + z, m).putString("jonliHozir", m).putInt("jonliShakl" + z, qidiruvYoq && s == 5 ? 4 : s).putInt("jonliV", 3).putString("jonliXato", "").apply();
                 if (s >= 4 && s <= 5) p.edit().putString("asbobXato", "").apply();
                 else if (asbobXato.length() > 0) p.edit().putString("asbobXato", (s == 6 ? "Amallarning bir qismi ishlaydi. " : "Bu modelda amallar ishlamayapti. ") + asbobXato).putLong("asbobSinov", System.currentTimeMillis()).apply();
                 shakl = s;
@@ -112,6 +125,8 @@ final class Jonli {
             xatolar.append("• jonli ").append(m).append('/').append(s).append(": ").append(r).append('\n');
             if (s >= 4) asbobXato.append(m).append('/').append(s).append(": ").append(r).append('\n');
             String k = r.toLowerCase(Locale.ROOT);
+            // aqlli miya bu kalitda yopiq, limiti tugagan yoki jim bo'lsa, vaqt ketkazmay oddiysiga o'tamiz
+            if (m.equals(FIKR) && !k.contains("api key") && !k.contains("api_key") && k.matches("(?s).*(permission|prepay|billing|quota|exhaust|limit|javob kelmadi|unavailable|not found|not supported).*")) { xato = "model " + r; continue; }
             if (k.contains("api key") || k.contains("api_key") || k.contains("permission") || k.contains("prepay") || k.contains("billing") || k.contains("unauth")) break;
             if (s >= 4 && !k.contains("not found")) xato = "";       // model asbobni bilmasa, asbobsiz sinaladi
             else if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
@@ -139,6 +154,7 @@ final class Jonli {
         if (ekran && (shakl == 0 || shakl == 1)) s.put("contextWindowCompression", new JSONObject().put("slidingWindow", new JSONObject()));
         if (shakl == 0 || shakl == 3) {
             JSONObject gc = new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp);
+            if (m.equals(FIKR)) gc.put("thinkingConfig", new JSONObject().put("thinkingLevel", "MEDIUM"));
             if (m.contains("native-audio")) gc.put("enableAffectiveDialog", true);   // his-tuyg'uli ohang
             s.put("generationConfig", gc);
             s.put("inputAudioTranscription", new JSONObject()).put("outputAudioTranscription", new JSONObject());
@@ -151,7 +167,9 @@ final class Jonli {
         if (shakl0 >= 4) {
             JSONArray t = new JSONArray();
             if (shakl0 == 4) t.put(new JSONObject().put("googleSearch", new JSONObject()));
-            s.put("tools", t.put(new JSONObject().put("functionDeclarations", shakl0 == 6 ? Asbob.asosiy() : Asbob.elonlar(hm))));
+            JSONArray el = shakl0 == 6 ? Asbob.asosiy() : Asbob.elonlar(hm);
+            if (m.equals(FIKR)) for (int i = 0; i < el.length(); i++) el.getJSONObject(i).put("behavior", "NON_BLOCKING");
+            s.put("tools", t.put(new JSONObject().put("functionDeclarations", el)));
         }
         return new JSONObject().put("setup", s);
     }
@@ -163,7 +181,7 @@ final class Jonli {
         final boolean[] tayyor = {false};
         try {
             final String sJson = setup(m, shakl, ovoz, tizim).toString();
-            Request r = new Request.Builder().url(URL + kalit).build();
+            Request r = new Request.Builder().url((m.equals(FIKR) ? URL.replace("v1beta", "v1alpha") : URL) + kalit).build();
             ws = cl.newWebSocket(r, new WebSocketListener() {
                 @Override public void onOpen(WebSocket w, Response res) { w.send(sJson); }
                 @Override public void onMessage(WebSocket w, String t) { keldi(t, l, natija, tayyor); }
@@ -190,12 +208,23 @@ final class Jonli {
         } catch (Exception e) { return String.valueOf(e.getMessage()); }
     }
 
+    private volatile long fikrda = 0;            // model hali o'ylayapti yoki amal natijasini kutyapti: turnComplete kelsa ham suhbat tugamagan
+    private void holatBelgi(JSONObject j) {
+        JSONObject sc = j.optJSONObject("serverContent");
+        String h = j.optString("interactionStatus", "");
+        if (h.isEmpty() && sc != null) h = sc.optString("interactionStatus", "");
+        if ("IN_PROGRESS".equals(h)) { if (fikrda == 0) fikrda = System.currentTimeMillis(); }
+        else if ("IDLE".equals(h)) { if (fikrda > 0) oxirgiFaol = System.currentTimeMillis(); fikrda = 0; }
+    }
+    private boolean oylayapti() { long f = fikrda; return f > 0 && System.currentTimeMillis() - f < 90000; }
+
     private void keldi(String t, CountDownLatch l, String[] natija, boolean[] tayyor) {
         try {
             JSONObject j = new JSONObject(t);
             if (j.has("setupComplete")) { tayyor[0] = true; l.countDown(); return; }
             if (j.has("error")) { natija[0] = j.optJSONObject("error") != null ? j.getJSONObject("error").optString("message") : j.optString("error"); l.countDown(); return; }
             if (j.has("goAway")) { tugat(null); return; }
+            holatBelgi(j);
             JSONObject tc = j.optJSONObject("toolCall");
             if (tc != null) { asboblar(tc.optJSONArray("functionCalls")); return; }
             JSONObject sc = j.optJSONObject("serverContent");
@@ -556,12 +585,12 @@ final class Jonli {
                     modelGapir = false;
                     hm.ogDaraja(0);
                     oxirgiFaol = System.currentTimeMillis();
-                    if (yakun > 0) { tugat(null); break; }
+                    if (yakun > 0 && !oylayapti()) { tugat(null); break; }
                     hm.jonliHolat(Hamroh.TINGLAYAPTI);
                 }
                 long now = System.currentTimeMillis();
-                if (yakun > 0 && !modelGapir && now - yakun > 7000) { tugat(null); break; }
-                if (!modelGapir && now - oxirgiFaol > (ingliz ? 50000 : SUKUT_MS)) { tugat(null); break; }
+                if (yakun > 0 && !modelGapir && !oylayapti() && now - yakun > 7000) { tugat(null); break; }
+                if (!modelGapir && !oylayapti() && now - oxirgiFaol > (ingliz ? 50000 : SUKUT_MS)) { tugat(null); break; }
                 if (now - boshi > MAKS_MS && !modelGapir) { tugat(null); break; }
             } catch (InterruptedException e) { break; }
         }

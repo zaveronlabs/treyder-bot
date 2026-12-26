@@ -224,7 +224,7 @@ public class MainActivity extends Activity {
                         .put("tarix", Hamroh.Aql.tarix(c)).put("xotira", Hamroh.Aql.xotira(c)).put("kundalik", Hamroh.Aql.kundalik(c))
                         .put("eslatmalar", Asbob.royxat(c, "eslatmalar")).put("sozlar", Asbob.royxat(c, "keiSoz")).put("xatolar", Asbob.royxat(c, "keiXato")).put("amallar", Asbob.royxat(c, "amalLog"))
                         .put("xato", p.getString("xato", "")).put("jonliXato", p.getString("jonliXato", "")).put("asbobXato", p.getString("asbobXato", ""))
-                        .put("zulmat", Hamroh.zulmat(c)).put("zulTur", p.getInt("zulTur", 0)).put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
+                        .put("zulmat", Hamroh.zulmat(c)).put("zulTur", p.getInt("zulTur", 0)).put("fikr", p.getInt("fikr", 1)).put("fikrBor", p.getString("jonliModelZ", "").isEmpty() || Jonli.FIKR.equals(p.getString("jonliModelZ", ""))).put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
             } catch (Exception e) { return "{}"; }
         }
 
@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
             }).start();
         }
         @JavascriptInterface public void tanishdi() { p().edit().putBoolean("tanishdi", true).apply(); }
-        @JavascriptInterface public void kalit(String k) { p().edit().putString("kalit", k == null ? "" : k.trim()).putString("model", "").putInt("jonliShakl", -1).apply(); }
+        @JavascriptInterface public void kalit(String k) { p().edit().putString("kalit", k == null ? "" : k.trim()).putString("model", "").putInt("jonliShakl", -1).putInt("jonliShaklZ", -1).putString("jonliModelZ", "").apply(); }
         @JavascriptInterface public void ruxsat(String k) { runOnUiThread(() -> ruxsatOch(k)); }
         @JavascriptInterface public void ilovaSahifa() { runOnUiThread(() -> ruxsatOch("")); }
         @JavascriptInterface
@@ -269,7 +269,7 @@ public class MainActivity extends Activity {
             switch (k) {
                 case "ism": case "xarakter": case "uzXizmat": case "jonliOvoz": case "uyPoz": e.putString(k, v); break;
                 case "poz": e.putString(k, v).commit(); { Hamroh h = Hamroh.men; if (h != null) h.pozYangila(); } return;
-                case "ozTez": case "heySez": case "ovozimQat": case "zulTur": e.putInt(k, Integer.parseInt(v)); break;
+                case "ozTez": case "heySez": case "ovozimQat": case "zulTur": case "fikr": e.putInt(k, Integer.parseInt(v)); break;
                 case "heyDoim": e.putBoolean(k, "1".equals(v)); break;
                 case "zulmat": Imkon.zulmatQoy(c, "1".equals(v)); return;
                 default: return;

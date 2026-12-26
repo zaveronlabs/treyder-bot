@@ -1549,7 +1549,7 @@ public class Hamroh extends Service {
             JSONObject tana = new JSONObject()
                     .put("system_instruction", new JSONObject().put("parts", new JSONArray().put(qism(tizim(hm, c)))))
                     .put("contents", contents)
-                    .put("generationConfig", new JSONObject().put("temperature", 0.9).put("maxOutputTokens", 2048)
+                    .put("generationConfig", new JSONObject().put("temperature", 0.9).put("maxOutputTokens", Jonli.fikrli(c) ? 6144 : 2048)
                             .put("responseMimeType", "application/json").put("responseSchema", sxema));
             // xuddi shu so'rov yangi Interactions API shaklida (tarix matn ko'rinishida)
             StringBuilder tr = new StringBuilder();
@@ -1601,10 +1601,16 @@ public class Hamroh extends Service {
             if (kalit.isEmpty()) throw new Xato("Avval Gemini kalitini qo'y.");
             List<String> nav = new ArrayList<>();
             String old = p.getString(saqlash, "");
-            if (!old.isEmpty()) nav.add(old);
+            // limit tugaganda soddaroq modelga o'tib qolgan bo'lsa, 3 soatda bir eng aqllisiga qaytib ko'radi
+            if (!old.isEmpty() && !old.replace("ia:", "").equals(modellar[0]) && System.currentTimeMillis() - p.getLong(saqlash + "Zor", 0) > 3 * 3600000L) {
+                p.edit().putLong(saqlash + "Zor", System.currentTimeMillis()).apply();
+                nav.add(modellar[0]); if (ia != null) nav.add("ia:" + modellar[0]);
+            }
+            if (!old.isEmpty() && !nav.contains(old)) nav.add(old);
             for (String m : modellar) { if (!nav.contains(m)) nav.add(m); if (ia != null && !nav.contains("ia:" + m)) nav.add("ia:" + m); }
             // Interactions yo'li oxirgi marta ishlagan bo'lsa, birinchi o'sha sinaladi (nav'da old turibdi)
             boolean limit = false, tarmoq = false;
+            String daraja = "model".equals(saqlash) && Jonli.fikrli(c) ? "medium" : "low";
             String oxirgi = "";
             StringBuilder hammasi = new StringBuilder();
             for (String yol : nav) {
@@ -1616,14 +1622,14 @@ public class Hamroh extends Service {
                     String url;
                     if (iaYol) {
                         b = new JSONObject(ia.toString()).put("model", m);
-                        if (urinish == 0) b.getJSONObject("generation_config").put("thinking_level", "low"); else urinish = 1;
+                        if (urinish == 0) b.getJSONObject("generation_config").put("thinking_level", daraja); else urinish = 1;
                         url = "https://generativelanguage.googleapis.com/v1beta/interactions";
                     } else {
                         b = new JSONObject(tana.toString());
                         if (urinish == 0 && "model".equals(saqlash)) {
                             // tezroq javob uchun "o'ylash"ni kamaytiramiz (mos kelmasa, sozlamasiz qayta so'raymiz)
                             if (m.contains("2.5")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingBudget", 0));
-                            else if (m.startsWith("gemini-3")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingLevel", "low"));
+                            else if (m.startsWith("gemini-3")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingLevel", daraja));
                             else urinish = 1;
                         } else urinish = 1;
                         url = "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent";
