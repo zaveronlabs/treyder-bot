@@ -34,6 +34,12 @@ public class SinovR extends BroadcastReceiver {
                     java.lang.reflect.Method bt = F.getDeclaredMethod("butun", Context.class, byte[].class); bt.setAccessible(true);
                     for (int g = 0; g < 2 && b != null; g++) { p.edit().putInt("zulTur", g).commit(); long t = System.currentTimeMillis(); byte[] o = (byte[]) bt.invoke(null, c, b); r += " | " + g + ": " + o.length / 48 + " ms ovoz, " + (System.currentTimeMillis() - t) + " ms ish"; }
                     p.edit().putInt("zulTur", 0).commit();
+                    // yangi ovoz fayllari: avval ularsiz (yuqorida), endi yuklab
+                    Class<?> TU = Class.forName("uz.zaveron.kei.Tus");
+                    java.lang.reflect.Method tyu = TU.getDeclaredMethod("yukla", Context.class, boolean.class), tta = TU.getDeclaredMethod("tayyor", Context.class), tho = TU.getDeclaredMethod("holat", Context.class), toc = TU.getDeclaredMethod("och", Context.class, String.class);
+                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{tyu, tta, tho, toc}) q.setAccessible(true);
+                    tyu.invoke(null, c, true); for (int t = 0; t < 160 && !(Boolean) tta.invoke(null, c); t++) Thread.sleep(500);
+                    r += "\nTUS " + tho.invoke(null, c);
                     // haqiqiy telefon ovozi: model yuklanadi, erkak ovozi bilan gapiradi
                     Class<?> U = Class.forName("uz.zaveron.kei.UzOvoz");
                     java.lang.reflect.Method yu = U.getDeclaredMethod("yukla", Context.class), ta = U.getDeclaredMethod("tayyor", Context.class), ha = U.getDeclaredMethod("hammasi", Context.class, String.class);
@@ -46,6 +52,17 @@ public class SinovR extends BroadcastReceiver {
                         long t = System.currentTimeMillis(); byte[] o = (byte[]) ha.invoke(null, c, "Xush kelibsan, boss. Soat sakkizda darsing bor. Buyruq ber.");
                         r += " | uz" + g + ": " + (o == null ? "YO'Q " + ox.get(null) : o.length / 48 + " ms ovoz, " + (System.currentTimeMillis() - t) + " ms ish");
                         if (o != null) { if (g < 2) o = (byte[]) bt.invoke(null, c, o); java.nio.file.Files.write(new java.io.File(c.getExternalFilesDir(null), "uz" + g + ".pcm").toPath(), o); }
+                    }
+                    r += "\nTUS keyin " + tho.invoke(null, c);
+                    // sekin deb topilsa ham almashtirishning o'zi ishlashini ko'ramiz
+                    for (int g = 0; g < 2; g++) {
+                        p.edit().putInt("zulTur", g).putBoolean("zulmat", true).putFloat("tusTez", 9f).commit();
+                        byte[] o = (byte[]) ha.invoke(null, c, "Xayrli kech, boss. Bitta dars qoldi. Hozir ochaymi?");
+                        long t = System.currentTimeMillis(); Object y = toc.invoke(null, c, "m1"); if (y == null) { p.edit().putFloat("tusTez", 9f).commit(); y = toc.invoke(null, c, "m1"); }
+                        if (y == null) { r += " | tus" + g + " YO'Q"; continue; }
+                        java.io.ByteArrayOutputStream z = new java.io.ByteArrayOutputStream(); java.lang.reflect.Method yi = y.getClass().getDeclaredMethod("ishla", byte[].class), yt = y.getClass().getDeclaredMethod("tugat"); yi.setAccessible(true); yt.setAccessible(true); z.write((byte[]) yi.invoke(y, (Object) o)); z.write((byte[]) yt.invoke(y));
+                        r += " | tus" + g + ": " + o.length / 48 + " -> " + z.size() / 48 + " ms, " + (System.currentTimeMillis() - t) + " ms ish";
+                        java.nio.file.Files.write(new java.io.File(c.getExternalFilesDir(null), "uz" + g + ".pcm").toPath(), z.toByteArray());
                     }
                     p.edit().putInt("zulTur", 0).putBoolean("zulmat", true).commit();
                     java.lang.reflect.Method tz = Class.forName("uz.zaveron.kei.Hamroh$Aql").getDeclaredMethod("tizim", H, Context.class, boolean.class); tz.setAccessible(true);
