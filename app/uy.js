@@ -23,7 +23,7 @@ function keiChiz() {
   const q = new URLSearchParams({ uy: "1" });
   if (h.modelYol) q.set("m", "/qahramon/" + h.modelYol);
   if (h.uyPoz) q.set("poz", h.uyPoz);
-  F.src = h.zulmat ? "kei/chiziq.html" : "kei/kei.html?" + q;
+  F.src = h.zulmat ? "kei/dumaloq.html" : "kei/kei.html?" + q;
   clearInterval(keiChiz.t);
   let n = 0;
   keiChiz.t = setInterval(() => {
@@ -67,7 +67,7 @@ function gapir() {
   if (h.holat === 3) Kei.jim(); else Kei.gapir();
 }
 $("mik").onclick = gapir;
-// Zulmatda ekranda faqat chiziq: o'rtasi bosilsa gaplashadi, boshqa joyi bosilsa tugmalar birozga chiqadi
+// Zulmatda ekranda faqat dumaloq: o'rtasi bosilsa gaplashadi, boshqa joyi bosilsa tugmalar birozga chiqadi
 $("tana").onclick = (e) => {
   if (!h.zulmat || !e.clientY) return gapir();
   if (Math.abs(e.clientY / innerHeight - .5) < .2) return gapir();
@@ -168,7 +168,7 @@ const V = {
 
   korinish: ["Ko'rinishi va fe'li", () => {
     const p = Object.assign(h.modelYol ? { s: 1, x: .5, y: .5 } : { s: 1.35, x: .5, y: .44 }, J(() => h.uyPoz || "{}", {}));
-    return quti(`<div class="ichki"><b>Ekranda</b>${tanla("zulmat", h.zulmat ? 1 : 0, [[1, "Zulmat"], [0, "Kei"]])}<small>${h.zulmat ? "Qorong'ida faqat ovozga qarab qimirlaydigan chiziq." : "Kei'ning o'zi."}</small></div>`,
+    return quti(`<div class="ichki"><b>Ekranda</b>${tanla("zulmat", h.zulmat ? 1 : 0, [[1, "Zulmat"], [0, "Kei"]])}<small>${h.zulmat ? "Qorong'ida ovozga qarab to'lqinlanadigan dumaloq." : "Kei'ning o'zi."}</small></div>`,
         h.zulmat ? `<div class="ichki"><b>Ovozi</b>${tanla("zulTur", h.zulTur, [[0, "Jarvis"], [1, "Ultron"]])}<button class="oddiy" data-a="zulnam">Eshitib ko'rish</button></div>` : "")
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Fe'li</b>${tanla("xarakter", h.xarakter, [["shox", "Sho'x va qaysar"], ["mehribon", "Mehribon"]])}</div>`))
       + (h.zulmat ? "" : quti(`<div class="ichki"><b>Joylashuvi</b>${[["s", "Kattaligi", .4, 4], ["y", "Balandligi", 0, 1.2], ["x", "Chap yoki o'ng", 0, 1]].map(([k, n, a, b]) => `<label class="sur">${n}<input type="range" data-poz="${k}" min="${a}" max="${b}" step="0.01" value="${p[k]}"></label>`).join("")}<button class="oddiy" data-a="pozq">Asliga qaytarish</button></div>`)

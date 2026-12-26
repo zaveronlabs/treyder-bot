@@ -501,7 +501,7 @@ final class Jonli {
         oxirgiFaol = System.currentTimeMillis();
     }
 
-    // chiziq aynan eshitilayotgan ovozga mos qimirlashi uchun daraja 40 ms lik bo'laklarda, karnay navbati qancha bo'lsa shuncha kechiktirib yuboriladi
+    // dumaloq aynan eshitilayotgan ovozga mos qimirlashi uchun daraja 40 ms lik bo'laklarda, karnay navbati qancha bo'lsa shuncha kechiktirib yuboriladi
     private volatile long yozildi;
     private final android.os.Handler ogH = new android.os.Handler(android.os.Looper.getMainLooper());
     private void ogRejala(AudioTrack a, byte[] b) {

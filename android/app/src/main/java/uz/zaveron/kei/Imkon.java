@@ -30,7 +30,7 @@ final class Imkon {
     };
     static final String NOMLAR = "kichik_kei, ozi_gap_boshlash, hey_kei, faqat_ovozim, ekran, ekran_xotirasi, boshqarish, oyin_sherigi, musiqada_gapirish, fel, gap_tezligi yoki korinish (zulmat yoki kei)";
 
-    // Zulmat: Kei o'rnida qorong'ida bitta chiziq
+    // Zulmat: Kei o'rnida qorong'ida bitta dumaloq
     static void zulmatQoy(Context c, boolean on) {
         Hamroh.sp(c).edit().putBoolean("zulmat", on).commit();
         Hamroh h = Hamroh.men;
@@ -94,7 +94,7 @@ final class Imkon {
         if (n.startsWith("kor") || n.startsWith("ko'r")) {
             boolean z = !q.startsWith("kei") && !q.startsWith("yoq") && !q.startsWith("yo'q") && !q.startsWith("o'ch");
             zulmatQoy(c, z);
-            return z ? "bo'ldi, zulmat: ekranda faqat chiziq" : "bo'ldi, yana Kei ko'rinishida";
+            return z ? "bo'ldi, zulmat: ekranda faqat dumaloq" : "bo'ldi, yana Kei ko'rinishida";
         }
         if (n.startsWith("gap")) {
             int t = q.startsWith("kam") ? 45 : q.startsWith("ko") ? 12 : 25;

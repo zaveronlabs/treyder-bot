@@ -497,7 +497,7 @@ public class Hamroh extends Service {
             String poz = sp(this).getString("poz", "");
             if (!poz.isEmpty()) q += "&poz=" + java.net.URLEncoder.encode(poz, "UTF-8");
         } catch (Exception e) { }
-        w.loadUrl("https://appassets.androidplatform.net/assets/kei/" + (zulmat(this) ? "chiziq.html?kichik=1" : "kei.html?v=1" + q));
+        w.loadUrl("https://appassets.androidplatform.net/assets/kei/" + (zulmat(this) ? "dumaloq.html?kichik=1" : "kei.html?v=1" + q));
         return w;
     }
 
@@ -695,7 +695,7 @@ public class Hamroh extends Service {
     }
 
     void ogDaraja(double d) { ogQoy(d); }
-    // Gojo ovozi balandligi: zulmatdagi chiziq tinglayotganda shunga qarab qimirlaydi
+    // Gojo ovozi balandligi: zulmatdagi dumaloq tinglayotganda shunga qarab qimirlaydi
     void mikDaraja(double d) { js("kei.mik&&kei.mik(" + String.format(Locale.US, "%.2f", Math.max(0, Math.min(1, d))) + ")"); }
     void jonliHolat(int x) { holatQoy(x); }
     void jonliMatn(String sen, String u) {
