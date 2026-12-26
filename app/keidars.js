@@ -90,10 +90,10 @@ function kdLugat() {
 function kdBoshla(bolim) {
   if (!kdBor()) return lateToast("Bu faqat telefondagi Yodla ilovasida ishlaydi");
   const h = rexH();
-  if (!h.kalit) { lateToast("Avval Kei'ni sozlab ol"); return rexView(); }
+  if (!h.kalit) { lateToast("Avval Kei'ni sozlab ol"); return h.alohida ? 0 : rexView(); }
   if (!h.mik) return NATIVE.hamrohRuxsat("mik");
   if (h.jonli === false) { NATIVE.hamrohSozla(JSON.stringify({ jonli: true })); lateToast("Jonli suhbat yoqildi"); }
-  if (!h.yoniq) NATIVE.hamrohYoq(true);
+  if (!h.yoniq && !h.alohida) NATIVE.hamrohYoq(true);
   kdYoq(false);
   const r = kdOch(bolim);
   if (/^xato/.test(r)) { lateToast(r.replace(/^xato:\s*/, "").replace(/^./, (c) => c.toUpperCase())); kdOchir(); }

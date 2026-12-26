@@ -30,7 +30,7 @@ if (typeof uSync === "function") {
 function rexCard() {
   if (!NATIVE || !NATIVE.hamrohHolat) return "";
   const h = rexH(), ism = esc(h.ism || "Rex");
-  const sub = !h.kalit ? "Bir marta sozlaysan, keyin kun bo'yi yoningda bo'ladi." : h.yoniq ? "Yoningda. Gaplashish va sozlash." : "Hozir o'chiq.";
+  const sub = h.alohida ? "Endi o'z ilovasida yashaydi. Bossang, ochiladi." : !h.kalit ? "Bir marta sozlaysan, keyin kun bo'yi yoningda bo'ladi." : h.yoniq ? "Yoningda. Gaplashish va sozlash." : "Hozir o'chiq.";
   return `<button class="card rexc" id="rexo" type="button"><span class="rexav">${ism.slice(0, 1)}</span><span><b>${ism}</b><br><small class="muted">${sub}</small></span></button>`;
 }
 if (typeof ustozHome === "function") {
@@ -248,24 +248,6 @@ function rexAnime(h) {
     <span class="muted small">Jim qarab turadi, tugagach muhokama qilasiz va 3 ta so'z o'rgatadi. Rasmlar telefonda turadi, oxirida 12 tagacha rasm Google'ga ketadi.</span>`;
 }
 
-// Kei The Spike'da: Gojo o'ynasa qarab o'rganadi, keyin o'zi o'ynaydi
-function rexSpike(h) {
-  if (!h.spike) return "";
-  const u = (NATIVE.oyinchi("usulHolat") || "").split("|"), usul = +u[0] || 0;
-  const q = (NATIVE.oyinchi("bilim") || "").split("\n").filter(Boolean), soni = +q[0] || 0;
-  const kim = q.slice(1).map((x) => x.split("|")).filter((x) => x.length > 2);
-  const bosh = `<div class="rexfakt"><span><b>🏐 The Spike</b><br><small class="muted">${usul ? `Bitta usulingni biladi (${usul} ta bosish): ✓ ${+u[1] || 0}, ✗ ${+u[2] || 0}` : "Hali hech narsa bilmaydi. Bitta usulni o'zing ko'rsat"}</small></span></div>`;
-  const oxirgi = h.spikeHisobot ? `<details><summary>Oxirgi o'yini</summary><div class="rexfakt"><span>${esc(h.spikeHisobot)}</span></div></details>` : "";
-  const match = `<details><summary>Matchda o'zi o'ynasin (hali xom)</summary>
-    ${soni ? `<div class="rexfakt"><span><b>🧠 Kuzatib ${soni} ta harakat yozgan</b>${kim.map((x) => `<br><small class="muted"><b>${esc(x[0])}</b>: ${esc(x[2])}</small>`).join("")}</span></div>` : ""}
-    <div class="row2"><button class="btn ghost" id="rexspk" type="button">👁 Kuzatsin</button><button class="btn ghost" id="rexspm" type="button">🎯 Podacha mashqi</button></div>
-    <button class="btn ghost" id="rexsp" type="button">🏐 Kei o'ynasin</button></details>`;
-  const past = `${match}${oxirgi}<div class="row2"><button class="btn ghost" id="rexspn" type="button">Yozuvni nusxalash</button>${soni || usul ? `<button class="btn ghost" id="rexspu" type="button">O'rganganini o'chirish</button>` : ""}</div>`;
-  const asosiy = `<button class="btn main" id="rexspo" type="button">${h.spikeOn && h.spikeRejim === 4 ? "O'yinga o'tish" : usul ? "🎓 Usulni davom ettirish" : "🎓 Kei'ga usul o'rgataman"}</button>`;
-  return `${bosh}${asosiy}${h.spikeOn ? `<button class="btn ghost" id="rexspx" type="button">Kei'ni o'yindan chiqarish</button>` : ""}
-    <span class="muted small">O'yinda chap tepada tugmalar chiqadi. 1) Usulni bir marta o'zing bajar. 2) ▶ ni bos, Kei takrorlaydi. 3) O'xshasa ✓, o'xshamasa ✗. Videoga olish uchun telefonnikini emas, 🎥 ni bos. 🎓 qaytadan ko'rsatish, bosib tursang Kei chiqadi.</span>${past}`;
-}
-
 let REX_TAB = "suhbat";
 const REX_TABS = [["suhbat", "💬", "Suhbat"], ["ovoz", "🔊", "Ovoz"], ["qahramon", "🎎", "Qahramon"], ["sozla", "⚙️", "Sozlash"]];
 function rexTab(k) { REX_TAB = k; rexView(); window.scrollTo(0, 0); }
@@ -277,6 +259,7 @@ function rexView() {
     REX_ORQA = onUst ? () => ustozHome() : null;
   }
   const h = rexH(), ism = esc(h.ism || "Rex");
+  if (h.alohida) { REX_ORQA = null; return NATIVE.keiOch(); }      // Kei alohida ilovada
   const tg = (k, ok, t, d) => `<button class="opt rextg ${ok ? "sel" : ""}" data-rx="${k}" type="button"><span>${t}<small>${d}</small></span><i>${ok ? "Yoqiq" : "O'chiq"}</i></button>`;
   const r = (k, ok, t, d) => `<button class="mrow ${ok ? "on" : ""}" data-rx="${k}" type="button"><span class="mchk">${ok ? CHECK : ""}</span><span>${t}${d ? `<br><small class="muted">${d}</small>` : ""}</span></button>`;
   const grid = (attr, list, sel, ust = 2) => `<div class="grid3" style="grid-template-columns:repeat(${ust},minmax(0,1fr))">${list.map(([k, t]) => `<button class="opt ${k === sel ? "sel" : ""}" data-${attr}="${k}" type="button">${t}</button>`).join("")}</div>`;
@@ -300,7 +283,7 @@ function rexView() {
       ${h.kalit ? `<section class="card"><div class="rexchat" id="rexchat">${rexChat(h)}</div>
         <div class="rexrow"><input class="rexin" id="rext" type="text" placeholder="Yoz yoki 🎙 ni bos..."><button class="btn ghost rexsq" id="rexs" type="button" aria-label="Yuborish">➤</button><button class="btn main rexsq" id="rexg" type="button" aria-label="Gapirish">🎙</button></div>
         ${jon && h.sozlar ? `<button class="btn ghost" id="rexin" type="button">🇬🇧 Inglizcha gaplashamiz</button>` : ""}
-        ${jon && h.animeBor ? `<button class="btn ghost" id="rexkd" type="button">📖 Kei bilan dars</button>${rexAnime(h)}` : ""}${jon ? rexSpike(h) : ""}</section>` : ""}
+        ${jon && h.animeBor ? `<button class="btn ghost" id="rexkd" type="button">📖 Kei bilan dars</button>${rexAnime(h)}` : ""}</section>` : ""}
       ${(h.eslatmalar || []).length ? `<details class="card"><summary><b>⏰ Eslatmalar (${h.eslatmalar.length})</b></summary>${h.eslatmalar.map((x, i) => `<div class="rexfakt"><span><small class="muted">${x.har ? "har kuni, " : ""}${esc(rexVaqtMatn(x.at))}</small><br>${esc(x.t)}</span><button class="yg" data-ro="eslatmalar:${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
       ${(h.sozlar || []).length ? `<details class="card"><summary><b>📚 Kei o'rgatgan so'zlar (${h.sozlar.length})</b></summary>${h.sozlar.map((x, i) => [x, i]).reverse().map(([x, i]) => `<div class="rexfakt"><span><b>${esc(x.en)}</b> — ${esc(x.uz)}${x.m ? `<br><small class="muted">${esc(x.m)}</small>` : ""}</span><button class="yg" data-ro="keiSoz:${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
       ${(h.xatolar || []).length ? `<details class="card"><summary><b>✏️ Inglizcha xatolarim (${h.xatolar.length})</b></summary>${h.xatolar.map((x, i) => [x, i]).reverse().map(([x, i]) => `<div class="rexfakt"><span><s class="muted">${esc(x.x)}</s><br><b>${esc(x.t)}</b></span><button class="yg" data-ro="keiXato:${i}" type="button" aria-label="O'chirish">✕</button></div>`).join("")}</details>` : ""}
@@ -412,13 +395,6 @@ function rexView() {
   on("[data-rv]", (e) => { NATIVE.hamrohSozla(JSON.stringify({ ovozUz: e.currentTarget.dataset.rv })); rexView(); });
   if ($("rexin")) $("rexin").onclick = () => { if (!h.mik) return NATIVE.hamrohRuxsat("mik"); if (!h.yoniq) return lateToast("Avval Kei'ni yoq"); NATIVE.hamrohIngliz(); lateToast("Hozir boshlaymiz..."); };
   if ($("rexkd")) $("rexkd").onclick = () => kdBoshla("navbatdagi");
-  if ($("rexsp")) $("rexsp").onclick = () => { const x = NATIVE.oyinchi("boshla"); if (x) lateToast(x.replace(/^xato: /, "")); };
-  if ($("rexspo")) $("rexspo").onclick = () => { const x = NATIVE.oyinchi("usul"); if (x) lateToast(x.replace(/^xato: /, "")); };
-  if ($("rexspm")) $("rexspm").onclick = () => { const x = NATIVE.oyinchi("mashq"); if (x) lateToast(x.replace(/^xato: /, "")); };
-  if ($("rexspk")) $("rexspk").onclick = () => { const x = NATIVE.oyinchi("kuzat"); if (x) lateToast(x.replace(/^xato: /, "")); };
-  if ($("rexspn")) $("rexspn").onclick = () => { const x = NATIVE.oyinchi("jurnal"); if (!x) return lateToast("Hali o'yin yozuvi yo'q"); NATIVE.nusxa(x); lateToast("Nusxalandi, Claude'ga tashlasang xatosini topadi"); };
-  if ($("rexspu")) $("rexspu").onclick = () => { if (!confirm("Kei o'yindan o'rgangan hamma narsa o'chsinmi?")) return; NATIVE.oyinchi("unut"); lateToast("O'chirildi"); rexView(); };
-  if ($("rexspx")) $("rexspx").onclick = () => { NATIVE.oyinchi("toxta"); setTimeout(rexView, 500); };
   if ($("rexan")) $("rexan").onclick = () => { NATIVE.anime("boshla"); lateToast("Animeni qo'y, men ham qarab turaman 🍿"); setTimeout(rexView, 300); };
   if ($("rexat")) $("rexat").onclick = () => { NATIVE.anime("tugat"); lateToast("Hozir gaplashamiz..."); setTimeout(rexView, 600); };
   if ($("rexab")) $("rexab").onclick = () => { NATIVE.anime("bekor"); setTimeout(rexView, 300); };

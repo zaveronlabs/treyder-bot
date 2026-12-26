@@ -106,6 +106,8 @@ public class MainActivity extends Activity {
             @Override public boolean onJsAlert(WebView v, String u, String m, android.webkit.JsResult r) { return oyna(m, r, false); }
         });
         web.setWebViewClient(new WebViewClient() {
+            // xotira yetmay sahifa chizuvchisi o'chirilsa, butun ilova yopilib ketmasin
+            @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { if (!isFinishing() && !isDestroyed()) recreate(); return true; }
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return loader.shouldInterceptRequest(r.getUrl());
@@ -122,6 +124,7 @@ public class MainActivity extends Activity {
         setContentView(web);
         if (saved == null || web.restoreState(saved) == null) web.loadUrl("https://" + HOST + "/assets/index.html");
         if (getIntent() != null && getIntent().getBooleanExtra("qulfSinov", false)) Qulf.sinov(this);
+        for (String f : new String[]{"oyin_usul.txt", "oyin_tajriba.txt", "oyin.txt"}) new java.io.File(getFilesDir(), f).delete();   // olib tashlangan o'yin qoldiqlari
         if (getIntent() != null && getIntent().getBooleanExtra("rexSinov", false)) Hamroh.buyruq(this, "sinov", null);
         Qulf.qaytaYoq(this);
     }
@@ -323,7 +326,7 @@ public class MainActivity extends Activity {
                 o.put("yoniq", p.getBoolean("yoniq", false)).put("ishlayapti", Hamroh.men != null).put("kalit", !p.getString("kalit", "").isEmpty())
                         .put("ism", Hamroh.ism(MainActivity.this)).put("ovozUz", p.getString("ovozUz", Hamroh.qiz(MainActivity.this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural"))
                         .put("jonli", p.getBoolean("jonli", true)).put("jonliOvoz", Hamroh.jonliOvoz(MainActivity.this)).put("jonliModel", p.getString("jonliModel", "")).put("jonliTanlov", p.getString("jonliTanlov", ""))
-                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("oyin", p.getBoolean("oyin", false)).put("xarakter", p.getString("xarakter", "shox")).put("heyKei", p.getBoolean("heyKei", false)).put("heyDoim", p.getBoolean("heyDoim", false)).put("heySez", p.getInt("heySez", 1)).put("heySoni", p.getInt("heySoni", 0)).put("heyXato", p.getString("heyXato", "")).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("boshqar", p.getBoolean("boshqar", false)).put("boshqarHolat", Qulf.men == null ? "xizmat" : Boshqar.imoBor(Qulf.men) ? "" : "qayta").put("fonda", !Boolean.FALSE.equals(Asbob.fondaOchish(MainActivity.this))).put("asbobXato", p.getString("asbobXato", "")).put("amallar", Asbob.royxat(MainActivity.this, "amalLog")).put("animeBor", true).put("spike", Oyinchi.oyinPaket(MainActivity.this) != null).put("spikeOn", Oyinchi.men != null).put("spikeRejim", Oyinchi.rejim).put("spikeHisobot", Oyinchi.hisobot).put("anime", Anime.yoniq).put("animeDaq", Anime.daqiqa()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
+                        .put("uzXizmat", p.getString("uzXizmat", "")).put("ovozMs", p.getInt("ovozMs", 0)).put("vaqt", p.getString("vaqt", "")).put("ekran", p.getBoolean("ekran", false)).put("ekranXotira", p.getBoolean("ekranXotira", false)).put("oyin", p.getBoolean("oyin", false)).put("xarakter", p.getString("xarakter", "shox")).put("heyKei", p.getBoolean("heyKei", false)).put("heyDoim", p.getBoolean("heyDoim", false)).put("heySez", p.getInt("heySez", 1)).put("heySoni", p.getInt("heySoni", 0)).put("heyXato", p.getString("heyXato", "")).put("sozlar", Asbob.royxat(MainActivity.this, "keiSoz")).put("xatolar", Asbob.royxat(MainActivity.this, "keiXato")).put("eslatmalar", Asbob.royxat(MainActivity.this, "eslatmalar")).put("ekranHolat", Ekran.holat()).put("boshqar", p.getBoolean("boshqar", false)).put("boshqarHolat", Qulf.men == null ? "xizmat" : Boshqar.imoBor(Qulf.men) ? "" : "qayta").put("fonda", !Boolean.FALSE.equals(Asbob.fondaOchish(MainActivity.this))).put("asbobXato", p.getString("asbobXato", "")).put("amallar", Asbob.royxat(MainActivity.this, "amalLog")).put("animeBor", true).put("alohida", KeiEshik.alohida(MainActivity.this)).put("anime", Anime.yoniq).put("animeDaq", Anime.daqiqa()).put("jonliXato", p.getString("jonliXato", "")).put("uzTez", (double) p.getFloat("uzTez", 0)).put("neuronKalit", !p.getString("neuronKalit", "").isEmpty()).put("neuronOvoz", p.getString("neuronOvoz", ""))
                         .put("qahramonXato", p.getString("qahramonXato", "")).put("faylRuxsat", Build.VERSION.SDK_INT < 30 || android.os.Environment.isExternalStorageManager()).put("ozTez", p.getInt("ozTez", 25)).put("musiqada", p.getBoolean("musiqada", false))
                         .put("quloq", String.valueOf(android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners")).contains(getPackageName() + "/"))
                         .put("batareya", Build.VERSION.SDK_INT < 23 || ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
@@ -521,17 +524,8 @@ public class MainActivity extends Activity {
             else if ("tugat".equals(amal)) Hamroh.buyruq(MainActivity.this, "anime", null);
         }
         @JavascriptInterface
-        public String oyinchi(String amal) {
-            if ("boshla".equals(amal)) return Oyinchi.boshla(MainActivity.this);
-            if ("kuzat".equals(amal)) return Oyinchi.boshla(MainActivity.this, Oyinchi.KUZAT);
-            if ("mashq".equals(amal)) return Oyinchi.boshla(MainActivity.this, Oyinchi.MASHQ);
-            if ("usul".equals(amal)) return Oyinchi.boshla(MainActivity.this, Oyinchi.TAQLID);
-            if ("usulHolat".equals(amal)) return Oyinchi.usul(MainActivity.this);
-            if ("bilim".equals(amal)) return Oyinchi.bilim(MainActivity.this);
-            if ("unut".equals(amal)) Oyinchi.unut(MainActivity.this);
-            if ("toxta".equals(amal)) Oyinchi.toxta(true);
-            if ("jurnal".equals(amal)) return Oyinchi.jurnal(MainActivity.this);
-            return "";
+        public void keiOch() {
+            try { startActivity(getPackageManager().getLaunchIntentForPackage(KeiEshik.KEI).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { }
         }
         @JavascriptInterface
         public void hamrohOchir(String tur, int i) {
@@ -1049,6 +1043,7 @@ public class MainActivity extends Activity {
         // ilova oldinda turganda xizmat mikrofon huquqi bilan qayta ulanadi
         if (Hamroh.sp(this).getBoolean("yoniq", false)) Hamroh.boshla(this);
         Ustoz.oldinda = true;
+        KeiEshik.xabar(this, true);
         Qulf.qaytaYoq(this);
         recentsdanYashir();
         if (web != null) js("window.yodlaQaytdi&&window.yodlaQaytdi()");
@@ -1060,6 +1055,7 @@ public class MainActivity extends Activity {
         recentsdanYashir();
         ovozYop(false);
         Ustoz.oldinda = false;
+        KeiEshik.xabar(this, false);
         Hamroh.darsJoy(0);
         Jonli.tanishBand = 0;
         if (sr != null && eshityapti) { eshityapti = false; sr.cancel(); xato("aborted"); }

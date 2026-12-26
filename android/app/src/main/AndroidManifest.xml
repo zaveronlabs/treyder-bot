@@ -8,7 +8,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -25,6 +24,7 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <queries>
+        <package android:name="uz.zaveron.kei" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
@@ -82,17 +82,6 @@
                 <data android:mimeType="application/x-zip-compressed" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".OyinRuxsat"
-            android:exported="false"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar"
-            android:taskAffinity=""
-            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|screenLayout|smallestScreenSize"
-            android:excludeFromRecents="true" />
-        <service
-            android:name=".Oyinchi"
-            android:exported="false"
-            android:foregroundServiceType="mediaProjection" />
         <service
             android:name=".Tinglov"
             android:exported="false"
@@ -153,5 +142,10 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/qulf" />
         </service>
+        <!-- alohida Kei ilovasi uchun; kim so'raganini KeiEshik'ning o'zi tekshiradi -->
+        <provider
+            android:name=".KeiEshik"
+            android:authorities="uz.zaveron.yodla.kei"
+            android:exported="true" />
     </application>
 </manifest>

@@ -175,6 +175,7 @@ public class Hamroh extends Service {
         oldinga();
         pufakniYangila();
         String a = i != null ? i.getAction() : null;
+        if (KeiEshik.alohida(this)) yopKerak();         // Kei alohida ilovada: bu yerda faqat dars paytida turadi
         if ("gapir".equals(a)) bosildi();
         else if ("yoz".equals(a)) { String m = i.getStringExtra("matn"); if (m != null && !m.trim().isEmpty()) yozdi(m.trim()); }
         else if ("pufak".equals(a)) { sp(this).edit().putBoolean("pufak", true).putBoolean("yashirin", false).apply(); pufakniYangila(); }
@@ -193,6 +194,7 @@ public class Hamroh extends Service {
     public void onDestroy() {
         men = null;
         darsRejim = false; darsPast = 0; Anime.bekor();
+        yopilyapti = false;
         if (izR != null) izR.shutdownNow();
         if (chaqiruv != null) { chaqiruv.tugat(); chaqiruv = null; }
         if (ekranR != null) try { unregisterReceiver(ekranR); } catch (Exception e) { }
@@ -414,15 +416,7 @@ public class Hamroh extends Service {
             x.h.postDelayed(x.tegR, ms);
         });
     }
-    private final Runnable tegR = () -> tegma(oyinBand);
-    // Kei o'yin o'ynayotganda pufagi ekranni to'smaydi
-    private static volatile boolean oyinBand;
-    static void oyinda(boolean on) {
-        oyinBand = on;
-        final Hamroh x = men;
-        if (x != null) x.h.post(() -> { x.tegma(on); try { if (x.pufak != null) x.pufak.setAlpha(on ? 0f : 1f); } catch (Exception e) { } });
-    }
-
+    private final Runnable tegR = () -> tegma(false);
     private void tegma(boolean on) {
         int f = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
         try {
@@ -494,6 +488,8 @@ public class Hamroh extends Service {
                 .addPathHandler("/assets/", new androidx.webkit.WebViewAssetLoader.AssetsPathHandler(this))
                 .addPathHandler("/qahramon/", new androidx.webkit.WebViewAssetLoader.InternalStoragePathHandler(this, new File(getFilesDir(), "qahramon"))).build();
         w.setWebViewClient(new android.webkit.WebViewClient() {
+            // xotira yetmay sahifa chizuvchisi o'chirilsa, butun ilova yopilib ketmasin
+            @Override public boolean onRenderProcessGone(android.webkit.WebView v, android.webkit.RenderProcessGoneDetail d) { keiTayyor = false; h.postDelayed(Hamroh.this::pufakQayta, 1500); return true; }
             @Override public android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return ld.shouldInterceptRequest(r.getUrl()); }
             @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) { return true; }
         });
@@ -835,6 +831,21 @@ public class Hamroh extends Service {
         Jonli j = x.jonli;
         if (j != null) { if (gapirib) j.yakunla(); else j.tugat(null); }
         else { x.ovozniToxtat(); x.holatQoy(TINCH); }
+        if (KeiEshik.alohida(x)) x.yopKerak();
+    }
+
+    // Kei alohida ilovaga ko'chgan bo'lsa, dars tugagach bu yerdagi Kei gapini aytib bo'lib yopiladi
+    private volatile boolean yopilyapti = false;
+    private void yopKerak() {
+        if (yopilyapti) return;
+        yopilyapti = true;
+        h.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (darsRejim) { yopilyapti = false; return; }
+                if (jonli != null || holat != TINCH) { h.postDelayed(this, 1000); return; }
+                stopSelf();
+            }
+        }, 2500);
     }
 
     void darsMik(boolean ochiq) {
@@ -1697,7 +1708,7 @@ public class Hamroh extends Service {
                     oxirgi = (iaYol ? "IA " : "") + m + " " + kod[0] + ": " + qisqa;
                     hammasi.append("• ").append(oxirgi).append('\n');
                     if (r.contains("API_KEY_INVALID") || r.contains("API key not valid") || r.contains("API key expired"))
-                        { p.edit().putString("xato", oxirgi).apply(); throw new Xato("Gemini kaliti ishlamadi (" + qisqa + "). " + ism(c) + " sahifasida kalitni qaytadan qo'y."); }
+                        { p.edit().putString("xato", oxirgi).apply(); throw new Xato("Gemini kaliti ishlamadi (" + qisqa + "). " + ism(c) + " ilovasida, sozlamada kalitni qaytadan qo'y."); }
                     if (kod[0] == 429) { limit = true; break; }
                     if (kod[0] == 400 && urinish == 0 && (r.toLowerCase(Locale.ROOT).contains("thinking"))) continue;
                     break;   // 404, 400, 403, 5xx: keyingi yo'l
