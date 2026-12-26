@@ -114,8 +114,8 @@ public class SinovR extends BroadcastReceiver {
                     } else {
                         long t0 = System.currentTimeMillis(); String o1 = String.valueOf(ab.invoke(null, c, "ilova_och", new org.json.JSONObject().put("nom", "Settings").put("korsat", false)));
                         z.append("\nochildi ").append(System.currentTimeMillis() - t0).append(" ms parda=").append(bm.invoke(null)).append(" oldinda=").append(od.invoke(null)).append(" ").append(o1.length() > 200 ? o1.substring(0, 200) : o1);
-                        t0 = System.currentTimeMillis(); String o2 = String.valueOf(bj.invoke(null, c, "ekran_bos", new org.json.JSONObject().put("x", 400).put("y", 500)));
-                        z.append("\njoydan ").append(System.currentTimeMillis() - t0).append(" ms ").append(o2.length() > 200 ? o2.substring(0, 200) : o2);
+                        if (!a.startsWith("3")) { t0 = System.currentTimeMillis(); String o2 = String.valueOf(bj.invoke(null, c, "ekran_bos", new org.json.JSONObject().put("x", 400).put("y", 500)));
+                        z.append("\njoydan ").append(System.currentTimeMillis() - t0).append(" ms ").append(o2.length() > 200 ? o2.substring(0, 200) : o2); }
                     }
                     r = z.toString(); }
                 else if ("rux".equals(nom)) {
