@@ -29,7 +29,7 @@ function keiChiz() {
   keiChiz.t = setInterval(() => {
     const k = F.contentWindow && F.contentWindow.KEI_OK;
     if (k === 1) { $("sahna").classList.add("bor"); keiHolat(); }
-    if (k === 1 || k === -1 || ++n > 100) clearInterval(keiChiz.t);
+    if (k === 1 || k === -1 || ++n > 600) clearInterval(keiChiz.t);
     if (k === -1) ayt("Kei chizilmadi. Sozlamadan «Asl Kei»ga qaytarib ko'r.");
   }, 200);
 }
@@ -305,7 +305,7 @@ window.kochdi = (x) => {
 // ilovaga qaytilganda: vaqt, holat, berilgan ruxsatlar
 window.qaytdi = () => {
   osmon(); h = H(); holatChiz(); keiHolat();
-  for (const t of [250, 1500, 5000]) setTimeout(() => keiga("kei.uygot()"), t); // uzoq turib qaytganda sahna bo'sh qolmasin
+  for (const t of [250, 1500, 5000]) setTimeout(() => { keiga("kei.uygot()"); if (F.contentWindow && F.contentWindow.KEI_OK === 1) $("sahna").classList.add("bor"); }, t); // uzoq turib qaytganda sahna bo'sh qolmasin
   const k = Kei.kirish();
   if (k) { och("imkon"); const x = (h.imkon || []).find((y) => y.k === k); if (x && (!x.on || x.kerak)) imkonBos(k); return; }
   if (bitta) { const r = ruxlar().find((x) => x.k === qadam); if (!r || r.bor) tanishYop(); return chiz(); }
