@@ -844,6 +844,8 @@ public class Hamroh extends Service {
         final long t0 = System.currentTimeMillis();
         holatQoy(OYLAYAPTI);
         if (wav == null) izohKorsat("…", 0);
+        UzOvoz.isit(this);          // javob kelguncha ovozi ham tayyor bo'lib tursin
+        Tus.isit(this);
         try {
             JSONObject j = Aql.javob(this, wav, matn, vaziyat);
             if (vaziyat == null) sp(this).edit().putString("vaqt", (wav != null ? "eski " : "yozma ") + (System.currentTimeMillis() - t0)).apply();
@@ -1582,7 +1584,7 @@ public class Hamroh extends Service {
                     .put("generation_config", new JSONObject().put("temperature", 0.9))
                     .put("response_format", new JSONObject().put("type", "text").put("mime_type", "application/json").put("schema", js))
 ;
-            String javob = sora(c, tana, ia, MODELLAR, "model");
+            String javob = tezSora(c, tana, ia, matn, wav != null);
             try { return new JSONObject(tozalaJson(javob)); } catch (Exception e) { return new JSONObject().put("javob", javob); }
         }
 
@@ -1595,7 +1597,39 @@ public class Hamroh extends Service {
 
         // modellarni navbat bilan sinaydi: avval klassik generateContent, ishlamasa yangi Interactions API.
         // ishlagan model va yo'l eslab qolinadi; limit tugasa keyingisiga o'tadi; oxirgi xato ko'rsatiladi
-        static String sora(Context c, JSONObject tana, JSONObject ia, String[] modellar, String saqlash) throws Exception {
+        static final String[] TEZ_MODELLAR = {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"};
+        private static final java.util.concurrent.ExecutorService poyga = java.util.concurrent.Executors.newCachedThreadPool(r -> { Thread t = new Thread(r, "kei-poyga"); t.setDaemon(true); return t; });
+
+        // o'ylashga arziydigan gapmi: uzunroq yoki sabab, hisob, tanlov so'ralgan
+        static boolean qiyin(String m) {
+            if (m == null) return false;
+            String k = m.toLowerCase(Locale.ROOT);
+            return k.length() > 90 || k.matches("(?s).*(nega|nima uchun|qanday|qanaqa|qancha|nechta|necha |farqi|hisobla|tushuntir|maslahat|yaxshiroq|qaysi|solishtir|reja|sabab|mantiq|why|how |explain).*");
+        }
+
+        // asosiy model javobi cho'zilib ketsa, yengil model ham so'raladi va qaysi biri oldin kelsa, o'sha aytiladi: Gojo daqiqalab kutib qolmasin
+        private static String tezSora(Context c, JSONObject tana, JSONObject ia, String matn, boolean ovozli) throws Exception {
+            final boolean q = qiyin(matn);
+            final String daraja = q && Jonli.fikrli(c) ? "medium" : "low";
+            java.util.concurrent.ExecutorCompletionService<String> x = new java.util.concurrent.ExecutorCompletionService<>(poyga);
+            x.submit(() -> sora(c, tana, ia, MODELLAR, "model", daraja));
+            java.util.concurrent.Future<String> f = x.poll(q ? 15 : ovozli ? 9 : 5, java.util.concurrent.TimeUnit.SECONDS);
+            int kutilyapti = f == null ? 1 : 0;
+            Exception xato = null;
+            if (f != null) try { return f.get(); } catch (java.util.concurrent.ExecutionException e) { throw e.getCause() instanceof Exception ? (Exception) e.getCause() : e; }
+            x.submit(() -> sora(c, tana, ia, TEZ_MODELLAR, "tezModel", "low"));
+            kutilyapti++;
+            while (kutilyapti-- > 0) {
+                f = x.poll(60, java.util.concurrent.TimeUnit.SECONDS);
+                if (f == null) break;
+                try { return f.get(); } catch (java.util.concurrent.ExecutionException e) { if (xato == null) xato = e.getCause() instanceof Exception ? (Exception) e.getCause() : e; }
+            }
+            throw xato != null ? xato : new Xato("Gemini javob bermadi. Birozdan keyin yana urinib ko'r.");
+        }
+
+        static String sora(Context c, JSONObject tana, JSONObject ia, String[] modellar, String saqlash) throws Exception { return sora(c, tana, ia, modellar, saqlash, "low"); }
+
+        static String sora(Context c, JSONObject tana, JSONObject ia, String[] modellar, String saqlash, String daraja) throws Exception {
             SharedPreferences p = sp(c);
             String kalit = p.getString("kalit", "").trim();
             if (kalit.isEmpty()) throw new Xato("Avval Gemini kalitini qo'y.");
@@ -1610,7 +1644,6 @@ public class Hamroh extends Service {
             for (String m : modellar) { if (!nav.contains(m)) nav.add(m); if (ia != null && !nav.contains("ia:" + m)) nav.add("ia:" + m); }
             // Interactions yo'li oxirgi marta ishlagan bo'lsa, birinchi o'sha sinaladi (nav'da old turibdi)
             boolean limit = false, tarmoq = false;
-            String daraja = "model".equals(saqlash) && Jonli.fikrli(c) ? "medium" : "low";
             String oxirgi = "";
             StringBuilder hammasi = new StringBuilder();
             for (String yol : nav) {
@@ -1626,7 +1659,7 @@ public class Hamroh extends Service {
                         url = "https://generativelanguage.googleapis.com/v1beta/interactions";
                     } else {
                         b = new JSONObject(tana.toString());
-                        if (urinish == 0 && "model".equals(saqlash)) {
+                        if (urinish == 0 && ("model".equals(saqlash) || "tezModel".equals(saqlash))) {
                             // tezroq javob uchun "o'ylash"ni kamaytiramiz (mos kelmasa, sozlamasiz qayta so'raymiz)
                             if (m.contains("2.5")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingBudget", 0));
                             else if (m.startsWith("gemini-3")) b.getJSONObject("generationConfig").put("thinkingConfig", new JSONObject().put("thinkingLevel", daraja));
