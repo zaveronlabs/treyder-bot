@@ -1,12 +1,23 @@
-12-26 07:18:51.799   521   521 W AccessibilityManagerService:  wait for adding window timeout: 17
-12-26 07:18:51.799   521   521 W AccessibilityManagerService:  wait for adding window timeout: 18
-12-26 07:18:51.802  1096  1096 D b/254119092: DisplayInfoChangeListener#CHANGE_ROTATION
-12-26 07:18:51.802  1096  1096 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-26 08:30:38.819   521   521 W AccessibilityManagerService:  wait for adding window timeout: 17
+12-26 08:30:38.819  4366  4845 I BugleRcsEngine: [66] bscd.I: (Sim): Broadcasting Intent { act=com.google.android.ims.SIM_LOADED (has extras) }
+12-26 08:30:38.820  4366  4366 I Bugle   : SimChangeReceiver: action: com.google.android.ims.SIM_LOADED
 --
-12-26 07:19:15.256   521   534 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-26 07:19:15.257  1058  4254 D TelecomUtil: Failed to find SubscriptionInfo for phoneAccountHandle
-12-26 07:19:15.257  1058  4254 D RTTSettingsCtr: subscription id for the device: -1
+12-26 08:30:39.195   521   521 W AccessibilityManagerService:  wait for adding window timeout: 18
+12-26 08:30:39.195   521   896 W JobScheduler: Job didn't exist in JobStore: 9deb95e #u0a132/-1000003 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobServic
+12-26 08:30:39.195   521   895 I RecoverySnapshotLstnrs: Registered listener for agent with uid 10131
 --
-12-26 07:21:11.338  3810  3840 V MediaProjection: Dispatch stop to 1 callbacks.
-12-26 07:21:11.346  5591  6256 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:5 result: 1 elapsed_mill
-12-26 07:21:11.371  3810  3810 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@48b430f
+12-26 08:31:04.006   521  2084 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-26 08:31:04.011  4870  4870 I BugleRcsEngine: [2] JibeService.onBind: JibeService: onBind in state STARTING, intent action = com.google.android.ims.rcs.engine.IRcsEngineTemporaryController
+12-26 08:31:04.012  4366  4503 I RcsClientLib: shouldUseCarrierServicesJibeService: false, CarrierServices rcs service found: false
+--
+12-26 08:31:04.912   521   521 W Looper  : Slow delivery took 208ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@8262042> m=0
+12-26 08:31:04.913   521   521 W Looper  : Drained
+12-26 08:31:04.921  1629  2006 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+--
+12-26 08:31:26.997   521   913 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityExc
+12-26 08:31:27.029   838   887 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-26 08:31:27.034  1396  5106 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+--
+12-26 08:32:55.333  3504  3547 V MediaProjection: Dispatch stop to 1 callbacks.
+12-26 08:32:55.335  3504  3549 W MessageQueue: Handler (android.media.ImageReader$ListenerHandler) {7b0e2f5} sending message to a Handler on a dead thread
+12-26 08:32:55.335  3504  3549 W MessageQueue: java.lang.IllegalStateException: Handler (android.media.ImageReader$ListenerHandler) {7b0e2f5} sending message to a Handler on a dead thread
