@@ -194,6 +194,7 @@ final class Fikr {
         Boshqar.bekor();
         Boshqar.yozildi(matn);
         long t0 = System.currentTimeMillis();
+        long oylandi = 0; int marta = 0;
         StringBuilder xatolar = new StringBuilder(), qilindi = new StringBuilder();
         try {
             for (String yol : yollar(hm)) {
@@ -204,7 +205,8 @@ final class Fikr {
                     for (int q = 0; q < QADAM; q++) {
                         if (toxta) return "";
                         if (System.currentTimeMillis() - t0 > VAQT) return "Juda cho'zilib ketdi, shu yerda to'xtadim.";
-                        y.sora(amallar(hm), false);
+                        long m0 = System.currentTimeMillis();
+                        try { y.sora(amallar(hm), false); } finally { oylandi += System.currentTimeMillis() - m0; marta++; Parda.faol = System.currentTimeMillis(); }
                         ishladi(hm, y);
                         if (y.ch.isEmpty()) {
                             String t = sof(y.matn);
@@ -220,6 +222,7 @@ final class Fikr {
                             continue;
                         }
                         byte[] rasm = null;
+                        if (Boshqar.yoniq(hm) && q == 0) for (Chaqiruv c : y.ch) if (c.nom.equals("ilova_och") || c.nom.equals("xabarlar") || Boshqar.bormi(c.nom)) y.daraja = "low";        // ekrandagi qadamlar uchun uzoq o'ylash kerak emas
                         y.kut = 35000;         // ish boshlandi: endi shoshilib boshqa modelga o'tmaymiz
                         for (Chaqiruv c : new ArrayList<>(y.ch)) {
                             if (toxta) return "";
@@ -228,6 +231,7 @@ final class Fikr {
                             Asbob.yozib(hm, c.nom, n);
                             if (qilindi.length() < 3000) qilindi.append("- ").append(c.nom).append(' ').append(c.args).append(" -> ").append(n.length() > 200 ? n.substring(0, 200) + "…" : n).append('\n');
                             if (Boshqar.bormi(c.nom) && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.holat().isEmpty()) {
+                                Parda.yop(hm, false);        // rasmga qarab ishlash kerak: parda ostida rasm qora chiqadi
                                 rasm = Ekran.ol(1024, 60);
                                 if (rasm != null) n += "\nEkran rasmi ham yuborildi: ro'yxatda yo'q narsani x, y bilan bos.";
                             }
@@ -238,7 +242,11 @@ final class Fikr {
                     return "Ko'p qadam bo'lib ketdi, shu yerda to'xtadim.";
                 } catch (Boshqasi e) { xatolar.append("• yozma ").append(yol).append(": ").append(e.getMessage()).append('\n'); }
             }
-        } finally { ishda = false; }
+        } finally {
+            Parda.yop(hm, true);
+            ishda = false;
+            if (qilindi.length() > 0) { long j = System.currentTimeMillis() - t0; Asbob.yozib(hm, "vaqt", "jami " + j / 1000 + " soniya: o'ylash " + oylandi / 1000 + " (" + marta + " marta), telefonda ishlash " + (j - oylandi) / 1000); }
+        }
         p.edit().putString("xato", xatolar.toString().trim()).apply();
         return null;            // hech bir yo'l ishlamadi: eski usul sinaladi
     }
@@ -247,7 +255,7 @@ final class Fikr {
     static boolean rad(String t) { return RAD.matcher(t.toLowerCase(Locale.ROOT).replaceAll("[`ʻ‘’ʼ]", "'")).find(); }
 
     private static String nimaQilyapti(String n) {
-        return n.equals("internetdan_qidir") ? "Qidiryapman…" : n.equals("ilova_och") || n.equals("dars_och") ? "Ochyapman…" : Boshqar.bormi(n) ? "Ekranda ishlayapman…" : "…";
+        return n.equals("internetdan_qidir") ? "Qidiryapman…" : n.equals("xabarlar") ? "Xabarlarni o'qiyapman…" : n.equals("ilova_och") || n.equals("dars_och") ? "Ochyapman…" : Boshqar.bormi(n) ? "Ekranda ishlayapman…" : "…";
     }
 
     private static String sof(String s) { return s.replaceAll("[*#`_]{1,3}", "").replaceAll("(?m)^\\s*[-•]\\s+", "").replaceAll("[ \\t]+", " ").replaceAll("\\n{2,}", "\n").trim(); }
@@ -301,7 +309,7 @@ final class Fikr {
         return s + "HOZIR YOZMA SUHBAT (jonli ovoz emas): u yozdi, javobing ekranda ko'rinadi va ovozda o'qiladi. Faqat javobning o'zini oddiy matn qilib yoz. Yozgan buyrug'i ham ovozda aytgani bilan teng.\n"
                 + "- Funksiyalar haqiqiy: kerak bo'lsa chaqir, natijasini ko'r, ish oxiriga yetguncha o'zing keyingisini chaqir. Oxirida nima bo'lganini ayt.\n"
                 + "- \"Qo'limdan kelmaydi\" deyishdan oldin funksiyalarni ko'rib chiq: bir nechtasini ketma-ket ishlatsang bo'ladigan ish bo'lsa, qil. Oldingi suhbatda \"qila olmayman\" degan bo'lsang ham, hozir qayta urin.\n"
-                + "- Hozir ekranda o'z ilovang ochiq. Boshqa ilovadagi ish so'ralsa (masalan, Telegramdagi xabarni o'qish), birinchi ilova_och, keyin ekrandan topib davom et.\n"
+                + "- Hozir ekranda o'z ilovang ochiq. Boshqa ilovadagi ish so'ralsa (masalan, Telegramdagi xabarni o'qish), birinchi ilova_och, keyin ekrandan topib davom et. Iloji boricha kam qadamda tugat: natijadagi ro'yxat yetarli bo'lsa, ekran_oqi ni qayta chaqirma.\n"
                 + "- Telegram, Plus, WhatsApp, Instagram va boshqa ilovalardagi shaxsiy chatlar senga OCHIQ: so'rasa, chatga kir, xabarni o'qi, mazmunini ayt. Kimning chati ekanini aytmagan bo'lsa, ro'yxatdagi eng yuqoridagi odamning (guruh yoki kanal emas) chatini ochib, kimniki ekanini aytib o'qi.\n"
                 + "- Uning biror odatini, xohishini yoki sen noto'g'ri tushunganingni bilsang, eslab_qol bilan saqla. Buni aytib o'tirma.\n";
     }

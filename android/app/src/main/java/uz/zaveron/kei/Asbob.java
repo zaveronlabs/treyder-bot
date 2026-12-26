@@ -43,6 +43,7 @@ final class Asbob {
     static JSONArray elonlar(Context c) throws Exception {
         JSONArray x = asosiy();
         if (Boshqar.yoniq(c)) Boshqar.elonlar(x);
+        if (Boshqar.yoniq(c) && Ekran.erkin(c) && Quloq.men != null) x.put(elon("xabarlar", "Hozir turgan bildirishnomalarni (kelgan xabarlarni) ilovani ochmasdan, bir zumda o'qiydi. Yangi yoki kim nima yozganini so'rasa, avval shuni chaqir; topilmasa, ilovani och.", new JSONObject()));
         if (Kochish.yodlaBor(c)) x.put(elon("dars_och", "Yodla ilovasini ochib, dars yoki bo'limni boshlaydi. Gojo dars qilmoqchi bo'lsa yoki biror bo'limni so'rasa chaqir.", new JSONObject()
                         .put("bolim", maydon("STRING", "navbatdagi (bugungi rejadagi keyingi qadam), qoida, oyin, yengil (charchaganda 6 savol), gap_yozish, xatolar (xatolar daftari), sozlar (so'z takrorlash), gapirish, aralash yoki grammatika mavzusi nomi, masalan present perfect")), "bolim"));
         x.put(elon("ozingni_sozla", "O'zingning biror imkoniyating yoki sozlamangni o'zgartiradi. Faqat Gojo ovozda yoki yozib so'raganda (\"ekranimni ko'r\", \"kamroq gapir\", \"mehribonroq bo'l\").", new JSONObject()
@@ -66,7 +67,9 @@ final class Asbob {
                 .put(elon("musiqa_boshqar", "O'ynayotgan musiqani boshqaradi.", new JSONObject()
                         .put("amal", maydon("STRING", "toxtat, davom, keyingi yoki oldingi")), "amal"))
                 .put(elon("ilova_och", "Telefondagi ilovani nomi bo'yicha ochadi. Faqat Gojo so'raganda.", new JSONObject()
-                        .put("nom", maydon("STRING", "Ilova nomi, masalan Telegram")), "nom"))
+                        .put("nom", maydon("STRING", "Ilova nomi, masalan Telegram"))
+                        .put("korsat", maydon("BOOLEAN", "true: Gojo ilovaning o'zini ochib berishni so'ragan (kirib ishlatadi, ko'radi). false: unga faqat natija kerak (xabarni o'qish, tekshirish, topish, yozib yuborish): ekran yopiq turadi, oxirida o'zi qaytadi"))
+                        .put("chat", maydon("STRING", "Messenjerda kimning yoki qaysi chatini ochish kerak: ro'yxatda ko'rinadigan nomi. Bilinsa doim ber, bir yo'la ochiladi")), "nom", "korsat"))
                 .put(elon("telefon_sozla", "Telefon ovozi balandligi yoki fonar.", new JSONObject()
                         .put("nima", maydon("STRING", "ovoz yoki fonar"))
                         .put("qiymat", maydon("STRING", "ovoz uchun: baland, past yoki foiz (40); fonar uchun: yoq yoki o'chir")), "nima", "qiymat"))
@@ -150,7 +153,8 @@ final class Asbob {
                 case "anime_tugat": return Anime.yoniq ? Anime.yakun(c) : "xato: birga ko'rish boshlanmagan";
                 case "musiqa_qoy": return musiqa(c, a.optString("qidiruv").trim(), a.optString("ilova").toLowerCase(Locale.ROOT));
                 case "musiqa_boshqar": return boshqar(c, a.optString("amal").toLowerCase(Locale.ROOT));
-                case "ilova_och": return och(c, a.optString("nom").trim());
+                case "ilova_och": return och(c, a.optString("nom").trim(), a.optBoolean("korsat", true), a.optString("chat").trim());
+                case "xabarlar": return Quloq.xabarlar(c);
                 case "telefon_sozla": return sozla(c, a.optString("nima"), a.optString("qiymat"));
                 case "eslatma_qoy": return eslatma(c, a);
                 case "eslatma_ochir": return eslatmaOchir(c, a.optString("matn"));
@@ -356,7 +360,7 @@ final class Asbob {
 
     private static String sodda(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
 
-    private static String och(Context c, String nom) {
+    private static String och(Context c, String nom, boolean korsat, String chat) {
         String q = sodda(nom), topildi = null, tNom = "";
         if (q.isEmpty()) return "xato: ilova nomi yo'q";
         PackageManager pm = c.getPackageManager();
@@ -371,10 +375,12 @@ final class Asbob {
         Intent i = topildi == null ? null : pm.getLaunchIntentForPackage(topildi);
         if (i == null) return "xato: \"" + nom + "\" degan ilova topilmadi";
         if (Kochish.qulfda(c) && !topildi.equals(c.getPackageName()) && !topildi.equals(Kochish.YODLA)) return QULFDA;
+        if (korsat) Parda.yop(c, false); else if (Parda.yoniq(c)) Parda.och(c);
         c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         String x = chiqdimi(c, topildi, 5000);
         if (!x.isEmpty()) return x;
-        return Boshqar.yoniq(c) ? Boshqar.keyin(c, tNom + " ochildi") : tNom + " ochildi";
+        if (!Boshqar.yoniq(c)) return tNom + " ochildi";
+        return chat.isEmpty() ? Boshqar.keyin(c, tNom + " ochildi") : Boshqar.chatOch(c, tNom, chat);
     }
 
     // ---------- ro'yxatlar ----------

@@ -600,6 +600,7 @@ public class Hamroh extends Service {
     private final Runnable izohYopR = this::izohYop;
 
     void izohKorsat(String matn, long necha) {
+        if (matn != null && Parda.bormi()) Parda.yoz("…".equals(matn) ? "" : matn);
         if (sahifada) { if (matn != null) hodisa("gap", "…".equals(matn) ? "" : matn); return; }     // o'z ilovasida gapi pastda chiqadi
         h.post(() -> {
             if (pufak == null || matn == null || matn.isEmpty()) return;
@@ -698,6 +699,8 @@ public class Hamroh extends Service {
     // Gojo ovozi balandligi: zulmatdagi dumaloq tinglayotganda shunga qarab qimirlaydi
     void mikDaraja(double d) { js("kei.mik&&kei.mik(" + String.format(Locale.US, "%.2f", Math.max(0, Math.min(1, d))) + ")"); }
     void jonliHolat(int x) { holatQoy(x); }
+    boolean jonliIshda() { Jonli j = jonli; return j != null && j.ishda(); }
+    void jonliToxtat() { Jonli j = jonli; if (j != null) j.tugat(null); }
     void jonliMatn(String sen, String u) {
         Aql.tarixQosh(this, sen, u, false);
         try { hodisa("javob", new JSONObject().put("sen", sen == null ? "" : sen).put("u", u == null ? "" : u).toString()); } catch (Exception e) { }

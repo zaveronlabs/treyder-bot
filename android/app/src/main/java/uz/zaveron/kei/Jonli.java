@@ -218,6 +218,7 @@ final class Jonli {
         else if ("IDLE".equals(h)) { if (fikrda > 0) oxirgiFaol = System.currentTimeMillis(); fikrda = 0; }
     }
     private final java.util.concurrent.atomic.AtomicInteger amalda = new java.util.concurrent.atomic.AtomicInteger();   // hozir bajarilayotgan amallar
+    boolean ishda() { return tirik && oylayapti(); }
     private boolean oylayapti() { if (amalda.get() > 0) return true; long f = fikrda; return f > 0 && System.currentTimeMillis() - f < 90000; }
 
     private void keldi(String t, CountDownLatch l, String[] natija, boolean[] tayyor) {
@@ -297,11 +298,14 @@ final class Jonli {
                     String nom = x.optString("name"), n;
                     boolean ekranda = Boshqar.bormi(nom);
                     if (!tirik) return;
-                    if (ekranda || "ilova_och".equals(nom)) yakun = 0;       // ish hali davom etyapti
+                    if (ekranda || "ilova_och".equals(nom)) yakun = 0;
+                    Parda.faol = System.currentTimeMillis();       // ish hali davom etyapti
                     n = "chuqur_oyla".equals(nom) ? Fikr.oyla(hm, x.optJSONObject("args") == null ? "" : x.optJSONObject("args").optString("savol"), true) : "eslab_qol".equals(nom) ? Fikr.esla(hm, x.optJSONObject("args"))
                             : ekranda ? Boshqar.bajar(hm, nom, x.optJSONObject("args")) : Asbob.bajar(hm, nom, x.optJSONObject("args"));
                     Asbob.yozib(hm, nom, n);
-                    if (ekranda && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.holat().isEmpty()) {      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
+                    Parda.faol = System.currentTimeMillis();
+                    if (ekranda && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.holat().isEmpty()) {
+                        Parda.yop(hm, false);        // rasmga qarab ishlash kerak: parda ostida rasm qora chiqadi      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
                         byte[] r = Ekran.ol(1024, 60);
                         if (r != null) { rasmYubor(r); n += "\nEkran rasmi ham yuborildi: ro'yxatda yo'q narsani x, y bilan bos."; }
                     }

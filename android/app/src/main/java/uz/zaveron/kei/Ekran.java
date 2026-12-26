@@ -68,7 +68,7 @@ final class Ekran {
         } catch (Exception e) { return true; }      // bilolmasak, ko'rsatmaymiz
     }
 
-    private static boolean yopiq(Xizmat q, String pk, boolean erkin) {
+    static boolean yopiq(Xizmat q, String pk, boolean erkin) {
         if (pk == null || pk.isEmpty()) return false;
         if (q.bank(pk) || !erkin && q.sms(pk)) return true;
         String s = pk.toLowerCase(Locale.ROOT);
