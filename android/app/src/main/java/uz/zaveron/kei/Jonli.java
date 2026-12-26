@@ -168,6 +168,7 @@ final class Jonli {
             JSONArray t = new JSONArray();
             if (shakl0 == 4) t.put(new JSONObject().put("googleSearch", new JSONObject()));
             JSONArray el = shakl0 == 6 ? Asbob.asosiy() : Asbob.elonlar(hm);
+            if (shakl0 != 6 && Hamroh.zulmat(hm)) Fikr.qoshimcha(el, true);
             if (m.equals(FIKR)) for (int i = 0; i < el.length(); i++) el.getJSONObject(i).put("behavior", "NON_BLOCKING");
             s.put("tools", t.put(new JSONObject().put("functionDeclarations", el)));
         }
@@ -216,7 +217,8 @@ final class Jonli {
         if ("IN_PROGRESS".equals(h)) { if (fikrda == 0) fikrda = System.currentTimeMillis(); }
         else if ("IDLE".equals(h)) { if (fikrda > 0) oxirgiFaol = System.currentTimeMillis(); fikrda = 0; }
     }
-    private boolean oylayapti() { long f = fikrda; return f > 0 && System.currentTimeMillis() - f < 90000; }
+    private final java.util.concurrent.atomic.AtomicInteger amalda = new java.util.concurrent.atomic.AtomicInteger();   // hozir bajarilayotgan amallar
+    private boolean oylayapti() { if (amalda.get() > 0) return true; long f = fikrda; return f > 0 && System.currentTimeMillis() - f < 90000; }
 
     private void keldi(String t, CountDownLatch l, String[] natija, boolean[] tayyor) {
         try {
@@ -286,6 +288,7 @@ final class Jonli {
     private void asboblar(final JSONArray f) {
         if (f == null || f.length() == 0) return;
         oxirgiFaol = System.currentTimeMillis();
+        amalda.incrementAndGet();
         new Thread(() -> {
             try {
                 JSONArray o = new JSONArray();
@@ -295,7 +298,8 @@ final class Jonli {
                     boolean ekranda = Boshqar.bormi(nom);
                     if (!tirik) return;
                     if (ekranda || "ilova_och".equals(nom)) yakun = 0;       // ish hali davom etyapti
-                    n = ekranda ? Boshqar.bajar(hm, nom, x.optJSONObject("args")) : Asbob.bajar(hm, nom, x.optJSONObject("args"));
+                    n = "chuqur_oyla".equals(nom) ? Fikr.oyla(hm, x.optJSONObject("args") == null ? "" : x.optJSONObject("args").optString("savol"), true) : "eslab_qol".equals(nom) ? Fikr.esla(hm, x.optJSONObject("args"))
+                            : ekranda ? Boshqar.bajar(hm, nom, x.optJSONObject("args")) : Asbob.bajar(hm, nom, x.optJSONObject("args"));
                     Asbob.yozib(hm, nom, n);
                     if (ekranda && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.holat().isEmpty()) {      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
                         byte[] r = Ekran.ol(1024, 60);
@@ -316,6 +320,7 @@ final class Jonli {
                 if (w != null) w.send(new JSONObject().put("toolResponse", new JSONObject().put("functionResponses", o)).toString());
                 oxirgiFaol = System.currentTimeMillis();
             } catch (Exception e) { }
+            finally { amalda.decrementAndGet(); }
         }, "kei-asbob").start();
     }
 

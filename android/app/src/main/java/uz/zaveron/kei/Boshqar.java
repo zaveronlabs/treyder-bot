@@ -65,6 +65,22 @@ final class Boshqar {
     static void yangiSuhbat() { gapirdi = false; soni = 0; bekor(); }
     static void bekor() { synchronized (QULF) { if (kutK != null) Hamroh.soraYop(); kutK = null; kutGap.setLength(0); bosilgan = 0; } }
 
+    // Gojo o'z ilovasida yozgan gap ham uning buyrug'i
+    static void yozildi(String t) { eshitdim(t); gapirdi = true; soni = 0; }
+
+    static boolean kutyapti() { synchronized (QULF) { return kutK != null; } }
+
+    // ekrandagi Ha / Yo'q yoki yozilgan javobni kutadi: 1 ha, -1 yo'q, 0 javob bo'lmadi
+    static int kut(long ms) {
+        for (long t = System.currentTimeMillis(); System.currentTimeMillis() - t < ms && !Fikr.toxta; uxla(150))
+            synchronized (QULF) {
+                if (kutK == null) return -1;
+                int r = bosilgan != 0 ? bosilgan : rozimi(kutGap.toString());
+                if (r != 0) return r;
+            }
+        return 0;
+    }
+
     static void ovozKeldi() { gapirdi = true; soni = 0; }
 
     static void eshitdim(String t) {
@@ -124,7 +140,7 @@ final class Boshqar {
         Xizmat q = Xizmat.men;
         if (q == null) return "xato: Kei xizmati o'chiq, usiz ekranni boshqarib bo'lmaydi";
         if (Kochish.qulfda(c)) return "xato: hozir telefon qulfi ishlayapti (dars yoki uyqu vaqti). Avval dars tugasin";
-        if (!gapirdi) return "xato: Gojo buni ovozda so'ramagan";
+        if (!gapirdi) return "xato: Gojo buni so'ramagan";
         if (soni >= MAKS_AMAL) return "xato: juda ko'p qadam bo'ldi, to'xtab nima qilganingni ayt";
         try {
             if (((KeyguardManager) c.getSystemService(Context.KEYGUARD_SERVICE)).isKeyguardLocked() || !((PowerManager) c.getSystemService(Context.POWER_SERVICE)).isInteractive()) return "xato: telefon ekrani qulflangan";

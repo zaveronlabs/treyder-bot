@@ -758,7 +758,7 @@ public class Hamroh extends Service {
         if (jj != null) { if (jj.tirik) jj.bosildi(); return; }
         if (holat == TINGLAYAPTI) { tinglash = false; return; }          // ikkinchi bosish: gapim tugadi
         if (holat == GAPIRYAPTI) { ovozniToxtat(); return; }             // gapirayotganda bossang jim bo'ladi
-        if (holat == OYLAYAPTI) return;
+        if (holat == OYLAYAPTI) { if (Fikr.ishda) Fikr.toxta = true; return; }        // ekranda ishlayotgan bo'lsa, to'xtaydi
         if (!mikRuxsat()) { izohKorsat("Mikrofonga ruxsat kerak.", 6000); sahifaniOch(); return; }
         if (!mikOk) oldinga();
         ish.execute(() -> { if (!jonliBoshla(null)) tinglaVaJavob(); });
@@ -766,9 +766,44 @@ public class Hamroh extends Service {
 
     void yozdi(String matn) {
         Jonli jj = jonli; if (jj != null) jj.tugat(null);
-        if (holat == OYLAYAPTI) return;
+        if (Fikr.ishda && Boshqar.kutyapti()) { Boshqar.eshitdim(matn); return; }       // "shuni qilaymi?" degan savolga yozma javob
+        if (holat == OYLAYAPTI) { if (Fikr.ishda) izohKorsat("Oldingisini bajaryapman. To'xtatish uchun dumaloqni bos.", 4000); return; }
         ovozniToxtat();
-        ish.execute(() -> suhbat(null, matn, null));
+        ish.execute(() -> yozma(matn));
+    }
+
+    // yozilgan gap: miya o'ylaydi, kerak bo'lsa telefonda ishni qiladi, keyin javob beradi
+    private void yozma(String matn) {
+        final long t0 = System.currentTimeMillis();
+        holatQoy(OYLAYAPTI);
+        izohKorsat("…", 0);
+        UzOvoz.isit(this);          // javob kelguncha ovozi ham tayyor bo'lib tursin
+        Tus.isit(this);
+        String j = null;
+        try {
+            JSONArray t = Aql.tarix(this), x = new JSONArray();
+            for (int i = Math.max(0, t.length() - 24); i < t.length(); i++) { JSONObject o = t.getJSONObject(i); if (o.optLong("at") > System.currentTimeMillis() - 2 * 86400000L && !Aql.boshqa(this, o)) x.put(o); }
+            j = Fikr.javob(this, matn, x);
+        } catch (Aql.Xato e) { izohKorsat(e.getMessage(), 8000); hodisa("xato", e.getMessage()); holatQoy(TINCH); return; }
+        catch (java.io.IOException e) { String m = "Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r."; izohKorsat(m, 6000); hodisa("xato", m); holatQoy(TINCH); return; }
+        catch (Exception e) { sp(this).edit().putString("xato", "yozma: " + e).apply(); }
+        if (j == null) { suhbat(null, matn, null); return; }
+        if (j.isEmpty()) { izohKorsat("To'xtadim.", 2500); Aql.tarixQosh(this, matn, "", false); holatQoy(TINCH); return; }
+        sp(this).edit().putString("vaqt", "yozma " + (System.currentTimeMillis() - t0)).apply();
+        Aql.tarixQosh(this, matn, j, false);
+        try { hodisa("javob", new JSONObject().put("sen", matn).put("u", j).toString()); } catch (Exception e) { }
+        izohKorsat(j, 0);
+        List<String[]> q = new ArrayList<>();
+        for (String g : j.split("\n|(?<=[.!?…])\s+")) {
+            if (g.trim().isEmpty()) continue;
+            String til = NeuronOvoz.til(g);
+            if (!q.isEmpty() && q.get(q.size() - 1)[0].equals(til)) q.get(q.size() - 1)[1] += " " + g.trim(); else q.add(new String[]{til, g.trim()});
+        }
+        toxta = false;
+        gapir(q);
+        izohKorsat(j, 6000);
+        holatQoy(TINCH);
+        fokusQaytar();
     }
 
     private void tinglaVaJavob() {
@@ -1751,10 +1786,12 @@ public class Hamroh extends Service {
             }
         }
 
-        static String post(String url, String kalit, String tana, int[] kod) throws java.io.IOException {
+        static String post(String url, String kalit, String tana, int[] kod) throws java.io.IOException { return post(url, kalit, tana, kod, 60000); }
+
+        static String post(String url, String kalit, String tana, int[] kod, int kutMs) throws java.io.IOException {
             HttpURLConnection u = (HttpURLConnection) new URL(url).openConnection();
             u.setConnectTimeout(15000);
-            u.setReadTimeout(60000);
+            u.setReadTimeout(kutMs);
             u.setRequestMethod("POST");
             u.setDoOutput(true);
             u.setRequestProperty("Content-Type", "application/json; charset=utf-8");
