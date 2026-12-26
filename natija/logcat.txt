@@ -1,23 +1,20 @@
-12-26 09:17:11.523   518   518 W AccessibilityManagerService:  wait for adding window timeout: 21
-12-26 09:17:11.527   518   518 I PackageWatchdog: Syncing health check requests for packages: {}
-12-26 09:17:11.527   518   518 D ExplicitHealthCheckController: Getting health check supported packages
+12-26 09:24:44.697   520   520 W AccessibilityManagerService:  wait for adding window timeout: 19
+12-26 09:24:44.699   520   520 W AccessibilityManagerService:  wait for adding window timeout: 20
+12-26 09:24:44.700  1536  1536 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():61 onEnabledInputMethodEntriesChanged
+12-26 09:24:44.701  1536  1536 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:407
 --
-12-26 09:17:26.781   518  1951 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
-12-26 09:17:26.790   518  1180 D CoreBackPreview: Window{d92bdd4 u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvok
-12-26 09:17:26.799   518  3292 W JobScheduler: Job didn't exist in JobStore: fc402a1 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-26 09:25:00.542   520  2206 I ActivityTaskManager: START u0 {cmp=com.android.systemui/.media.MediaProjectionPermissionActivity (has extras)} with LAUNCH_SINGLE_TOP from uid 10192 (BAL_ALLOW_VISIBLE
+12-26 09:25:00.546   520  2206 D CoreBackPreview: Window{4003af2 u0 uz.zaveron.yodla/uz.zaveron.yodla.OyinRuxsat}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvok
+12-26 09:25:00.616  4011  4011 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10192; state: ENABLED
 --
-12-26 09:17:27.581   518   518 W AccessibilityManagerService:  wait for adding window timeout: 23
-12-26 09:17:27.584   334  5689 I resolv  : res_nmkquery: (QUERY, IN, A)
-12-26 09:17:27.587   334  5688 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-26 09:26:12.573  4011  4883 V MediaProjection: Dispatch stop to 1 callbacks.
+12-26 09:26:12.586  4011  4011 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9cf16d3
+12-26 09:26:12.587   520   533 D CoreBackPreview: Window{3df5b77 u0 uz.zaveron.yodla}: Setting back callback null
 --
-12-26 09:18:22.359  3690  6503 V MediaProjection: Dispatch stop to 1 callbacks.
-12-26 09:18:22.364   831   904 D EGL_emulation: app_time_stats: avg=12497.54ms min=12497.54ms max=12497.54ms count=1
-12-26 09:18:22.388   518  2490 I InputManager: Not applying additional properties for display 2 because the pointer is currently targeting display 0.
+12-26 09:26:24.873   520  2714 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-26 09:26:24.873   520  2714 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-26 09:26:24.865  6955  6955 W main    : type=1400 audit(0.0:51): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r
 --
-12-26 09:18:34.629   518  3106 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
-12-26 09:18:34.629   518  3106 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
-12-26 09:18:34.622  6850  6850 W main    : type=1400 audit(0.0:54): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r
---
-12-26 09:18:35.663   518   899 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
-12-26 09:18:35.664  6850  6850 D AndroidRuntime: Shutting down VM
-12-26 09:18:35.669   518   518 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-26 09:26:25.897   520  3477 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-26 09:26:25.899  6955  6955 D AndroidRuntime: Shutting down VM
+12-26 09:26:25.902   520   520 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
