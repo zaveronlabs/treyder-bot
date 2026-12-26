@@ -25,7 +25,7 @@ t() { adb shell input tap $1 61; }                                     # panel: 
 k usul bosh; k usul holat; s oyin1
 t 278; sleep 1; t 176; sleep 1; k usul holat                              # video va boshlash
 for z in 1 2 3; do k usul kut; [ $z = 2 ] && s oyin2; [ $((z%2)) = 1 ] && t 74 || t 176; sleep 1; done
-k usul holat; s oyin3; t 278; sleep 5
+k usul holat; t 278; sleep 5; s oyin3
 adb logcat -d -s KeiVideo:V MediaRecorder:V MPEG4Writer:W | tail -40 | cut -c1-260 > natija/video.txt; adb shell ls -la /sdcard/Movies/Kei/ >> $F 2>&1
 adb shell content query --uri content://media/external/video/media --projection _display_name:_size:duration:relative_path >> $F
 V=$(adb shell ls /sdcard/Movies/Kei/ | tail -1 | tr -d '\r'); adb pull "/sdcard/Movies/Kei/$V" natija/kei.mp4
