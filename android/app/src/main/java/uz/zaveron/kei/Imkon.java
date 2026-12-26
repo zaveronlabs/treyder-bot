@@ -22,13 +22,14 @@ final class Imkon {
             {"ozi", "O'zi gap boshlasin", "Ertalab salomlashadi, dars vaqtini eslatadi, ba'zan gapga soladi.", "ozi_gap_boshlash", "", ""},
             {"heyKei", "«Hey Kei» desam kelsin", "Telefonga tegmasdan chaqirasan. Ovozing faqat telefonda tekshiriladi.", "hey_kei", "mik", ""},
             {"ovozim", "Faqat mening ovozimni eshitsin", "Boshqalar va televizor gapirsa, e'tibor bermaydi.", "faqat_ovozim", "ovozim", ""},
-            {"ekran", "Ekranimni ko'rsin", "Gaplashganda nima ochiq turganini biladi. Rasm javob uchun Google'ga ketadi; bank, SMS va parol ko'rinmaydi.", "ekran", "xizmat", "Kei suhbat paytida ekraningni ko'rsinmi? Rasmi javob uchun Google'ga yuboriladi."},
+            {"ekran", "Ekranimni ko'rsin", "Gaplashganda nima ochiq turganini biladi. Rasm javob uchun Google'ga ketadi; bank va pul ilovalari ko'rinmaydi.", "ekran", "xizmat", "Kei suhbat paytida ekraningni ko'rsinmi? Rasmi javob uchun Google'ga yuboriladi."},
             {"ekranXotira", "Ekranda bo'lganini eslab qolsin", "«5 daqiqa oldin nima qildim?» desang, aytadi. Yozuvlar 24 soat telefoningda turadi.", "ekran_xotirasi", "ekran", "Kei ekraningda bo'lgan narsalarni 24 soat eslab yursinmi? Yozuvlar telefoningda turadi."},
             {"boshqar", "Telefonimni boshqarsin", "«Telegramni och», «pastga sur» desang, o'zi qiladi. Yuborish va o'chirishdan oldin so'raydi.", "boshqarish", "xizmat", "Kei sen so'raganingda ekrandagi tugmalarni o'zi bossinmi?"},
+            {"erkin", "SMS, parol va ruxsat oynalariga ham kirsin", "Bank va pul ilovalari baribir yopiq. Ko'rgani javob uchun Google'ga ketadi. Ruxsat berish va yuborishdan oldin «Ha» so'raydi.", "maxfiy_oynalar", "xizmat", "SMS, parol va ruxsat oynalari ham ochilsinmi? Ulardagi kodlar javob uchun Google'ga ketishi mumkin."},
             {"oyin", "O'yinda sherik bo'lsin", "O'ynayotganingda qarab turadi, ahyonda gap qo'shadi.", "oyin_sherigi", "ekran", "Kei o'yin paytida ekraningga qarab tursinmi? Bir necha daqiqada bitta rasm Google'ga ketadi."},
             {"musiqada", "Musiqa va video paytida ham gapirsin", "O'chiq bo'lsa, xalaqit bermaydi.", "musiqada_gapirish", "", ""},
     };
-    static final String NOMLAR = "kichik_kei, ozi_gap_boshlash, hey_kei, faqat_ovozim, ekran, ekran_xotirasi, boshqarish, oyin_sherigi, musiqada_gapirish, fel, gap_tezligi yoki korinish (zulmat yoki kei)";
+    static final String NOMLAR = "kichik_kei, ozi_gap_boshlash, hey_kei, faqat_ovozim, ekran, ekran_xotirasi, boshqarish, maxfiy_oynalar, oyin_sherigi, musiqada_gapirish, fel, gap_tezligi yoki korinish (zulmat yoki kei)";
 
     // Zulmat: Kei o'rnida qorong'ida bitta dumaloq
     static void zulmatQoy(Context c, boolean on) {
@@ -38,7 +39,7 @@ final class Imkon {
         MainActivity.rejimYangi();
     }
 
-    private static boolean odatda(String k) { return "pufak".equals(k) || "ozi".equals(k); }
+    private static boolean odatda(String k) { return "pufak".equals(k) || "ozi".equals(k) || "erkin".equals(k); }
 
     static boolean yoniq(Context c, String k) {
         SharedPreferences p = Hamroh.sp(c);

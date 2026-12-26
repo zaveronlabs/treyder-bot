@@ -782,7 +782,7 @@ public class Hamroh extends Service {
         String j = null;
         try {
             JSONArray t = Aql.tarix(this), x = new JSONArray();
-            for (int i = Math.max(0, t.length() - 24); i < t.length(); i++) { JSONObject o = t.getJSONObject(i); if (o.optLong("at") > System.currentTimeMillis() - 2 * 86400000L && !Aql.boshqa(this, o)) x.put(o); }
+            for (int i = Math.max(0, t.length() - 24); i < t.length(); i++) { JSONObject o = t.getJSONObject(i); if (o.optLong("at") > System.currentTimeMillis() - 2 * 86400000L && !Aql.boshqa(this, o) && !(!"u".equals(o.optString("r")) && Fikr.rad(o.optString("t")))) x.put(o); }       // eski "qila olmayman" gaplariga taqlid qilmasin
             j = Fikr.javob(this, matn, x);
         } catch (Aql.Xato e) { izohKorsat(e.getMessage(), 8000); hodisa("xato", e.getMessage()); holatQoy(TINCH); return; }
         catch (java.io.IOException e) { String m = "Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r."; izohKorsat(m, 6000); hodisa("xato", m); holatQoy(TINCH); return; }
@@ -1389,7 +1389,7 @@ public class Hamroh extends Service {
             if (Ekran.yoniq(c)) s.append(Ekran.QOIDA);
             if (jonli && Iz.yoniq(c)) s.append(Iz.QOIDA);
             s.append(Asbob.qoida(c));
-            if (jonli && Boshqar.yoniq(c)) s.append(Boshqar.QOIDA);
+            if (jonli && Boshqar.yoniq(c)) s.append(Boshqar.qoida(c));
             if (jonli) {
                 s.append("INTERNET: yangilik, ob-havo, narx, sana, Seul, anime, k-pop kabi o'zgarib turadigan narsa so'ralsa, googleSearch bilan qidirib, topganingni 1-2 gapda ayt. Topolmasang, to'qib chiqarma.\n");
                 if (hm != null && hm.inglizRejim) s.append(Asbob.ingliz(c));
@@ -1416,7 +1416,7 @@ public class Hamroh extends Service {
             long chegara = System.currentTimeMillis() - 3 * 86400000L, old = 0;
             for (int i = Math.max(0, t.length() - 18); i < t.length(); i++) {
                 JSONObject x = t.optJSONObject(i);
-                if (x == null || x.optLong("at") < chegara) continue;
+                if (x == null || x.optLong("at") < chegara || zulmat(c) && !"u".equals(x.optString("r")) && Fikr.rad(x.optString("t"))) continue;
                 long at = x.optLong("at");
                 if (at - old > 20 * 60000L) s.append('[').append(qachon(at)).append("]\n");
                 old = at;

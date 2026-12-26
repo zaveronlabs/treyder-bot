@@ -37,11 +37,17 @@ final class Ekran {
         return "";
     }
 
-    // bank, SMS, parol va shunga o'xshash oynalar hech qachon rasmga olinmaydi
-    private static final String[] MAXFIY = {"bank", "wallet", "hamyon", "payme", "paynet", "click", "uzum", "humo", "uzcard", "binance", "bybit", "okx",
-            "authenticator", "password", "parol", "keepass", "bitwarden", "lastpass", "1password", "mygov", "oneid", "metamask", "trust", "coinpay"};
+    // bank va pul ilovalari hech qachon ko'rilmaydi va bosilmaydi
+    private static final String[] PUL = {"bank", "wallet", "hamyon", "payme", "paynet", "click", "uzum nasiya", "humo", "uzcard", "binance", "bybit", "okx", "metamask", "trust", "coinpay"};
+    // bular SMS, parol va bildirishnomalar bilan birga faqat "erkin" yoqilganda ochiq (Gojo 2026-12-27 da o'zi tanlagan)
+    private static final String[] SIR = {"authenticator", "password", "parol", "keepass", "bitwarden", "lastpass", "1password", "mygov", "oneid"};
 
-    static boolean maxfiy(Xizmat q) {
+    static boolean erkin(Context c) { return Imkon.yoniq(c, "erkin"); }
+
+    // ekran xotirasi kabi o'zi yozib boradigan ishlar uchun doim qattiq tekshiruv
+    static boolean maxfiy(Xizmat q) { return maxfiy(q, false); }
+
+    static boolean maxfiy(Xizmat q, boolean erkin) {
         try {
             boolean bor = false;
             for (AccessibilityWindowInfo w : q.getWindows()) {
@@ -50,24 +56,25 @@ final class Ekran {
                 AccessibilityNodeInfo r = w.getRoot();
                 if (r == null || r.getPackageName() == null) continue;
                 String pk = r.getPackageName().toString();
-                if (pk.equals("com.android.systemui")) { if (w.isActive() || w.isFocused()) return true; continue; }   // bildirishnomalar pardasi (kodlar chiqishi mumkin)
+                if (pk.equals("com.android.systemui")) { if (!erkin && (w.isActive() || w.isFocused())) return true; continue; }   // bildirishnomalar pardasi (kodlar chiqishi mumkin)
                 if (t != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
                 bor = true;
-                if (yopiq(q, pk)) return true;
+                if (yopiq(q, pk, erkin)) return true;
                 AccessibilityNodeInfo f = r.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
-                if (f != null && f.isPassword()) return true;
+                if (!erkin && f != null && f.isPassword()) return true;
             }
-            if (!bor) return yopiq(q, Xizmat.joriyIlova);
+            if (!bor) return yopiq(q, Xizmat.joriyIlova, erkin);
             return false;
         } catch (Exception e) { return true; }      // bilolmasak, ko'rsatmaymiz
     }
 
-    private static boolean yopiq(Xizmat q, String pk) {
+    private static boolean yopiq(Xizmat q, String pk, boolean erkin) {
         if (pk == null || pk.isEmpty()) return false;
-        if (q.bank(pk) || q.sms(pk)) return true;
+        if (q.bank(pk) || !erkin && q.sms(pk)) return true;
         String s = pk.toLowerCase(Locale.ROOT);
         try { s += " " + q.getPackageManager().getApplicationLabel(q.getPackageManager().getApplicationInfo(pk, 0)).toString().toLowerCase(Locale.ROOT); } catch (Exception e) { }
-        for (String x : MAXFIY) if (s.contains(x)) return true;
+        for (String x : PUL) if (s.contains(x)) return true;
+        if (!erkin) for (String x : SIR) if (s.contains(x)) return true;
         return false;
     }
 
@@ -99,7 +106,7 @@ final class Ekran {
         final Xizmat q = Xizmat.men;
         String h = holat();
         if (!h.isEmpty()) { oxirgiXato = h; return null; }
-        if (maxfiy(q)) { iz = null; return yashirin(); }
+        if (maxfiy(q, erkin(q))) { iz = null; return yashirin(); }
         final CountDownLatch l = new CountDownLatch(1);
         final Bitmap[] b = {null};
         try {
@@ -114,7 +121,7 @@ final class Ekran {
                 @Override public void onFailure(int kod) { oxirgiXato = "rasm olinmadi (" + kod + ")"; l.countDown(); }
             });
             if (!l.await(2, TimeUnit.SECONDS) || b[0] == null) return null;
-            if (maxfiy(q)) { iz = null; return yashirin(); }       // shu orada bank ilovasi ochilgan bo'lsa
+            if (maxfiy(q, erkin(q))) { iz = null; return yashirin(); }       // shu orada bank ilovasi ochilgan bo'lsa
             if (farqli && oxshash(b[0])) return null;
             int w = b[0].getWidth(), y = b[0].getHeight();
             float k = Math.min(1f, uzun / (float) Math.max(w, y));
