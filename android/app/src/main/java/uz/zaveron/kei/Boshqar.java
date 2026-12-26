@@ -174,6 +174,23 @@ final class Boshqar {
         return "";
     }
 
+    // ruxsat/o'rnatish oynasi. Android bunday oynalarning ichini yashirishi mumkin: ichi ko'rinmasa ham shu deb hisoblanadi, "ha"siz bosilmaydi
+    private static boolean ruxsatOynasi(Xizmat q) {
+        if (oldinda().matches(".*(permissioncontroller|packageinstaller|securitycenter).*")) return true;
+        return yashirin(q);
+    }
+
+    // eng ustki ilova oynasi bor, lekin Android ichini ko'rsatmayapti
+    private static boolean yashirin(Xizmat q) {
+        try {
+            AccessibilityWindowInfo u = null;
+            for (AccessibilityWindowInfo w : q.getWindows()) if (w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION && (u == null || w.getLayer() > u.getLayer())) u = w;
+            if (u == null) return true;
+            AccessibilityNodeInfo n = u.getRoot();
+            return n == null || n.getPackageName() == null;
+        } catch (Exception e) { return true; }
+    }
+
     static String oldinda() {
         Xizmat q = Xizmat.men;
         try { for (AccessibilityNodeInfo r : ildizlar(q)) if (r.getPackageName() != null) return r.getPackageName().toString(); } catch (Exception e) { }
@@ -259,6 +276,7 @@ final class Boshqar {
             s.append(r.size()).append(". ").append(e.yozuv ? "[yozish joyi] " : e.matn ? "(matn) " : "").append(e.y.isEmpty() ? "(nomsiz tugma, " + joy(e.r, c.getResources().getDisplayMetrics().widthPixels, balandlik) + ")" : e.y).append('\n');
         }
         oxirgi = r;
+        if (r.isEmpty() && yashirin(q)) s.append("(Android bu oynaning yozuvlarini yashirgan, ruxsat yoki himoyalangan oyna bo'lishi mumkin. Ekran rasmini ko'rayotgan bo'lsang, x va y bilan bos, bo'lmasa Gojo'ga shu oynada o'zi bosishi kerakligini ayt.)\n");
         return s.toString();
     }
 
@@ -373,8 +391,9 @@ final class Boshqar {
         if (e != null && !joydan) r.set(e.r);
         // nomsiz tugma: yozilgan, lekin yuborilmagan matn bo'lsa, u "yuborish" bo'lishi mumkin
         boolean shubha = (e == null || e.y.isEmpty()) && !qr.isEmpty();
-        if (e == null || !e.yozuv) if (xavfli(y) || NARX.matcher(y).find() || oldinda().matches(".*(permissioncontroller|packageinstaller|securitycenter).*") || e != null && String.valueOf(e.n.getClassName()).endsWith("Button") && XAVFLI.matcher(y.toLowerCase(Locale.ROOT)).find() || shubha) {
-            String t = tasdiq(oldinda() + "|" + y + "|" + qr, (y.isEmpty() ? "nomsiz tugma" : "\"" + y + "\" tugmasi") + (qr.isEmpty() ? "" : ", yozilgan matn: \"" + qr + "\""));
+        boolean kor = false;
+        if (e == null || !e.yozuv) if (xavfli(y) || NARX.matcher(y).find() || (kor = ruxsatOynasi(q)) || e != null && String.valueOf(e.n.getClassName()).endsWith("Button") && XAVFLI.matcher(y.toLowerCase(Locale.ROOT)).find() || shubha) {
+            String t = tasdiq(oldinda() + "|" + y + "|" + qr, (y.isEmpty() ? kor ? "ruxsat yoki tizim oynasidagi tugma" : "nomsiz tugma" : "\"" + y + "\" tugmasi") + (qr.isEmpty() ? "" : ", yozilgan matn: \"" + qr + "\""));
             if (t != null) return t;
         } else bekor();
         boolean ok = false;
