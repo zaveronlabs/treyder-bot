@@ -1,0 +1,28 @@
+name: Tayyor ovozlar
+on:
+  push:
+    branches: [ovoz-sinov]
+    paths: ['tayyor/**']
+permissions:
+  contents: write
+jobs:
+  yarat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        kim: [d1, d2, d3, d4, d5, x1, x2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q omnivoice soundfile librosa "transformers==5.3"
+          set -o pipefail; python3 tayyor/yarat.py ${{ matrix.kim }} 2>&1 | grep -v "it/s\|B/s" | tail -40 | tee log.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898325+github-actions[bot]@users.noreply.github.com"
+          mkdir -p natija/tayyor; cp chiq/*.wav natija/tayyor/ 2>/dev/null; cp log.txt natija/tayyor/${{ matrix.kim }}.txt
+          git add natija && git commit -qm "natija ${{ matrix.kim }} [skip ci]"; for i in $(seq 12); do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 6 + 1)); done
