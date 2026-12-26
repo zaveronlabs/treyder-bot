@@ -171,7 +171,7 @@ final class UzOvoz {
             final float tezlik = p.getFloat("uzTez", 0);
             final boolean[] davom = {true};
             UzMiya m = ol(c);
-            final String zul = !Hamroh.zulmat(c) ? null : Fon.tur(c) == 1 ? UzMiya.JIDDIY : UzMiya.SOKIN;
+            final String zul = !Hamroh.zulmat(c) ? null : Fon.tur(c) == 1 ? UzMiya.JIDDIY : UzMiya.ILIQ;
             for (String b : bol(t)) {
                 if (!davom[0]) break;
                 final ByteArrayOutputStream y = new ByteArrayOutputStream();
