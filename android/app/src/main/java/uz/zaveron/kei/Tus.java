@@ -50,7 +50,9 @@ final class Tus {
         return t <= 0 ? 0 : u <= 0 ? t : 1 / (1 / t + 1 / u);
     }
 
-    static boolean sekin(Context c) { float t = Hamroh.sp(c).getFloat("tusTez", 0); return t > 0 && t < KERAK_TEZ; }
+    static boolean sekin(Context c) { float t = Hamroh.sp(c).getFloat("tusTez", 0); return t > 0 && t < KERAK_TEZ && !eskirgan(c); }
+    // telefon band paytda o'lchangan bo'lishi mumkin: sekin chiqqan natija bir soatdan keyin qayta o'lchanadi
+    private static boolean eskirgan(Context c) { return Math.abs(System.currentTimeMillis() - Hamroh.sp(c).getLong("tusVaqt", 0)) > 3600000L; }
 
     static String holat(Context c) {
         try {
@@ -130,14 +132,14 @@ final class Tus {
         int oq = p.getInt("tusOqim", 4);
         model = new Model(UzOvoz.fayl(c, FAYL[2][0]), UzOvoz.fayl(c, FAYL[1][0]), UzOvoz.fayl(c, FAYL[0][0]), oq);
         float tz = p.getFloat("tusTez", 0);
-        if (tz > 0) { ulch(model, 12, 1); return model; }       // tezligi ma'lum: faqat qizdirib qo'yamiz, suhbat kutib qolmaydi
+        if (tz >= 1.3f || tz > 0 && !eskirgan(c)) { ulch(model, 12, 1); return model; }       // tezligi ma'lum: faqat qizdirib qo'yamiz, suhbat kutib qolmaydi
         tz = ulch(model, 96, 3);
         if (tz < 2.5 && !p.contains("tusOqim")) {                     // ba'zi telefonlarda ikki kuchli yadro to'rttadan tezroq: bir marta solishtiriladi
             Model m2 = new Model(UzOvoz.fayl(c, FAYL[2][0]), UzOvoz.fayl(c, FAYL[1][0]), UzOvoz.fayl(c, FAYL[0][0]), 2);
             float t2 = ulch(m2, 96, 3);
             if (t2 > tz) { model.close(); model = m2; tz = t2; oq = 2; } else m2.close();
         }
-        p.edit().putFloat("tusTez", tz).putInt("tusOqim", oq).apply();
+        p.edit().putFloat("tusTez", tz).putLong("tusVaqt", System.currentTimeMillis()).putInt("tusOqim", oq).apply();
         return model;
     }
 
