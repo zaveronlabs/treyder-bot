@@ -29,7 +29,7 @@ final class Jonli {
     static final String[] MODELLAR = {"gemini-3.8-live", "gemini-3.1-flash-live-preview", "gemini-2.5-flash-native-audio-preview-12-2025"};
     // o'ylab javob beradigan jonli miya (zulmatda). Amallari faqat kutmaydigan (NON_BLOCKING) turda bo'ladi, o'ylayotganda "IN_PROGRESS" deb turadi
     static final String FIKR = "gemini-3.8-live-extended-thinking";
-    static boolean fikrli(android.content.Context c) { return Hamroh.zulmat(c) && Hamroh.sp(c).getInt("fikr", 1) == 1; }
+    static boolean fikrli(android.content.Context c) { return Hamroh.zulmat(c) && Hamroh.sp(c).getInt("fikrJ", 0) == 1; }      // odatda tez modeli: qiyin savolni chuqur_oyla ga beradi
     static final String URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
     static final int[] SHAKLLAR = {4, 5, 6, 0, 3, 1, 2};  // sozlama shakllari: 4 = internet va amallar bilan, 5 = faqat amallar, 6 = faqat asosiy amallar, 0 = to'liq, 3 = gap tugashini sezish sozlamasisiz, qolganlari eski modellar uchun
     static final int SUKUT_MS = 25000;          // shuncha jimlikdan keyin suhbat o'zi yopiladi
@@ -104,7 +104,7 @@ final class Jonli {
         if (!tanlov.isEmpty()) modellar.add(tanlov);
         if (!sm.isEmpty()) modellar.add(sm);
         modellar.addAll(java.util.Arrays.asList(MODELLAR));
-        if (fk) modellar.add(FIKR);
+        if (Hamroh.zulmat(hm)) modellar.add(FIKR);
         if (!sm.isEmpty() && ss >= 0) urin.add(new Object[]{sm, ss});
         for (String m : modellar) for (int s : SHAKLLAR) if (!(m.equals(FIKR) && (s == 1 || s == 2)) && !(m.equals(sm) && s == ss) && !(qidiruvYoq && s == 4)) urin.add(new Object[]{m, s});
         String oxirgiModel = null;
@@ -127,6 +127,7 @@ final class Jonli {
             String k = r.toLowerCase(Locale.ROOT);
             // aqlli miya bu kalitda yopiq, limiti tugagan yoki jim bo'lsa, vaqt ketkazmay oddiysiga o'tamiz
             if (m.equals(FIKR) && !k.contains("api key") && !k.contains("api_key") && k.matches("(?s).*(permission|prepay|billing|quota|exhaust|limit|javob kelmadi|unavailable|not found|not supported).*")) { xato = "model " + r; continue; }
+            if (limit(k) && !k.contains("prepay")) { xato = "model " + r; continue; }       // har modelning o'z limiti bor: keyingisi sinaladi
             if (k.contains("api key") || k.contains("api_key") || k.contains("permission") || k.contains("prepay") || k.contains("billing") || k.contains("unauth")) break;
             if (s >= 4 && !k.contains("not found")) xato = "";       // model asbobni bilmasa, asbobsiz sinaladi
             else if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
@@ -302,8 +303,11 @@ final class Jonli {
         String g;
         synchronized (senM) { g = toza(senM.toString()); }
         if (ingliz || g.isEmpty() || Boshqar.kutyapti()) return;
+        Yod.eshitdim(hm, g);
         Tez.Ish i = Tez.top(hm, g);
+        final boolean yoddan = i == null && (i = Yod.top(hm, g)) != null;
         if (i == null) return;
+        if (yoddan) Yod.ishladi(g);
         synchronized (tezQ) {
             if (modelAmal || !tirik) return;
             modelAmal = true;

@@ -84,6 +84,7 @@ public class Hamroh extends Service {
     private final Handler h = new Handler(Looper.getMainLooper());
     private final ExecutorService ish = Executors.newSingleThreadExecutor();
     private final ExecutorService ovozIsh = Executors.newFixedThreadPool(3);
+    private final ExecutorService uzIsh = Executors.newSingleThreadExecutor();        // telefon ovozi: birinchi gapga butun kuch, qolganlari ketidan
     private WindowManager wm;
     private FrameLayout pufak;
     private TextView yuz, izoh;
@@ -205,7 +206,7 @@ public class Hamroh extends Service {
         ovozniToxtat();
         pufakOlib();
         if (tts != null) try { tts.shutdown(); } catch (Exception e) { }
-        ish.shutdownNow(); ovozIsh.shutdownNow();
+        ish.shutdownNow(); ovozIsh.shutdownNow(); uzIsh.shutdownNow();
         super.onDestroy();
     }
 
@@ -804,13 +805,16 @@ public class Hamroh extends Service {
         try {
             JSONArray t = Aql.tarix(this), x = new JSONArray();
             for (int i = Math.max(0, t.length() - 24); i < t.length(); i++) { JSONObject o = t.getJSONObject(i); if (o.optLong("at") > System.currentTimeMillis() - 2 * 86400000L && !Aql.boshqa(this, o) && !(!"u".equals(o.optString("r")) && Fikr.rad(o.optString("t")))) x.put(o); }       // eski "qila olmayman" gaplariga taqlid qilmasin
+            long m0 = System.currentTimeMillis();
             j = Fikr.javob(this, matn, x, ovozli);
+            vaqtOy = System.currentTimeMillis() - m0;
         } catch (Aql.Xato e) { davom = false; izohKorsat(e.getMessage(), 8000); hodisa("xato", e.getMessage()); holatQoy(TINCH); return; }
         catch (java.io.IOException e) { davom = false; String m = "Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r."; izohKorsat(m, 6000); hodisa("xato", m); holatQoy(TINCH); return; }
         catch (Exception e) { sp(this).edit().putString("xato", "yozma: " + e).apply(); }
         if (j == null) { suhbat(null, matn, null); return; }
         if (j.isEmpty()) { izohKorsat("To'xtadim.", 2500); Aql.tarixQosh(this, matn, "", false); holatQoy(TINCH); return; }
-        sp(this).edit().putString("vaqt", (ovozli ? "zaxira " : "yozma ") + (System.currentTimeMillis() - t0)).apply();
+        vaqtOvoz = 0;
+        final long g0 = System.currentTimeMillis();
         Aql.tarixQosh(this, matn, j, false);
         try { hodisa("javob", new JSONObject().put("sen", matn).put("u", j).toString()); } catch (Exception e) { }
         izohKorsat(j, 0);
@@ -821,7 +825,9 @@ public class Hamroh extends Service {
             if (!q.isEmpty() && q.get(q.size() - 1)[0].equals(til)) q.get(q.size() - 1)[1] += " " + g.trim(); else q.add(new String[]{til, g.trim()});
         }
         toxta = false;
+        ovozKut = g0;
         gapir(q);
+        sp(this).edit().putString("vaqt", (ovozli ? "zaxira " : "yozma ") + (g0 - t0 + vaqtOvoz) + (ovozli ? " matn " + vaqtMatn : "") + " miya " + vaqtOy + " ovoz " + vaqtOvoz).apply();
         izohKorsat(j, 6000);
         holatQoy(TINCH);
         fokusQaytar();
@@ -831,7 +837,7 @@ public class Hamroh extends Service {
         davom = true;
         try {
             for (int n = 0; n < 60 && davom && jonli == null; n++) if (!birGap(n > 0)) break;
-        } finally { davom = false; }
+        } finally { davom = false; oldindanTayyorla(); }
     }
     private volatile boolean bosib = false;      // tinglab turganda dumaloq bosildi
 
@@ -844,6 +850,7 @@ public class Hamroh extends Service {
             if (((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive()) { fokusQaytar(); return false; }
         }
         bosib = false;
+        UzOvoz.isit(this); Tus.isit(this); Fikr.aloqaOch();        // u gapirayotganda ovoz ham, aloqa ham tayyor bo'lib turadi
         tinglash = davom;
         holatQoy(TINGLAYAPTI);
         if (!davomi) izohKorsat("🎙 Eshityapman... gapir", 0);        // keyingi gapda oldingi javobi o'qib bo'lguncha turadi
@@ -854,7 +861,12 @@ public class Hamroh extends Service {
         long t0 = System.currentTimeMillis();
         holatQoy(OYLAYAPTI);
         izohKorsat("…", 0);
-        String gap = Fikr.eshit(this, wav);
+        String gap = null;
+        Future<String> tx = taxmin; taxmin = null;
+        if (tx != null) try { gap = tx.get(17, TimeUnit.SECONDS); } catch (Exception e) { }
+        if (BEGONA.equals(gap)) { holatQoy(TINCH); fokusQaytar(); izohKorsat("Bu ovoz seniki emasga o'xshadi, eshitmadim", 3000); return false; }
+        if (tx == null) gap = Fikr.eshit(this, wav);
+        vaqtMatn = System.currentTimeMillis() - t0;
         if (gap == null) { suhbat(wav, null, null); return davom; }       // matnga aylantirib bo'lmadi: ovozning o'zi yuboriladi
         if (gap.isEmpty()) {
             holatQoy(TINCH); fokusQaytar();
@@ -866,24 +878,38 @@ public class Hamroh extends Service {
     }
 
 
+    // gap orasida qisqa jimlik bo'lishi bilan matnga aylantirish boshlanadi: gap tugaganda matni ko'pincha tayyor turadi
+    private volatile Future<String> taxmin;
+    private static final String BEGONA = "\u0001begona";
+    private volatile long vaqtMatn = 0, vaqtOy = 0, vaqtOvoz = 0;       // sekin bo'lsa, qayerdaligini bilish uchun
+    private String tayyorBuyruq(Future<String> f) {
+        try { String g = f.isDone() ? f.get() : null; return g != null && !g.isEmpty() && (BEGONA.equals(g) || Tez.top(this, g) != null || Yod.top(this, g) != null) ? g : null; } catch (Exception e) { return null; }
+    }
+
     // AudioRecord bilan yozish: gap boshlanganini va tugaganini ovoz balandligidan bilamiz
+    interface Manba { int oqi(short[] b); }
+    static Manba manba;           // sinovda mikrofon o'rniga tayyor yozuv beriladi
     private byte[] yozibOl(boolean davomi) {
         AudioRecord ar = null;
+        final Manba mb = manba;
         try {
             int sr = 16000;
-            int min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
-            ar = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, sr * 2));
-            if (ar.getState() != AudioRecord.STATE_INITIALIZED) return null;
-            ar.startRecording();
+            if (mb == null) {
+                int min = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+                ar = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min, sr * 2));
+                if (ar.getState() != AudioRecord.STATE_INITIALIZED) return null;
+                ar.startRecording();
+            }
             ByteArrayOutputStream pcm = new ByteArrayOutputStream();
             short[] buf = new short[480];
             byte[] bb = new byte[960];
             double fon = -1;
             boolean gap = false;
-            int sukut = 0, ramka = 0, gapRamka = 0;
+            taxmin = null;
+            int taxminlar = 0, sukut = 0, ramka = 0, gapRamka = 0;
             long t0 = System.currentTimeMillis();
             while (tinglash && !toxta) {
-                int n = ar.read(buf, 0, buf.length);
+                int n = mb != null ? mb.oqi(buf) : ar.read(buf, 0, buf.length);
                 if (n <= 0) break;
                 double s = 0;
                 for (int i = 0; i < n; i++) { s += (double) buf[i] * buf[i]; bb[2 * i] = (byte) buf[i]; bb[2 * i + 1] = (byte) (buf[i] >> 8); }
@@ -893,10 +919,18 @@ public class Hamroh extends Service {
                 long o = System.currentTimeMillis() - t0;
                 if (ramka <= 8) { fon = fon < 0 ? rms : fon * 0.7 + rms * 0.3; continue; }
                 double chegara = Math.max(fon * 2.6, 350);
-                if (rms > chegara) { gapRamka++; if (gapRamka >= 3) gap = true; sukut = 0; }
+                if (rms > chegara) { gapRamka++; if (gapRamka >= 3) { gap = true; taxmin = null; } sukut = 0; }
                 else {
                     gapRamka = 0;
-                    if (gap) { sukut += 30; if (sukut >= 750) break; }
+                    if (gap) {
+                        sukut += 30;
+                        if (sukut >= 330 && taxmin == null && taxminlar < 3 && pcm.size() >= 16000) {
+                            taxminlar++;
+                            final byte[] b = pcm.toByteArray();
+                            taxmin = ovozIsh.submit(() -> Ovozim.mos(this, b) ? Fikr.eshit(this, wav(b, 16000)) : BEGONA);
+                        }
+                        if (sukut >= 700 || taxmin != null && tayyorBuyruq(taxmin) != null) break;       // aniq buyruq bo'lsa, jimlikni oxirigacha kutmaydi
+                    }
                     else fon = fon * 0.95 + rms * 0.05;
                 }
                 if (!gap && o > (davomi ? 6500 : 8000)) break;
@@ -904,7 +938,7 @@ public class Hamroh extends Service {
             }
             if (!gap && (tinglash || davomi || !bosib)) return null;
             if (pcm.size() < 16000) return null;
-            if (!Ovozim.mos(this, pcm.toByteArray())) { izohKorsat("Bu ovoz seniki emasga o'xshadi, eshitmadim", 3000); return null; }
+            if (taxmin == null && !Ovozim.mos(this, pcm.toByteArray())) { izohKorsat("Bu ovoz seniki emasga o'xshadi, eshitmadim", 3000); return null; }
             return wav(pcm.toByteArray(), sr);
         } catch (Exception e) { return null; }
         finally { if (ar != null) try { ar.stop(); ar.release(); } catch (Exception e) { } }
@@ -989,12 +1023,50 @@ public class Hamroh extends Service {
         return sp(this).getString("ovozUz", qiz(this) ? "uz-UZ-MadinaNeural" : "uz-UZ-SardorNeural");
     }
 
+    private volatile long ovozKut = 0;
+
+    // gapning tayyor tovushi. Qisqa gaplar ("Ochildi.", "Saqlandi.") bir marta yasalib, telefonda saqlanadi va keyin kutmasdan aytiladi
+    private byte[] uzTayyor(String m) {
+        File f = null;
+        if (m.length() <= 40) try {
+            String k = m.trim() + "|" + zulmat(this) + Fon.tur(this) + Fon.yoniq(this) + (Tus.tayyor(this) && !Tus.sekin(this)) + "|1";
+            f = new File(new File(getCacheDir(), "gaplar"), java.util.UUID.nameUUIDFromBytes(k.getBytes(java.nio.charset.StandardCharsets.UTF_8)) + ".pcm");
+            if (f.length() > 4000) try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+                byte[] b = new byte[(int) f.length()]; int n = 0, q;
+                while (n < b.length && (q = in.read(b, n, b.length - n)) > 0) n += q;
+                if (n == b.length) return b;
+            }
+        } catch (Exception e) { }
+        byte[] p = UzOvoz.hammasi(this, m);
+        if (p == null) return null;
+        if (Fon.yoniq(this)) { p = Fon.butun(this, p); Tus.keyinBoshat(); }
+        if (f != null && p.length > 4000 && p.length < 400000) try {
+            File d = f.getParentFile(); d.mkdirs();
+            File[] l = d.listFiles();
+            if (l != null && l.length > 200) for (File x : l) x.delete();
+            File q = new File(f.getPath() + ".q");
+            try (FileOutputStream o = new FileOutputStream(q)) { o.write(p); }
+            q.renameTo(f);
+        } catch (Exception e) { }
+        return p;
+    }
+
+    // tez-tez aytiladigan javoblar suhbat tugagach, bo'sh vaqtda oldindan tayyorlab qo'yiladi
+    private void oldindanTayyorla() {
+        if (UzOvoz.yoniq(this)) uzIsh.execute(() -> { try { for (String g : new String[]{"Ochildi.", "Saqlandi.", "Tayyor.", "Eshitaman.", "Qo'ydim.", "Yubordim."}) if (holat == TINCH && !davom) uzTayyor(g); } catch (Throwable e) { } });
+    }
+
     private void gapir(List<String[]> qism0) {
         // telefon ovozida har gap alohida tayyorlanadi: birinchisi tayyor bo'lishi bilan eshitiladi
         List<String[]> qism = qism0;
         if (UzOvoz.yoniq(this)) {
             qism = new ArrayList<>();
-            for (String[] x : qism0) if ("en".equals(x[0])) qism.add(x); else for (String g : x[1].split("(?<=[.!?…])\\s+")) if (!g.trim().isEmpty()) qism.add(new String[]{x[0], g});
+            for (String[] x : qism0) if ("en".equals(x[0])) qism.add(x); else for (String g : x[1].split("(?<=[.!?…])\\s+")) if (!g.trim().isEmpty()) {
+                // birinchi gap uzun bo'lsa, vergulgacha bo'lagi oldin aytiladi
+                int v = qism.isEmpty() && g.length() > 60 ? g.indexOf(", ", 18) : -1;
+                if (v > 0 && v < g.length() - 12) { qism.add(new String[]{x[0], g.substring(0, v + 1)}); g = g.substring(v + 2); }
+                qism.add(new String[]{x[0], g});
+            }
         }
         if (qism.isEmpty() || toxta) return;
         holatQoy(GAPIRYAPTI);
@@ -1004,13 +1076,14 @@ public class Hamroh extends Service {
         final boolean nr = NeuronOvoz.yoniq(this), uz = UzOvoz.yoniq(this);
         for (String[] x : qism) {
             final String til = x[0], m = x[1];
-            tayyor.add(ovozIsh.submit(() -> uz && !"en".equals(til) ? UzOvoz.hammasi(this, m) : nr ? NeuronOvoz.ayt(this, m) : EdgeOvoz.ayt(m, ovozNomi(til), "en".equals(til) ? "-5%" : "+0%")));
+            tayyor.add(uz && !"en".equals(til) ? uzIsh.submit(() -> toxta || holat != GAPIRYAPTI ? null : uzTayyor(m)) : ovozIsh.submit(() -> nr ? NeuronOvoz.ayt(this, m) : EdgeOvoz.ayt(m, ovozNomi(til), "en".equals(til) ? "-5%" : "+0%")));
         }
         for (int i = 0; i < qism.size() && holat == GAPIRYAPTI && !toxta; i++) {
             if (uz && !"en".equals(qism.get(i)[0])) {
                 byte[] p = null;
                 try { p = tayyor.get(i).get(30, TimeUnit.SECONDS); } catch (Exception e) { }
-                if (p != null) { pcmIjro(p); continue; }
+                if (holat != GAPIRYAPTI) break;
+                if (p != null) { pcmIjro(p, true); continue; }
                 byte[] zaxira = EdgeOvoz.ayt(qism.get(i)[1], ovozNomi("uz"), "+0%");
                 if (zaxira != null) mp3Ijro(zaxira); else telefonTts(qism.get(i)[1], "uz");
                 continue;
@@ -1115,6 +1188,7 @@ public class Hamroh extends Service {
             t.write(pcm, 0, pcm.length);
             at = t;
             t.play();
+            if (ovozKut > 0) { vaqtOvoz = System.currentTimeMillis() - ovozKut; ovozKut = 0; }
             long dav = pcm.length / 48L + 60;
             long t0 = System.currentTimeMillis();
             while (at == t && System.currentTimeMillis() - t0 < dav) {

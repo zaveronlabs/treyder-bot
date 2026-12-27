@@ -224,7 +224,7 @@ public class MainActivity extends Activity {
                         .put("tarix", Hamroh.Aql.tarix(c)).put("xotira", Hamroh.Aql.xotira(c)).put("kundalik", Hamroh.Aql.kundalik(c))
                         .put("eslatmalar", Asbob.royxat(c, "eslatmalar")).put("sozlar", Asbob.royxat(c, "keiSoz")).put("xatolar", Asbob.royxat(c, "keiXato")).put("amallar", Asbob.royxat(c, "amalLog"))
                         .put("xato", p.getString("xato", "")).put("jonliXato", p.getString("jonliXato", "")).put("asbobXato", p.getString("asbobXato", ""))
-                        .put("saqlangan", Telegram.royxat(c)).put("tg", Telegram.ulangan(c)).put("zulmat", Hamroh.zulmat(c)).put("zulTur", p.getInt("zulTur", 0)).put("fikr", p.getInt("fikr", 1)).put("fikrBor", p.getString("jonliModelZ", "").isEmpty() || Jonli.FIKR.equals(p.getString("jonliModelZ", ""))).put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
+                        .put("saqlangan", Telegram.royxat(c)).put("tg", Telegram.ulangan(c)).put("zulmat", Hamroh.zulmat(c)).put("zulTur", p.getInt("zulTur", 0)).put("fikr", p.getInt("fikrJ", 0)).put("fikrBor", p.getString("jonliModelZ", "").isEmpty() || Jonli.FIKR.equals(p.getString("jonliModelZ", ""))).put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
             } catch (Exception e) { return "{}"; }
         }
 
@@ -281,7 +281,8 @@ public class MainActivity extends Activity {
             switch (k) {
                 case "ism": case "xarakter": case "uzXizmat": case "jonliOvoz": case "uyPoz": e.putString(k, v); break;
                 case "poz": e.putString(k, v).commit(); { Hamroh h = Hamroh.men; if (h != null) h.pozYangila(); } return;
-                case "ozTez": case "heySez": case "ovozimQat": case "zulTur": case "fikr": e.putInt(k, Integer.parseInt(v)); break;
+                case "ozTez": case "heySez": case "ovozimQat": case "zulTur": e.putInt(k, Integer.parseInt(v)); break;
+                case "fikr": e.putInt("fikrJ", Integer.parseInt(v)); break;
                 case "heyDoim": e.putBoolean(k, "1".equals(v)); break;
                 case "zulmat": Imkon.zulmatQoy(c, "1".equals(v)); return;
                 default: return;
