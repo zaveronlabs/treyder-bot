@@ -50,7 +50,7 @@ final class Imkon {
     // yetishmayotgan ruxsat: "" = hammasi joyida
     static String kerak(Context c, String r) {
         switch (r) {
-            case "ustga": return Settings.canDrawOverlays(c) ? "" : "ustga";
+            case "ustga": return Hamroh.ustida(c) ? "" : "ustga";
             case "mik": return c.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED ? "" : "mik";
             case "xizmat": { String h = Ekran.holat(); return h.isEmpty() ? "" : "eski".equals(h) ? "eski" : "qayta".equals(h) ? "qayta" : "xizmat"; }
             case "ekran": return !Hamroh.sp(c).getBoolean("ekran", false) ? "ekran" : kerak(c, "xizmat");

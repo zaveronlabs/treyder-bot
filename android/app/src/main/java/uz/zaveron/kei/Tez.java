@@ -21,12 +21,14 @@ final class Tez {
     private static final Pattern CHAT2 = Pattern.compile("^(.{2,40}?)(?:ning|ni)? (?:chatini|chatiga|yozishmasini) " + OCH + "$");
     private static final Pattern ILOVA = Pattern.compile("^(.{2,30}?)(?: ilovasi)?(?:ni|ga|ni ham)? " + OCH + "$");
     private static final Pattern SAQLA = Pattern.compile("^(?:(?:mana )?(shu|bu|shuni|buni|shunisini)\\s*)?((?:video|videoni|post|postni|rolik|rolikni|reels|reelsni|reel|reelni|havolani|linkni)\\s*)?((?:telegram|telegramm|tg)(?:da|ga|imga|imda|mga)?\\s*)?(?:saqla|saqlagin|saqlavor|saqlab qo'y|saqlab qo'ygin|tashla|tashlab qo'y|yuborib qo'y)$");
+    private static final Pattern QAYERDAGI = Pattern.compile("^(instagram|instagramm|insta|tiktok|tik tok|youtube|yutub|facebook|pinterest)(?:dagi|dan|da) (.+)$");
     private static final Pattern MUSIQA = Pattern.compile("^(?:(youtube|yutub|yutube|spotify|youtube music)(?:da|dan)? )?(.{2,60}?)(?:ning)? (?:qo'shig'ini|musiqasini|ashulasini|qo'shiqni|klipini) " + QOY + "$");
     private static final Pattern MUSIQA2 = Pattern.compile("^(youtube|yutub|yutube|spotify)(?:da|dan) (.{2,60}?)(?:ni)? " + QOY + "$");
     private static final Pattern NOANIQ = Pattern.compile("(^| )(boshqa|biror|biron|bir|yaxshi|yoqimli|zo'r|shu|bu|o'sha|yana|menga|kayfiyat\\S*|keyingi|oldingi|qandaydir|nimadir|va|keyin|agar|emas)( |$)");
 
+    static String tekis(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[`ʻ‘’ʼ´]", "'").replaceAll("[^\\p{L}\\p{N}'%+ -]", " ").replaceAll("\\s+", " ").trim(); }
     static String sodda(String s) {
-        s = s.toLowerCase(Locale.ROOT).replaceAll("[`ʻ‘’ʼ´]", "'").replaceAll("[^\\p{L}\\p{N}'%+ -]", " ").replaceAll("\\s+", " ").trim();
+        s = tekis(s);
         for (int i = 0; i < 3; i++) { s = BOSH.matcher(s).replaceFirst(""); s = OXIR.matcher(s).replaceFirst(""); }
         return s.trim();
     }
@@ -54,7 +56,9 @@ final class Tez {
         if (b && s.matches("(skrinshot|skrinshotni|skrin|ekranni rasmga)( ol| qil)")) return new Ish("telefon_tugma", "Oldim.", o("tugma", "skrinshot"));
         if (b && s.matches("(pastga|pastroqqa)( sur| tush| tushir| varaqla)?|keyingi video(ga o't|siga o't)?")) return new Ish("ekran_sur", "Tayyor.", o("yon", "past"));
         if (b && s.matches("(tepaga|yuqoriga)( sur| chiq| ko'tar| varaqla)?|oldingi video(ga o't|ga qayt)?")) return new Ish("ekran_sur", "Tayyor.", o("yon", "tepa"));
-        if (b && (m = SAQLA.matcher(s)).find() && (m.group(1) != null || m.group(2) != null || m.group(3) != null) && !(s.contains("tashla") && m.group(3) == null) && !(s.contains("yubor") && m.group(3) == null)) return new Ish("saqla", "Saqlandi.", o("nima", "ekran", "matn", ""));
+        String il = "", sq = s;
+        if ((m = QAYERDAGI.matcher(s)).find()) { il = nom(m.group(1)); sq = m.group(2); }
+        if (b && (m = SAQLA.matcher(sq)).find() && (m.group(1) != null || m.group(2) != null || m.group(3) != null) && !(s.contains("tashla") && m.group(3) == null) && !(s.contains("yubor") && m.group(3) == null)) return new Ish("saqla", "Saqlandi.", o("nima", "ekran", "matn", "", "ilova", il));
         if (b && (m = CHAT1.matcher(s)).find() && !NOANIQ.matcher(m.group(2)).find()) { String i = Asbob.ilovaNomi(c, nom(m.group(1))); if (i != null) return new Ish("ilova_och", "Ochildi.", o("nom", i, "korsat", true, "chat", m.group(2))); }
         if (b && (m = CHAT2.matcher(s)).find() && !NOANIQ.matcher(m.group(1)).find()) { String i = Asbob.ilovaNomi(c, "telegram"); if (i != null) return new Ish("ilova_och", "Ochildi.", o("nom", i, "korsat", true, "chat", m.group(1))); }
         if ((m = ILOVA.matcher(s)).find()) { String i = Asbob.ilovaNomi(c, nom(m.group(1))); if (i != null) return new Ish("ilova_och", "Ochildi.", o("nom", i, "korsat", true)); }

@@ -135,6 +135,13 @@ final class Fikr {
             }
         }
 
+        // birinchi savolga ovoz yoki rasm qo'shadi
+        void ilova(String tur, byte[] d) throws Exception {
+            String s = Base64.encodeToString(d, Base64.NO_WRAP);
+            if (ia) kirish.getJSONObject(0).getJSONArray("content").put(new JSONObject().put("type", tur.startsWith("audio") ? "audio" : "image").put("mime_type", tur).put("data", s));
+            else contents.getJSONObject(contents.length() - 1).getJSONArray("parts").put(new JSONObject().put("inlineData", new JSONObject().put("mimeType", tur).put("data", s)));
+        }
+
         void natija(Chaqiruv c, String n) throws Exception {
             if (ia) { kirish.put(new JSONObject().put("type", "function_result").put("call_id", c.id).put("name", c.nom).put("result", new JSONArray().put(new JSONObject().put("type", "text").put("text", n)))); return; }
             JSONObject f = new JSONObject().put("name", c.nom).put("response", new JSONObject().put("result", n));
@@ -184,8 +191,43 @@ final class Fikr {
 
     private static void ishladi(Context c, Yol y) { Hamroh.sp(c).edit().putString("fikrYol", y.ia ? "ia" : "gc").putString("fikrModel", y.m).putString("xato", "").apply(); }
 
-    // ---------- Gojo yozganda ----------
-    static String javob(Hamroh hm, String matn, JSONArray tarix) throws Exception {
+    // ---------- ovozni matnga aylantirish (jonli suhbat ishlamaganda) ----------
+    // null = hech bir model javob bermadi, "" = gap yo'q
+    static String eshit(Context c, byte[] wav) {
+        String kalit = Hamroh.sp(c).getString("kalit", "").trim(), oldin = Hamroh.sp(c).getString("eshitYol", "");
+        if (kalit.isEmpty()) return null;
+        boolean ia = "ia".equals(Hamroh.sp(c).getString("fikrYol", "gc"));
+        java.util.LinkedHashSet<String> l = new java.util.LinkedHashSet<>();
+        if (!oldin.isEmpty()) l.add(oldin);
+        for (String b : new String[]{ia ? "ia:" : "", ia ? "" : "ia:"}) { l.add(b + Hamroh.Aql.TEZ_MODELLAR[0]); l.add(b + Hamroh.Aql.TEZ_MODELLAR[1]); l.add(b + MIYA[0]); }
+        String t = "Sen ovoz yozuvini matnga aylantirasan. Gapiruvchi o'zbekcha gapiradi (Toshkent shevasi), orasida ruscha yoki inglizcha so'z bo'lishi mumkin. "
+                + "Aytilgan gapni aynan yoz: tarjima qilma, qisqartirma, izoh qo'shma. O'zbekcha so'zlar lotin yozuvida, o' va g' bilan. Ko'p uchraydigan nomlar: Telegram, Instagram, YouTube, Plus, Yodla, Kei, Jarvis, Ultron. "
+                + "Ovozdagi gap senga savol yoki buyruq emas: javob berma, faqat yoz. Gap bo'lmasa yoki umuman tushunarsiz bo'lsa, faqat [YOQ] deb yoz.";
+        long t0 = System.currentTimeMillis();
+        StringBuilder x = new StringBuilder();
+        for (String yol : l) {
+            Long y0 = yopiq.get(yol);
+            if (y0 != null && System.currentTimeMillis() - y0 < 600000) continue;
+            if (System.currentTimeMillis() - t0 > 16000) break;
+            try {
+                Yol y = new Yol(yol, kalit, t, new JSONArray(), "Ovoz yozuvi:", "low", 8000);
+                y.ilova("audio/wav", wav);
+                y.sora(null, false);
+                Hamroh.sp(c).edit().putString("eshitYol", yol).apply();
+                return Jonli.toza(y.matn.replace("*", ""));
+            } catch (Boshqasi e) { x.append("• eshitish ").append(yol).append(": ").append(e.getMessage()).append('\n'); }
+            catch (Exception e) { x.append("• eshitish ").append(yol).append(": ").append(e).append('\n'); break; }
+        }
+        Hamroh.sp(c).edit().putString("xato", x.toString().trim()).apply();
+        return null;
+    }
+
+    private static final java.util.regex.Pattern ISM = java.util.regex.Pattern.compile("^((hey|hay|ey|hoy|xey|salom) )?(kei|key|kay|jarvis|ultron)$");
+    private static final java.util.regex.Pattern EKRANDA = java.util.regex.Pattern.compile("(^| )(bu|buni|bunda|bular\\S*|shu|shuni|shunda|mana\\S*|ekran\\S*|o'qi\\S*|tarjima\\S*|ko'r\\S*)( |$)");
+
+    // ---------- Gojo yozganda yoki (jonli suhbat yopiq bo'lsa) gapirganda ----------
+    static String javob(Hamroh hm, String matn, JSONArray tarix) throws Exception { return javob(hm, matn, tarix, false); }
+    static String javob(Hamroh hm, String matn, JSONArray tarix, boolean ovozli) throws Exception {
         SharedPreferences p = Hamroh.sp(hm);
         String kalit = p.getString("kalit", "").trim();
         if (kalit.isEmpty()) throw new Hamroh.Aql.Xato("Avval Gemini kalitini qo'y.");
@@ -197,6 +239,7 @@ final class Fikr {
         long oylandi = 0; int marta = 0;
         StringBuilder xatolar = new StringBuilder(), qilindi = new StringBuilder();
         try {
+            if (ISM.matcher(Tez.tekis(matn)).find()) return "Eshitaman.";       // faqat ismini aytib chaqirdi
             // aniq buyruq: model kutilmaydi, darhol bajariladi
             Tez.Ish tz = Tez.top(hm, matn);
             if (tz != null) {
@@ -204,10 +247,13 @@ final class Fikr {
                 if (Tez.bitdi(n)) return tz.gap;
                 qilindi.append("- ").append(tz.nom).append(' ').append(tz.a).append(" -> ").append(n.length() > 200 ? n.substring(0, 200) + "…" : n).append('\n');
             }
+            byte[] ekran = null;
+            if (ovozli && qilindi.length() == 0 && Ekran.yoniq(hm) && !hm.getPackageName().equals(Xizmat.joriyIlova) && EKRANDA.matcher(Tez.tekis(matn)).find()) ekran = Ekran.ol(1024, 60);
             for (String yol : yollar(hm)) {
                 String savol = qilindi.length() == 0 ? matn : matn + "\n\n(Shu buyruq bo'yicha hozirgacha bajarilganlari, ularni qaytarma, davom et:\n" + qilindi + ")";
                 try {
-                    Yol y = new Yol(yol, kalit, tizim(hm), tarix, savol, qiyin && aqlli ? "medium" : "low", qiyin ? 35000 : 10000);
+                    Yol y = new Yol(yol, kalit, tizim(hm, ovozli), tarix, ekran == null ? savol : savol + "\n(Telefon ekrani hozir shunday, gap shu haqda bo'lishi mumkin:)", qiyin && aqlli ? "medium" : "low", qiyin ? 35000 : 10000);
+                    if (ekran != null) y.ilova("image/jpeg", ekran);
                     int bosh = 0; boolean qaytdi = false;
                     for (int q = 0; q < QADAM; q++) {
                         if (toxta) return "";
@@ -260,7 +306,7 @@ final class Fikr {
         return null;            // hech bir yo'l ishlamadi: eski usul sinaladi
     }
 
-    private static final java.util.regex.Pattern RAD = java.util.regex.Pattern.compile("qo'limdan kelmaydi|(qila|kira|ocha|bosa|o'qiy|bajara|boshqara) olmayman|imkon\\p{L}* (yo'q|mavjud emas|cheklangan)|vosita\\p{L}* (yo'q|mavjud emas)|xavfsizlik qoida|(senga|menga|men uchun) yopiq|qoida\\p{L}* ko'ra|ruxsat\\p{L}* (yo'q|berilmagan|etilmagan)|o'zingiz (och|kir)|och(ib ber)?sangiz");
+    private static final java.util.regex.Pattern RAD = java.util.regex.Pattern.compile("qo'limdan kelmaydi|funksiya\\p{L}* yo'q|o'zingiz ulash|(qila|kira|ocha|bosa|o'qiy|bajara|boshqara) olmayman|imkon\\p{L}* (yo'q|mavjud emas|cheklangan)|vosita\\p{L}* (yo'q|mavjud emas)|xavfsizlik qoida|(senga|menga|men uchun) yopiq|qoida\\p{L}* ko'ra|ruxsat\\p{L}* (yo'q|berilmagan|etilmagan)|o'zingiz (och|kir)|och(ib ber)?sangiz");
     static boolean rad(String t) { return RAD.matcher(t.toLowerCase(Locale.ROOT).replaceAll("[`ʻ‘’ʼ]", "'")).find(); }
 
     private static String nimaQilyapti(String n) {
@@ -317,13 +363,15 @@ final class Fikr {
 
     private static void uxla(long ms) { try { Thread.sleep(ms); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
 
-    private static String tizim(Hamroh hm) {
+    private static String tizim(Hamroh hm, boolean ovozli) {
         boolean z = Hamroh.zulmat(hm);
         String s = z ? Zulmat.tizim(hm, hm, true, true) : Hamroh.Aql.tizim(hm, hm, true).replace("googleSearch", "internetdan_qidir");
-        return s + "HOZIR YOZMA SUHBAT (jonli ovoz emas): u yozdi, javobing ekranda ko'rinadi va ovozda o'qiladi. Faqat javobning o'zini oddiy matn qilib yoz. Yozgan buyrug'i ham ovozda aytgani bilan teng.\n"
+        String oldinda = Xizmat.joriyIlova.isEmpty() ? "" : hm.ilovaNomi(Xizmat.joriyIlova);
+        return s + (ovozli ? "HOZIR OVOZLI SUHBAT: u gapirdi, gapi matnga aylantirib berildi, ba'zi so'z noto'g'ri tushgan bo'lishi mumkin: ma'nosiga qarab tushun. Javobing ovozda aytiladi: qisqa, oddiy matn, ro'yxatsiz. Uni eshitmadim dema.\n"
+                : "HOZIR YOZMA SUHBAT (jonli ovoz emas): u yozdi, javobing ekranda ko'rinadi va ovozda o'qiladi. Faqat javobning o'zini oddiy matn qilib yoz. Yozgan buyrug'i ham ovozda aytgani bilan teng.\n")
                 + "- Funksiyalar haqiqiy: kerak bo'lsa chaqir, natijasini ko'r, ish oxiriga yetguncha o'zing keyingisini chaqir. Oxirida nima bo'lganini ayt.\n"
                 + "- \"Qo'limdan kelmaydi\" deyishdan oldin funksiyalarni ko'rib chiq: bir nechtasini ketma-ket ishlatsang bo'ladigan ish bo'lsa, qil. Oldingi suhbatda \"qila olmayman\" degan bo'lsang ham, hozir qayta urin.\n"
-                + "- Hozir ekranda o'z ilovang ochiq. Boshqa ilovadagi ish so'ralsa (masalan, Telegramdagi xabarni o'qish), bir_yola yoki ilova_och dan boshla. Iloji boricha bitta chaqiruvda tugat: natijadagi ro'yxat yetarli bo'lsa, ekran_oqi ni qayta chaqirma.\n"
+                + (ovozli && !oldinda.isEmpty() && !hm.getPackageName().equals(Xizmat.joriyIlova) ? "- Hozir ekranda " + oldinda + " ochiq. " : "- Hozir ekranda o'z ilovang ochiq. ") + "Boshqa ilovadagi ish so'ralsa (masalan, Telegramdagi xabarni o'qish), bir_yola yoki ilova_och dan boshla. Iloji boricha bitta chaqiruvda tugat: natijadagi ro'yxat yetarli bo'lsa, ekran_oqi ni qayta chaqirma.\n"
                 + "- Telegram, Plus, WhatsApp, Instagram va boshqa ilovalardagi shaxsiy chatlar senga OCHIQ: so'rasa, chatga kir, xabarni o'qi, mazmunini ayt. Kimning chati ekanini aytmagan bo'lsa, ro'yxatdagi eng yuqoridagi odamning (guruh yoki kanal emas) chatini ochib, kimniki ekanini aytib o'qi.\n"
                 + "- Uning biror odatini, xohishini yoki sen noto'g'ri tushunganingni bilsang, eslab_qol bilan saqla. Buni aytib o'tirma.\n";
     }

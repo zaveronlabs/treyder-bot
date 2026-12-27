@@ -131,7 +131,7 @@ final class Jonli {
             if (s >= 4 && !k.contains("not found")) xato = "";       // model asbobni bilmasa, asbobsiz sinaladi
             else if (k.contains("not found") || k.contains("not supported") || k.contains("is not") && k.contains("model")) xato = "model " + r;
         }
-        p.edit().putString("xato", xatolar.toString().trim()).putString("jonliXato", xatolar.toString().trim()).apply();
+        p.edit().putString("xato", xatolar.toString().trim()).putString("jonliXato", xatolar.toString().trim()).putLong("jonliLimit", limit(xatolar.toString()) ? System.currentTimeMillis() : 0).apply();
         yop();
         return false;
     }
@@ -746,6 +746,8 @@ final class Jonli {
         if (modelGapir) { jim(); hm.jonliHolat(Hamroh.TINGLAYAPTI); }
         else tugat(null);
     }
+
+    static boolean limit(String x) { return x != null && x.toLowerCase(Locale.ROOT).matches("(?s).*(quota|exhaust|rate limit).*"); }
 
     void tugat(String sabab) {
         if (!tirik && ws == null) return;

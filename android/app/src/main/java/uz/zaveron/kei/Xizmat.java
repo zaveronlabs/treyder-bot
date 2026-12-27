@@ -13,13 +13,14 @@ import java.util.Locale;
 public class Xizmat extends AccessibilityService {
     static volatile Xizmat men;
     static volatile String joriyIlova = "";
+    static volatile String oldingi = "";        // Kei ilovasini ochishdan oldin turgan ilova ("videoni saqla" deganda o'shanga qaytadi)
 
     @Override protected void onServiceConnected() {
         men = this;
         Hamroh h = Hamroh.men;
-        if (h != null) h.pufakniYangila();
+        if (h != null) h.pufakXizmat();
     }
-    @Override public void onDestroy() { men = null; super.onDestroy(); }
+    @Override public void onDestroy() { men = null; Hamroh h = Hamroh.men; if (h != null) h.pufakXizmat(); super.onDestroy(); }
     @Override public void onInterrupt() { }
 
     @Override
@@ -28,6 +29,7 @@ public class Xizmat extends AccessibilityService {
         String pk = e.getPackageName().toString(), cl = e.getClassName().toString();
         if (!faoliyat(pk, cl) || pk.equals(joriyIlova)) return;
         boolean y = Kochish.YODLA.equals(pk) || Kochish.YODLA.equals(joriyIlova);
+        if (!joriyIlova.isEmpty() && !joriyIlova.equals(getPackageName()) && getPackageManager().getLaunchIntentForPackage(joriyIlova) != null) oldingi = joriyIlova;
         joriyIlova = pk;
         Hamroh h = Hamroh.men;
         if (y && h != null) h.yodlaYangila();

@@ -211,7 +211,7 @@ public class MainActivity extends Activity {
                 JSONObject r = new JSONObject()        // telefon ruxsatlari
                         .put("mik", bor(Manifest.permission.RECORD_AUDIO))
                         .put("bildirish", Build.VERSION.SDK_INT < 33 || bor(Manifest.permission.POST_NOTIFICATIONS))
-                        .put("ustga", Settings.canDrawOverlays(c)).put("xizmat", Xizmat.men != null || Xizmat.yoqilgan(c)).put("quloq", Quloq.ruxsatBor(c))
+                        .put("ustga", Hamroh.ustida(c)).put("xizmat", Xizmat.men != null || Xizmat.yoqilgan(c)).put("quloq", Quloq.ruxsatBor(c))
                         .put("batareya", ((android.os.PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()))
                         .put("fonda", fonda == null || fonda);
                 return new JSONObject().put("yoniq", p.getBoolean("yoniq", false)).put("holat", h == null ? 0 : h.holat).put("kalit", !p.getString("kalit", "").isEmpty())
@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
             }).start();
         }
         @JavascriptInterface public void tanishdi() { p().edit().putBoolean("tanishdi", true).apply(); }
-        @JavascriptInterface public void kalit(String k) { p().edit().putString("kalit", k == null ? "" : k.trim()).putString("model", "").putInt("jonliShakl", -1).putInt("jonliShaklZ", -1).putString("jonliModelZ", "").apply(); }
+        @JavascriptInterface public void kalit(String k) { p().edit().putString("kalit", k == null ? "" : k.trim()).putString("model", "").putInt("jonliShakl", -1).putLong("jonliLimit", 0).putInt("jonliShaklZ", -1).putString("jonliModelZ", "").apply(); }
         // Telegramga saqlash: kalit sahifaga hech qachon qaytarilmaydi
         @JavascriptInterface public void tgUla(String k) { Telegram.ulash(c.getApplicationContext(), k); }
         @JavascriptInterface public void tgUz() { Telegram.uzish(c); }

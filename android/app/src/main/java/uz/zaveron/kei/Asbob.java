@@ -45,7 +45,8 @@ final class Asbob {
         if (Boshqar.yoniq(c)) Boshqar.elonlar(x);
         if (Boshqar.yoniq(c)) x.put(elon("saqla", "Gojo ko'rib turgan video yoki postni (havolasini) yoki aytgan yozuvini Telegramga saqlaydi. \"Shuni saqla\", \"telegramga saqlab qo'y\" desa, darhol shuni chaqir.", new JSONObject()
                 .put("nima", maydon("STRING", "ekran: hozir ochiq turgan video yoki post; nusxa: hozirgina nusxalangan havola; matn: aytgan yozuvi"))
-                .put("matn", maydon("STRING", "matn uchun yozuvning o'zi; ekran va nusxa uchun Gojo aytgan izoh, aytmagan bo'lsa bo'sh")), "nima"));
+                .put("matn", maydon("STRING", "matn uchun yozuvning o'zi; ekran va nusxa uchun Gojo aytgan izoh, aytmagan bo'lsa bo'sh"))
+                .put("ilova", maydon("STRING", "ekran uchun: video qaysi ilovada (Instagram kabi), Gojo aytgan bo'lsa. O'sha ilova o'zi ochiladi")), "nima"));
         if (Boshqar.yoniq(c) && Ekran.erkin(c) && Quloq.men != null) x.put(elon("xabar_javob", "Bildirishnomada turgan xabarga ilovani ochmasdan javob yuboradi. Avval xabarlar bilan ko'r. Yuborishdan oldin Gojo'dan \"ha\" so'raladi.", new JSONObject()
                 .put("kim", maydon("STRING", "Bildirishnomadagi ism, aynan")).put("matn", maydon("STRING", "Yuboriladigan matn, to'liq")), "kim", "matn")).put(elon("xabarlar", "Hozir turgan bildirishnomalarni (kelgan xabarlarni) ilovani ochmasdan, bir zumda o'qiydi. Yangi yoki kim nima yozganini so'rasa, avval shuni chaqir; topilmasa, ilovani och.", new JSONObject()));
         if (Kochish.yodlaBor(c)) x.put(elon("dars_och", "Yodla ilovasini ochib, dars yoki bo'limni boshlaydi. Gojo dars qilmoqchi bo'lsa yoki biror bo'limni so'rasa chaqir.", new JSONObject()
@@ -159,7 +160,7 @@ final class Asbob {
                 case "musiqa_boshqar": return boshqar(c, a.optString("amal").toLowerCase(Locale.ROOT));
                 case "ilova_och": return och(c, a.optString("nom").trim(), a.optBoolean("korsat", true), a.optString("chat").trim());
                 case "xabar_javob": return Quloq.javob(c, a.optString("kim").trim(), a.optString("matn").trim());
-                case "saqla": return saqla(c, a.optString("nima").trim().toLowerCase(Locale.ROOT), a.optString("matn").trim());
+                case "saqla": return saqla(c, a.optString("nima").trim().toLowerCase(Locale.ROOT), a.optString("matn").trim(), a.optString("ilova").trim());
                 case "xabarlar": return Quloq.xabarlar(c);
                 case "telefon_sozla": return sozla(c, a.optString("nima"), a.optString("qiymat"));
                 case "eslatma_qoy": return eslatma(c, a);
@@ -406,9 +407,22 @@ final class Asbob {
     }
 
     // ochiq turgan videoning havolasi, oxirgi nusxalangan narsa yoki aytilgan yozuv
-    private static String saqla(Context c, String nima, String matn) {
+    private static String saqla(Context c, String nima, String matn, String ilova) {
         if (!Boshqar.soradimi()) return "xato: Gojo buni so'ramagan";
         if (nima.startsWith("matn")) return Telegram.saqla(c, matn, "");
+        if (!nima.startsWith("nusxa") && Xizmat.men != null) {
+            // Kei'ning o'z ilovasida turib so'ralsa, video ochiq turgan ilovaga o'tib oladi
+            String old = Boshqar.oldinda(), pk = "";
+            String[] t = ilova.isEmpty() ? null : topIlova(c, ilova, 2);
+            if (t != null) pk = t[0]; else if (c.getPackageName().equals(old)) pk = Xizmat.oldingi;
+            Intent i = pk.isEmpty() || pk.equals(old) || pk.equals(c.getPackageName()) || Kochish.qulfda(c) ? null : c.getPackageManager().getLaunchIntentForPackage(pk);
+            if (i != null) {
+                c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                String x = chiqdimi(c, pk, 5000);
+                if (!x.isEmpty()) return x;
+                Boshqar.keyin(c, "");
+            }
+        }
         String h = nima.startsWith("nusxa") ? Boshqar.nusxaOqi(Xizmat.men, System.currentTimeMillis() - 120000) : Boshqar.havolaOl(c);
         if (h.startsWith("xato")) return h;
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("https?://\\S+").matcher(h);

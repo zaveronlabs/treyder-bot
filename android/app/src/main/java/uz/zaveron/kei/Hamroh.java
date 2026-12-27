@@ -90,6 +90,7 @@ public class Hamroh extends Service {
     private WindowManager.LayoutParams lp, lpIzoh;
     private boolean mikOk = false;
     private volatile boolean tinglash = false, toxta = false;
+    private volatile boolean davom = false;       // zaxira yo'lda suhbat ketyapti: har javobdan keyin yana tinglaydi
     private volatile MediaPlayer mp;
     private volatile CountDownLatch ijroL;
     private volatile AudioTrack at;
@@ -113,7 +114,7 @@ public class Hamroh extends Service {
 
     static boolean band() { Hamroh x = men; return x != null && (x.jonli != null || x.holat != TINCH); }
 
-    boolean chaqiruvMumkin() { return holat == TINCH && jonli == null && mikOk && !Ovozim.yozyapti && !yodlada(); }
+    boolean chaqiruvMumkin() { return !davom && holat == TINCH && jonli == null && mikOk && !Ovozim.yozyapti && !yodlada(); }
 
     // "Hey Kei" eshitildi: qisqa titrab, suhbatni boshlaydi
     void chaqirildi() {
@@ -149,6 +150,8 @@ public class Hamroh extends Service {
         super.onCreate();
         men = this;
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        // burchakdagisi ko'rinmay qolgan: bir marta qaytadan chiqaramiz
+        if (sp(this).getInt("pufakV", 0) < 1) sp(this).edit().putInt("pufakV", 1).putBoolean("yashirin", false).apply();
         oldinga();
         h.post(tikR);
         Asbob.rejala(this);
@@ -197,7 +200,7 @@ public class Hamroh extends Service {
         if (chaqiruv != null) { chaqiruv.tugat(); chaqiruv = null; }
         if (ekranR != null) try { unregisterReceiver(ekranR); } catch (Exception e) { }
         h.removeCallbacksAndMessages(null);
-        tinglash = false; toxta = true;
+        davom = false; tinglash = false; toxta = true;
         Jonli jj = jonli; if (jj != null) jj.tugat(null);
         ovozniToxtat();
         pufakOlib();
@@ -247,8 +250,15 @@ public class Hamroh extends Service {
 
     private boolean pufakKerak() {
         SharedPreferences p = sp(this);
-        return p.getBoolean("pufak", true) && !p.getBoolean("yashirin", false) && !yodlada() && (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this));
+        return p.getBoolean("pufak", true) && !p.getBoolean("yashirin", false) && !yodlada() && ustida(this);
     }
+
+    // burchakda tura oladimi: "ustida ko'rinish" ruxsati yo'q bo'lsa ham, Kei xizmati yoqilgan bo'lsa bo'ladi
+    static boolean ustida(Context c) { return Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(c) || Xizmat.men != null; }
+
+    // xizmat yoqildi yoki o'chdi: uning oynasida turgan dumaloq qayta qo'yiladi
+    void pufakXizmat() { h.post(() -> { if (xizmatda || pufak == null) pufakOlib(); if (pufakKerak()) pufakQoy(); }); }
+    private boolean xizmatda = false;
 
     // Yodla ochiq payt: u yerda darsning o'z Kei'si bor, bunisi chetga chiqib turadi (mikrofonni ham bo'shatadi)
     static volatile boolean yodlaOldinda = false;      // xizmat o'chiq bo'lsa, Yodla'ning o'zi aytadi
@@ -259,12 +269,15 @@ public class Hamroh extends Service {
 
     void pufakniYangila() { h.post(() -> { if (pufakKerak()) pufakQoy(); else pufakOlib(); }); }
 
-    private int turi() { return Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE; }
+    private int turi() { return xizmatda ? WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY : Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE; }
 
     @SuppressLint("ClickableViewAccessibility")
     private void pufakQoy() {
         if (pufak != null) { rangla(); return; }
         try {
+            final Xizmat xz = Xizmat.men;
+            xizmatda = xz != null && Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this);
+            wm = (WindowManager) (xizmatda ? xz : this).getSystemService(WINDOW_SERVICE);
             final boolean k = keiKerak();
             JSONObject pz; try { pz = new JSONObject(sp(this).getString("poz", "{}")); } catch (Exception e) { pz = new JSONObject(); }
             final boolean zul = zulmat(this);
@@ -334,7 +347,7 @@ public class Hamroh extends Service {
             wm.addView(pufak, lp);
             if (sahifada) sahifaJoyi();
             rangla();
-        } catch (Exception e) { pufak = null; }
+        } catch (Exception e) { pufak = null; sp(this).edit().putString("pufakXato", String.valueOf(e)).apply(); }
     }
 
     // Kei'ning o'z ilovasi hozir ekranda ochiqmi
@@ -712,7 +725,10 @@ public class Hamroh extends Service {
         inglizRejim = false;
         holatQoy(TINCH);
         fokusQaytar();
-        if (sabab != null) izohKorsat(sabab, 5000);
+        if (Jonli.limit(sabab)) {      // bepul jonli limit gap o'rtasida tugadi: zaxira yo'lda davom etadi
+            sp(this).edit().putLong("jonliLimit", System.currentTimeMillis()).putString("jonliXato", sabab).apply();
+            ish.execute(this::tinglaVaJavob);
+        } else if (sabab != null) izohKorsat(sabab, 5000);
         try { ovozIsh.execute(() -> Aql.xulosa(this)); } catch (Exception e) { }
     }
 
@@ -726,6 +742,7 @@ public class Hamroh extends Service {
     private boolean jonliBoshla(String birinchiGap) {
         SharedPreferences p = sp(this);
         if (!p.getBoolean("jonli", true) || p.getString("kalit", "").isEmpty() || !mikRuxsat()) return false;
+        if (System.currentTimeMillis() - p.getLong("jonliLimit", 0) < 15 * 60000L) return false;       // limiti tugagan: har gal urinib vaqt ketkazmaymiz
         if (!mikOk) oldinga();
         holatQoy(OYLAYAPTI);
         izohKorsat("…", 0);
@@ -759,9 +776,10 @@ public class Hamroh extends Service {
     void bosildi() {
         Jonli jj = jonli;
         if (jj != null) { if (jj.tirik) jj.bosildi(); return; }
-        if (holat == TINGLAYAPTI) { tinglash = false; return; }          // ikkinchi bosish: gapim tugadi
-        if (holat == GAPIRYAPTI) { ovozniToxtat(); return; }             // gapirayotganda bossang jim bo'ladi
-        if (holat == OYLAYAPTI) { if (Fikr.ishda) Fikr.toxta = true; return; }        // ekranda ishlayotgan bo'lsa, to'xtaydi
+        if (holat == TINGLAYAPTI) { bosib = true; tinglash = false; return; }          // ikkinchi bosish: gapim tugadi
+        if (holat == GAPIRYAPTI) { davom = false; ovozniToxtat(); return; }             // gapirayotganda bossang jim bo'ladi
+        if (holat == OYLAYAPTI) { davom = false; if (Fikr.ishda) Fikr.toxta = true; return; }        // ekranda ishlayotgan bo'lsa, to'xtaydi
+        if (davom) { davom = false; return; }
         if (!mikRuxsat()) { izohKorsat("Mikrofonga ruxsat kerak.", 6000); sahifaniOch(); return; }
         if (!mikOk) oldinga();
         ish.execute(() -> { if (!jonliBoshla(null)) tinglaVaJavob(); });
@@ -771,13 +789,13 @@ public class Hamroh extends Service {
         Jonli jj = jonli; if (jj != null) jj.tugat(null);
         if (Fikr.ishda && Boshqar.kutyapti()) { Boshqar.eshitdim(matn); return; }       // "shuni qilaymi?" degan savolga yozma javob
         if (holat == OYLAYAPTI) { if (Fikr.ishda) izohKorsat("Oldingisini bajaryapman. To'xtatish uchun dumaloqni bos.", 4000); return; }
+        davom = false; tinglash = false;
         ovozniToxtat();
-        ish.execute(() -> yozma(matn));
+        ish.execute(() -> yozma(matn, false, System.currentTimeMillis()));
     }
 
     // yozilgan gap: miya o'ylaydi, kerak bo'lsa telefonda ishni qiladi, keyin javob beradi
-    private void yozma(String matn) {
-        final long t0 = System.currentTimeMillis();
+    private void yozma(String matn, boolean ovozli, long t0) {
         holatQoy(OYLAYAPTI);
         izohKorsat("…", 0);
         UzOvoz.isit(this);          // javob kelguncha ovozi ham tayyor bo'lib tursin
@@ -786,13 +804,13 @@ public class Hamroh extends Service {
         try {
             JSONArray t = Aql.tarix(this), x = new JSONArray();
             for (int i = Math.max(0, t.length() - 24); i < t.length(); i++) { JSONObject o = t.getJSONObject(i); if (o.optLong("at") > System.currentTimeMillis() - 2 * 86400000L && !Aql.boshqa(this, o) && !(!"u".equals(o.optString("r")) && Fikr.rad(o.optString("t")))) x.put(o); }       // eski "qila olmayman" gaplariga taqlid qilmasin
-            j = Fikr.javob(this, matn, x);
-        } catch (Aql.Xato e) { izohKorsat(e.getMessage(), 8000); hodisa("xato", e.getMessage()); holatQoy(TINCH); return; }
-        catch (java.io.IOException e) { String m = "Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r."; izohKorsat(m, 6000); hodisa("xato", m); holatQoy(TINCH); return; }
+            j = Fikr.javob(this, matn, x, ovozli);
+        } catch (Aql.Xato e) { davom = false; izohKorsat(e.getMessage(), 8000); hodisa("xato", e.getMessage()); holatQoy(TINCH); return; }
+        catch (java.io.IOException e) { davom = false; String m = "Internet yo'qqa o'xshaydi. Ulanib, qaytadan urinib ko'r."; izohKorsat(m, 6000); hodisa("xato", m); holatQoy(TINCH); return; }
         catch (Exception e) { sp(this).edit().putString("xato", "yozma: " + e).apply(); }
         if (j == null) { suhbat(null, matn, null); return; }
         if (j.isEmpty()) { izohKorsat("To'xtadim.", 2500); Aql.tarixQosh(this, matn, "", false); holatQoy(TINCH); return; }
-        sp(this).edit().putString("vaqt", "yozma " + (System.currentTimeMillis() - t0)).apply();
+        sp(this).edit().putString("vaqt", (ovozli ? "zaxira " : "yozma ") + (System.currentTimeMillis() - t0)).apply();
         Aql.tarixQosh(this, matn, j, false);
         try { hodisa("javob", new JSONObject().put("sen", matn).put("u", j).toString()); } catch (Exception e) { }
         izohKorsat(j, 0);
@@ -810,18 +828,46 @@ public class Hamroh extends Service {
     }
 
     private void tinglaVaJavob() {
+        davom = true;
+        try {
+            for (int n = 0; n < 60 && davom && jonli == null; n++) if (!birGap(n > 0)) break;
+        } finally { davom = false; }
+    }
+    private volatile boolean bosib = false;      // tinglab turganda dumaloq bosildi
+
+    // bitta gap va javobi. true = suhbat davom etsin (yana "Hey Kei" deyish shart emas), false = jim qoldi yoki tugadi
+    private boolean birGap(boolean davomi) {
         fokusOl();
-        tinglash = true;
+        if (davomi) {
+            // video yoki musiqa ochilgan bo'lsa, uning ovozini gap deb o'ylamasin
+            try { Thread.sleep(250); } catch (InterruptedException e) { return false; }
+            if (((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive()) { fokusQaytar(); return false; }
+        }
+        bosib = false;
+        tinglash = davom;
         holatQoy(TINGLAYAPTI);
-        izohKorsat("🎙 Eshityapman... gapir", 0);
-        byte[] wav = yozibOl();
+        if (!davomi) izohKorsat("🎙 Eshityapman... gapir", 0);        // keyingi gapda oldingi javobi o'qib bo'lguncha turadi
+        byte[] wav = yozibOl(davomi);
         tinglash = false;
-        if (wav == null) { holatQoy(TINCH); fokusQaytar(); izohKorsat(mikOk ? "Hech narsa eshitmadim 🙂" : "Mikrofon ochilmadi. Kei ilovasini bir marta ochib, qaytadan urinib ko'r.", 4000); return; }
-        suhbat(wav, null, null);
+        if (wav == null && (davomi || !davom)) { holatQoy(TINCH); fokusQaytar(); return false; }
+        if (wav == null) { holatQoy(TINCH); fokusQaytar(); izohKorsat(mikOk ? "Hech narsa eshitmadim 🙂" : "Mikrofon ochilmadi. Kei ilovasini bir marta ochib, qaytadan urinib ko'r.", 4000); return false; }
+        long t0 = System.currentTimeMillis();
+        holatQoy(OYLAYAPTI);
+        izohKorsat("…", 0);
+        String gap = Fikr.eshit(this, wav);
+        if (gap == null) { suhbat(wav, null, null); return davom; }       // matnga aylantirib bo'lmadi: ovozning o'zi yuboriladi
+        if (gap.isEmpty()) {
+            holatQoy(TINCH); fokusQaytar();
+            if (davomi) h.post(this::izohYop); else izohKorsat("Tushunolmadim, qaytadan aytib ko'r.", 4000);
+            return false;
+        }
+        yozma(gap, true, t0);
+        return davom;
     }
 
+
     // AudioRecord bilan yozish: gap boshlanganini va tugaganini ovoz balandligidan bilamiz
-    private byte[] yozibOl() {
+    private byte[] yozibOl(boolean davomi) {
         AudioRecord ar = null;
         try {
             int sr = 16000;
@@ -850,13 +896,13 @@ public class Hamroh extends Service {
                 if (rms > chegara) { gapRamka++; if (gapRamka >= 3) gap = true; sukut = 0; }
                 else {
                     gapRamka = 0;
-                    if (gap) { sukut += 30; if (sukut >= 900) break; }
+                    if (gap) { sukut += 30; if (sukut >= 750) break; }
                     else fon = fon * 0.95 + rms * 0.05;
                 }
-                if (!gap && o > 8000) break;
+                if (!gap && o > (davomi ? 6500 : 8000)) break;
                 if (o > 45000) break;
             }
-            if (!gap && tinglash) return null;
+            if (!gap && (tinglash || davomi || !bosib)) return null;
             if (pcm.size() < 16000) return null;
             if (!Ovozim.mos(this, pcm.toByteArray())) { izohKorsat("Bu ovoz seniki emasga o'xshadi, eshitmadim", 3000); return null; }
             return wav(pcm.toByteArray(), sr);
@@ -913,9 +959,11 @@ public class Hamroh extends Service {
             izohKorsat(javob, 6000);
             amallar(j.optJSONArray("amallar"));
         } catch (Aql.Xato e) {
+            davom = false;
             izohKorsat(e.getMessage(), 8000);
             hodisa("xato", e.getMessage());
         } catch (Exception e) {
+            davom = false;
             izohKorsat("Internet yoki xizmatda muammo. Bir ozdan keyin yana urinib ko'r.", 6000);
             hodisa("xato", String.valueOf(e.getMessage()));
         }
@@ -1099,7 +1147,7 @@ public class Hamroh extends Service {
                 @Override public void onError(String s) { l.countDown(); }
             });
             tts.speak(m, TextToSpeech.QUEUE_FLUSH, null, "rex");
-            l.await(60, TimeUnit.SECONDS);
+            l.await(4000 + m.length() * 130L, TimeUnit.MILLISECONDS);       // tizim ovozi "tugadi" demasa ham suhbat qotib qolmasin
         } catch (Exception e) { }
     }
 
