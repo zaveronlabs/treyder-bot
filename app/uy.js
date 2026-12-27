@@ -1,6 +1,7 @@
 "use strict";
 const $ = (i) => document.getElementById(i), esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const J = (f, d) => { try { return JSON.parse(f()); } catch (e) { return d; } };
+const J2 = (f, d) => { try { return f() || d; } catch (e) { return d; } };
 const H = () => J(() => Kei.holat(), {});
 const OQ = '<svg class="oq" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>', X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 let h = H(), ochiq = [], soat = 0;
@@ -107,6 +108,7 @@ const V = {
       h.anime ? qator("anime:tugat", "Ko'rib bo'ldik", `${h.animeDaq} daqiqadan beri birga ko'ryapsiz. Bossang, gaplashasiz`) : qator("anime:boshla", "Birga anime ko'ramiz", "Jim qarab turadi, tugagach muhokama qilasiz"))
     + quti(qator("och:imkon", "Imkoniyatlari", "Nimalarni qila olishi"), qator("och:ovoz", "Ovozi", h.uzXizmat === "uz" ? "Telefon ovozi" : "Jonli ovoz"),
       qator("och:ovozim", "Mening ovozim", "Faqat seni eshitishi uchun"), qator("och:xotira", "Xotirasi", `Sen haqingda ${(h.xotira || []).length} ta narsa biladi`),
+      qator("och:saqlangan", "Saqlanganlar", h.tg ? "Telegramingga ham boradi" : "Telegramga ulash shu yerda"),
       qator("och:korinish", "Ko'rinishi va fe'li", h.zulmat ? "Zulmat: " + ["Jarvis", "Ultron"][h.zulTur | 0] : h.xarakter === "shox" ? "Sho'x va qaysar" : "Mehribon"), qator("och:yordam", "Kalit va yordam"))
     + quti(kalitcha("yoq", h.yoniq, "Kei uyg'oq", "O'chirsang, uxlaydi: gapirmaydi va eshitmaydi"))],
 
@@ -177,6 +179,14 @@ const V = {
       + `<p class="izoh">Kei: This content uses sample data owned and copyrighted by Live2D Inc.</p>`;
   }],
 
+  saqlangan: ["Saqlanganlar", () => {
+    const t = J2(() => Kei.tgHolat(), ""), l = (h.saqlangan || []).map((x, i) => [x, i]).reverse();
+    return (h.tg ? quti(`<div class="ichki"><b>Telegram ulangan</b><small>«Shuni saqla» desang, Telegram ochilmasdan o'z botingga tushadi.</small><button class="oddiy" data-a="tg:och">Botni ochish</button><button class="oddiy" data-a="tg:uz">Uzish</button></div>`)
+      : t.startsWith("kut:") ? quti(`<div class="ichki"><b>Botda «Start» ni bos</b><small>Telegramda @${esc(t.slice(4))} ochildi. «Start» ni bosib, shu yerga qayt.</small></div>`)
+      : quti(`<div class="ichki"><b>Telegramga ulash, bir marta</b><small>1. BotFather'ni ochib, /newbot deb yoz.<br>2. Botga istagan nomingni ber, keyin «bot» bilan tugaydigan manzil yoz.<br>3. U yuborgan uzun kalitni nusxalab, shu yerga qo'y. Uni hech kimga yuborma.</small><button class="oddiy" data-a="tg:father">BotFather'ni ochish</button><input class="kir" id="tgk" type="password" autocomplete="off" placeholder="Bot kalitini shu yerga qo'y"><button class="asosiy" data-a="tg:ula">${t === "tekshiryapman" ? "Tekshiryapman..." : "Ulash"}</button>${t.startsWith("xato: ") ? `<small class="kerak">${esc(t.slice(6))}</small>` : ""}</div>`))
+      + (l.length ? quti(...l.map(([x, i]) => qator("tg:h:" + i, x.t.split("\n")[0].slice(0, 80), kun(x.at) + " " + vaqt(x.at) + (x.tg ? ", Telegramda" : ", faqat telefonda")))) : `<p class="izoh">Hali hech narsa saqlanmagan. Instagramda video ko'rayotganda «shuni saqla» de.</p>`);
+  }],
+
   yordam: ["Kalit va yordam", () => {
     const x = [["Oxirgi xato", h.xato], ["Jonli suhbat ulanmadi", h.jonliXato], ["Amallar ulanmadi", h.asbobXato]].filter((y) => y[1]), a = (h.amallar || []).slice(-15).reverse(), kam = ruxlar().filter((r) => !r.bor);
     return (kam.length ? `<b class="izoh">Yetishmayotgan ruxsatlar</b>` + quti(...kam.map((r) => qator("ruxs:" + r.k, r.nom, r.nega))) : "")
@@ -210,6 +220,7 @@ function chiz() {
     $("heyb").style.width = (d.ball || 0) + "%";
     $("heyt").textContent = !d.on ? "Hozir eshitmayapti (Kei band yoki uxlab yotibdi)." : d.ball >= 50 ? "Eshitdi!" : "«Hey Kei» deb ko'r, chiziq to'lishi kerak.";
   }, 250);
+  if (n === "saqlangan" && !h.tg) { const b = J2(() => Kei.tgHolat(), ""); soat = setInterval(() => { if (J2(() => Kei.tgHolat(), "") !== b) chiz(); }, 700); }
   if (n === "ovozim" && $("ovb")) soat = setInterval(() => { const o = J(() => Kei.ovozimHolat(), {}); if (o.yozyapti && $("ovb")) $("ovb").style.width = (o.foiz || 0) + "%"; else chiz(); }, 300);
   if (n === "ovoz" && J(() => Kei.uzOvozHolat(), {}).yuklanyapti) soat = setInterval(() => { const u = J(() => Kei.uzOvozHolat(), {}); if (u.yuklanyapti && $("uzy")) $("uzy").innerHTML = uzYukla(u); else chiz(); }, 1000);
   if (n === "korinish" && h.zulmat && J(() => Kei.tusHolat(), {}).yuklanyapti) soat = setInterval(() => { const u = J(() => Kei.tusHolat(), {}); if (u.yuklanyapti && $("tusy")) $("tusy").innerHTML = tusYukla(u); else chiz(); }, 1000);
@@ -230,6 +241,11 @@ function imkonBos(k) {
 }
 
 const BOS = {
+  tg: (a, i) => {
+    if (a === "father") Kei.tgBotFather(); else if (a === "och") Kei.tgOch(); else if (a === "h") Kei.havola(+i);
+    else if (a === "uz") { if (confirm("Telegram uzilsinmi? Saqlanganlar qoladi.")) { Kei.tgUz(); chiz(); } }
+    else if (a === "ula") { const k = $("tgk").value.trim(); if (!k) return ayt("Avval kalitni qo'y."); Kei.tgUla(k); setTimeout(chiz, 150); }
+  },
   och: (n) => och(n), ingliz: () => { ochiq = []; chiz(); Kei.ingliz(); },
   anime: (a) => { if (a === "boshla") { const e = (h.imkon || []).find((x) => x.k === "ekran"); if (!e || !e.on || e.kerak) { ayt("Buning uchun «Ekranimni ko'rsin» yoqilishi kerak."); return och("imkon"); } } Kei.anime(a); ochiq = []; chiz(); if (a === "boshla") ayt("Animeni och. Tugagach, shu yerga qayt."); },
   imkon: imkonBos, yoq: () => { Kei.yoq(!h.yoniq); setTimeout(chiz, 150); },

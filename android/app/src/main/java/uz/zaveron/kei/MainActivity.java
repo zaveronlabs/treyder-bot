@@ -224,7 +224,7 @@ public class MainActivity extends Activity {
                         .put("tarix", Hamroh.Aql.tarix(c)).put("xotira", Hamroh.Aql.xotira(c)).put("kundalik", Hamroh.Aql.kundalik(c))
                         .put("eslatmalar", Asbob.royxat(c, "eslatmalar")).put("sozlar", Asbob.royxat(c, "keiSoz")).put("xatolar", Asbob.royxat(c, "keiXato")).put("amallar", Asbob.royxat(c, "amalLog"))
                         .put("xato", p.getString("xato", "")).put("jonliXato", p.getString("jonliXato", "")).put("asbobXato", p.getString("asbobXato", ""))
-                        .put("zulmat", Hamroh.zulmat(c)).put("zulTur", p.getInt("zulTur", 0)).put("fikr", p.getInt("fikr", 1)).put("fikrBor", p.getString("jonliModelZ", "").isEmpty() || Jonli.FIKR.equals(p.getString("jonliModelZ", ""))).put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
+                        .put("saqlangan", Telegram.royxat(c)).put("tg", Telegram.ulangan(c)).put("zulmat", Hamroh.zulmat(c)).put("zulTur", p.getInt("zulTur", 0)).put("fikr", p.getInt("fikr", 1)).put("fikrBor", p.getString("jonliModelZ", "").isEmpty() || Jonli.FIKR.equals(p.getString("jonliModelZ", ""))).put("kochdi", p.getBoolean("kochdi", false)).put("tanishdi", p.getBoolean("tanishdi", false)).toString();
             } catch (Exception e) { return "{}"; }
         }
 
@@ -241,6 +241,18 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void tanishdi() { p().edit().putBoolean("tanishdi", true).apply(); }
         @JavascriptInterface public void kalit(String k) { p().edit().putString("kalit", k == null ? "" : k.trim()).putString("model", "").putInt("jonliShakl", -1).putInt("jonliShaklZ", -1).putString("jonliModelZ", "").apply(); }
+        // Telegramga saqlash: kalit sahifaga hech qachon qaytarilmaydi
+        @JavascriptInterface public void tgUla(String k) { Telegram.ulash(c.getApplicationContext(), k); }
+        @JavascriptInterface public void tgUz() { Telegram.uzish(c); }
+        @JavascriptInterface public void tgBotFather() { runOnUiThread(() -> Telegram.ochTg(c, "resolve?domain=BotFather")); }
+        @JavascriptInterface public void tgOch() { runOnUiThread(() -> Telegram.ochTg(c, "resolve?domain=" + p().getString("tgNom", ""))); }
+        @JavascriptInterface public String tgHolat() { return Telegram.holat; }
+        @JavascriptInterface
+        public void havola(int i) {
+            JSONObject x = Telegram.royxat(c).optJSONObject(i);
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("https?://\\S+").matcher(x == null ? "" : x.optString("t"));
+            if (m.find()) { final String u = m.group(); runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception e) { } }); }
+        }
         @JavascriptInterface public void ruxsat(String k) { runOnUiThread(() -> ruxsatOch(k)); }
         @JavascriptInterface public void ilovaSahifa() { runOnUiThread(() -> ruxsatOch("")); }
         @JavascriptInterface

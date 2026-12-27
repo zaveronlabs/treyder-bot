@@ -255,7 +255,7 @@ final class Fikr {
     static boolean rad(String t) { return RAD.matcher(t.toLowerCase(Locale.ROOT).replaceAll("[`ʻ‘’ʼ]", "'")).find(); }
 
     private static String nimaQilyapti(String n) {
-        return n.equals("internetdan_qidir") ? "Qidiryapman…" : n.equals("xabarlar") ? "Xabarlarni o'qiyapman…" : n.equals("ilova_och") || n.equals("dars_och") ? "Ochyapman…" : Boshqar.bormi(n) ? "Ekranda ishlayapman…" : "…";
+        return n.equals("internetdan_qidir") ? "Qidiryapman…" : n.equals("saqla") ? "Saqlayapman…" : n.equals("xabarlar") ? "Xabarlarni o'qiyapman…" : n.equals("ilova_och") || n.equals("dars_och") ? "Ochyapman…" : Boshqar.bormi(n) ? "Ekranda ishlayapman…" : "…";
     }
 
     private static String sof(String s) { return s.replaceAll("[*#`_]{1,3}", "").replaceAll("(?m)^\\s*[-•]\\s+", "").replaceAll("[ \\t]+", " ").replaceAll("\\n{2,}", "\n").trim(); }
@@ -290,13 +290,13 @@ final class Fikr {
                 for (int i = 0; i < 60 && !toxta && !Boshqar.yoniq(hm); i++) uxla(500);
                 return Boshqar.yoniq(hm) ? "yoqildi, endi ekranni boshqara olasan: buyruqni bajarishda davom et" : n;
             }
-            return n;
+            if (!n.startsWith("TASDIQ KERAK")) return n;
         }
-        String n = Boshqar.bajar(hm, nom, a);
+        String n = Boshqar.bormi(nom) ? Boshqar.bajar(hm, nom, a) : "TASDIQ KERAK";
         if (!n.startsWith("TASDIQ KERAK")) return n;
         hm.izohKorsat("Shuni qilaymi? Ha yoki yo'q", 0);
         int r = Boshqar.kut(60000);
-        if (r > 0) return Boshqar.bajar(hm, nom, a);
+        if (r > 0) return Boshqar.bormi(nom) ? Boshqar.bajar(hm, nom, a) : Asbob.bajar(hm, nom, a);
         Boshqar.bekor();
         return r < 0 ? "xato: Gojo rozi bo'lmadi, bosilmadi" : "xato: Gojo javob bermadi, bosilmadi";
     }

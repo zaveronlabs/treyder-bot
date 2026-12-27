@@ -58,6 +58,7 @@ final class Boshqar {
             + "%s, qolgan HAMMA ilova ochiq (Play Market, do'konlar, sozlamalar ham). Yopiqligini o'zing hal qilma, funksiya \"xato\" deb qaytarsa bilasan. "
             + "Telegram, Plus, WhatsApp, Instagram kabi ilovalar va ulardagi shaxsiy chatlar OCHIQ: Gojo so'rasa kir, xabarni o'qi va aytib ber. Bu uning o'z telefoni. "
             + "KO'RSATMASDAN ISHLASH: faqat natija kerak bo'lsa, ilova_och da korsat=false ber: ekranni qora parda yopadi, oxirida o'zi qaytadi. Ilovaning o'zini ochib berishni so'rasa, korsat=true. "
+            + "XALAQIT BERMA: Gojo boshqa ilovada video ko'rayotgan yoki ish qilayotgan bo'lsa, uning ustiga ilova ochma. Avval ilovasiz yo'llar: xabarlar, xabar_javob, saqla, eslatma, internet. Iloji bo'lmasa, bir og'iz so'ra. Android ikkinchi ilovani orqada ochishga qo'ymaydi, \"orqada qilyapman\" deb aldama. "
             + "Kim nima yozganini so'rasa, xabarlar funksiyasi bo'lsa, avval shuni chaqir: ilova ochilmaydi. Chat nomi ma'lum bo'lsa, ilova_och da chat ni ber. "
             + "Qila olmagan narsangni \"endi shunday qilaman\" deb va'da berma: so'ralgan ishni shu zahoti qayta bajar. Natijani ayt, oxiriga \"yana tekshiraymi?\" kabi savol qo'shma.\n";
 
@@ -111,12 +112,13 @@ final class Boshqar {
     }
 
     // null = ruxsat bor
-    private static String tasdiq(String k, String nima) {
+    static String tasdiq(String k, String nima) { return tasdiq(k, nima, nima); }
+    static String tasdiq(String k, String nima, String oyna) {
         long t0 = System.currentTimeMillis();
         synchronized (QULF) {
             if (!k.equals(kutK) || t0 - kutAt > 180000) {
                 kutK = k; kutAt = t0; kutGap.setLength(0); bosilgan = 0;
-                Hamroh.soraOyna(nima, x -> { synchronized (QULF) { if (k.equals(kutK)) bosilgan = x ? 1 : -1; } });
+                Hamroh.soraOyna(oyna, x -> { synchronized (QULF) { if (k.equals(kutK)) bosilgan = x ? 1 : -1; } });
                 return "TASDIQ KERAK, hali bosilmadi: " + nima + ". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).";
             }
         }
@@ -534,6 +536,90 @@ final class Boshqar {
         String t = keyin(c, "Surildi", hozir);
         return ok ? t : "xato: surilmadi\n" + t;
     }
+
+    // ---------- ochiq turgan videoning havolasi: Ulashish > Havolani nusxalash (Instagram, YouTube, TikTok) ----------
+    private static final Pattern ULASH = Pattern.compile("^(share|ulashish|bo.?lishish|поделиться|улашиш)(\\b|$)");
+    private static final Pattern ULASH2 = Pattern.compile("^(send|yuborish|отправить)( post| reel| to)?$");       // Instagram ba'zan shunday yozadi; yozish joyi bor ekranda bu xabar yuborish bo'lishi mumkin, u yerda bosilmaydi
+    private static final Pattern NUSXA = Pattern.compile("copy ?(link|url)|havola\\p{L}* nusxa|nusxa\\p{L}* .*havola|(с)?копировать ссылку|ҳаволa?\\p{L}* нусха");
+
+    // tugmaning yozuvi belgi yoki son bo'lib, asl nomi tavsifida turgan bo'lishi mumkin
+    private static boolean mos(Pattern p, El o, int maks) {
+        for (CharSequence x : new CharSequence[]{o.y, o.n.getContentDescription()}) if (x != null && x.length() <= maks && p.matcher(x.toString().toLowerCase(Locale.ROOT).trim()).find()) return true;
+        return false;
+    }
+    private static El qidir(Pattern p, int maks) {
+        for (El o : oxirgi) if (!o.yozuv && mos(p, o, maks)) return o;
+        return null;
+    }
+    private static boolean tegin(Xizmat q, El e) { return !e.matn && e.n.performAction(AccessibilityNodeInfo.ACTION_CLICK) || barmoq(q, e.r.centerX(), e.r.centerY(), e.r.centerX(), e.r.centerY(), 60); }
+
+    static String havolaOl(Context c) {
+        String x = tosiq(c);
+        if (!x.isEmpty()) return x;
+        Xizmat q = Xizmat.men;
+        x = oqi(c, q);
+        if (x.startsWith("xato")) return x;
+        long t0 = System.currentTimeMillis();
+        El n = qidir(NUSXA, 60);
+        if (n == null) {
+            El u = null;
+            int h = c.getResources().getDisplayMetrics().heightPixels, eng = Integer.MAX_VALUE;
+            for (int k = 0; k < 2 && u == null; k++) {
+                if (k == 1 && (yozishJoyi() || !qoralama().isEmpty())) break;
+                for (El o : oxirgi) {           // bir nechta post ko'rinsa, ekran o'rtasiga yaqinidagisi
+                    if (o.yozuv || !mos(k == 0 ? ULASH : ULASH2, o, 40)) continue;
+                    int m = Math.abs(o.r.centerY() - h * 6 / 10);
+                    if (m < eng) { eng = m; u = o; }
+                }
+            }
+            if (u == null || !tegin(q, u)) return "xato: ekranda ulashish tugmasi topilmadi. ekran_oqi bilan qarab, \"havolani nusxalash\" gacha o'zing bos, keyin saqla ni nima=nusxa bilan chaqir";
+            for (int i = 0; i < 14 && n == null; i++) { uxla(180); if (!oqi(c, q).startsWith("xato")) n = qidir(NUSXA, 60); }
+        }
+        if (n == null) return "xato: ulashish oynasi ochildi, lekin \"havolani nusxalash\" ko'rinmadi. ekran_oqi bilan topib o'zing bos, keyin saqla ni nima=nusxa bilan chaqir";
+        if (!tegin(q, n)) return "xato: havola nusxalanmadi";
+        uxla(300);
+        String h = nusxaOqi(q, t0);
+        if (h.startsWith("xato")) { uxla(500); h = nusxaOqi(q, t0); }
+        if (!oqi(c, q).startsWith("xato") && qidir(NUSXA, 60) != null) q.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK);       // ulashish oynasi ochiq qolmasin
+        return h;
+    }
+
+    // Android nusxani faqat oldinda turgan oynaga beradi: bir lahza ko'rinmas oyna ochiladi. dan = shundan keyin nusxalangani kerak
+    static String nusxaOqi(final Xizmat q, final long dan) {
+        if (q == null) return "xato: Kei xizmati o'chiq";
+        final String[] r = {"xato: nusxa o'qilmadi"};
+        final java.util.concurrent.CountDownLatch l = new java.util.concurrent.CountDownLatch(1);
+        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        final android.view.WindowManager w = (android.view.WindowManager) q.getSystemService(Context.WINDOW_SERVICE);
+        final android.view.View[] v = {null};
+        h.post(() -> {
+            try {
+                v[0] = new android.view.View(q) {
+                    @Override public void onWindowFocusChanged(boolean on) {
+                        super.onWindowFocusChanged(on);
+                        if (on) post(() -> {
+                            try {
+                                android.content.ClipboardManager m = (android.content.ClipboardManager) q.getSystemService(Context.CLIPBOARD_SERVICE);
+                                android.content.ClipData d = m.getPrimaryClip();
+                                if (d == null || d.getItemCount() == 0) r[0] = "xato: nusxa bo'sh";
+                                else if (dan > 0 && d.getDescription().getTimestamp() < dan) r[0] = "xato: havola nusxalanmadi";
+                                else r[0] = String.valueOf(d.getItemAt(0).coerceToText(q)).trim();
+                            } catch (Exception e) { }
+                            l.countDown();
+                        });
+                    }
+                };
+                android.view.WindowManager.LayoutParams p = new android.view.WindowManager.LayoutParams(1, 1, android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                        android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM, android.graphics.PixelFormat.TRANSLUCENT);
+                w.addView(v[0], p);
+            } catch (Exception e) { l.countDown(); }
+        });
+        try { l.await(1200, java.util.concurrent.TimeUnit.MILLISECONDS); } catch (InterruptedException e) { }
+        h.post(() -> { try { if (v[0] != null) w.removeViewImmediate(v[0]); } catch (Exception e) { } });
+        return r[0];
+    }
+
+    static boolean soradimi() { return gapirdi; }
 
     // YouTube natijalaridan birinchi haqiqiy videoni bosadi (reklama va Shorts emas)
     private static final Pattern VIDEO = Pattern.compile("\\d:\\d\\d|\\d+ ?(minut|second|hour|daqiqa|soniya|soat|мин|сек|час)|(play video|воспроизвести|videoni ijro)");
