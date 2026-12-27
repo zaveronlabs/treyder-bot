@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="uz.sinov.video">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <queries><package android:name="uz.zaveron.kei" /></queries>
+  <application android:label="Videolar">
+    <activity android:name=".V" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity>
+    <activity android:name=".T" android:exported="true"><intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="tg" /></intent-filter></activity>
+    <receiver android:name=".J" android:exported="false" />
+  </application>
+</manifest>

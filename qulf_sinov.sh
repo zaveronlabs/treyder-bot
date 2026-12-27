@@ -36,6 +36,9 @@ k $K ozingni_sozla '{"nima":"korinish","qiymat":"zulmat"}'; sleep 5; s 12zulmat;
 adb shell settings put secure enabled_accessibility_services $K/$K.Xizmat; adb shell settings put secure accessibility_enabled 1; sleep 4
 adb shell am start -n $K/.MainActivity >/dev/null; sleep 5; N=300 k $K qol x 120; s 14qol; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
 adb shell cmd notification allow_listener $K/$K.Quloq; sleep 2; adb shell "cmd notification post -S messaging --conversation 'Ali' --message 'Ali:Salom, ertaga kelasanmi' sinov1 matn" >> $F 2>&1; sleep 2
+adb install -r video.apk >> $F 2>&1; adb shell pm grant uz.sinov.video android.permission.POST_NOTIFICATIONS
+adb shell am start -n uz.sinov.video/.V >/dev/null; sleep 4; N=80 k $K saq 1 40; adb shell am force-stop uz.sinov.video; adb shell am start -n uz.sinov.video/.V >/dev/null; sleep 4; adb logcat -d -s VIDEO | tail -4 >> $F; echo "--- endi" >> $F; N=80 k $K saq 2 40; s 22video; adb logcat -d -s VIDEO | tail -8 >> $F
+adb shell am start -n $K/.MainActivity >/dev/null; sleep 4; j 'och("saqlangan")'; s 23saqlangan; j 'orqaga()'
 N=80 k $K pard 1 40; s 16qaytdi; k $K pard 2 30; s 17parda; sleep 9; s 18ozi; k $K pard 2 30; adb shell input tap 360 900; sleep 4; s 19bosildi
 k $K pard 3 30; s 20parda; sleep 10; s 21ozi
 adb shell input keyevent 3; sleep 2; adb shell am start -a android.intent.action.MANAGE_APP_PERMISSIONS --es android.intent.extra.PACKAGE_NAME $Y >> $F 2>&1; sleep 6; s 15rux; k $K rux x 60; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4

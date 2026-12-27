@@ -4,6 +4,7 @@ import java.io.File;
 import org.json.JSONObject;
 // FAQAT emulyator sinovi uchun: haqiqiy ilovaga qo'shilmaydi
 public class SinovR extends BroadcastReceiver {
+    static volatile String kod = "";
     @Override public void onReceive(Context c0, Intent i) {
         final Context c = c0.getApplicationContext();
         final String nom = i.getStringExtra("nom"), a = new String(android.util.Base64.decode(i.getStringExtra("a"), 0)), id = i.getStringExtra("id");
@@ -95,6 +96,33 @@ public class SinovR extends BroadcastReceiver {
                     p.edit().remove("boshqar").commit();
                     org.json.JSONArray t0 = new org.json.JSONArray(); java.lang.reflect.Method tzz = FK.getDeclaredMethod("tizim", H); tzz.setAccessible(true); String o2 = (String) tzz.invoke(null, men0);
                     z.append("\n5 O'CHIQ PAYTDA: ").append(o2.contains("TELEFONNI BOSHQARISH")).append(" yoqiqda: ").append(tz.contains("EKRANNI BOSHQARISH yoqilgan")).append(" jonli gap qolmagan: ").append(!tz.contains("JONLI SUHBAT:") && !tz.contains("JAVOB SHAKLI") && !tz.contains("googleSearch"));
+                    r = z.toString(); }
+                else if ("kod".equals(nom)) { kod = a; r = "kod keldi"; }
+                else if ("saq".equals(nom)) {
+                    // video ustida: havolani saqlash, bot ulash (soxta tarmoq), bildirishnomadan javob, ustini to'smaslik
+                    Class<?> BQ = Class.forName("uz.zaveron.kei.Boshqar"), AS = Class.forName("uz.zaveron.kei.Asbob"), TG = Class.forName("uz.zaveron.kei.Telegram"), TT = Class.forName("uz.zaveron.kei.Telegram$Tarmoq");
+                    StringBuilder z = new StringBuilder();
+                    java.lang.reflect.Method ab = AS.getDeclaredMethod("bajar", Context.class, String.class, org.json.JSONObject.class), yz = BQ.getDeclaredMethod("yozildi", String.class), od = BQ.getDeclaredMethod("oldinda"), es = BQ.getDeclaredMethod("eshitdim", String.class), ul = TG.getDeclaredMethod("ulash", Context.class, String.class), un = TG.getDeclaredMethod("ulangan", Context.class);
+                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{ab, yz, od, es, ul, un}) q.setAccessible(true);
+                    p.edit().putBoolean("boshqar", true).commit(); yz.invoke(null, "saqla");
+                    final StringBuffer ket = new StringBuffer();
+                    java.lang.reflect.Field tf = TG.getDeclaredField("tarmoq"), hf = TG.getDeclaredField("holat"); tf.setAccessible(true); hf.setAccessible(true);
+                    tf.set(null, java.lang.reflect.Proxy.newProxyInstance(TG.getClassLoader(), new Class[]{TT}, (o, m, g) -> { ket.append("\n   -> ").append(g[1]).append(" ").append(g[2]);
+                        if ("getMe".equals(g[1])) return "{\"ok\":true,\"result\":{\"username\":\"sinov_bot\"}}";
+                        if ("getUpdates".equals(g[1])) { Thread.sleep(400); return "{\"ok\":true,\"result\":[{\"update_id\":5,\"message\":{\"text\":\"/start begona\",\"chat\":{\"id\":666,\"type\":\"private\"}}}" + (kod.isEmpty() ? "" : ",{\"update_id\":6,\"message\":{\"text\":\"/start " + kod + "\",\"chat\":{\"id\":777,\"type\":\"private\"}}}") + "]}"; }
+                        return "{\"ok\":true}"; }));
+                    long t0 = System.currentTimeMillis();
+                    if (a.equals("1")) {
+                        z.append("\noldinda ").append(od.invoke(null)).append("\nSAQLA ").append(ab.invoke(null, c, "saqla", new org.json.JSONObject().put("nima", "ekran"))).append(" ").append(System.currentTimeMillis() - t0).append(" ms, oldinda ").append(od.invoke(null));
+                        ul.invoke(null, c, "123456789:AAbbCCddEEffGGhhIIjjKKllMMnnOOppQQ"); for (int k = 0; k < 40 && !(Boolean) un.invoke(null, c); k++) Thread.sleep(300); Thread.sleep(1500);
+                        z.append("\nULANDI ").append(un.invoke(null, c)).append(" chat ").append(p.getLong("tgChat", 0)).append(" holat '").append(hf.get(null)).append("'").append(ket);
+                    } else {
+                        z.append("\noldinda ").append(od.invoke(null)).append("\nSAQLA ").append(ab.invoke(null, c, "saqla", new org.json.JSONObject().put("nima", "ekran").put("matn", "mushuk"))).append(" ").append(System.currentTimeMillis() - t0).append(" ms, oldinda ").append(od.invoke(null)).append(ket);
+                        z.append("\nOCH ").append(ab.invoke(null, c, "ilova_och", new org.json.JSONObject().put("nom", "Settings").put("korsat", false)));
+                        org.json.JSONObject jj = new org.json.JSONObject().put("kim", "Ali").put("matn", "Ha, soat yettida boraman");
+                        z.append("\nXABARLAR ").append(ab.invoke(null, c, "xabarlar", null)).append("\nJAVOB ").append(ab.invoke(null, c, "xabar_javob", jj)); Thread.sleep(2500);
+                        es.invoke(null, "ha"); z.append(" -> ").append(ab.invoke(null, c, "xabar_javob", jj)).append("\noldinda ").append(od.invoke(null)).append("\nRO'YXAT ").append(p.getString("saqlangan", ""));
+                    }
                     r = z.toString(); }
                 else if ("pard".equals(nom)) {
                     // parda ostida ishlash: tez ochish, qaytish, bildirishnomalar, o'zi yopilishi
