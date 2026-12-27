@@ -1,0 +1,16 @@
+yadro 4 tinch=false eski : birinchi tovush 0.39 s, jami 14.1 s, kutib qolish [649, 65, 69, 60, 62] ms, jimliklar [690, 140, 110, 100, 100, 120, 110, 100, 130] ms
+yadro 4 tinch=false YANGI: birinchi tovush 0.35 s, jami 13.6 s, kutib qolish [179] ms, jimliklar [170, 140, 140, 130, 140, 130, 130, 150] ms
+yadro 4 tinch=false eski : birinchi tovush 0.44 s, jami 14.2 s, kutib qolish [648, 68, 69, 62, 62] ms, jimliklar [690, 140, 110, 110, 100, 120, 110, 100, 130] ms
+yadro 4 tinch=false YANGI: birinchi tovush 0.34 s, jami 13.6 s, kutib qolish [197] ms, jimliklar [190, 140, 140, 130, 130, 120, 130, 150] ms
+yadro 4 tinch=true eski : birinchi tovush 0.29 s, jami 13.7 s, kutib qolish [342, 62, 66, 61, 62] ms, jimliklar [380, 140, 110, 100, 110, 100, 110, 140] ms
+yadro 4 tinch=true YANGI: birinchi tovush 0.16 s, jami 13.2 s, kutib qolish [] ms, jimliklar [140, 140, 130, 140, 130, 130, 150] ms
+yadro 4 tinch=true eski : birinchi tovush 0.28 s, jami 13.7 s, kutib qolish [349, 69, 67, 63, 62] ms, jimliklar [390, 140, 110, 110, 100, 120, 110, 110, 140] ms
+yadro 4 tinch=true YANGI: birinchi tovush 0.15 s, jami 13.2 s, kutib qolish [] ms, jimliklar [140, 140, 130, 140, 130, 130, 150] ms
+yadro 2 tinch=false eski : birinchi tovush 0.67 s, jami 15.4 s, kutib qolish [1656, 62, 60, 63, 63] ms, jimliklar [1690, 150, 100, 100, 110, 100, 100, 140] ms
+yadro 2 tinch=false YANGI: birinchi tovush 0.62 s, jami 16.0 s, kutib qolish [464, 63, 219, 91, 436, 187, 170, 140, 185, 267, 163] ms, jimliklar [460, 110, 210, 430, 140, 180, 160, 130, 170, 140, 260, 160, 130, 130, 120, 130, 140] ms
+yadro 2 tinch=false eski : birinchi tovush 0.65 s, jami 15.3 s, kutib qolish [1598, 70, 66, 61, 63] ms, jimliklar [1640, 140, 110, 110, 100, 120, 110, 100, 130] ms
+yadro 2 tinch=false YANGI: birinchi tovush 0.50 s, jami 16.4 s, kutib qolish [512, 88, 251, 119, 437, 222, 272, 116, 238, 243, 240, 115] ms, jimliklar [500, 140, 240, 110, 430, 140, 210, 270, 110, 220, 140, 230, 230, 110, 140, 130, 120, 140, 140] ms
+yadro 2 tinch=true eski : birinchi tovush 0.46 s, jami 14.4 s, kutib qolish [851, 68, 62, 62, 63] ms, jimliklar [890, 140, 110, 100, 120, 110, 100, 130] ms
+yadro 2 tinch=true YANGI: birinchi tovush 0.26 s, jami 13.4 s, kutib qolish [159] ms, jimliklar [150, 140, 140, 130, 140, 130, 130, 150] ms
+yadro 2 tinch=true eski : birinchi tovush 0.46 s, jami 14.6 s, kutib qolish [1047, 65, 62, 63, 62] ms, jimliklar [1080, 140, 110, 110, 100, 120, 110, 100, 130] ms
+yadro 2 tinch=true YANGI: birinchi tovush 0.31 s, jami 13.7 s, kutib qolish [228] ms, jimliklar [220, 150, 130, 130, 120, 130, 120, 120, 150] ms
