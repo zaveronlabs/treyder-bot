@@ -827,7 +827,7 @@ public class Hamroh extends Service {
         toxta = false;
         ovozKut = g0;
         gapir(q);
-        sp(this).edit().putString("vaqt", (ovozli ? "zaxira " : "yozma ") + (g0 - t0 + vaqtOvoz) + (ovozli ? " matn " + vaqtMatn : "") + " miya " + vaqtOy + " ovoz " + vaqtOvoz).apply();
+        sp(this).edit().putString("vaqt", (ovozli ? "zaxira " : "yozma ") + (g0 - t0 + vaqtOvoz) + (ovozli ? " matn " + vaqtMatn : "") + " miya " + vaqtOy + " ovoz " + vaqtOvoz + (uzilish > 0 ? " uzilish " + uzilish : "")).apply();
         izohKorsat(j, 6000);
         holatQoy(TINCH);
         fokusQaytar();
@@ -1067,6 +1067,103 @@ public class Hamroh extends Service {
         return v > 0 && v < g.length() - 12 ? v : -1;
     }
 
+    // Butun javob bitta uzluksiz oqimda aytiladi: ovoz tayyor bo'lgan zahoti karnayga ketadi, keyingi gaplar shu paytda davom ettirib tayyorlanadi.
+    // Gaplar alohida-alohida chalinsa, har nuqtada keyingisi tayyor bo'lguncha jim qolardi. false = hech narsa aytilmadi, eski yo'l sinalsin
+    private volatile int uzilish = 0;          // oxirgi javobda karnay necha marta ovozsiz qoldi
+    private boolean oqimda(List<String[]> qism) {
+        uzilish = 0;
+        final java.util.concurrent.LinkedBlockingQueue<Object[]> nav = new java.util.concurrent.LinkedBlockingQueue<>();      // {tovush, kimning ovozi}; bo'sh tovush = gap tugadi, null = hammasi tugadi
+        final java.util.concurrent.atomic.AtomicBoolean yur = new java.util.concurrent.atomic.AtomicBoolean(true);
+        // qo'shni o'zbekcha gaplar birga o'qiladi: ohang ham, nafas ham uzilmaydi (birinchi qisqa bo'lak alohida, u tez chiqishi kerak)
+        final List<String[]> l = new ArrayList<>();
+        for (String[] x : qism) {
+            int k = l.size() - 1;
+            if (k >= 1 && !"en".equals(x[0]) && !"en".equals(l.get(k)[0]) && l.get(k)[1].length() + x[1].length() < 150) l.set(k, new String[]{x[0], l.get(k)[1] + " " + x[1]}); else l.add(x);
+        }
+        uzIsh.execute(() -> {
+            try {
+                for (String[] x : l) {
+                    if (!yur.get()) break;
+                    boolean ok = !"en".equals(x[0]) && UzOvoz.ayt(this, x[1], b -> { if (b.length > 0) nav.offer(new Object[]{b, "uz"}); return yur.get(); });
+                    if (!ok && yur.get()) {
+                        byte[] m = EdgeOvoz.ayt(x[1], ovozNomi(x[0]), "en".equals(x[0]) ? "-5%" : "+0%");
+                        File f = new File(getCacheDir(), "oqim.mp3");
+                        if (m != null) try (FileOutputStream o = new FileOutputStream(f)) { o.write(m); }
+                        byte[] p = m == null ? null : mp3Och(f);
+                        if (p != null) nav.offer(new Object[]{p, "mp3"});
+                    }
+                    nav.offer(new Object[]{new byte[0], ""});
+                }
+            } catch (Throwable e) { sp(this).edit().putString("xato", "Ovoz oqimi: " + e).apply(); }
+            finally { nav.offer(new Object[]{null, null}); }
+        });
+        AudioTrack t = null;
+        long yozildi = 0;
+        try {
+            int min = AudioTrack.getMinBufferSize(24000, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            boolean yangi = Build.VERSION.SDK_INT >= 31;
+            t = new AudioTrack(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+                    new AudioFormat.Builder().setSampleRate(24000).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
+                    Math.max(min, yangi ? 96000 : 24000), AudioTrack.MODE_STREAM, AudioManager.AUDIO_SESSION_ID_GENERATE);
+            if (yangi) t.setStartThresholdInFrames(2400);
+            at = t;
+            t.play();
+            final boolean zul = Fon.yoniq(this);
+            Fon fon = null; String manba = "";
+            boolean dum = false, oxir = false;
+            while (!oxir && at == t && holat == GAPIRYAPTI && !toxta) {
+                Object[] x = nav.poll(60, TimeUnit.MILLISECONDS);
+                if (x == null) continue;
+                byte[] b = (byte[]) x[0];
+                oxir = b == null;
+                if (zul) {
+                    boolean almash = b != null && b.length > 0 && !manba.equals(x[1]);
+                    // gap tugadi, keyingisi esa hali yo'q: tus almashtirgich ushlab turgan oxirgi so'z darhol chiqadi
+                    if (fon != null && dum && (oxir || almash || b.length == 0 && nav.isEmpty())) { byte[] d = fon.tugat(); dum = false; yozildi += oqimYoz(t, d, yozildi); }
+                    if (oxir || b.length == 0) continue;
+                    if (almash) { manba = (String) x[1]; fon = "mp3".equals(manba) ? Fon.ol(this, "mp3") : Fon.ol(this); }
+                    fon.shoshil(yozildi - (t.getPlaybackHeadPosition() & 0xFFFFFFFFL) < 14400);
+                    b = fon.ishla(b); dum = true;
+                }
+                if (at != t || toxta) break;                 // almashtirish paytida to'xtatilgan bo'lsa, ortiqcha bo'lak yozilmaydi
+                if (b != null && b.length > 0) yozildi += oqimYoz(t, b, yozildi);
+            }
+            if (Build.VERSION.SDK_INT >= 24) uzilish = t.getUnderrunCount();
+            if (yozildi == 0) return toxta || holat != GAPIRYAPTI;
+            if (at == t && holat == GAPIRYAPTI && !toxta) {
+                byte[] jim = new byte[24000];                // juda qisqa gap ham karnay boshlanadigan chegaradan o'tsin
+                t.write(jim, 0, jim.length);
+                long t0 = System.currentTimeMillis(), kut = (yozildi - (t.getPlaybackHeadPosition() & 0xFFFFFFFFL)) / 24 + 1500;
+                while (at == t && holat == GAPIRYAPTI && (t.getPlaybackHeadPosition() & 0xFFFFFFFFL) < yozildi && System.currentTimeMillis() - t0 < kut) Thread.sleep(30);
+            }
+            return true;
+        } catch (Exception e) { sp(this).edit().putString("xato", "Ovoz oqimi: " + e).apply(); return yozildi > 0; }
+        finally {
+            yur.set(false);
+            if (at == t) at = null;
+            if (t != null) try { t.pause(); t.flush(); t.release(); } catch (Exception e) { }
+            ogQoy(0);
+            UzOvoz.keyinBoshat(); Tus.keyinBoshat();
+        }
+    }
+
+    // karnayga yozadi, dumaloq esa aynan eshitilayotgan joyga mos qimirlaydi
+    private int oqimYoz(AudioTrack t, byte[] b, long oldin) {
+        if (b.length == 0) return 0;
+        if (ovozKut > 0) { vaqtOvoz = System.currentTimeMillis() - ovozKut; ovozKut = 0; }
+        if (kei != null || sahifada) {
+            long kut = Math.max(0, Math.min(2500, (oldin - (t.getPlaybackHeadPosition() & 0xFFFFFFFFL)) / 24));
+            for (int s = 0, j = 0; s < b.length; s += 1920, j++) {
+                long q = 0; int n = 0;
+                for (int i = s; i + 1 < b.length && i < s + 1920; i += 2, n++) { int v = (short) ((b[i] & 0xFF) | (b[i + 1] << 8)); q += (long) v * v; }
+                final double d = n > 0 ? Math.sqrt(q / (double) n) / 32768.0 * 5.0 : 0;
+                h.postDelayed(() -> { if (at == t) ogQoy(d); }, kut + j * 40L);
+            }
+        }
+        t.write(b, 0, b.length);
+        return b.length / 2;
+    }
+
     private void gapir(List<String[]> qism0) {
         // telefon ovozida har gap alohida tayyorlanadi: birinchisi tayyor bo'lishi bilan eshitiladi
         List<String[]> qism = qism0;
@@ -1082,6 +1179,7 @@ public class Hamroh extends Service {
         if (qism.isEmpty() || toxta) return;
         holatQoy(GAPIRYAPTI);
         fokusOl();
+        if (UzOvoz.yoniq(this) && !(qism.size() == 1 && qism.get(0)[1].length() <= 40) && oqimda(qism)) return;
         // hamma bo'laklar parallel tayyorlanadi, keyin ketma-ket o'qiladi
         List<Future<byte[]>> tayyor = new ArrayList<>();
         final boolean nr = NeuronOvoz.yoniq(this), uz = UzOvoz.yoniq(this);

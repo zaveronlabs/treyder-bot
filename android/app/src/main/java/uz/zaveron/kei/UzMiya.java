@@ -47,6 +47,7 @@ final class UzMiya implements AutoCloseable {
         o.setIntraOpNumThreads(oqimlar);
         o.setInterOpNumThreads(1);
         o.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
+        tinch(o);
         matnS = env.createSession(new File(papka, "text_conditioner_int8.onnx").getPath(), o);
         bosh = env.createSession(new File(papka, "flow_lm_main_int8.onnx").getPath(), o);
         oqimS = env.createSession(new File(papka, "flow_lm_flow_int8.onnx").getPath(), o);
@@ -57,6 +58,10 @@ final class UzMiya implements AutoCloseable {
         dim = meta.getInt("conditioning_dim");
         ovozTanla(ovoz);
     }
+
+    // ishi yo'q yadrolar bo'sh aylanib turmaydi: ovoz va tus birga hisoblanganda bir-biriga xalaqit bermaydi
+    static boolean TINCH = true;
+    static void tinch(OrtSession.SessionOptions o) { if (TINCH) try { o.addConfigEntry("session.intra_op.allow_spinning", "0"); } catch (Exception e) { } }
 
     // f1 = ayol, m1 = erkak ovozi
     synchronized void ovozTanla(String nom) throws Exception {
@@ -159,7 +164,7 @@ final class UzMiya implements AutoCloseable {
                     }
                 }
                 kut.add(latent);
-                if (birinchi || kut.size() >= 3) {
+                if (birinchi || kut.size() >= 3 || tugash >= 0) {
                     OrtSession.Result yd = dekod(kut, dek);
                     if (dek != null) dek.close();
                     dek = yd; kut.clear();
@@ -167,6 +172,7 @@ final class UzMiya implements AutoCloseable {
                     if (birinchi) { for (int i = 0; i < Math.min(fade, a.length); i++) a[i] *= i / (float) fade; birinchi = false; }
                     jami += a.length;
                     if (!chiq.keldi(a)) return jami;
+                    if (tugash >= 0 && jimmi(a)) break;          // gap tugadi, qolgani faqat jimlik: uni hisoblab o'tirmaymiz
                 }
             }
             if (!kut.isEmpty()) {
@@ -183,6 +189,13 @@ final class UzMiya implements AutoCloseable {
             if (dek != null) dek.close();
             bosh0.close(); matn0.close(); s0.close(); s1.close();
         }
+    }
+
+    // oxirgi kadri (80 ms) butunlay jimmi
+    private static boolean jimmi(float[] a) {
+        int n = Math.min(1920, a.length); double q = 0;
+        for (int i = a.length - n; i < a.length; i++) q += a[i] * a[i];
+        return Math.sqrt(q / Math.max(1, n)) < 0.004;
     }
 
     private OrtSession.Result dekod(List<float[]> l, OrtSession.Result old) throws Exception {
