@@ -1,8 +1,3 @@
-12-27 13:41:47.500  5094  5155 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
-12-27 13:41:55.674   520   595 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
-12-27 13:42:30.385  5647  5695 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/js
-12-27 13:42:30.386  5647  5700 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/wasm
-12-27 13:42:30.420  5647  5713 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
-12-27 13:42:30.420  5647  5713 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
-12-27 13:49:03.348  8254  8312 E chromium: [ERROR:simple_file_enumerator.cc(58)] Could not get file info for /data/user/0/uz.zaveron.kei/cache/WebView/Default/HTTP Cache/Code Cache/wasm/index-dir
-12-27 13:49:03.362   520   821 D ConnectivityService: requestNetwork for uid/pid:10193/8254 activeRequest: null callbackRequest: 168 [NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10193 RequestorUid: 1019
+12-27 14:02:35.193   520   903 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+12-27 14:02:49.425  5481  5555 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-27 14:02:49.427   520   550 I ActivityManager: Start proc 5535:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}
