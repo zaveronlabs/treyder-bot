@@ -94,7 +94,7 @@ public class SinovR extends BroadcastReceiver {
                     Class<?> EK = Class.forName("uz.zaveron.kei.Ekran"), XZ = Class.forName("uz.zaveron.kei.Xizmat"); java.lang.reflect.Field xm = XZ.getDeclaredField("men"); xm.setAccessible(true); java.lang.reflect.Method yp = EK.getDeclaredMethod("yopiq", XZ, String.class, boolean.class); yp.setAccessible(true);
                     z.append("\n7 YOPIQ erkinda:"); for (String q : new String[]{"uz.kapitalbank.app", "uz.dida.payme", "air.com.ssdsoftwaresolutions.clickuz", "com.binance.dev", "uz.uzum.app", "org.telegram.messenger", "com.android.vending", "uz.mygov.app", "com.google.android.apps.messaging"}) z.append(" ").append(q).append("=").append(yp.invoke(null, xm.get(null), q, true));
                     p.edit().remove("boshqar").commit();
-                    org.json.JSONArray t0 = new org.json.JSONArray(); java.lang.reflect.Method tzz = FK.getDeclaredMethod("tizim", H); tzz.setAccessible(true); String o2 = (String) tzz.invoke(null, men0);
+                    org.json.JSONArray t0 = new org.json.JSONArray(); java.lang.reflect.Method tzz = FK.getDeclaredMethod("tizim", H, boolean.class); tzz.setAccessible(true); String o2 = (String) tzz.invoke(null, men0, false);
                     z.append("\n5 O'CHIQ PAYTDA: ").append(o2.contains("TELEFONNI BOSHQARISH")).append(" yoqiqda: ").append(tz.contains("EKRANNI BOSHQARISH yoqilgan")).append(" jonli gap qolmagan: ").append(!tz.contains("JONLI SUHBAT:") && !tz.contains("JAVOB SHAKLI") && !tz.contains("googleSearch"));
                     r = z.toString(); }
                 else if ("kod".equals(nom)) { kod = a; r = "kod keldi"; }
@@ -271,6 +271,9 @@ public class SinovR extends BroadcastReceiver {
                         r += " | uz" + g + ": " + (o == null ? "YO'Q " + ox.get(null) : o.length / 48 + " ms ovoz, " + (System.currentTimeMillis() - t) + " ms ish");
                         if (o != null) { if (g < 2) o = (byte[]) bt.invoke(null, c, o); java.nio.file.Files.write(new java.io.File(c.getExternalFilesDir(null), "uz" + g + ".pcm").toPath(), o); }
                     }
+                    p.edit().putInt("zulTur", 0).putBoolean("zulmat", true).putFloat("tusTez", 9f).commit();
+                    { java.lang.reflect.Field mm = H.getDeclaredField("men"); mm.setAccessible(true); Object hq = mm.get(null); java.lang.reflect.Method ut = H.getDeclaredMethod("uzTayyor", String.class); ut.setAccessible(true);
+                      for (String q : new String[]{"Ochildi.", "Ochildi.", "Juda yaxshi, davom eting."}) { long t = System.currentTimeMillis(); byte[] o = hq == null ? null : (byte[]) ut.invoke(hq, q); r += "\nTAYYOR " + q + " " + (o == null ? "YO'Q" : o.length / 48 + " ms ovoz") + ", " + (System.currentTimeMillis() - t) + " ms ish"; } }
                     r += "\nTUS keyin " + tho.invoke(null, c);
                     // sekin deb topilsa ham almashtirishning o'zi ishlashini ko'ramiz
                     for (int g = 0; g < 2; g++) {

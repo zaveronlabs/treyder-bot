@@ -1,4 +1,5 @@
 #!/bin/bash
+OVOZ=1
 mkdir -p natija; rm -f natija/*
 Y=uz.zaveron.yodla; K=uz.zaveron.kei; F=natija/natija.txt; n=0
 adb shell settings put system screen_off_timeout 1800000; adb shell svc power stayon true
