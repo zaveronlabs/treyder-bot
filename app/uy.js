@@ -108,7 +108,7 @@ const V = {
       h.anime ? qator("anime:tugat", "Ko'rib bo'ldik", `${h.animeDaq} daqiqadan beri birga ko'ryapsiz. Bossang, gaplashasiz`) : qator("anime:boshla", "Birga anime ko'ramiz", "Jim qarab turadi, tugagach muhokama qilasiz"))
     + quti(qator("och:imkon", "Imkoniyatlari", "Nimalarni qila olishi"), qator("och:ovoz", "Ovozi", h.uzXizmat === "uz" ? "Telefon ovozi" : "Jonli ovoz"),
       qator("och:ovozim", "Mening ovozim", "Faqat seni eshitishi uchun"), qator("och:xotira", "Xotirasi", `Sen haqingda ${(h.xotira || []).length} ta narsa biladi`),
-      qator("och:saqlangan", "Saqlanganlar", h.tg ? "Telegramingga ham boradi" : "Telegramga ulash shu yerda"),
+      qator("och:saqlangan", "Saqlanganlar", h.tg ? "O'z botingga tushadi" : "Telegramdagi «Saqlangan xabarlar»ga tushadi"),
       qator("och:korinish", "Ko'rinishi va fe'li", h.zulmat ? "Zulmat: " + ["Jarvis", "Ultron"][h.zulTur | 0] : h.xarakter === "shox" ? "Sho'x va qaysar" : "Mehribon"), qator("och:yordam", "Kalit va yordam"))
     + quti(kalitcha("yoq", h.yoniq, "Kei uyg'oq", "O'chirsang, uxlaydi: gapirmaydi va eshitmaydi"))],
 
@@ -183,7 +183,7 @@ const V = {
     const t = J2(() => Kei.tgHolat(), ""), l = (h.saqlangan || []).map((x, i) => [x, i]).reverse();
     return (h.tg ? quti(`<div class="ichki"><b>Telegram ulangan</b><small>«Shuni saqla» desang, Telegram ochilmasdan o'z botingga tushadi.</small><button class="oddiy" data-a="tg:och">Botni ochish</button><button class="oddiy" data-a="tg:uz">Uzish</button></div>`)
       : t.startsWith("kut:") ? quti(`<div class="ichki"><b>Botda «Start» ni bos</b><small>Telegramda @${esc(t.slice(4))} ochildi. «Start» ni bosib, shu yerga qayt.</small></div>`)
-      : quti(`<div class="ichki"><b>Telegramga ulash, bir marta</b><small>1. BotFather'ni ochib, /newbot deb yoz.<br>2. Botga istagan nomingni ber, keyin «bot» bilan tugaydigan manzil yoz.<br>3. U yuborgan uzun kalitni nusxalab, shu yerga qo'y. Uni hech kimga yuborma.</small><button class="oddiy" data-a="tg:father">BotFather'ni ochish</button><input class="kir" id="tgk" type="password" autocomplete="off" placeholder="Bot kalitini shu yerga qo'y"><button class="asosiy" data-a="tg:ula">${t === "tekshiryapman" ? "Tekshiryapman..." : "Ulash"}</button>${t.startsWith("xato: ") ? `<small class="kerak">${esc(t.slice(6))}</small>` : ""}</div>`))
+      : quti(`<div class="ichki"><b>Yana ham tezroq bo'lsin desang</b><small>Hozir ham ishlaydi: Telegram bir lahza ochilib yopiladi. O'z botingni ulasang, umuman ochilmaydi. Shart emas.<br>1. BotFather'ni ochib, /newbot deb yoz.<br>2. Botga istagan nomingni ber, keyin «bot» bilan tugaydigan manzil yoz.<br>3. U yuborgan uzun kalitni nusxalab, shu yerga qo'y. Uni hech kimga yuborma.</small><button class="oddiy" data-a="tg:father">BotFather'ni ochish</button><input class="kir" id="tgk" type="password" autocomplete="off" placeholder="Bot kalitini shu yerga qo'y"><button class="asosiy" data-a="tg:ula">${t === "tekshiryapman" ? "Tekshiryapman..." : "Ulash"}</button>${t.startsWith("xato: ") ? `<small class="kerak">${esc(t.slice(6))}</small>` : ""}</div>`))
       + (l.length ? quti(...l.map(([x, i]) => qator("tg:h:" + i, x.t.split("\n")[0].slice(0, 80), kun(x.at) + " " + vaqt(x.at) + (x.tg ? ", Telegramda" : ", faqat telefonda")))) : `<p class="izoh">Hali hech narsa saqlanmagan. Instagramda video ko'rayotganda «shuni saqla» de.</p>`);
   }],
 

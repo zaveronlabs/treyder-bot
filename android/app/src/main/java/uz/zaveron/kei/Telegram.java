@@ -108,7 +108,12 @@ final class Telegram {
                 Hamroh.sp(c).edit().putString("saqlangan", y.put(new JSONObject().put("at", at).put("t", hammasi)).toString()).commit();
             }
         } catch (Exception e) { return "xato: saqlanmadi"; }
-        if (!ulangan(c)) return "Telefonda saqlandi, Telegramga ketmadi: hali ulanmagan. Menyudagi \"Saqlanganlar\" sahifasida ulanadi. Shuni bir og'iz ayt";
+        if (!ulangan(c)) {
+            String x = Boshqar.tgSaqla(c, hammasi);
+            if (!x.isEmpty()) return "Telefonda saqlandi, lekin Telegramga ketmadi (" + x.replaceFirst("^xato: ", "") + "). Shuni bir og'iz ayt";
+            belgi(c, at);
+            return "Telegramga saqlandi. Faqat \"Saqlandi\" de, boshqa gap qo'shma";
+        }
         String x = yubor(c, hammasi);
         if (!x.isEmpty()) return "Telefonda saqlandi, lekin Telegramga ketmadi (" + x + "). Keyingi safar o'zi yuboriladi. Shuni bir og'iz ayt";
         belgi(c, at);

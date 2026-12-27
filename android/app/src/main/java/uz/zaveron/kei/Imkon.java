@@ -40,7 +40,7 @@ final class Imkon {
         MainActivity.rejimYangi();
     }
 
-    private static boolean odatda(String k) { return "pufak".equals(k) || "ozi".equals(k) || "erkin".equals(k) || "parda".equals(k); }
+    private static boolean odatda(String k) { return "pufak".equals(k) || "ozi".equals(k) || "erkin".equals(k); }
 
     static boolean yoniq(Context c, String k) {
         SharedPreferences p = Hamroh.sp(c);

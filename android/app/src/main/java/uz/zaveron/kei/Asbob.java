@@ -43,7 +43,7 @@ final class Asbob {
     static JSONArray elonlar(Context c) throws Exception {
         JSONArray x = asosiy();
         if (Boshqar.yoniq(c)) Boshqar.elonlar(x);
-        if (Boshqar.yoniq(c)) x.put(elon("saqla", "Gojo ko'rib turgan video yoki postni (havolasini) yoki aytgan yozuvini Telegramga saqlaydi. Telegram ochilmaydi, video ustida bir-ikki soniya ulashish oynasi ko'rinadi, xolos. \"Shuni saqla\", \"telegramga saqlab qo'y\" desa, darhol shuni chaqir.", new JSONObject()
+        if (Boshqar.yoniq(c)) x.put(elon("saqla", "Gojo ko'rib turgan video yoki postni (havolasini) yoki aytgan yozuvini Telegramga saqlaydi. \"Shuni saqla\", \"telegramga saqlab qo'y\" desa, darhol shuni chaqir.", new JSONObject()
                 .put("nima", maydon("STRING", "ekran: hozir ochiq turgan video yoki post; nusxa: hozirgina nusxalangan havola; matn: aytgan yozuvi"))
                 .put("matn", maydon("STRING", "matn uchun yozuvning o'zi; ekran va nusxa uchun Gojo aytgan izoh, aytmagan bo'lsa bo'sh")), "nima"));
         if (Boshqar.yoniq(c) && Ekran.erkin(c) && Quloq.men != null) x.put(elon("xabar_javob", "Bildirishnomada turgan xabarga ilovani ochmasdan javob yuboradi. Avval xabarlar bilan ko'r. Yuborishdan oldin Gojo'dan \"ha\" so'raladi.", new JSONObject()
@@ -72,8 +72,7 @@ final class Asbob {
                         .put("amal", maydon("STRING", "toxtat, davom, keyingi yoki oldingi")), "amal"))
                 .put(elon("ilova_och", "Telefondagi ilovani nomi bo'yicha ochadi. Faqat Gojo so'raganda.", new JSONObject()
                         .put("nom", maydon("STRING", "Ilova nomi, masalan Telegram"))
-                        .put("korsat", maydon("BOOLEAN", "true: Gojo ilovaning o'zini ochib berishni so'ragan (kirib ishlatadi, ko'radi). false: unga faqat natija kerak (xabarni o'qish, tekshirish, topish, yozib yuborish): ekran yopiq turadi, oxirida o'zi qaytadi"))
-                        .put("rozi", maydon("BOOLEAN", "Gojo boshqa ilovani ishlatib turibdi va uni bir lahza to'sishga hozir rozi bo'lgan bo'lsagina true"))
+                        .put("korsat", maydon("BOOLEAN", "true: Gojo ilovaning o'zini ochib berishni so'ragan (kirib ishlatadi, ko'radi). false: unga faqat natija kerak (xabarni o'qish, tekshirish, topish, yozib yuborish): ish bitgach oldingi ilovaga o'zi qaytadi"))
                         .put("chat", maydon("STRING", "Messenjerda kimning yoki qaysi chatini ochish kerak: ro'yxatda ko'rinadigan nomi. Bilinsa doim ber, bir yo'la ochiladi")), "nom", "korsat"))
                 .put(elon("telefon_sozla", "Telefon ovozi balandligi yoki fonar.", new JSONObject()
                         .put("nima", maydon("STRING", "ovoz yoki fonar"))
@@ -158,7 +157,7 @@ final class Asbob {
                 case "anime_tugat": return Anime.yoniq ? Anime.yakun(c) : "xato: birga ko'rish boshlanmagan";
                 case "musiqa_qoy": return musiqa(c, a.optString("qidiruv").trim(), a.optString("ilova").toLowerCase(Locale.ROOT));
                 case "musiqa_boshqar": return boshqar(c, a.optString("amal").toLowerCase(Locale.ROOT));
-                case "ilova_och": return och(c, a.optString("nom").trim(), a.optBoolean("korsat", true), a.optString("chat").trim(), a.optBoolean("rozi", false));
+                case "ilova_och": return och(c, a.optString("nom").trim(), a.optBoolean("korsat", true), a.optString("chat").trim());
                 case "xabar_javob": return Quloq.javob(c, a.optString("kim").trim(), a.optString("matn").trim());
                 case "saqla": return saqla(c, a.optString("nima").trim().toLowerCase(Locale.ROOT), a.optString("matn").trim());
                 case "xabarlar": return Quloq.xabarlar(c);
@@ -211,7 +210,7 @@ final class Asbob {
         if (Xizmat.men == null) return Boolean.FALSE.equals(fondaOchish(c)) ? RUXSAT : "";
         for (long t = System.currentTimeMillis(); System.currentTimeMillis() - t < ms; ) {
             if (pk.equals(Boshqar.oldinda())) return "";
-            try { Thread.sleep(200); } catch (InterruptedException e) { break; }
+            try { Thread.sleep(60); } catch (InterruptedException e) { break; }
         }
         return Boolean.FALSE.equals(fondaOchish(c)) ? RUXSAT : "xato: ilova ekranga chiqmadi";
     }
@@ -367,9 +366,43 @@ final class Asbob {
 
     private static String sodda(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
 
-    private static boolean uymi(Context c, String pk) {
-        try { for (ResolveInfo r : c.getPackageManager().queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)) if (pk.equals(r.activityInfo.packageName) && !pk.contains("settings")) return true; } catch (Exception e) { }
-        return false;
+    // ilovalar ro'yxati har safar qayta o'qilmasin: yozuvlarini yuklash 100 dan ortiq ilovada sezilarli vaqt oladi
+    private static volatile java.util.List<String[]> ilovalar;
+    private static volatile long ilovaVaqt;
+    static java.util.List<String[]> ilovalar(Context c) {
+        java.util.List<String[]> l = ilovalar;
+        if (l != null && System.currentTimeMillis() - ilovaVaqt < 600000) return l;
+        PackageManager pm = c.getPackageManager();
+        l = new java.util.ArrayList<>();
+        for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
+            String n = String.valueOf(r.loadLabel(pm)), s = sodda(n);
+            if (!s.isEmpty()) l.add(new String[]{r.activityInfo.packageName, n, s});
+        }
+        ilovaVaqt = System.currentTimeMillis();
+        return ilovalar = l;
+    }
+
+    // {paket, nomi} yoki null. kam: 3 aynan, 2 boshlanishi, 1 ichida bor
+    private static String[] topIlova(Context c, String nom, int kam) {
+        String q = sodda(nom);
+        for (int u = 0; u < 2 && !q.isEmpty(); u++) {
+            String[] t = null; int eng = kam - 1;
+            for (String[] x : ilovalar(c)) {
+                String s = x[2];
+                int b = s.equals(q) ? 3 : s.startsWith(q) ? 2 : q.length() >= 4 && s.contains(q) || s.length() >= 4 && q.contains(s) ? 1 : 0;
+                if (b > eng) { eng = b; t = x; }
+            }
+            if (t != null) return t;
+            if (u == 0 && System.currentTimeMillis() - ilovaVaqt < 5000) break;
+            ilovalar = null;            // yangi o'rnatilgan bo'lishi mumkin
+        }
+        return null;
+    }
+
+    // tez yo'l uchun: nomi aynan (yoki kamida 4 harf boshlanishi) mos kelgan ilova
+    static String ilovaNomi(Context c, String nom) {
+        String[] t = topIlova(c, nom, sodda(nom).length() >= 4 ? 2 : 3);
+        return t == null ? null : t[1];
     }
 
     // ochiq turgan videoning havolasi, oxirgi nusxalangan narsa yoki aytilgan yozuv
@@ -383,29 +416,17 @@ final class Asbob {
         return Telegram.saqla(c, m.group(), matn);
     }
 
-    private static String och(Context c, String nom, boolean korsat, String chat, boolean rozi) {
-        String q = sodda(nom), topildi = null, tNom = "";
-        if (q.isEmpty()) return "xato: ilova nomi yo'q";
+    private static String och(Context c, String nom, boolean korsat, String chat) {
+        if (sodda(nom).isEmpty()) return "xato: ilova nomi yo'q";
         PackageManager pm = c.getPackageManager();
-        List<ResolveInfo> l = pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
-        int eng = 0;
-        for (ResolveInfo r : l) {
-            String n = String.valueOf(r.loadLabel(pm)), s = sodda(n);
-            if (s.isEmpty()) continue;
-            int b = s.equals(q) ? 3 : s.startsWith(q) ? 2 : q.length() >= 4 && s.contains(q) || s.length() >= 4 && q.contains(s) ? 1 : 0;
-            if (b > eng) { eng = b; topildi = r.activityInfo.packageName; tNom = n; }
-        }
+        String[] t = topIlova(c, nom, 1);
+        String topildi = t == null ? null : t[0], tNom = t == null ? "" : t[1];
         Intent i = topildi == null ? null : pm.getLaunchIntentForPackage(topildi);
         if (i == null) return "xato: \"" + nom + "\" degan ilova topilmadi";
         if (Kochish.qulfda(c) && !topildi.equals(c.getPackageName()) && !topildi.equals(Kochish.YODLA)) return QULFDA;
-        // Gojo boshqa ilovada (masalan video ko'ryapti): so'ramasdan ustini to'smaymiz
-        if (!korsat && !rozi && Boshqar.yoniq(c) && !Parda.bormi()) {
-            String hozir = Boshqar.oldinda();
-            if (!hozir.isEmpty() && !hozir.equals(c.getPackageName()) && !hozir.equals(topildi) && !uymi(c, hozir))
-                return "ochilmadi: Gojo hozir boshqa ilovani ishlatyapti, " + tNom + " ochilsa uni to'sadi. xabarlar, xabar_javob yoki saqla bilan bo'lsa, shuni qil. Bo'lmasa bir og'iz so'ra: buning uchun " + tNom + " ni bir lahza ochish kerak, hozirmi? Rozi bo'lsa, rozi=true bilan qayta chaqir";
-        }
-        if (korsat) Parda.yop(c, false); else if (Parda.yoniq(c)) Parda.och(c);
+        if (korsat) Parda.yop(c, false); else if (Boshqar.yoniq(c)) Parda.och(c);
         c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        Parda.ochilgan = topildi;
         String x = chiqdimi(c, topildi, 5000);
         if (!x.isEmpty()) return x;
         if (!Boshqar.yoniq(c)) return tNom + " ochildi";

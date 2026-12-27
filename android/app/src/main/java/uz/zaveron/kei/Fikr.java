@@ -197,6 +197,13 @@ final class Fikr {
         long oylandi = 0; int marta = 0;
         StringBuilder xatolar = new StringBuilder(), qilindi = new StringBuilder();
         try {
+            // aniq buyruq: model kutilmaydi, darhol bajariladi
+            Tez.Ish tz = Tez.top(hm, matn);
+            if (tz != null) {
+                String n = Tez.bajar(hm, tz);
+                if (Tez.bitdi(n)) return tz.gap;
+                qilindi.append("- ").append(tz.nom).append(' ').append(tz.a).append(" -> ").append(n.length() > 200 ? n.substring(0, 200) + "…" : n).append('\n');
+            }
             for (String yol : yollar(hm)) {
                 String savol = qilindi.length() == 0 ? matn : matn + "\n\n(Shu buyruq bo'yicha hozirgacha bajarilganlari, ularni qaytarma, davom et:\n" + qilindi + ")";
                 try {
@@ -231,10 +238,12 @@ final class Fikr {
                             Asbob.yozib(hm, c.nom, n);
                             if (qilindi.length() < 3000) qilindi.append("- ").append(c.nom).append(' ').append(c.args).append(" -> ").append(n.length() > 200 ? n.substring(0, 200) + "…" : n).append('\n');
                             if (Boshqar.bormi(c.nom) && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.holat().isEmpty()) {
-                                Parda.yop(hm, false);        // rasmga qarab ishlash kerak: parda ostida rasm qora chiqadi
+                                if (Parda.bormi()) Parda.yop(hm, false);        // rasmga qarab ishlash kerak: parda ostida rasm qora chiqadi
                                 rasm = Ekran.ol(1024, 60);
                                 if (rasm != null) n += "\nEkran rasmi ham yuborildi: ro'yxatda yo'q narsani x, y bilan bos.";
                             }
+                            // hammasi bajarildi va javobi ham tayyor: yana bir marta modelga borib kelish shart emas
+                            if (n.startsWith(Boshqar.BITDI) && y.ch.size() == 1) return sof(n.substring(Boshqar.BITDI.length()));
                             y.natija(c, n);
                         }
                         if (rasm != null) y.rasm(rasm);
@@ -294,9 +303,14 @@ final class Fikr {
         }
         String n = Boshqar.bormi(nom) ? Boshqar.bajar(hm, nom, a) : "TASDIQ KERAK";
         if (!n.startsWith("TASDIQ KERAK")) return n;
-        hm.izohKorsat("Shuni qilaymi? Ha yoki yo'q", 0);
-        int r = Boshqar.kut(60000);
-        if (r > 0) return Boshqar.bormi(nom) ? Boshqar.bajar(hm, nom, a) : Asbob.bajar(hm, nom, a);
+        int r = 0;
+        for (int i = 0; i < 4; i++) {
+            hm.izohKorsat("Shuni qilaymi? Ha yoki yo'q", 0);
+            r = Boshqar.kut(60000);
+            if (r <= 0) break;
+            n = Boshqar.bormi(nom) ? Boshqar.bajar(hm, nom, a) : Asbob.bajar(hm, nom, a);
+            if (!n.startsWith("TASDIQ KERAK")) return n;       // bir_yola da keyingi qadam ham "ha" so'rashi mumkin
+        }
         Boshqar.bekor();
         return r < 0 ? "xato: Gojo rozi bo'lmadi, bosilmadi" : "xato: Gojo javob bermadi, bosilmadi";
     }
@@ -309,7 +323,7 @@ final class Fikr {
         return s + "HOZIR YOZMA SUHBAT (jonli ovoz emas): u yozdi, javobing ekranda ko'rinadi va ovozda o'qiladi. Faqat javobning o'zini oddiy matn qilib yoz. Yozgan buyrug'i ham ovozda aytgani bilan teng.\n"
                 + "- Funksiyalar haqiqiy: kerak bo'lsa chaqir, natijasini ko'r, ish oxiriga yetguncha o'zing keyingisini chaqir. Oxirida nima bo'lganini ayt.\n"
                 + "- \"Qo'limdan kelmaydi\" deyishdan oldin funksiyalarni ko'rib chiq: bir nechtasini ketma-ket ishlatsang bo'ladigan ish bo'lsa, qil. Oldingi suhbatda \"qila olmayman\" degan bo'lsang ham, hozir qayta urin.\n"
-                + "- Hozir ekranda o'z ilovang ochiq. Boshqa ilovadagi ish so'ralsa (masalan, Telegramdagi xabarni o'qish), birinchi ilova_och, keyin ekrandan topib davom et. Iloji boricha kam qadamda tugat: natijadagi ro'yxat yetarli bo'lsa, ekran_oqi ni qayta chaqirma.\n"
+                + "- Hozir ekranda o'z ilovang ochiq. Boshqa ilovadagi ish so'ralsa (masalan, Telegramdagi xabarni o'qish), bir_yola yoki ilova_och dan boshla. Iloji boricha bitta chaqiruvda tugat: natijadagi ro'yxat yetarli bo'lsa, ekran_oqi ni qayta chaqirma.\n"
                 + "- Telegram, Plus, WhatsApp, Instagram va boshqa ilovalardagi shaxsiy chatlar senga OCHIQ: so'rasa, chatga kir, xabarni o'qi, mazmunini ayt. Kimning chati ekanini aytmagan bo'lsa, ro'yxatdagi eng yuqoridagi odamning (guruh yoki kanal emas) chatini ochib, kimniki ekanini aytib o'qi.\n"
                 + "- Uning biror odatini, xohishini yoki sen noto'g'ri tushunganingni bilsang, eslab_qol bilan saqla. Buni aytib o'tirma.\n";
     }

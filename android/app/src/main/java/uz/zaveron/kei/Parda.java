@@ -31,8 +31,10 @@ final class Parda {
     private static volatile String qayerdan = "", yozuv = "";
     private static volatile long boshi = 0;
     static volatile long faol = 0;
+    static volatile String ochilgan = "";      // ish uchun ochilgan ilova: Gojo undan o'zi chiqib ketgan bo'lsa, qaytarib yurilmaydi
 
-    static boolean bormi() { return bor; }
+    private static volatile boolean kozda = false;       // qora parda haqiqatan ekranda
+    static boolean bormi() { return bor && kozda; }
     static boolean yoniq(Context c) { return Imkon.yoniq(c, "parda") && Boshqar.yoniq(c); }
     static void yoz(String s) { yozuv = s == null ? "" : s.length() > 90 ? s.substring(0, 90) + "…" : s; h.post(() -> { if (v != null) v.invalidate(); }); }
 
@@ -50,6 +52,12 @@ final class Parda {
         qayerdan = Boshqar.oldinda();
         if (qayerdan.isEmpty()) qayerdan = Xizmat.joriyIlova;
         yozuv = "Ishlayapman…";
+        if (!yoniq(c)) {            // ko'rinadigan parda yo'q: faqat ish boshlangan joy eslab qolinadi
+            bor = true; kozda = false; boshi = faol;
+            h.removeCallbacks(qorovul); h.postDelayed(qorovul, 1000);
+            return;
+        }
+        kozda = true;
         asosiyda(Parda::och0);
         uxla(120);          // parda chizilib ulgursin, keyin ilova ochiladi
     }
@@ -137,7 +145,7 @@ final class Parda {
     }
 
     // dastur barmog'i pardaga emas, ostidagi ilovaga tegsin
-    static void otkaz(int ms) { if (bor) asosiyda(() -> { h.removeCallbacks(teg); tegma(true); h.postDelayed(teg, ms); }); }
+    static void otkaz(int ms) { if (bormi()) asosiyda(() -> { h.removeCallbacks(teg); tegma(true); h.postDelayed(teg, ms); }); }
     private static final Runnable teg = () -> tegma(false);
     private static void tegma(boolean on) {
         int f = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
@@ -151,9 +159,9 @@ final class Parda {
             long now = System.currentTimeMillis();
             Hamroh x = Hamroh.men;
             boolean ish = Fikr.ishda || Boshqar.kutyapti() || x != null && x.jonliIshda();
-            if (Xizmat.men == null || now - boshi > ENG_KOP || now - faol > (ish ? OYLASH * 2 : JIM)) {
+            if (Xizmat.men == null || now - boshi > ENG_KOP || now - faol > (ish ? OYLASH * 2 : kozda ? JIM : 4000)) {
                 final Context c = Xizmat.men != null ? Xizmat.men : x;
-                if (c == null) yop0(); else new Thread(() -> yop(c, true)).start();
+                if (c == null) yop0(); else new Thread(() -> yop(c, kozda || ochilgan.equals(Boshqar.oldinda()))).start();
                 h.postDelayed(Parda::yop0, 3000);
                 return;
             }

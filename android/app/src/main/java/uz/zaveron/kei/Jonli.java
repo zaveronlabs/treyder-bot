@@ -154,7 +154,7 @@ final class Jonli {
         if (ekran && (shakl == 0 || shakl == 1)) s.put("contextWindowCompression", new JSONObject().put("slidingWindow", new JSONObject()));
         if (shakl == 0 || shakl == 3) {
             JSONObject gc = new JSONObject().put("responseModalities", new JSONArray().put("AUDIO")).put("speechConfig", sp);
-            if (m.equals(FIKR)) gc.put("thinkingConfig", new JSONObject().put("thinkingLevel", "MEDIUM"));
+            if (m.equals(FIKR)) gc.put("thinkingConfig", new JSONObject().put("thinkingLevel", "LOW"));
             if (m.contains("native-audio")) gc.put("enableAffectiveDialog", true);   // his-tuyg'uli ohang
             s.put("generationConfig", gc);
             s.put("inputAudioTranscription", new JSONObject()).put("outputAudioTranscription", new JSONObject());
@@ -233,7 +233,13 @@ final class Jonli {
             JSONObject sc = j.optJSONObject("serverContent");
             if (sc == null) return;
             JSONObject it = sc.optJSONObject("inputTranscription");
-            if (it != null) { Boshqar.eshitdim(it.optString("text")); synchronized (senM) { senM.append(it.optString("text")); } oxirgiFaol = System.currentTimeMillis(); }
+            if (it != null) {
+                Boshqar.eshitdim(it.optString("text"));
+                synchronized (senM) { if (senM.length() == 0) modelAmal = false; senM.append(it.optString("text")); }
+                oxirgiFaol = System.currentTimeMillis();
+                final int k = ++tezAvlod;
+                ogH.postDelayed(() -> { if (k == tezAvlod && tirik) new Thread(this::tezBajar, "kei-tez").start(); }, 260);
+            }
             if (tashla && System.currentTimeMillis() - tashlaVaqt > 2500) tashla = false;
             if (gapOxiri > 0 && modelBosh == 0 && !tashla && (sc.has("outputTranscription") || sc.has("modelTurn"))) modelBosh = System.currentTimeMillis();
             JSONObject ot = sc.optJSONObject("outputTranscription");
@@ -285,6 +291,38 @@ final class Jonli {
         } catch (Exception e) { }
     }
 
+    // Aniq buyruq (ilova ochish, saqlash, varaqlash, ovoz...) yozuvi kelishi bilan telefonning o'zida bajariladi, model o'ylab bo'lguncha kutilmaydi.
+    // Model keyin o'sha amalni o'zi ham so'rasa, ikkinchi marta bajarilmaydi, tayyor natija qaytadi
+    private volatile int tezAvlod = 0;
+    private volatile boolean modelAmal = false;       // shu gap bo'yicha model o'zi ulgurgan
+    private final Object tezQ = new Object();
+    private String tezNatija = null;
+    private long tezAt = 0;
+    private void tezBajar() {
+        String g;
+        synchronized (senM) { g = toza(senM.toString()); }
+        if (ingliz || g.isEmpty() || Boshqar.kutyapti()) return;
+        Tez.Ish i = Tez.top(hm, g);
+        if (i == null) return;
+        synchronized (tezQ) {
+            if (modelAmal || !tirik) return;
+            modelAmal = true;
+            String n = Tez.bajar(hm, i);
+            if (Tez.bitdi(n)) { tezNatija = n; tezAt = System.currentTimeMillis(); }
+        }
+        oxirgiFaol = System.currentTimeMillis();
+    }
+    // null = tez yo'l bajarmagan, model so'raganini qilish kerak
+    private String tezQildi(String nom) {
+        if (!Boshqar.bormi(nom) && !nom.matches("ilova_och|saqla|musiqa_qoy|musiqa_boshqar|telefon_sozla")) return null;
+        synchronized (tezQ) {
+            modelAmal = true;
+            String n = tezNatija;
+            tezNatija = null;
+            return n == null || System.currentTimeMillis() - tezAt > 12000 ? null : "Bu buyruq allaqachon bajarildi, qayta qilma. Bir og'iz tasdiqla, xolos. " + n;
+        }
+    }
+
     // model so'ragan amallar: bajarib, natijasini qaytaramiz (u shu javobni kutib turadi)
     private void asboblar(final JSONArray f) {
         if (f == null || f.length() == 0) return;
@@ -300,12 +338,13 @@ final class Jonli {
                     if (!tirik) return;
                     if (ekranda || "ilova_och".equals(nom)) yakun = 0;
                     Parda.faol = System.currentTimeMillis();       // ish hali davom etyapti
-                    n = "chuqur_oyla".equals(nom) ? Fikr.oyla(hm, x.optJSONObject("args") == null ? "" : x.optJSONObject("args").optString("savol"), true) : "eslab_qol".equals(nom) ? Fikr.esla(hm, x.optJSONObject("args"))
+                    String tq = tezQildi(nom);
+                    n = tq != null ? tq : "chuqur_oyla".equals(nom) ? Fikr.oyla(hm, x.optJSONObject("args") == null ? "" : x.optJSONObject("args").optString("savol"), true) : "eslab_qol".equals(nom) ? Fikr.esla(hm, x.optJSONObject("args"))
                             : ekranda ? Boshqar.bajar(hm, nom, x.optJSONObject("args")) : Asbob.bajar(hm, nom, x.optJSONObject("args"));
                     Asbob.yozib(hm, nom, n);
                     Parda.faol = System.currentTimeMillis();
                     if (ekranda && !n.startsWith("xato") && Boshqar.rasmKerak() && Ekran.holat().isEmpty()) {
-                        Parda.yop(hm, false);        // rasmga qarab ishlash kerak: parda ostida rasm qora chiqadi      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
+                        if (Parda.bormi()) Parda.yop(hm, false);        // rasmga qarab ishlash kerak: parda ostida rasm qora chiqadi      // ro'yxat bo'sh chiqadigan ilovalarda (o'yin va h.k.) rasmga qarab bosadi
                         byte[] r = Ekran.ol(1024, 60);
                         if (r != null) { rasmYubor(r); n += "\nEkran rasmi ham yuborildi: ro'yxatda yo'q narsani x, y bilan bos."; }
                     }
