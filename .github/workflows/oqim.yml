@@ -1,0 +1,26 @@
+name: Ovoz oqimi
+on:
+  push:
+    branches: [ovoz-sinov]
+    paths: ['oqim/**']
+permissions:
+  contents: write
+jobs:
+  olch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: |
+          mkdir m; B=https://huggingface.co/islomov/gapi-uz-gapiring-v2/resolve/6d66dbee4024c3a04b0ef7c74f035ff06251d758/edge
+          for f in bundle.json tokenizer.json voices/m1.bin text_conditioner_int8.onnx flow_lm_flow_int8.onnx mimi_decoder_int8.onnx flow_lm_main_int8.onnx; do curl -sSfL -o m/$(basename $f) $B/$f & done
+          for f in a b c; do curl -sSfL -o m/tus_${f}_16.onnx https://github.com/zaveronlabs/treyder-bot/releases/download/kei-ovoz/tus_${f}_16.onnx & done
+          M=https://repo1.maven.org/maven2; curl -sSfL -o ort.jar $M/com/microsoft/onnxruntime/onnxruntime/1.23.2/onnxruntime-1.23.2.jar & curl -sSfL -o an.jar $M/org/robolectric/android-all/14-robolectric-10818077/android-all-14-robolectric-10818077.jar &
+          wait; cp oqim/tus.json m/; ls -la m; mkdir -p natija/oqim
+          for y in 4 2; do timeout 300 taskset -c 0-$((y-1)) java -cp oqim/kei.jar:ort.jar:an.jar uz.zaveron.kei.Olchov m $y $y natija/oqim; done 2>&1 | grep -v WARN | tee natija/oqim/log.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898325+github-actions[bot]@users.noreply.github.com"
+          git add natija && git commit -qm "natija oqim [skip ci]"; for i in $(seq 5); do git pull -q --rebase && git push -q && break; sleep 3; done
