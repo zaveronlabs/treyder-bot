@@ -44,7 +44,7 @@ jobs:
             for i in 1 2 3; do gradle -p $1/android assembleRelease --no-daemon -q && break; sleep 20; done
             cp $1/android/app/build/outputs/apk/release/app-release.apk $P.apk; rm -rf $1/android/app/build; ls -l $P.apk; }
           yig y yodla; yig k kei
-          bash sinov/video/yasa.sh
+          bash sinov/video/yasa.sh; bash sinov/video/yasa.sh tg
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}

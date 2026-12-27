@@ -124,6 +124,34 @@ public class SinovR extends BroadcastReceiver {
                         es.invoke(null, "ha"); z.append(" -> ").append(ab.invoke(null, c, "xabar_javob", jj)).append("\noldinda ").append(od.invoke(null)).append("\nRO'YXAT ").append(p.getString("saqlangan", ""));
                     }
                     r = z.toString(); }
+                else if ("tez".equals(nom)) {
+                    // tez yo'l: qolip tushunishi, haqiqiy vaqtlar, bir_yola
+                    Class<?> H = Class.forName("uz.zaveron.kei.Hamroh"), BQ = Class.forName("uz.zaveron.kei.Boshqar"), AS = Class.forName("uz.zaveron.kei.Asbob"), FK = Class.forName("uz.zaveron.kei.Fikr"), IP = Class.forName("uz.zaveron.kei.Fikr$Post"), TZ = Class.forName("uz.zaveron.kei.Tez"), TI = Class.forName("uz.zaveron.kei.Tez$Ish");
+                    StringBuilder z = new StringBuilder(); java.lang.reflect.Field mf = H.getDeclaredField("men"), inm = TI.getDeclaredField("nom"), ia = TI.getDeclaredField("a"); for (java.lang.reflect.Field q : new java.lang.reflect.Field[]{mf, inm, ia}) q.setAccessible(true); Object hm = mf.get(null);
+                    java.lang.reflect.Method bj = BQ.getDeclaredMethod("bajar", Context.class, String.class, org.json.JSONObject.class), yz = BQ.getDeclaredMethod("yozildi", String.class), od = BQ.getDeclaredMethod("oldinda"), es = BQ.getDeclaredMethod("eshitdim", String.class), jv = FK.getDeclaredMethod("javob", H, String.class, org.json.JSONArray.class), tp = TZ.getDeclaredMethod("top", Context.class, String.class);
+                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{bj, yz, od, es, jv, tp}) q.setAccessible(true);
+                    p.edit().putString("kalit", "SINOV-soxta-kalit-0123456789").putBoolean("boshqar", true).putString("fikrYol", "gc").remove("tgKalit").remove("tgChat").commit();
+                    if (a.equals("1")) {
+                        for (String g : new String[]{"Telegramni och", "Jarvis, telegramni ochib ber", "sozlamalarni och", "Settingsga kir", "Telegramda Alining chatini och", "Alining chatini och", "shu videoni telegramga saqla", "Shuni telegramda saqla.", "shuni saqla", "saqla", "ovozni 40 foiz qil", "ovozni pasaytir", "fonarni yoq", "keyingi video", "pastga", "orqaga qayt", "musiqani to'xtat", "BTS Dynamite qo'shig'ini qo'y", "youtubeda lofi hip hop qo'y",
+                                "yaxshi musiqa qo'y", "Aliga salom deb yoz", "telegramni ochib Aliga salom yoz", "eshikni och", "telegramni ochma", "telegramni ochaymi?", "shuni tashla", "salom", "Ali nima yozibdi", "bu so'zni saqla", "o'zingni och", "ovozni 400 foiz qil", "Alini tashla"}) {
+                            long t0 = System.nanoTime(); Object o = tp.invoke(null, c, g); z.append("\n").append(g).append(" => ").append(o == null ? "MODEL" : inm.get(o) + " " + ia.get(o)).append(" ").append((System.nanoTime() - t0) / 1000000).append("ms"); }
+                        yz.invoke(null, "x"); long t0 = System.currentTimeMillis(); Object j = jv.invoke(null, hm, "shu videoni telegramga saqla", new org.json.JSONArray());
+                        z.append("\nSAQLA ").append(j).append(" ").append(System.currentTimeMillis() - t0).append(" ms oldinda ").append(od.invoke(null)).append(" ").append(p.getString("amalLog", ""));
+                    } else {
+                        final int[] n = {0}; final String[] jav = {""}; final StringBuilder kor = new StringBuilder();
+                        Object px = java.lang.reflect.Proxy.newProxyInstance(FK.getClassLoader(), new Class[]{IP}, (o, m, g) -> { n[0]++; ((int[]) g[3])[0] = 200; String tn = String.valueOf(g[2]); int ix = tn.lastIndexOf("functionResponse"); if (ix > 0) kor.append(" natija ").append(tn.substring(ix, Math.min(tn.length(), ix + 500))); return n[0] == 1 ? jav[0] : "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"Tugadi.\"}]}}]}"; });
+                        java.lang.reflect.Field pf = FK.getDeclaredField("post"); pf.setAccessible(true); pf.set(null, px);
+                        String Q = "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"bir_yola\",\"args\":{\"qadamlar\":[%s],\"korsat\":%s,\"javob\":\"%s\"}}}]}}]}";
+                        String[][] ish = {{"telegramni och", ""}, {"Alining chatini och", ""}, {"Alida nima yangilik", String.format(Q, "\"och: Telegram\",\"chat: Ali\"", "false", "")}, {"Valiga salom deb yoz", String.format(Q, "\"och: Telegram\",\"chat: Vali\",\"yoz: Salom\",\"yubor\"", "false", "Yubordim.")}, {"displeyni och", String.format(Q, "\"och: Settings\",\"bos: Display\"", "true", "Ochildi.")}, {"yo'q narsani bos", String.format(Q, "\"och: Settings\",\"bos: Qwertyuiop\"", "false", "Bo'ldi.")}};
+                        for (String[] x : ish) {
+                            c.startActivity(new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); Thread.sleep(2500);
+                            n[0] = 0; jav[0] = x[1]; kor.setLength(0); final boolean[] t = {false};
+                            new Thread(() -> { try { for (int k = 0; k < 200 && !t[0]; k++) { Thread.sleep(100); java.lang.reflect.Method ky = BQ.getDeclaredMethod("kutyapti"); ky.setAccessible(true); if ((Boolean) ky.invoke(null)) { kor.append(" [HA so'raldi]"); Thread.sleep(1600); es.invoke(null, "ha"); return; } } } catch (Exception e) { } }).start();
+                            long t0 = System.currentTimeMillis(); Object j = jv.invoke(null, hm, x[0], new org.json.JSONArray()); t[0] = true;
+                            z.append("\n# ").append(x[0]).append(" => ").append(j).append(" | ").append(System.currentTimeMillis() - t0).append(" ms, modelga ").append(n[0]).append(" marta, oldinda ").append(od.invoke(null)).append(kor);
+                        }
+                    }
+                    r = z.toString(); }
                 else if ("pard".equals(nom)) {
                     // parda ostida ishlash: tez ochish, qaytish, bildirishnomalar, o'zi yopilishi
                     Class<?> H = Class.forName("uz.zaveron.kei.Hamroh"), BQ = Class.forName("uz.zaveron.kei.Boshqar"), AS = Class.forName("uz.zaveron.kei.Asbob"), PR = Class.forName("uz.zaveron.kei.Parda"), QL = Class.forName("uz.zaveron.kei.Quloq"), FK = Class.forName("uz.zaveron.kei.Fikr"), IP = Class.forName("uz.zaveron.kei.Fikr$Post");
