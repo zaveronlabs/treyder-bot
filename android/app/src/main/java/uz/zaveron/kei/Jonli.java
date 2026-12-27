@@ -463,14 +463,26 @@ final class Jonli {
         Hamroh.sp(hm).edit().putString("vaqt", "jonli " + (m - g) + " " + (t - m) + " " + (now - t)).apply();
     }
 
+    private static final byte[] GAP_TUGADI = new byte[0];
+
     private void ttsIsh() {
+        Bolak keyingi = null;
         while (tirik) {
-            Bolak x;
-            try { x = ttsNavbat.poll(200, TimeUnit.MILLISECONDS); } catch (InterruptedException e) { break; }
+            Bolak x = keyingi; keyingi = null;
+            if (x == null) try { x = ttsNavbat.poll(200, TimeUnit.MILLISECONDS); } catch (InterruptedException e) { break; }
             if (x == null) continue;
+            int soni = 1;
             try {
                 final int av = x.av;
-                final String gap = x.gap;
+                String jami0 = x.gap;
+                // kutib turgan gaplar birga o'qiladi: har nuqtada qaytadan boshlanmaydi, ohang ham uzilmaydi
+                if (uz) while (jami0.length() < 150) {
+                    Bolak y = ttsNavbat.poll();
+                    if (y == null) break;
+                    if (y.av != av || jami0.length() + y.gap.length() >= 150) { keyingi = y; break; }
+                    jami0 += " " + y.gap; soni++;
+                }
+                final String gap = jami0;
                 if (av != avlod) continue;
                 boolean ok;
                 if (gem) {
@@ -484,6 +496,7 @@ final class Jonli {
                 } else if (uz) {
                     GeminiOvoz.Oqim oq = b -> { if (av != avlod || !tirik) return false; vaqtYoz(); navbatga(b); return true; };
                     ok = UzOvoz.ayt(hm, gap, oq);
+                    if (ok && av == avlod && keyingi == null && ttsNavbat.isEmpty()) navbat.offer(GAP_TUGADI);
                 } else {
                     byte[] pcm = NeuronOvoz.ayt(hm, gap);
                     ok = pcm != null && pcm.length > 0;
@@ -508,7 +521,7 @@ final class Jonli {
                     }
                 }
             } catch (InterruptedException e) { break; }
-            finally { ttsKut.decrementAndGet(); }
+            finally { ttsKut.addAndGet(-soni); }
         }
     }
 
@@ -614,6 +627,8 @@ final class Jonli {
             try {
                 byte[] b = navbat.poll(zul ? 40 : 120, TimeUnit.MILLISECONDS);
                 AudioTrack a = at;
+                boolean tugat = b != null && b.length == 0;
+                if (tugat) { b = null; bosh = 99; }          // gap tugadi, keyingisi hali yo'q: ushlab turilgan oxirgi so'z darhol chiqadi
                 if (fon != null) {
                     if (fonAvlod != avlod) { fonAvlod = avlod; fon = Fon.ol(hm); dum = false; chiqdi = false; }
                     if (b != null) { fon.shoshil(qoldi(a) < 14400); b = fon.ishla(b); if (b.length > 0) chiqdi = true; dum = true; bosh = 0; }

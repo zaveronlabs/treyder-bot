@@ -92,7 +92,7 @@ final class Tus {
         final OrtSession a, b, c;
         Model(File pa, File pb, File pc, int oqim) throws Exception {
             try (OrtSession.SessionOptions o = new OrtSession.SessionOptions()) {
-                o.setIntraOpNumThreads(oqim); o.setInterOpNumThreads(1); o.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT);
+                o.setIntraOpNumThreads(oqim); o.setInterOpNumThreads(1); o.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT); UzMiya.tinch(o);
                 a = env.createSession(pa.getPath(), o); b = env.createSession(pb.getPath(), o); c = env.createSession(pc.getPath(), o);
             }
         }
@@ -232,6 +232,7 @@ final class Tus {
             yig.write(o.toByteArray());
             if (yig.size() == 0 || yig.size() < zaxira) return new byte[0];
             byte[] y = yig.toByteArray(); yig = null;
+            if (zaxira <= 48000 * 0.4) zaxira = 0; else zaxira /= 2;          // zaxira javob boshida kerak: keyingi gaplarda u nuqtadan keyingi to'xtashga aylanardi
             return y;
         }
 
