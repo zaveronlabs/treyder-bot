@@ -1,0 +1,12 @@
+mp3 3000 ms | 0: 3008 ms ovoz, 6229 ms ish | 1: 3008 ms ovoz, 6008 ms ish
+TUS {"tayyor":true,"yuklanyapti":false,"foiz":100,"mb":70,"sekin":false,"tez":1.497463345527649,"birga":1.497463345527649,"xato":""} | uz0: 3540 ms ovoz, 6085 ms ish | uz1: 3880 ms ovoz, 4277 ms ish | uz2: 3860 ms ovoz, 4375 ms ish
+TAYYOR Ochildi. 454 ms ovoz, 2873 ms ish
+TAYYOR Ochildi. 454 ms ovoz, 0 ms ish
+TAYYOR Juda yaxshi, davom eting. 1151 ms ovoz, 3860 ms ish
+TUS YOLG'IZ tinch=false 2150 ms ovoz, 4266 ms ish
+OQIM -1 tinch=false: birinchi tovush 14481 ms, jami 56819 ms, uzilish 4, at null, xato 
+TUS YOLG'IZ tinch=true 2240 ms ovoz, 9287 ms ish
+OQIM 0: birinchi tovush 18455 ms, jami 39063 ms, uzilish 3, at null, xato 
+OQIM 1 inglizcha bilan: birinchi tovush 7655 ms, jami 42385 ms, uzilish 5, at null, xato 
+OQIM 2 to'xtatildi: birinchi tovush 8204 ms, jami 10334 ms, uzilish 0, at null, xato 
+OQIM 3 oddiy Kei: birinchi tovush 4184 ms, jami 18148 ms, uzilish 1, at null, xato 

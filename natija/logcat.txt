@@ -1,3 +1,2 @@
-12-27 14:02:35.193   520   903 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
-12-27 14:02:49.425  5481  5555 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
-12-27 14:02:49.427   520   550 I ActivityManager: Start proc 5535:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}
+12-27 14:23:18.358  1621  2703 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-27 14:23:21.230   517   945 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
