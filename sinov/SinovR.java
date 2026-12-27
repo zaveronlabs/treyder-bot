@@ -173,6 +173,40 @@ public class SinovR extends BroadcastReceiver {
                         z.append("\n# ").append(g).append(" [").append(o0).append(", oldingi ").append(oo).append("] => ").append(th.length() == 0 ? "" : th.getJSONObject(th.length() - 1).optString("t")).append(" | ").append(p.getString("vaqt", "")).append(" | ").append(System.currentTimeMillis() - t0).append(" ms, model ").append(n[0]).append(", oldinda ").append(od.invoke(null)).append(kor); kor.setLength(0); }
                     z.append("\n").append(p.getString("amalLog", "")).append("\npufakXato ").append(p.getString("pufakXato", ""));
                     r = z.toString(); }
+                else if ("yod".equals(nom)) {
+                    // yodlash, yengil model poygasi, mikrofondan amalgacha bo'lgan butun yo'l
+                    Class<?> H = Class.forName("uz.zaveron.kei.Hamroh"), FK = Class.forName("uz.zaveron.kei.Fikr"), IP = Class.forName("uz.zaveron.kei.Fikr$Post"), BQ = Class.forName("uz.zaveron.kei.Boshqar"), MB = Class.forName("uz.zaveron.kei.Hamroh$Manba"), YD = Class.forName("uz.zaveron.kei.Yod");
+                    StringBuilder z = new StringBuilder(); java.lang.reflect.Field mf = H.getDeclaredField("men"), pf = FK.getDeclaredField("post"), yf = FK.getDeclaredField("yopiq"), mbf = H.getDeclaredField("manba"), oa = YD.getDeclaredField("oxirgiAt"); for (java.lang.reflect.Field q : new java.lang.reflect.Field[]{mf, pf, yf, mbf, oa}) q.setAccessible(true); final Object hm = mf.get(null);
+                    final java.lang.reflect.Method jv = FK.getDeclaredMethod("javob", H, String.class, org.json.JSONArray.class), od = BQ.getDeclaredMethod("oldinda"), tj = H.getDeclaredMethod("tinglaVaJavob"), ky = BQ.getDeclaredMethod("kutyapti"), es = BQ.getDeclaredMethod("eshitdim", String.class), ut = H.getDeclaredMethod("uzTayyor", String.class);
+                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{jv, od, tj, ky, es, ut}) q.setAccessible(true);
+                    p.edit().putString("kalit", "SINOV-soxta-kalit-0123456789").putBoolean("boshqar", true).putString("fikrYol", "gc").remove("eshitYol").remove("yod").commit(); ((java.util.Map<?, ?>) yf.get(null)).clear();
+                    final String M = "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"%s\"}]}}]}", F1 = "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"%s\",\"args\":%s}}]}}]}";
+                    final int[] n = {0}; final String[] eshitgan = {""}, brain = {""}; final long[] sekin = {0}; final StringBuilder kor = new StringBuilder();
+                    pf.set(null, java.lang.reflect.Proxy.newProxyInstance(FK.getClassLoader(), new Class[]{IP}, (o, m, g) -> { n[0]++; String u = String.valueOf(g[0]), t = String.valueOf(g[2]); ((int[]) g[3])[0] = 200; boolean ov = t.contains("ovoz yozuvini matnga"), lite = u.contains("lite");
+                        synchronized (kor) { kor.append(" ").append(u.replaceAll(".*models/|:gen.*", "")).append(ov ? "(eshitish)" : ""); }
+                        if (ov) { Thread.sleep(500); return String.format(M, eshitgan[0]); }
+                        if (sekin[0] > 0 && !lite) Thread.sleep(sekin[0]); else Thread.sleep(300);
+                        return t.contains("functionResponse") ? String.format(M, "Bajardim.") : brain[0]; }));
+                    String BY = String.format(F1, "bir_yola", "{\"qadamlar\":[\"och: Telegram\",\"chat: Vali\",\"yoz: Salom\",\"yubor\"],\"korsat\":false,\"javob\":\"Yubordim.\"}"), IO = String.format(F1, "ilova_och", "{\"nom\":\"Settings\",\"korsat\":true}"), OQ = String.format(F1, "ilova_och", "{\"nom\":\"Settings\",\"korsat\":false}");
+                    String[][] ish = {{"Valiga salom deb yozib yubor", BY, "0"}, {"Valiga salom deb yozib yubor", BY, "0"}, {"displey sozlamasini och", IO, "0"}, {"displey sozlamasini och", IO, "0"}, {"yo'q", String.format(M, "Tushundim."), "0"}, {"displey sozlamasini och", IO, "0"}, {"sozlamalarni ochib o'qib ber", OQ, "0"}, {"sozlamalarni ochib o'qib ber", OQ, "0"}, {"hozir havo qanday", String.format(M, "Ochiq."), "9000"}};
+                    for (String[] x : ish) {
+                        c.startActivity(new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); Thread.sleep(1500);
+                        n[0] = 0; brain[0] = x[1]; sekin[0] = Long.parseLong(x[2]); kor.setLength(0); final boolean[] t = {false};
+                        if (!x[0].equals("yo'q") && !p.getString("yod", "").contains("displey") || x[0].startsWith("Vali")) oa.set(null, 0L);
+                        new Thread(() -> { try { for (int k = 0; k < 200 && !t[0]; k++) { Thread.sleep(50); if ((Boolean) ky.invoke(null)) { kor.append(" [HA so'raldi]"); Thread.sleep(1600); es.invoke(null, "ha"); return; } } } catch (Exception e) { } }).start();
+                        long t0 = System.currentTimeMillis(); Object j = jv.invoke(null, hm, x[0], new org.json.JSONArray()); t[0] = true;
+                        z.append("\n# ").append(x[0]).append(" => ").append(j).append(" | ").append(System.currentTimeMillis() - t0).append(" ms, model ").append(n[0]).append(kor).append(", oldinda ").append(od.invoke(null)); }
+                    z.append("\nYODDA ").append(p.getString("yod", ""));
+                    // mikrofon o'rniga: 0.4 s jim, 1.3 s gap, keyin jimlik (haqiqiy vaqtda)
+                    for (String g : new String[]{"Telegramni och.", "Bugun kayfiyatim zo'r"}) {
+                        c.startActivity(new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); Thread.sleep(2500);
+                        eshitgan[0] = g; brain[0] = String.format(M, "Juda yaxshi. Davom eting."); sekin[0] = 0; n[0] = 0; kor.setLength(0); final int[] k = {0}; final long[] tug = {0, 0, 0}; final java.util.Random rn = new java.util.Random(1);
+                        mbf.set(null, java.lang.reflect.Proxy.newProxyInstance(H.getClassLoader(), new Class[]{MB}, (o, m, q) -> { short[] b = (short[]) q[0]; Thread.sleep(30); int kk = k[0]++; boolean gp = kk >= 13 && kk < 56; if (kk == 56) tug[0] = System.currentTimeMillis(); for (int ii = 0; ii < b.length; ii++) b[ii] = (short) (rn.nextGaussian() * (gp ? 3000 : 20)); return b.length; }));
+                        Thread th = new Thread(() -> { try { tj.invoke(hm); } catch (Exception e) { kor.append(" XATO ").append(e.getCause()); } tug[2] = System.currentTimeMillis(); }); th.start();
+                        for (int w = 0; w < 400 && tug[2] == 0; w++) { Thread.sleep(50); if (tug[1] == 0 && tug[0] > 0 && "org.telegram.messenger".equals(od.invoke(null))) tug[1] = System.currentTimeMillis(); }
+                        z.append("\nMIK ").append(g).append(": gap tugashidan Telegramgacha ").append(tug[1] == 0 ? -1 : tug[1] - tug[0]).append(" ms, suhbat yopildi ").append(tug[2] - tug[0]).append(" ms, vaqt [").append(p.getString("vaqt", "")).append("]").append(kor); }
+                    mbf.set(null, null);
+                    r = z.toString(); }
                 else if ("pard".equals(nom)) {
                     // parda ostida ishlash: tez ochish, qaytish, bildirishnomalar, o'zi yopilishi
                     Class<?> H = Class.forName("uz.zaveron.kei.Hamroh"), BQ = Class.forName("uz.zaveron.kei.Boshqar"), AS = Class.forName("uz.zaveron.kei.Asbob"), PR = Class.forName("uz.zaveron.kei.Parda"), QL = Class.forName("uz.zaveron.kei.Quloq"), FK = Class.forName("uz.zaveron.kei.Fikr"), IP = Class.forName("uz.zaveron.kei.Fikr$Post");
