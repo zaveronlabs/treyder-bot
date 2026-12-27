@@ -42,6 +42,7 @@ adb shell am start -n $K/.MainActivity >/dev/null; sleep 4; j 'och("saqlangan")'
 N=80 k $K pard 1 40; s 16qaytdi; k $K pard 2 30; s 17parda; sleep 9; s 18ozi; k $K pard 2 30; adb shell input tap 360 900; sleep 4; s 19bosildi
 k $K pard 3 30; s 20parda; sleep 10; s 21ozi
 adb shell input keyevent 3; sleep 2; adb shell am start -a android.intent.action.MANAGE_APP_PERMISSIONS --es android.intent.extra.PACKAGE_NAME $Y >> $F 2>&1; sleep 6; s 15rux; k $K rux x 60; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
+# desc
 [ -n "$OVOZ" ] && { adb push sinov/s.mp3 /sdcard/Android/data/$K/files/s.mp3 >> $F 2>&1; N=420 k $K zul x 400; for g in 0 1 2; do adb pull /sdcard/Android/data/$K/files/uz$g.pcm natija/ >> $F 2>&1; done ; }
 adb shell input keyevent 3; sleep 6; s 13kichik; adb shell pidof $K >> $F
 adb logcat -b events -d | grep -E "am_proc_died|am_kill|am_crash|wm_finish|am_proc_start" | grep -iE "zaveron|gms" | cut -c1-260 >> $F
