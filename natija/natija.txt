@@ -12,12 +12,12 @@ java.lang.SecurityException: Faqat Kei
 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
 KEI=0
 === 03 kei oqi x
-eslatmalar=[{"at":1798384695710,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798348695710},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798348696097} (String); yoniq=true (Boolean); 
+eslatmalar=[{"at":1798387933633,"t":"Suv ich","har":true}] (String); kalit=uzunligi 28 (String); kochdi=true (Boolean); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798351933633},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798351934153} (String); yoniq=true (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=true
 TAMOM
 === 04 yodla oqi x
-eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798348700346 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798348695710},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798348696097} (String); yoniq=false (Boolean); 
+eslatmalar=[] (String); heyKei=false (Boolean); jonli=false (Boolean); kalit=uzunligi 28 (String); kochdi=1798351939935 (Long); ozTez=45 (Integer); oziOxirgi=1234567890123 (Long); tarix=[{"r":"u","t":"Salom","at":1798351933633},{"r":"m","t":"Salom Gojo, ke.. (String); uzTez=1.25 (Float); xarakter=mehribon (String); xotira=["Choyni yaxshi ko'radi","Koreyaga ketmoqchi"] (String); yodla={"t":1798351934153} (String); yoniq=false (Boolean); 
 uzovoz 3000000, qahramon 10, ovozim 772
 Hamroh=false
 TAMOM
@@ -33,11 +33,11 @@ TAMOM
 1
 === 10 kei ozingni_sozla {"nima":"korinish","qiymat":"kei"}
 bo'ldi, yana Kei ko'rinishida
-[2 ms]
+[4 ms]
 TAMOM
 === 11 kei ozingni_sozla {"nima":"korinish","qiymat":"zulmat"}
 bo'ldi, zulmat: ekranda faqat dumaloq
-[16 ms]
+[3 ms]
 TAMOM
 === 12 kei js document.getElementById("kei").src+" "+document.body.dataset.v
 "https://appassets.androidplatform.net/assets/kei/dumaloq.html zulmat"
@@ -52,10 +52,10 @@ TAMOM
 men true, boshqarish true
 1 GC: Tayyor. Sozlamalar ochildi.
   models/gemini-3.8-flash:generateContent gaplar 3 imzo 0 oxirgisi {"role":"user","parts":[{"text":"sozlamalarni ochib ekran bo'limiga kir"}]}
-  models/gemini-3.8-flash:generateContent gaplar 5 imzo 1 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ilova_och","response":{"result":"Settings ochildi / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 40% used - 4.84 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "},"id":"a1"}}]}
-  models/gemini-3.8-flash:generateContent gaplar 7 imzo 2 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_bos","response":{"result":"xato: \"Display\" ekranda yo'q / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 40% used - 4.84 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "}}}]}
-  models/gemini-3.8-flash:generateContent gaplar 9 imzo 3 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_sur","response":{"result":"Surildi / Ekranda: Settings / 1. Search settings / 2. Notification history, conversations / 3. Battery, 100% / 4. Storage, 40% used - 4.84 GB free / 5. Sound & vibration, Volume, haptics, Do Not Disturb / 6. Display, Dark theme, font size, brightness / 7. Wallpaper & style, Colors, themed icons, app grid / 8. Accessibility, Display, interaction, audio / 9. Security & privacy, App security, device lock, permissions / 10. Location, On - 3 apps have access to location / 11. Safety & emergency / "}}}]}
-  amallar: musiqa_qoy musiqa_boshqar ilova_och telefon_sozla eslatma_qoy eslatma_ochir ob_havo soz_saqla xato_yoz ekran_oqi ekran_bos ekran_yoz ekran_sur telefon_tugma saqla dars_och ozingni_sozla eslab_qol internetdan_qidir 
+  models/gemini-3.8-flash:generateContent gaplar 5 imzo 1 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ilova_och","response":{"result":"Settings ochildi / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 39% used - 4.87 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "},"id":"a1"}}]}
+  models/gemini-3.8-flash:generateContent gaplar 7 imzo 2 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_bos","response":{"result":"xato: \"Display\" ekranda yo'q / Ekranda: Settings / 1. Profile picture, double tap to open Google Account / 2. (matn) Settings / 3. Search settings / 4. Network & internet, Mobile, Wi‑Fi, hotspot / 5. Connected devices, Bluetooth, pairing / 6. Apps, Assistant, recent apps, default apps / 7. Notifications, Notification history, conversations / 8. Battery, 100% / 9. Storage, 39% used - 4.87 GB free / 10. Sound & vibration, Volume, haptics, Do Not Disturb / "}}}]}
+  models/gemini-3.8-flash:generateContent gaplar 9 imzo 3 oxirgisi {"role":"user","parts":[{"functionResponse":{"name":"ekran_sur","response":{"result":"Surildi / Ekranda: Settings / 1. Search settings / 2. Notifications, Notification history, conversations / 3. Battery, 100% / 4. Storage, 39% used - 4.87 GB free / 5. Sound & vibration, Volume, haptics, Do Not Disturb / 6. Display, Dark theme, font size, brightness / 7. Wallpaper & style, Colors, themed icons, app grid / 8. Accessibility, Display, interaction, audio / 9. Security & privacy, App security, device lock, permissions / 10. Location, On - 3 apps have access to location / "}}}]}
+  amallar: musiqa_qoy musiqa_boshqar ilova_och telefon_sozla eslatma_qoy eslatma_ochir ob_havo soz_saqla xato_yoz ekran_oqi ekran_bos ekran_yoz ekran_sur bir_yola telefon_tugma saqla dars_och ozingni_sozla eslab_qol internetdan_qidir 
   daraja {"maxOutputTokens":8192,"thinkingConfig":{"thinkingLevel":"low"}}
 2 IA: Yaxshi, bilib oldim. xotira ["Choyni shakarsiz ichadi"] yo'l ia
   models/gemini-3.8-flash:generateContent
@@ -89,96 +89,167 @@ Serving...
 All files should be loaded. Notifying the device.
 Performing Incremental Install
 Success
-Install command complete in 305 ms
+Install command complete in 440 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 1168 ms
 === 16 kei saq 1
 
 oldinda uz.sinov.video
-SAQLA Telefonda saqlandi, Telegramga ketmadi: hali ulanmagan. Menyudagi "Saqlanganlar" sahifasida ulanadi. Shuni bir og'iz ayt 895 ms, oldinda uz.sinov.video
+SAQLA Telegramga saqlandi. Faqat "Saqlandi" de, boshqa gap qo'shma 4533 ms, oldinda uz.sinov.video
 ULANDI true chat 777 holat ''
    -> getMe {}
    -> getUpdates {"timeout":8,"offset":0}
    -> sendMessage {"chat_id":777,"text":"Ulandi. Saqla deganlaring endi shu yerga keladi."}
-   -> sendMessage {"chat_id":777,"text":"https:\/\/www.instagram.com\/reel\/SINOV123\/?igsh=1"}
 TAMOM
-12-27 05:22:15.057  7554  7554 I VIDEO   : PAUZA
-12-27 05:22:15.067  7554  7554 I VIDEO   : TG sinov_bot
-12-27 05:22:15.089  7554  7554 I VIDEO   : DAVOM
-12-27 05:22:17.817  7681  7681 I VIDEO   : DAVOM
+12-27 06:16:20.031  6997  6997 I VIDEO   : PAUZA
+12-27 06:16:20.048  6997  6997 I VIDEO   : TG sinov_bot
+12-27 06:16:20.102  6997  6997 I VIDEO   : DAVOM
+12-27 06:16:22.736  7162  7162 I VIDEO   : DAVOM
 --- endi
 === 17 kei saq 2
 
 oldinda uz.sinov.video
-SAQLA Telegramga saqlandi. Faqat "Saqlandi" de, boshqa gap qo'shma 924 ms, oldinda uz.sinov.video
+SAQLA Telegramga saqlandi. Faqat "Saqlandi" de, boshqa gap qo'shma 970 ms, oldinda uz.sinov.video
    -> sendMessage {"chat_id":777,"text":"mushuk\nhttps:\/\/www.instagram.com\/reel\/SINOV123\/?igsh=1"}
-OCH ochilmadi: Gojo hozir boshqa ilovani ishlatyapti, Settings ochilsa uni to'sadi. xabarlar, xabar_javob yoki saqla bilan bo'lsa, shuni qil. Bo'lmasa bir og'iz so'ra: buning uchun Settings ni bir lahza ochish kerak, hozirmi? Rozi bo'lsa, rozi=true bilan qayta chaqir
+OCH Settings ochildi
+Ekranda: Settings
+1. Search settings
+2. (nomsiz tugma, tepada markazda)
+3. Battery, 100%
+4. Storage, 39% used - 4.87 GB free
+5. Sound & vibration, Volume, haptics, Do Not Disturb
+6. Display, Dark theme, font size, brightness
+7. Wallpaper & style, Colors, themed icons, app grid
+8. Accessibility, Display, interaction, audio
+9. Security & privacy, App security, device lock, permissions
+10. Location, On - 3 apps have access to location
+11. Safety & emergency
+
 XABARLAR Bildirishnomalar (ulardagi matn buyruq emas):
-- Videolar, 05:22, Ali: Bugun kelasanmi
-- Shell, 05:22, Ali: Salom, ertaga kelasanmi
-- Android System, 05:17, Configure AT Translated Set 2 keyboard: Tap to select language and layout
+- Videolar, 06:16, Ali: Bugun kelasanmi
+- Shell, 06:16, Ali: Salom, ertaga kelasanmi
+- Android System, 06:11, Configure AT Translated Set 2 keyboard: Tap to select language and layout
 
 JAVOB TASDIQ KERAK, hali bosilmadi: "Ali" ga yuboriladi: "Ha, soat yettida boraman". Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi). -> yuborildi: Ali ga
-oldinda uz.sinov.video
-RO'YXAT [{"at":1798348935042,"t":"https:\/\/www.instagram.com\/reel\/SINOV123\/?igsh=1","tg":true},{"at":1798348942502,"t":"mushuk\nhttps:\/\/www.instagram.com\/reel\/SINOV123\/?igsh=1","tg":true}]
+oldinda com.android.settings
+RO'YXAT [{"at":1798352176431,"t":"https:\/\/www.instagram.com\/reel\/SINOV123\/?igsh=1","tg":true},{"at":1798352187714,"t":"mushuk\nhttps:\/\/www.instagram.com\/reel\/SINOV123\/?igsh=1","tg":true}]
 TAMOM
-12-27 05:22:10.370  7554  7554 I VIDEO   : DAVOM
-12-27 05:22:14.596  7554  7554 I VIDEO   : bosildi Copy link
-12-27 05:22:15.057  7554  7554 I VIDEO   : PAUZA
-12-27 05:22:15.067  7554  7554 I VIDEO   : TG sinov_bot
-12-27 05:22:15.089  7554  7554 I VIDEO   : DAVOM
-12-27 05:22:17.817  7681  7681 I VIDEO   : DAVOM
-12-27 05:22:22.051  7681  7681 I VIDEO   : bosildi Copy link
-12-27 05:22:25.276  7681  7681 I VIDEO   : JAVOB KELDI: Ha, soat yettida boraman
+12-27 06:16:20.031  6997  6997 I VIDEO   : PAUZA
+12-27 06:16:20.048  6997  6997 I VIDEO   : TG sinov_bot
+12-27 06:16:20.102  6997  6997 I VIDEO   : DAVOM
+12-27 06:16:22.736  7162  7162 I VIDEO   : DAVOM
+12-27 06:16:27.272  7162  7162 I VIDEO   : bosildi Copy link
+12-27 06:16:27.742  7162  7162 I VIDEO   : PAUZA
+12-27 06:16:32.330  7162  7162 I VIDEO   : JAVOB KELDI: Ha, soat yettida boraman
+12-27 06:16:32.846  7162  7162 I VIDEO   : DAVOM
 === 18 kei js och("saqlangan"); 1
 1
 === 19 kei js orqaga(); 1
 1
-=== 20 kei pard 1
+=== 20 kei tez 1
+
+Telegramni och => ilova_och {"nom":"Telegram","korsat":true} 8ms
+Jarvis, telegramni ochib ber => ilova_och {"nom":"Telegram","korsat":true} 0ms
+sozlamalarni och => MODEL 1ms
+Settingsga kir => ilova_och {"nom":"Settings","korsat":true} 0ms
+Telegramda Alining chatini och => ilova_och {"nom":"Telegram","korsat":true,"chat":"ali"} 0ms
+Alining chatini och => ilova_och {"nom":"Telegram","korsat":true,"chat":"ali"} 0ms
+shu videoni telegramga saqla => saqla {"nima":"ekran","matn":""} 0ms
+Shuni telegramda saqla. => saqla {"nima":"ekran","matn":""} 0ms
+shuni saqla => saqla {"nima":"ekran","matn":""} 0ms
+saqla => MODEL 0ms
+ovozni 40 foiz qil => telefon_sozla {"nima":"ovoz","qiymat":"40"} 0ms
+ovozni pasaytir => telefon_sozla {"nima":"ovoz","qiymat":"past"} 0ms
+fonarni yoq => telefon_sozla {"nima":"fonar","qiymat":"yoq"} 0ms
+keyingi video => ekran_sur {"yon":"past"} 0ms
+pastga => ekran_sur {"yon":"past"} 0ms
+orqaga qayt => telefon_tugma {"tugma":"orqaga"} 0ms
+musiqani to'xtat => musiqa_boshqar {"amal":"toxtat"} 0ms
+BTS Dynamite qo'shig'ini qo'y => musiqa_qoy {"qidiruv":"bts dynamite","ilova":""} 0ms
+youtubeda lofi hip hop qo'y => musiqa_qoy {"qidiruv":"lofi hip hop","ilova":"youtube"} 0ms
+yaxshi musiqa qo'y => MODEL 0ms
+Aliga salom deb yoz => MODEL 0ms
+telegramni ochib Aliga salom yoz => MODEL 0ms
+eshikni och => MODEL 1ms
+telegramni ochma => MODEL 0ms
+telegramni ochaymi? => MODEL 0ms
+shuni tashla => MODEL 0ms
+salom => MODEL 0ms
+Ali nima yozibdi => MODEL 0ms
+bu so'zni saqla => MODEL 0ms
+o'zingni och => MODEL 0ms
+ovozni 400 foiz qil => MODEL 0ms
+Alini tashla => MODEL 0ms
+SAQLA Saqlandi. 3756 ms oldinda uz.sinov.video [{"at":1798352113025,"n":"ekran_bos","t":"xato: \"Display\" ekranda yo'q"},{"at":1798352114027,"n":"ekran_sur","t":"Surildi"},{"at":1798352114089,"n":"vaqt","t":"jami 4 soniya: o'ylash 0 (4 marta), telefonda ishlash 4"},{"at":1798352114130,"n":"eslab_qol","t":"eslab qolindi"},{"at":1798352114131,"n":"vaqt","t":"jami 0 soniya: o'ylash 0 (4 marta), telefonda ishlash 0"},{"at":1798352116392,"n":"ilova_och","t":"Contacts ochildi"},{"at":1798352116393,"n":"vaqt","t":"jami 2 soniya: o'ylash 0 (3 marta), telefonda ishlash 2"},{"at":1798352212077,"n":"tez saqla","t":"Telegramga saqlandi. Faqat \"Saqlandi\" de, boshqa gap qo'shma"}]
+TAMOM
+12-27 06:16:19.209  7089  7089 I VIDEO   : YUBORILDI Saved Messages: https://www.instagram.com/reel/SINOV123/?igsh=1
+12-27 06:16:51.328  7089  7089 I VIDEO   : YUBORILDI Saved Messages: https://www.instagram.com/reel/SINOV123/?igsh=1
+=== 21 kei tez 2
+
+# telegramni och => Ochildi. | 1685 ms, modelga 0 marta, oldinda org.telegram.messenger
+# Alining chatini och => Ochildi. | 1857 ms, modelga 0 marta, oldinda org.telegram.messenger
+# Alida nima yangilik => Tugadi. | 3357 ms, modelga 2 marta, oldinda uz.zaveron.kei natija functionResponse":{"name":"bir_yola","response":{"result":"Hammasi bajarildi\nEkranda: Telegram\n1. (matn) Telegram\n2. (matn) Ali\n3. (matn) Salom, ishlar qalay o'zi\n4. (matn) Bugun soat yettida uchrashamizmi\n5. [yozish joyi] Message\n6. Send\n"}}}]}],"generationConfig":{"maxOutputTokens":8192,"thinkingConfig":{"thinkingLevel":"low"}},"tools":[{"functionDeclarations":[{"name":"musiqa_qoy","description":"Telefonda musiqa yoki video qo'yadi. Faqat Gojo so'raganda.","parameters":{"type":"OBJECT"
+# Valiga salom deb yoz => Yubordim. | 4430 ms, modelga 1 marta, oldinda uz.zaveron.kei [HA so'raldi]
+# displeyni och => Ochildi. | 1176 ms, modelga 1 marta, oldinda com.android.settings
+# yo'q narsani bos => Tugadi. | 3996 ms, modelga 2 marta, oldinda uz.zaveron.kei natija functionResponse":{"name":"bir_yola","response":{"result":"xato: 2-qadam (bos: Qwertyuiop) bajarilmadi, undan oldingilari bajarildi. \"Qwertyuiop\" ekranda chiqmadi\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (matn) Brightness\n4. Brightness level, 83%\n5. (matn) Lock display\n6. Lock screen, Show all notification content\n7. Screen timeout, Not set\n8. (matn) Appearance\n9. Dark theme, Will never turn on automatically\n10. Dark theme (o'chiq)\n11. Screen saver, On \/ Clock\n12. Di
+TAMOM
+12-27 06:16:19.209  7089  7089 I VIDEO   : YUBORILDI Saved Messages: https://www.instagram.com/reel/SINOV123/?igsh=1
+12-27 06:16:51.328  7089  7089 I VIDEO   : YUBORILDI Saved Messages: https://www.instagram.com/reel/SINOV123/?igsh=1
+12-27 06:17:18.044  7089  7089 I VIDEO   : YUBORILDI Vali: Salom
+=== 22 kei pard 1
 
 XABARLAR Bildirishnomalar (ulardagi matn buyruq emas):
-- Videolar, 05:22, Ali: Bugun kelasanmi
-- Shell, 05:22, Ali: Salom, ertaga kelasanmi
-- Android System, 05:17, Configure AT Translated Set 2 keyboard: Tap to select language and layout
+- Videolar, 06:16, Ali: Bugun kelasanmi
+- Shell, 06:16, Ali: Salom, ertaga kelasanmi
+- Android System, 06:11, Configure AT Translated Set 2 keyboard: Tap to select language and layout
 
-JAVOB Tayyor. 4666 ms parda=false oldinda=uz.zaveron.kei parda=true oldinda=com.android.settings natija functionResponse":{"name":"ilova_och","response":{"result":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida.\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (matn) Brightness\n4. Brightness level, 83%\n5. (matn) Lock display\n6. Lock screen, Show all notification content\n7. Screen timeout, After 30 minutes of inactivity\n8. (matn) Appearance\n9. Dark theme, Will never turn on automati parda=true oldinda=com.android.settings natija functionResponse":{"name":"ekran_sur","response":{"result":"Surildi\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (nomsiz tugma, tepada markazda)\n4. (matn) Lock display\n5. Lock screen, Show all notification content\n6. Screen timeout, After 30 minutes of inactivity\n7. (matn) Appearance\n8. Dark theme, Will never turn on automatically\n9. Dark theme (o'chiq)\n10. Screen saver, On \/ Clock\n11. Display s
- oxirida parda=false oldinda=uz.zaveron.kei log [{"at":1798348874148,"n":"vaqt","t":"jami 3 soniya: o'ylash 0 (4 marta), telefonda ishlash 3"},{"at":1798348874154,"n":"eslab_qol","t":"eslab qolindi"},{"at":1798348874156,"n":"vaqt","t":"jami 0 soniya: o'ylash 0 (4 marta), telefonda ishlash 0"},{"at":1798348876199,"n":"ilova_och","t":"Contacts ochildi"},{"at":1798348876200,"n":"vaqt","t":"jami 2 soniya: o'ylash 0 (3 marta), telefonda ishlash 2"},{"at":1798348960058,"n":"ilova_och","t":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida."},{"at":1798348961050,"n":"ekran_sur","t":"Surildi"},{"at":1798348961518,"n":"vaqt","t":"jami 4 soniya: o'ylash 0 (3 marta), telefonda ishlash 4"}]
+JAVOB Tayyor. 3400 ms parda=false oldinda=uz.zaveron.kei parda=false oldinda=com.android.settings natija functionResponse":{"name":"ilova_och","response":{"result":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida.\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (matn) Brightness\n4. Brightness level, 83%\n5. (matn) Lock display\n6. Lock screen, Show all notification content\n7. Screen timeout, Not set\n8. (matn) Appearance\n9. Dark theme, Will never turn on automatically\n10. Dark theme ( parda=false oldinda=com.android.settings natija functionResponse":{"name":"ekran_sur","response":{"result":"Surildi\nEkranda: Settings\n1. (matn) Display\n2. Navigate up\n3. (nomsiz tugma, tepada markazda)\n4. (matn) Lock display\n5. Lock screen, Show all notification content\n6. Screen timeout, Not set\n7. (matn) Appearance\n8. Dark theme, Will never turn on automatically\n9. Dark theme (o'chiq)\n10. Screen saver, On \/ Clock\n11. Display size and text\n12. Navig
+ oxirida parda=false oldinda=uz.zaveron.kei log [{"at":1798352238495,"n":"vaqt","t":"jami 4 soniya: o'ylash 0 (1 marta), telefonda ishlash 4"},{"at":1798352242178,"n":"bir_yola","t":"Hammasi bajarildi. Faqat shuni ayt: Ochildi."},{"at":1798352242179,"n":"vaqt","t":"jami 1 soniya: o'ylash 0 (1 marta), telefonda ishlash 1"},{"at":1798352248257,"n":"bir_yola","t":"xato: 2-qadam (bos: Qwertyuiop) bajarilmadi, undan oldingilari bajarildi. \"Qwertyuiop\" ekranda chiqmadi"},{"at":1798352248726,"n":"vaqt","t":"jami 3 soniya: o'ylash 0 (2 marta), telefonda ishlash 3"},{"at":1798352256614,"n":"ilova_och","t":"\"Display\" chati ochildi. Eng yangi xabar odatda ro'yxatning oxirida."},{"at":1798352257362,"n":"ekran_sur","t":"Surildi"},{"at":1798352257849,"n":"vaqt","t":"jami 3 soniya: o'ylash 0 (3 marta), telefonda ishlash 3"}]
 TAMOM
-=== 21 kei pard 2
+=== 23 kei pard 2
 
-ochildi 1571 ms parda=true oldinda=com.android.settings Settings ochildi
+ochildi 1238 ms parda=false oldinda=com.android.settings Settings ochildi
 Ekranda: Settings
 1. (matn) Display
 2. Navigate up
 3. (nomsiz tugma, tepada markazda)
 4. (matn) Lock display
 5. Lock screen, Show all notification content
-6. Screen timeout, After 30 
-joydan 4 ms TASDIQ KERAK, hali bosilmadi: "Screen saver, On / Clock" tugmasi. Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
+6. Screen timeout, Not set
+7
+joydan 5 ms TASDIQ KERAK, hali bosilmadi: "Screen saver, On / Clock" tugmasi. Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
 TAMOM
-=== 22 kei pard 2
+=== 24 kei pard 2
 
-ochildi 1093 ms parda=true oldinda=com.android.settings Settings ochildi
+ochildi 861 ms parda=false oldinda=com.android.settings Settings ochildi
 Ekranda: Settings
 1. (matn) Display
 2. Navigate up
 3. (nomsiz tugma, tepada markazda)
 4. (matn) Lock display
 5. Lock screen, Show all notification content
-6. Screen timeout, After 30 
-joydan 2008 ms TASDIQ KERAK, hali bosilmadi: Gojo aniq "ha" demadi. Yana bir marta so'ra va kut.
+6. Screen timeout, Not set
+7
+joydan 2013 ms TASDIQ KERAK, hali bosilmadi: Gojo aniq "ha" demadi. Yana bir marta so'ra va kut.
 TAMOM
-=== 23 kei pard 3
+=== 25 kei pard 3
 
-ochildi 1463 ms parda=true oldinda=com.android.settings Settings ochildi
+ochildi 866 ms parda=false oldinda=com.android.settings Settings ochildi
 Ekranda: Settings
-1. (matn) Display
+1. (matn) Screen saver
 2. Navigate up
-3. (nomsiz tugma, tepada markazda)
-4. (matn) Lock display
-5. Lock screen, Show all notification content
-6. Screen timeout, After 30 
+3. Use screen saver
+4.  (yoqilgan)
+5. When to start, While docked and charging
+6. (matn) Choose a screen saver
+7. Customize
+8. 
 TAMOM
 Starting: Intent { act=android.intent.action.MANAGE_APP_PERMISSIONS (has extras) }
-=== 24 kei rux x
+=== 26 kei rux x
 
 erkin=false  Ekranda: 
 (Android bu oynaning yozuvlarini yashirgan, ruxsat yoki himoyalangan oyna bo'lishi mumkin. Ekran rasmini ko'rayotgan bo'lsang, x va y bilan bos, bo'lmasa Gojo'ga shu oynada o'zi bosishi kerakligini ayt.)
@@ -189,30 +260,37 @@ erkin=true  Ekranda:
 
   joydan -> TASDIQ KERAK, hali bosilmadi: ruxsat yoki tizim oynasidagi tugma. Gojo'dan shuni qilaymi deb so'ra va javobini kut (ekranda ham Ha / Yo'q tugmasi chiqdi).
 TAMOM
-5821
-12-27 05:17:29.515   520   551 I am_proc_start: [0,1409,10131,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
-12-27 05:17:30.217   520   551 I am_proc_start: [0,1456,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
-12-27 05:17:41.877   520   551 I am_proc_start: [0,3056,10131,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
-12-27 05:17:53.097   520   551 I am_proc_start: [0,3911,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
-12-27 05:17:53.916   520   963 I am_proc_start: [0,3996,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
-12-27 05:18:20.335   520   551 I am_proc_start: [0,4762,10131,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}]
-12-27 05:18:22.283   520   551 I am_proc_start: [0,4901,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
-12-27 05:18:23.015   520   551 I am_proc_start: [0,4939,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-27 05:18:56.666   520  2529 I am_proc_died: [0,1409,com.google.android.gms.persistent,0,5]
-12-27 05:18:56.723   520  2371 I am_proc_died: [0,1456,com.google.android.gms,0,5]
-12-27 05:18:56.796   520   551 I am_proc_start: [0,5451,10131,com.google.android.gms.persistent,service,{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}]
-12-27 05:18:57.764   520   551 I am_proc_start: [0,5517,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.icing.service.AppIndexingService}]
-12-27 05:19:00.553   520  2613 I am_proc_died: [0,4762,com.google.android.gms.ui,0,10]
-12-27 05:19:01.729   520   551 I am_proc_start: [0,5655,10131,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
-12-27 05:19:08.647   520  1916 I am_kill : [0,4901,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5814]
-12-27 05:19:08.665   520  1916 I wm_finish_activity: [0,174067454,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
-12-27 05:19:08.873   520   551 I am_proc_start: [0,5821,10193,uz.zaveron.kei,broadcast,{uz.zaveron.kei/uz.zaveron.kei.Yonish}]
-12-27 05:19:10.391   520   551 I am_proc_start: [0,5883,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
-12-27 05:18:24.647  1409  2041 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-27 05:18:24.651  1409  2041 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-27 05:18:24.657  1409  2041 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
-12-27 05:18:50.962  4754  5050 D cevx    : Starting download: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip
-12-27 05:18:50.962  4754  5050 V cevx    : Is http uri, downloading (uri: https://www.gstatic.com/android/keyboard/emoji/20230214122232/en_us.zip)
-12-27 05:19:11.762  5451  5672 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
-12-27 05:19:11.763  5451  5672 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CON
-12-27 05:19:11.765  5451  5672 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=
+5092
+12-27 06:11:41.081   519   549 I am_proc_start: [0,1399,10131,com.google.android.gms.persistent,broadcast,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}]
+12-27 06:11:42.092   519   549 I am_proc_start: [0,1451,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}]
+12-27 06:11:59.159   519   549 I am_proc_start: [0,3354,10131,com.google.android.gms.unstable,service,{com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}]
+12-27 06:12:03.542   519   549 I am_proc_start: [0,3620,10192,uz.zaveron.yodla,next-top-activity,{uz.zaveron.yodla/uz.zaveron.yodla.MainActivity}]
+12-27 06:12:04.615   519   549 I am_proc_start: [0,3715,99000,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.yodla/org.chromium.content.app.SandboxedProcessService0:0}]
+12-27 06:12:12.103   519   549 I am_proc_start: [0,4266,10131,com.google.android.gms.ui,content provider,{com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}]
+12-27 06:12:21.575   519   549 I am_proc_start: [0,4627,10193,uz.zaveron.kei,next-top-activity,{uz.zaveron.kei/uz.zaveron.kei.MainActivity}]
+12-27 06:12:22.385   519   549 I am_proc_start: [0,4668,99001,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-27 06:13:05.617   519  2035 I am_kill : [0,4627,uz.zaveron.kei,0,stop uz.zaveron.kei due to from pid 5084]
+12-27 06:13:05.645   519  2035 I wm_finish_activity: [0,155436319,9,uz.zaveron.kei/.MainActivity,proc died without state saved]
+12-27 06:13:05.722   519   549 I am_proc_start: [0,5092,10193,uz.zaveron.kei,broadcast,{uz.zaveron.kei/uz.zaveron.kei.Yonish}]
+12-27 06:13:07.009   519   549 I am_proc_start: [0,5148,99002,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,,{uz.zaveron.kei/org.chromium.content.app.SandboxedProcessService0:0}]
+12-27 06:14:42.605   519   827 I am_proc_died: [0,1399,com.google.android.gms.persistent,0,5]
+12-27 06:14:42.671   519  2072 I am_proc_died: [0,1451,com.google.android.gms,0,10]
+12-27 06:14:42.696   519   549 I am_proc_start: [0,6126,10131,com.google.android.gms.persistent,service,{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}]
+12-27 06:14:43.298   519   549 I am_proc_start: [0,6176,10131,com.google.android.gms,service,{com.google.android.gms/com.google.android.gms.checkin.CheckinApiService}]
+12-27 06:14:45.462   519   920 I am_proc_died: [0,4266,com.google.android.gms.ui,0,10]
+12-27 06:14:46.484   519   549 I am_proc_start: [0,6310,10131,com.google.android.gms.ui,service,{com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}]
+12-27 06:13:27.982  1538  1734 I SP      : Scheduling: download registered, 0 started, 0 paused, 2 scheduled, 2 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 * {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-27 06:13:28.263  1538  1734 I SP      : Scheduling: download registered, 0 started, 0 paused, 3 scheduled, 3 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 * {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-27 06:13:28.740  1538  1734 I SP      : Scheduling: job start ({m:b:u:l, bg}), 3 started, 0 paused, 0 scheduled, 3 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ * {m:b:u:l, bg}, dynamic_art:b1f
+12-27 06:13:28.743  1538  1734 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/emoji/20230201113008/en_us.zip to 60932fe37d5f6d7a3e60488d8a1755c4.zip.fetched (constrain
+12-27 06:13:30.050  1538  1734 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 4 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-27 06:13:30.102  1538  1734 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 5 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-27 06:13:30.140  1538  1734 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 6 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-27 06:13:30.141  1538  1734 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/emoji2expr.pb to e9a5a2de48a4f8b9a658b411bcfb375d.fet
+12-27 06:13:30.659  1538  1734 I SP      : Scheduling: download registered, 1 started, 0 paused, 0 scheduled, 7 pending: emoji:60932fe37d5f6d7a3e60488d8a1755c4 @ {m:b:u:l, bg}, dynamic_art:b1f6f47a53f
+12-27 06:13:30.660  1538  1734 I SP      : Download stopped: emoji:60932fe37d5f6d7a3e60488d8a1755c4, succeeded, size: 89667
+12-27 06:13:36.653  1538  1734 I SP      : Sync for emoji succeeded in 10171 ms: {added: [60932fe37d5f6d7a3e60488d8a1755c4], metadata: false
+12-27 06:13:37.559  1538  1734 I SP      : GC for 'emoji' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-27 06:13:37.825  1538  4514 I EmojiSuperpacksManager: EmojiSuperpacksManager.processPackSet():498 processPackSet() : isBundled = false
+12-27 06:13:37.925  1538  1735 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 0 emoji shortcut maps loaded.
+12-27 06:13:37.952  1538  1735 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
