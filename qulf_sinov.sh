@@ -41,6 +41,10 @@ adb shell am start -n uz.sinov.video/.V >/dev/null; sleep 4; N=80 k $K saq 1 40;
 adb shell am start -n $K/.MainActivity >/dev/null; sleep 4; j 'och("saqlangan")'; s 23saqlangan; j 'orqaga()'
 adb shell am start -n uz.sinov.video/.V >/dev/null; sleep 4; N=80 k $K tez 1 80; s 24tez; adb logcat -d -s VIDEO | grep YUBORILDI >> $F
 adb shell am start -n $K/.MainActivity >/dev/null; sleep 4; N=120 k $K tez 2 80; adb logcat -d -s VIDEO | grep YUBORILDI >> $F; s 25tez; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
+# zaxira yo'l va ruxsatsiz burchak: "ustida ko'rinish" o'chirilgan, faqat xizmat bor
+adb shell am start -n uz.sinov.video/.V >/dev/null; sleep 3; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4; N=120 k $K zax x 60; adb logcat -d -s VIDEO | grep YUBORILDI | tail -2 >> $F; s 26zax
+adb shell am start -n $K/.MainActivity >/dev/null; sleep 3; adb shell appops set $K SYSTEM_ALERT_WINDOW deny; adb shell am startservice -n $K/.Hamroh -a pufak >> $F 2>&1; sleep 2; adb shell am force-stop $K; sleep 2; adb shell settings put secure enabled_accessibility_services x/y; sleep 1; adb shell settings put secure enabled_accessibility_services $K/$K.Xizmat; adb shell am start -n $K/.MainActivity >/dev/null; sleep 9; adb shell input keyevent 3; sleep 5; s 27ruxsatsiz; adb shell dumpsys window windows | grep -E "Window #|ty=" | grep -A1 "zaveron.kei" | head -8 | cut -c1-200 >> $F
+adb shell input tap 655 340; sleep 3; s 28ruxsatsizbos; sleep 6; adb shell am start -n uz.sinov.video/.V >/dev/null; sleep 4; s 29videoustida; adb shell appops set $K SYSTEM_ALERT_WINDOW allow; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4
 N=80 k $K pard 1 40; s 16qaytdi; k $K pard 2 30; s 17parda; sleep 9; s 18ozi; k $K pard 2 30; adb shell input tap 360 900; sleep 4; s 19bosildi
 k $K pard 3 30; s 20parda; sleep 10; s 21ozi
 adb shell input keyevent 3; sleep 2; adb shell am start -a android.intent.action.MANAGE_APP_PERMISSIONS --es android.intent.extra.PACKAGE_NAME $Y >> $F 2>&1; sleep 6; s 15rux; k $K rux x 60; adb shell am start -n $K/.MainActivity >/dev/null; sleep 4

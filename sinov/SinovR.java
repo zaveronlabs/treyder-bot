@@ -132,7 +132,7 @@ public class SinovR extends BroadcastReceiver {
                     for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{bj, yz, od, es, jv, tp}) q.setAccessible(true);
                     p.edit().putString("kalit", "SINOV-soxta-kalit-0123456789").putBoolean("boshqar", true).putString("fikrYol", "gc").remove("tgKalit").remove("tgChat").commit();
                     if (a.equals("1")) {
-                        for (String g : new String[]{"Telegramni och", "Jarvis, telegramni ochib ber", "sozlamalarni och", "Settingsga kir", "Telegramda Alining chatini och", "Alining chatini och", "shu videoni telegramga saqla", "Shuni telegramda saqla.", "shuni saqla", "saqla", "ovozni 40 foiz qil", "ovozni pasaytir", "fonarni yoq", "keyingi video", "pastga", "orqaga qayt", "musiqani to'xtat", "BTS Dynamite qo'shig'ini qo'y", "youtubeda lofi hip hop qo'y",
+                        for (String g : new String[]{"Telegramni och", "Jarvis, telegramni ochib ber", "sozlamalarni och", "Settingsga kir", "Telegramda Alining chatini och", "Alining chatini och", "shu videoni telegramga saqla", "Shuni telegramda saqla.", "shuni saqla", "saqla", "Instagramdagi videoni Telegramga saqla", "instagramdan shu reelsni saqla", "ovozni 40 foiz qil", "ovozni pasaytir", "fonarni yoq", "keyingi video", "pastga", "orqaga qayt", "musiqani to'xtat", "BTS Dynamite qo'shig'ini qo'y", "youtubeda lofi hip hop qo'y",
                                 "yaxshi musiqa qo'y", "Aliga salom deb yoz", "telegramni ochib Aliga salom yoz", "eshikni och", "telegramni ochma", "telegramni ochaymi?", "shuni tashla", "salom", "Ali nima yozibdi", "bu so'zni saqla", "o'zingni och", "ovozni 400 foiz qil", "Alini tashla"}) {
                             long t0 = System.nanoTime(); Object o = tp.invoke(null, c, g); z.append("\n").append(g).append(" => ").append(o == null ? "MODEL" : inm.get(o) + " " + ia.get(o)).append(" ").append((System.nanoTime() - t0) / 1000000).append("ms"); }
                         yz.invoke(null, "x"); long t0 = System.currentTimeMillis(); Object j = jv.invoke(null, hm, "shu videoni telegramga saqla", new org.json.JSONArray());
@@ -151,6 +151,27 @@ public class SinovR extends BroadcastReceiver {
                             z.append("\n# ").append(x[0]).append(" => ").append(j).append(" | ").append(System.currentTimeMillis() - t0).append(" ms, modelga ").append(n[0]).append(" marta, oldinda ").append(od.invoke(null)).append(kor);
                         }
                     }
+                    r = z.toString(); }
+                else if ("zax".equals(nom)) {
+                    // zaxira yo'l: ovoz -> matn -> amal; limit eslab qolinishi
+                    Class<?> H = Class.forName("uz.zaveron.kei.Hamroh"), FK = Class.forName("uz.zaveron.kei.Fikr"), IP = Class.forName("uz.zaveron.kei.Fikr$Post"), JL = Class.forName("uz.zaveron.kei.Jonli"), BQ = Class.forName("uz.zaveron.kei.Boshqar"), XZ = Class.forName("uz.zaveron.kei.Xizmat");
+                    StringBuilder z = new StringBuilder(); java.lang.reflect.Field mf = H.getDeclaredField("men"), pf = FK.getDeclaredField("post"), of = XZ.getDeclaredField("oldingi"), yf = FK.getDeclaredField("yopiq"); for (java.lang.reflect.Field q : new java.lang.reflect.Field[]{mf, pf, of, yf}) q.setAccessible(true); Object hm = mf.get(null);
+                    java.lang.reflect.Method es = FK.getDeclaredMethod("eshit", Context.class, byte[].class), yz = H.getDeclaredMethod("yozma", String.class, boolean.class, long.class), lm = JL.getDeclaredMethod("limit", String.class), od = BQ.getDeclaredMethod("oldinda"), us = H.getDeclaredMethod("ustida", Context.class);
+                    for (java.lang.reflect.Method q : new java.lang.reflect.Method[]{es, yz, lm, od, us}) q.setAccessible(true);
+                    p.edit().putString("kalit", "SINOV-soxta-kalit-0123456789").putBoolean("boshqar", true).putString("fikrYol", "gc").remove("eshitYol").remove("tgKalit").remove("tgChat").commit(); ((java.util.Map<?, ?>) yf.get(null)).clear();
+                    final String G = "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"%s\"}]}}]}"; final int[] n = {0}; final String[][] jav = {null}; final StringBuilder kor = new StringBuilder();
+                    pf.set(null, java.lang.reflect.Proxy.newProxyInstance(FK.getClassLoader(), new Class[]{IP}, (o, m, g) -> { String x = jav[0][Math.min(n[0]++, jav[0].length - 1)]; ((int[]) g[3])[0] = Integer.parseInt(x.substring(0, 3)); String t = String.valueOf(g[2]);
+                        kor.append("\n   ").append(String.valueOf(g[0]).replaceAll(".*v1beta/", "")).append(" ovoz=").append(t.contains("audio/wav")).append(" zaxiraqoida=").append(t.contains("HOZIR OVOZLI SUHBAT")).append(" hajm=").append(t.length()); return x.substring(4); }));
+                    byte[] w = new byte[64000];
+                    jav[0] = new String[]{"429|{\"error\":{\"message\":\"quota\"}}", "200|" + String.format(G, "Instagramdagi videoni Telegramga saqla.")}; z.append("ESHIT ").append(es.invoke(null, c, w)).append(" yo'l ").append(p.getString("eshitYol", "")).append(kor); kor.setLength(0);
+                    n[0] = 0; jav[0] = new String[]{"200|" + String.format(G, "[YOQ]")}; z.append("\nJIM [").append(es.invoke(null, c, w)).append("]");
+                    n[0] = 0; ((java.util.Map<?, ?>) yf.get(null)).clear(); jav[0] = new String[]{"429|{}"}; z.append("\nHAMMASI YOPIQ ").append(es.invoke(null, c, w)).append(" ").append(n[0]).append(" marta"); ((java.util.Map<?, ?>) yf.get(null)).clear();
+                    z.append("\nLIMIT ").append(lm.invoke(null, "1011 You exceeded your current quota")).append(" ").append(lm.invoke(null, "Internet uzildi")).append(" ustida ").append(us.invoke(null, c));
+                    kor.setLength(0); n[0] = 0; jav[0] = new String[]{"200|" + String.format(G, "Ikki karra ikki to'rt.")};
+                    for (String g : new String[]{"Ey Kei", "ikki karra ikki nechchi", "shu videoni telegramga saqla"}) {
+                        String o0 = String.valueOf(od.invoke(null)), oo = String.valueOf(of.get(null)); long t0 = System.currentTimeMillis(); yz.invoke(hm, g, true, t0); org.json.JSONArray th = new org.json.JSONArray(p.getString("tarix", "[]"));
+                        z.append("\n# ").append(g).append(" [").append(o0).append(", oldingi ").append(oo).append("] => ").append(th.length() == 0 ? "" : th.getJSONObject(th.length() - 1).optString("t")).append(" | ").append(p.getString("vaqt", "")).append(" | ").append(System.currentTimeMillis() - t0).append(" ms, model ").append(n[0]).append(", oldinda ").append(od.invoke(null)).append(kor); kor.setLength(0); }
+                    z.append("\n").append(p.getString("amalLog", "")).append("\npufakXato ").append(p.getString("pufakXato", ""));
                     r = z.toString(); }
                 else if ("pard".equals(nom)) {
                     // parda ostida ishlash: tez ochish, qaytish, bildirishnomalar, o'zi yopilishi
