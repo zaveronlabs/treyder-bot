@@ -19,7 +19,30 @@ final class Fikr {
     private static final int QADAM = 24;         // bitta gap uchun eng ko'p murojaat
     private static final long VAQT = 240000;     // va eng ko'p vaqt
     private static final String[] MIYA = {"gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-flash-latest", "gemini-3.1-flash-lite"};
-    private static final Map<String, Long> yopiq = new ConcurrentHashMap<>();       // limiti tugagan yoki topilmagan modellar, 10 daqiqa so'ralmaydi
+    private static final Map<String, Long> yopiq = new ConcurrentHashMap<>();       // limiti tugagan yoki topilmagan modellar: qachongacha so'ralmasligi
+    static final String AQLLI = "gemini-4-hydrogen";        // qiyin savolda birinchi so'raladi
+    private static volatile String yopiqKalit = "";
+
+    private static boolean yopiqmi(String yol) { Long t = yopiq.get(yol); return t != null && System.currentTimeMillis() < t; }
+    // kalit almashsa, eski kalitning limitlari unutiladi
+    private static void kalitQara(String k) { if (!k.equals(yopiqKalit)) { yopiqKalit = k; yopiq.clear(); } }
+
+    // limit qachon ochilishi: kunlik bo'lsa Google kuni almashguncha (Tinch okeani yarim tuni), daqiqalik bo'lsa Google aytgan vaqtgacha
+    static long muddat(int kod, String r, long hozir) {
+        if (kod == 404) return hozir + 3600000L;
+        if (kod != 429) return hozir + 600000L;
+        String k = r == null ? "" : r.toLowerCase(Locale.ROOT);
+        if (k.contains("perday") || k.contains("per day") || k.contains("per_day")) {
+            java.util.Calendar t = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("America/Los_Angeles"));
+            t.setTimeInMillis(hozir);
+            t.add(java.util.Calendar.DAY_OF_MONTH, 1);
+            t.set(java.util.Calendar.HOUR_OF_DAY, 0); t.set(java.util.Calendar.MINUTE, 1); t.set(java.util.Calendar.SECOND, 0);
+            return t.getTimeInMillis();
+        }
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?:retrydelay\"\\s*:\\s*\"|retry in )(\\d{1,5})").matcher(k);
+        if (m.find()) return hozir + Math.min(3600, Math.max(5, Long.parseLong(m.group(1)) + 1)) * 1000L;
+        return hozir + (k.contains("perminute") || k.contains("per minute") ? 60000L : 600000L);
+    }
 
     interface Post { String yubor(String url, String kalit, String tana, int[] kod, int kutMs) throws java.io.IOException; }
     static Post post = Hamroh.Aql::post;
@@ -94,7 +117,7 @@ final class Fikr {
                 if (k.contains("api_key_invalid") || k.contains("api key not valid") || k.contains("api key expired")) throw new Hamroh.Aql.Xato("Gemini kaliti ishlamadi. Sozlama ichidagi «Kalit va yordam»da kalitni qaytadan qo'y.");
                 if (kod[0] == 400 && oylash && k.contains("thinking")) { oylash = false; continue; }
                 if (kod[0] >= 500 && u == 0) { Thread.sleep(500); continue; }
-                if (kod[0] == 429 || kod[0] == 404 || kod[0] == 403 || kod[0] == 402) yopiq.put((ia ? "ia:" : "") + m, System.currentTimeMillis());
+                if (kod[0] == 429 || kod[0] == 404 || kod[0] == 403 || kod[0] == 402) yopiq.put((qidiruv && kod[0] == 429 ? "q:" : "") + (ia ? "ia:" : "") + m, muddat(kod[0], r, System.currentTimeMillis()));      // qidiruvning limiti alohida: u tugasa, modelning o'zi yopilmaydi
                 throw new Boshqasi(kod[0] + " " + xato(r));
             }
             if (kod[0] != 200) throw new Boshqasi(kod[0] + " " + xato(r));
@@ -178,15 +201,17 @@ final class Fikr {
     }
 
     // oldin ishlagan yo'l birinchi, lekin doim eng aqlli modeldan boshlab
-    private static List<String> yollar(Context c) {
+    private static List<String> yollar(Context c, boolean qiyin) {
+        kalitQara(Hamroh.sp(c).getString("kalit", "").trim());
         boolean ia = "ia".equals(Hamroh.sp(c).getString("fikrYol", Hamroh.sp(c).getString("model", "").startsWith("ia:") ? "ia" : "gc"));
-        List<String> l = new ArrayList<>();
+        java.util.LinkedHashSet<String> l = new java.util.LinkedHashSet<>();
         String a = ia ? "ia:" : "", b = ia ? "" : "ia:";
+        if (qiyin) l.add(a + AQLLI);
         l.add(a + MIYA[0]); l.add(a + MIYA[1]); l.add(b + MIYA[0]); l.add(b + MIYA[1]);
         for (int i = 2; i < MIYA.length; i++) { l.add(a + MIYA[i]); l.add(b + MIYA[i]); }
         List<String> r = new ArrayList<>();
-        for (String x : l) { Long t = yopiq.get(x); if (t == null || System.currentTimeMillis() - t > 600000) r.add(x); }
-        return r.isEmpty() ? l : r;
+        for (String x : l) if (!yopiqmi(x)) r.add(x);
+        return r.isEmpty() ? new ArrayList<>(l) : r;
     }
 
     private static void ishladi(Context c, Yol y) { Hamroh.sp(c).edit().putString("fikrYol", y.ia ? "ia" : "gc").putString("fikrModel", y.m).putString("xato", "").apply(); }
@@ -196,6 +221,7 @@ final class Fikr {
     static String eshit(Context c, byte[] wav) {
         String kalit = Hamroh.sp(c).getString("kalit", "").trim(), oldin = Hamroh.sp(c).getString("eshitYol", "");
         if (kalit.isEmpty()) return null;
+        kalitQara(kalit);
         boolean ia = "ia".equals(Hamroh.sp(c).getString("fikrYol", "gc"));
         java.util.LinkedHashSet<String> l = new java.util.LinkedHashSet<>();
         if (!oldin.isEmpty()) l.add(oldin);
@@ -206,8 +232,7 @@ final class Fikr {
         long t0 = System.currentTimeMillis();
         StringBuilder x = new StringBuilder();
         for (String yol : l) {
-            Long y0 = yopiq.get(yol);
-            if (y0 != null && System.currentTimeMillis() - y0 < 600000) continue;
+            if (yopiqmi(yol)) continue;
             if (System.currentTimeMillis() - t0 > 16000) break;
             try {
                 Yol y = new Yol(yol, kalit, t, new JSONArray(), "Ovoz yozuvi:", "low", 8000);
@@ -237,7 +262,7 @@ final class Fikr {
     }
 
     private static final java.util.concurrent.ExecutorService havza = java.util.concurrent.Executors.newCachedThreadPool(r -> { Thread t = new Thread(r, "kei-fikr"); t.setDaemon(true); return t; });
-    static int SABR = 2500;
+    static int SABR = 2500, SABR_QIYIN = 9000;       // qiyin savolda aqlli modelga o'ylashga vaqt beriladi
 
     // chindan bosh qotirish kerak bo'lgan savolmi. "Havo qanday", "qaysi kun" kabi oddiy savolda uzoq o'ylash faqat kuttiradi
     static boolean ogir(String m) {
@@ -250,11 +275,10 @@ final class Fikr {
         final JSONArray am = amallar(hm);
         java.util.concurrent.ExecutorCompletionService<Yol> x = new java.util.concurrent.ExecutorCompletionService<>(havza);
         x.submit(() -> { y.sora(am, false); return y; });
-        java.util.concurrent.Future<Yol> f = x.poll(qiyin ? SABR * 2 : SABR, java.util.concurrent.TimeUnit.MILLISECONDS);
+        java.util.concurrent.Future<Yol> f = x.poll(qiyin ? SABR_QIYIN : SABR, java.util.concurrent.TimeUnit.MILLISECONDS);
         int kut = 1;
-        String yengil = (y.ia ? "ia:" : "") + Hamroh.Aql.TEZ_MODELLAR[0];
-        Long yo = yopiq.get(yengil);
-        if (f == null && !y.m.equals(Hamroh.Aql.TEZ_MODELLAR[0]) && (yo == null || System.currentTimeMillis() - yo > 600000)) {
+        String ym = qiyin && !y.m.equals(MIYA[0]) ? MIYA[0] : Hamroh.Aql.TEZ_MODELLAR[0], yengil = (y.ia ? "ia:" : "") + ym;
+        if (f == null && !y.m.equals(ym) && !yopiqmi(yengil)) {
             final Yol z = new Yol(yengil, y.kalit, y.tizim, tarix, y.savol, "low", 10000);
             if (ekran != null) z.ilova("image/jpeg", ekran);
             final JSONArray am2 = new JSONArray(am.toString());
@@ -309,7 +333,7 @@ final class Fikr {
             int ishlar = 0; String nomi = ""; JSONObject argi = null; boolean toza = true;       // bitta amal bilan bitgan ish yodlab qolinadi
             byte[] ekran = null;
             if (ovozli && qilindi.length() == 0 && Ekran.yoniq(hm) && !hm.getPackageName().equals(Xizmat.joriyIlova) && EKRANDA.matcher(Tez.tekis(matn)).find()) ekran = Ekran.ol(1024, 60);
-            for (String yol : yollar(hm)) {
+            for (String yol : yollar(hm, qiyin && aqlli)) {
                 String savol = qilindi.length() == 0 ? matn : matn + "\n\n(Shu buyruq bo'yicha hozirgacha bajarilganlari, ularni qaytarma, davom et:\n" + qilindi + ")";
                 try {
                     Yol y = new Yol(yol, kalit, tizim(hm, ovozli), tarix, ekran == null ? savol : savol + "\n(Telefon ekrani hozir shunday, gap shu haqda bo'lishi mumkin:)", qiyin && aqlli ? "medium" : "low", qiyin ? 35000 : 10000);
@@ -455,10 +479,11 @@ final class Fikr {
         String oxirgi = "";
         boolean qidir = true;
         long t0 = System.currentTimeMillis();
-        for (String yol : yollar(c)) for (int u = 0; u < 2; u++) {
+        for (String yol : yollar(c, chuqur)) for (int u = 0; u < 2; u++) {
+            if (qidir && yopiqmi("q:" + yol)) { if (chuqur) qidir = false; else { oxirgi = "internetdan qidirish limiti hozircha tugagan"; break; } }
             if (System.currentTimeMillis() - t0 > 60000) return "xato: javob cho'zilib ketdi";
             try {
-                Yol y = new Yol(yol, kalit, t.toString(), new JSONArray(), savol, chuqur ? "high" : "low", chuqur ? 45000 : 25000);
+                Yol y = new Yol(yol, kalit, t.toString(), new JSONArray(), savol, !chuqur ? "low" : yol.endsWith(AQLLI) ? "medium" : "high", chuqur ? 45000 : 25000);
                 y.sora(null, qidir);
                 String m = sof(y.matn);
                 if (!m.isEmpty()) { ishladi(c, y); return m; }
@@ -466,7 +491,7 @@ final class Fikr {
             } catch (Boshqasi e) {
                 oxirgi = e.getMessage();
                 // qidirish limiti tugagan bo'lsa, chuqur o'ylash qidiruvsiz ham foydali
-                if (chuqur && qidir && !oxirgi.startsWith("javob")) { qidir = false; yopiq.remove(yol); continue; }
+                if (chuqur && qidir && !oxirgi.startsWith("javob")) { qidir = false; continue; }
                 break;
             } catch (Exception e) { return "xato: " + e.getMessage(); }
         }

@@ -1056,6 +1056,17 @@ public class Hamroh extends Service {
         if (UzOvoz.yoniq(this)) uzIsh.execute(() -> { try { for (String g : new String[]{"Ochildi.", "Saqlandi.", "Tayyor.", "Eshitaman.", "Qo'ydim.", "Yubordim."}) if (holat == TINCH && !davom) uzTayyor(g); } catch (Throwable e) { } });
     }
 
+    // birinchi bo'lak qayerda tugaydi: vergul yoki "lekin", "chunki" oldidagi tabiiy to'xtash joyi. -1 = bo'linmaydi
+    static int birinchiBolak(String g) {
+        int v = g.indexOf(", ", 10);
+        if (v > 0 && v <= 55 && v < g.length() - 12) return v;
+        if (g.length() > 60) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile(" (?=(lekin|ammo|chunki|shuning uchun|shunda|keyin) )").matcher(g);
+            if (m.find(14) && m.start() < g.length() - 12 && (v < 0 || m.start() < v)) return m.start();
+        }
+        return v > 0 && v < g.length() - 12 ? v : -1;
+    }
+
     private void gapir(List<String[]> qism0) {
         // telefon ovozida har gap alohida tayyorlanadi: birinchisi tayyor bo'lishi bilan eshitiladi
         List<String[]> qism = qism0;
@@ -1063,8 +1074,8 @@ public class Hamroh extends Service {
             qism = new ArrayList<>();
             for (String[] x : qism0) if ("en".equals(x[0])) qism.add(x); else for (String g : x[1].split("(?<=[.!?…])\\s+")) if (!g.trim().isEmpty()) {
                 // birinchi gap uzun bo'lsa, vergulgacha bo'lagi oldin aytiladi
-                int v = qism.isEmpty() && g.length() > 60 ? g.indexOf(", ", 18) : -1;
-                if (v > 0 && v < g.length() - 12) { qism.add(new String[]{x[0], g.substring(0, v + 1)}); g = g.substring(v + 2); }
+                int v = qism.isEmpty() && g.length() > 40 ? birinchiBolak(g) : -1;
+                if (v > 0) { qism.add(new String[]{x[0], g.substring(0, v + 1).trim()}); g = g.substring(v + 1).trim(); }
                 qism.add(new String[]{x[0], g});
             }
         }
